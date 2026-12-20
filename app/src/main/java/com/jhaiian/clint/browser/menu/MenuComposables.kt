@@ -401,9 +401,10 @@ private fun BrowserMenuContent(
     preview: Boolean = false
 ) {
     val layout = snapshot.layout
-    val grid = layout.itemsIn(MenuSection.GRID).mapNotNull { menuEntryFor(it, snapshot, actions) }
+    val grid = layout.itemsIn(MenuSection.GRID).filter { it != CustomizableMenuItem.EXIT }.mapNotNull { menuEntryFor(it, snapshot, actions) }
     val switchItems = layout.itemsIn(MenuSection.TOGGLES).toSet()
     val grouped = layout.order
+        .filter { it != CustomizableMenuItem.EXIT }
         .filter { (layout.sections[it] ?: it.defaultSection).let { section -> section == MenuSection.TOGGLES || section == MenuSection.LIST } }
         .mapNotNull { menuEntryFor(it, snapshot, actions) }
     if (popup) {
@@ -490,7 +491,7 @@ private fun PopupMenuLayout(
             }
             IconButton(
                 onClick = actions.onCustomize,
-                modifier = Modifier.padding(start = 4.dp).size(42.dp).clip(CircleShape).background(colors.surfaceVariant)
+                modifier = Modifier.padding(start = 4.dp).size(42.dp)
             ) {
                 Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.menu_customize), tint = colors.iconTint, modifier = Modifier.size(18.dp))
             }

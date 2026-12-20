@@ -64,7 +64,7 @@ enum class CustomizableMenuItem(val id: String, val defaultSection: MenuSection)
     DISABLE_DATA_SAVER_FOR_SITE("disable_data_saver_for_site", MenuSection.LIST),
     MUTE_TAB("mute_tab", MenuSection.LIST),
     COOKIES_CONTROL("cookies_control", MenuSection.LIST),
-    EXIT("exit", MenuSection.LIST);
+    EXIT("exit", MenuSection.HIDDEN);
 
     companion object {
         val DEFAULT_ORDER: List<CustomizableMenuItem> = entries.toList()
