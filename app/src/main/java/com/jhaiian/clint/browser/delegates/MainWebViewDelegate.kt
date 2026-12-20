@@ -84,6 +84,7 @@ internal fun MainActivity.createWebView(isIncognito: Boolean, profileId: String 
     ClintAutofill.apply(webView, isIncognito, prefs.getBoolean(ClintAutofill.PREF_AUTOFILL_ENABLED, ClintAutofill.DEFAULT_AUTOFILL_ENABLED))
     webView.addJavascriptInterface(NestedScrollBridge(), "NestedScrollBridge")
     webView.addJavascriptInterface(VideoTakeoverBridge(this, webView), "ClintVideoBridge")
+    if (!isIncognito) webView.addJavascriptInterface(PasswordCaptureBridge(this, webView), "ClintPasswordBridge")
     webView.addJavascriptInterface(CanvasTouchBridge(), "CanvasTouchBridge")
     webView.addJavascriptInterface(BottomNavBridge(), "BottomNavBridge")
     webView.addJavascriptInterface(NotificationBridge(webView), "ClintNotificationBridge")
