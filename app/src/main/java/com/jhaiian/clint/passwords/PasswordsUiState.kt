@@ -17,6 +17,8 @@ class PasswordsUiState {
     var editor by mutableStateOf<PasswordEntry?>(null)
     var deleteTarget by mutableStateOf<PasswordEntry?>(null)
     var confirmDeleteAll by mutableStateOf(false)
+    var requireAuth by mutableStateOf(true)
+    var confirmDisableAuth by mutableStateOf(false)
 
     var exportChooser by mutableStateOf(false)
     var exportPasswordPrompt by mutableStateOf(false)
@@ -36,6 +38,7 @@ class PasswordsUiState {
         editor = null
         deleteTarget = null
         confirmDeleteAll = false
+        confirmDisableAuth = false
         exportChooser = false
         exportPasswordPrompt = false
         csvWarning = false
@@ -56,6 +59,7 @@ class PasswordsActions(
     val onSave: (PasswordEntry) -> Unit,
     val onDelete: (PasswordEntry) -> Unit,
     val onDeleteAll: () -> Unit,
+    val onSetRequireAuth: (Boolean) -> Unit,
     val onCopyPassword: (PasswordEntry) -> Unit,
     val onCopyUsername: (PasswordEntry) -> Unit,
     val onOpenSite: (PasswordEntry) -> Unit,

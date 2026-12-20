@@ -164,6 +164,12 @@ private fun PasswordsTopBar(state: PasswordsUiState, actions: PasswordsActions) 
                             menuOpen = false
                             actions.onPickImportFile()
                         }
+                        ClintDropdownTextItem(
+                            stringResource(if (state.requireAuth) R.string.passwords_lock_turn_off else R.string.passwords_lock_turn_on)
+                        ) {
+                            menuOpen = false
+                            if (state.requireAuth) state.confirmDisableAuth = true else actions.onSetRequireAuth(true)
+                        }
                         if (state.entries.isNotEmpty()) {
                             ClintDropdownTextItem(stringResource(R.string.passwords_export)) {
                                 menuOpen = false

@@ -53,21 +53,8 @@ class AutofillAuthActivity : FragmentActivity() {
                 cancel()
                 return@launch
             }
-            val response = FillResponse.Builder()
-            entries.forEach { entry ->
-                val label = entry.username.ifBlank { entry.displayTitle }
-                val presentation = RemoteViews(packageName, R.layout.autofill_suggestion).apply {
-                    setTextViewText(R.id.autofill_text, label)
-                }
-                @Suppress("DEPRECATION")
-                val dataset = Dataset.Builder(presentation)
-                if (usernameId != null && entry.username.isNotEmpty()) {
-                    dataset.setValue(usernameId, AutofillValue.forText(entry.username))
-                }
-                dataset.setValue(passwordId, AutofillValue.forText(entry.password))
-                response.addDataset(dataset.build())
-            }
-            setResult(Activity.RESULT_OK, Intent().putExtra(AutofillManager.EXTRA_AUTHENTICATION_RESULT, response.build()))
+            val response = buildDatasetResponse(this@AutofillAuthActivity, entries, usernameId, passwordId)
+            setResult(Activity.RESULT_OK, Intent().putExtra(AutofillManager.EXTRA_AUTHENTICATION_RESULT, response))
             finish()
         }
     }

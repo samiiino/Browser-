@@ -50,6 +50,10 @@ class ClintAutofillService : AutofillService() {
             callback.onSuccess(null)
             return
         }
+        if (!com.jhaiian.clint.passwords.PasswordsAuthSetting.isRequired(this)) {
+            callback.onSuccess(buildDatasetResponse(this, matches, form.usernameId, form.passwordId))
+            return
+        }
         val authIntent = Intent(this, AutofillAuthActivity::class.java).apply {
             putExtra(AutofillAuthActivity.EXTRA_HOST, form.host)
             putExtra(AutofillAuthActivity.EXTRA_USERNAME_ID, form.usernameId)
@@ -114,4 +118,26 @@ class ClintAutofillService : AutofillService() {
         ) return true
         return node.htmlInfo?.attributes?.any { it.first.equals("type", true) && it.second.equals("password", true) } == true
     }
+}
+
+internal fun buildDatasetResponse(
+    context: android.content.Context,
+    entries: List<PasswordEntry>,
+    usernameId: AutofillId?,
+    passwordId: AutofillId
+): FillResponse {
+    val response = FillResponse.Builder()
+    entries.forEach { entry ->
+        val presentation = RemoteViews(context.packageName, R.layout.autofill_suggestion).apply {
+            setTextViewText(R.id.autofill_text, entry.username.ifBlank { entry.displayTitle })
+        }
+        @Suppress("DEPRECATION")
+        val dataset = android.service.autofill.Dataset.Builder(presentation)
+        if (usernameId != null && entry.username.isNotEmpty()) {
+            dataset.setValue(usernameId, android.view.autofill.AutofillValue.forText(entry.username))
+        }
+        dataset.setValue(passwordId, android.view.autofill.AutofillValue.forText(entry.password))
+        response.addDataset(dataset.build())
+    }
+    return response.build()
 }

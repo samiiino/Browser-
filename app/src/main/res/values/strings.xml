@@ -1899,6 +1899,11 @@
     <string name="passwords_search_hint">Search passwords</string>
     <string name="passwords_import">Import</string>
     <string name="passwords_export">Export</string>
+    <string name="passwords_lock_turn_off">Turn off device lock</string>
+    <string name="passwords_lock_turn_on">Require device lock</string>
+    <string name="passwords_lock_off_title">Turn off device lock?</string>
+    <string name="passwords_lock_off_message">Anyone who can open Clint will be able to view your saved passwords and autofill them without your fingerprint or PIN. Your passwords stay encrypted on this device.</string>
+    <string name="passwords_lock_off_confirm">Turn off</string>
     <string name="passwords_delete_all">Delete all</string>
     <string name="passwords_copy_password">Copy password</string>
     <string name="passwords_copy_username">Copy username</string>

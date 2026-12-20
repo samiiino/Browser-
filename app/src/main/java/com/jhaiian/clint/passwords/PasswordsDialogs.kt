@@ -94,6 +94,18 @@ internal fun PasswordsDialogs(state: PasswordsUiState, actions: PasswordsActions
         ) { state.confirmDeleteAll = false }
     }
 
+    if (state.confirmDisableAuth) {
+        ConfirmDialogHost(
+            ConfirmDialogConfig(
+                title = stringResource(R.string.passwords_lock_off_title),
+                message = stringResource(R.string.passwords_lock_off_message),
+                positiveLabel = stringResource(R.string.passwords_lock_off_confirm),
+                negativeLabel = stringResource(R.string.action_cancel),
+                onPositive = { actions.onSetRequireAuth(false) }
+            )
+        ) { state.confirmDisableAuth = false }
+    }
+
     if (state.exportChooser) ExportChooserDialog(state)
 
     if (state.exportPasswordPrompt) {

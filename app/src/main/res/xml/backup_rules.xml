@@ -3,4 +3,5 @@
     <!-- The password vault is encrypted with a device-bound Keystore key and is useless on another device. -->
     <exclude domain="database" path="clint_passwords.db" />
     <exclude domain="database" path="clint_passwords.db-journal" />
+    <exclude domain="sharedpref" path="clint_vault_keys.xml" />
 </full-backup-content>

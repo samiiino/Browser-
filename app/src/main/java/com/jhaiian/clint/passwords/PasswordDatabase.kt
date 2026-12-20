@@ -8,6 +8,10 @@ import android.database.sqlite.SQLiteOpenHelper
 internal class PasswordDatabase(context: Context) :
     SQLiteOpenHelper(context.applicationContext, DB_NAME, null, DB_VERSION) {
 
+    init {
+        PasswordVaultCrypto.init(context)
+    }
+
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
             """CREATE TABLE $TABLE (
@@ -52,6 +56,7 @@ internal class PasswordDatabase(context: Context) :
             val createdIndex = cursor.getColumnIndexOrThrow(COL_CREATED_AT)
             val updatedIndex = cursor.getColumnIndexOrThrow(COL_UPDATED_AT)
             while (cursor.moveToNext()) {
+                if (PasswordVaultCrypto.isLegacy(cursor.getString(passwordIndex).orEmpty())) legacyNeedsMigration = true
                 result.add(
                     PasswordEntry(
                         id = cursor.getLong(idIndex),
@@ -66,7 +71,25 @@ internal class PasswordDatabase(context: Context) :
                 )
             }
         }
+        if (legacyNeedsMigration) migrateLegacy(result)
         return result
+    }
+
+    @Volatile private var legacyNeedsMigration = false
+
+    /** Re-encrypts rows written by older versions with the fast in-process data key, in one transaction. */
+    private fun migrateLegacy(entries: List<PasswordEntry>) {
+        runCatching {
+            val db = writableDatabase
+            db.beginTransaction()
+            try {
+                entries.filter { it.password.isNotEmpty() }.forEach { db.update(TABLE, values(it), "$COL_ID = ?", arrayOf(it.id.toString())) }
+                db.setTransactionSuccessful()
+            } finally {
+                db.endTransaction()
+            }
+            legacyNeedsMigration = false
+        }
     }
 
     fun insert(entry: PasswordEntry): Long = writableDatabase.insert(TABLE, null, values(entry))

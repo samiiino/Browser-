@@ -72,12 +72,18 @@ class PasswordsActivity : ClintActivity() {
             }
         }
 
+        uiState.requireAuth = PasswordsAuthSetting.isRequired(this)
+
         val actions = PasswordsActions(
             onBack = { finish() },
             onUnlock = { authenticate() },
             onSave = { saveEntry(it) },
             onDelete = { deleteEntry(it) },
             onDeleteAll = { deleteAll() },
+            onSetRequireAuth = { required ->
+                PasswordsAuthSetting.setRequired(this, required)
+                uiState.requireAuth = required
+            },
             onCopyPassword = { entry ->
                 SensitiveClipboard.copy(this, getString(R.string.passwords_field_password), entry.password, getString(R.string.passwords_copied_password))
             },
@@ -129,6 +135,10 @@ class PasswordsActivity : ClintActivity() {
 
     private fun authenticate() {
         if (authJob?.isActive == true || uiState.unlocked) return
+        if (!PasswordsAuthSetting.isRequired(this)) {
+            unlock(noScreenLock = false)
+            return
+        }
         authJob = lifecycleScope.launch {
             val result = BackupAuthGate.authenticate(
                 this@PasswordsActivity,

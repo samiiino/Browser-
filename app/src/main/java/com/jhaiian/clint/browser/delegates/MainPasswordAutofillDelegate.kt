@@ -97,12 +97,14 @@ private fun MainActivity.chooseAndFill(webView: WebView, pageHost: String, match
 
 private fun MainActivity.authenticateAndFill(webView: WebView, pageHost: String, entry: PasswordEntry) {
     lifecycleScope.launch {
-        val result = BackupAuthGate.authenticate(
-            this@authenticateAndFill,
-            getString(R.string.passwords_autofill_auth_title),
-            getString(R.string.passwords_autofill_auth_subtitle)
-        )
-        if (result != AuthGateResult.Success && result != AuthGateResult.NotAvailable) return@launch
+        if (com.jhaiian.clint.passwords.PasswordsAuthSetting.isRequired(this@authenticateAndFill)) {
+            val result = BackupAuthGate.authenticate(
+                this@authenticateAndFill,
+                getString(R.string.passwords_autofill_auth_title),
+                getString(R.string.passwords_autofill_auth_subtitle)
+            )
+            if (result != AuthGateResult.Success && result != AuthGateResult.NotAvailable) return@launch
+        }
         // The page may have navigated while the prompt was open; never fill a different site.
         if (tabManager.activeTab?.webView !== webView || pageHostOf(webView.url) != pageHost) return@launch
         val script = "$FILL_SCRIPT(${JSONObject.quote(entry.username)},${JSONObject.quote(entry.password)})"
