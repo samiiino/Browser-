@@ -228,6 +228,7 @@ class PasswordsActivity : ClintActivity() {
     }
 
     private fun importFrom(uri: Uri) {
+        uiState.importProgress = ImportProgress(R.string.passwords_import_reading)
         lifecycleScope.launch {
             val bytes = withContext(Dispatchers.IO) {
                 try {
@@ -255,10 +256,11 @@ class PasswordsActivity : ClintActivity() {
             parsed.onSuccess { finishImport(it) }.onFailure {
                 toast(if (it is UnsupportedPasswordFileException) R.string.passwords_import_unsupported else R.string.passwords_import_failed)
             }
-        }
+        }.invokeOnCompletion { uiState.importProgress = null }
     }
 
     private fun importEncrypted(bytes: ByteArray, password: CharArray) {
+        uiState.importProgress = ImportProgress(R.string.passwords_import_decrypting)
         lifecycleScope.launch {
             val result = withContext(Dispatchers.IO) {
                 try {
@@ -285,7 +287,7 @@ class PasswordsActivity : ClintActivity() {
                     }
                 }
             }
-        }
+        }.invokeOnCompletion { uiState.importProgress = null }
     }
 
     private suspend fun finishImport(entries: List<PasswordEntry>) {
@@ -293,7 +295,12 @@ class PasswordsActivity : ClintActivity() {
             toast(R.string.passwords_import_empty)
             return
         }
-        val summary = withContext(Dispatchers.IO) { PasswordManager.importEntries(applicationContext, entries) }
+        uiState.importProgress = ImportProgress(R.string.passwords_import_saving, 0, entries.size)
+        val summary = withContext(Dispatchers.IO) {
+            PasswordManager.importEntries(applicationContext, entries) { done, total ->
+                uiState.importProgress = ImportProgress(R.string.passwords_import_saving, done, total)
+            }
+        }
         loadEntries()
         Toast.makeText(
             this,

@@ -68,6 +68,8 @@ internal fun PasswordsDialogs(state: PasswordsUiState, actions: PasswordsActions
         )
     }
 
+    state.importProgress?.let { ImportProgressDialog(it) }
+
     state.deleteTarget?.let { entry ->
         ConfirmDialogHost(
             ConfirmDialogConfig(
@@ -393,9 +395,15 @@ private fun EditorDialog(initial: PasswordEntry, onDismiss: () -> Unit, onSave: 
                 positiveLabel = stringResource(R.string.action_save),
                 positiveEnabled = canSave,
                 onPositive = {
+                    val titleWasAuto = initial.title.isBlank() ||
+                        initial.title.equals(initial.host, ignoreCase = true) ||
+                        initial.title.equals(initial.url, ignoreCase = true)
+                    val finalTitle = if (!isNew && titleWasAuto && title.trim() == initial.title.trim()) {
+                        PasswordHosts.hostOf(url).ifEmpty { title.trim() }
+                    } else title.trim()
                     onSave(
                         initial.copy(
-                            title = title.trim(),
+                            title = finalTitle,
                             url = url.trim(),
                             username = username.trim(),
                             password = password,
@@ -567,5 +575,43 @@ private fun OptionChip(label: String, selected: Boolean, modifier: Modifier, onC
             fontSize = 13.sp,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
         )
+    }
+}
+
+@Composable
+private fun ImportProgressDialog(progress: ImportProgress) {
+    val colors = LocalClintColors.current
+    androidx.compose.ui.window.Dialog(
+        onDismissRequest = {},
+        properties = androidx.compose.ui.window.DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
+    ) {
+        androidx.compose.material3.Surface(
+            shape = RoundedCornerShape(28.dp),
+            color = colors.popupBackground,
+            contentColor = colors.popupText
+        ) {
+            Column(Modifier.padding(24.dp)) {
+                Text(
+                    stringResource(R.string.passwords_importing_title),
+                    color = colors.onSurface, fontSize = 18.sp, fontWeight = FontWeight.SemiBold
+                )
+                val barModifier = Modifier.fillMaxWidth().padding(top = 18.dp).height(8.dp).clip(RoundedCornerShape(4.dp))
+                if (progress.total > 0) {
+                    androidx.compose.material3.LinearProgressIndicator(
+                        progress = { (progress.done.toFloat() / progress.total).coerceIn(0f, 1f) },
+                        modifier = barModifier, color = colors.primary, trackColor = colors.surfaceVariant
+                    )
+                } else {
+                    androidx.compose.material3.LinearProgressIndicator(
+                        modifier = barModifier, color = colors.primary, trackColor = colors.surfaceVariant
+                    )
+                }
+                Text(
+                    if (progress.total > 0) stringResource(progress.stageRes) + " · " + progress.done + " / " + progress.total
+                    else stringResource(progress.stageRes),
+                    color = colors.secondaryText, fontSize = 13.sp, modifier = Modifier.padding(top = 10.dp)
+                )
+            }
+        }
     }
 }

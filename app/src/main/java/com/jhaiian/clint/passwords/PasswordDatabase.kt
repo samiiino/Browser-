@@ -71,12 +71,15 @@ internal class PasswordDatabase(context: Context) :
 
     fun insert(entry: PasswordEntry): Long = writableDatabase.insert(TABLE, null, values(entry))
 
-    fun insertAll(entries: List<PasswordEntry>) {
+    fun insertAll(entries: List<PasswordEntry>, onProgress: ((Int, Int) -> Unit)? = null) {
         if (entries.isEmpty()) return
         val db = writableDatabase
         db.beginTransaction()
         try {
-            entries.forEach { db.insert(TABLE, null, values(it)) }
+            entries.forEachIndexed { index, entry ->
+                db.insert(TABLE, null, values(entry))
+                if (onProgress != null && (index % 5 == 4 || index == entries.lastIndex)) onProgress(index + 1, entries.size)
+            }
             db.setTransactionSuccessful()
         } finally {
             db.endTransaction()

@@ -119,7 +119,8 @@ internal fun TabGroupBar(
     onSelectTab: (String) -> Unit,
     onNewTab: () -> Unit,
     onOpenGroup: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onCloseTab: ((String) -> Unit)? = null
 ) {
     val colors = LocalClintColors.current
     val listState = rememberLazyListState()
@@ -173,7 +174,8 @@ internal fun TabGroupBar(
                     tab = tab,
                     active = tab.id == state.activeTabId,
                     groupColor = state.group.color,
-                    onClick = { onSelectTab(tab.id) }
+                    onClick = { onSelectTab(tab.id) },
+                    onClose = onCloseTab?.let { close -> { close(tab.id) } }
                 )
             }
         }
@@ -184,10 +186,11 @@ internal fun TabGroupBar(
 }
 
 @Composable
-private fun TabGroupBarItem(tab: TabPreview, active: Boolean, groupColor: Int, onClick: () -> Unit) {
+private fun TabGroupBarItem(tab: TabPreview, active: Boolean, groupColor: Int, onClick: () -> Unit, onClose: (() -> Unit)? = null) {
     val colors = LocalClintColors.current
     val favicon = rememberTabFavicon(tab)
     val shape = RoundedCornerShape(14.dp)
+    Box(Modifier.size(width = 42.dp, height = 40.dp), contentAlignment = Alignment.CenterStart) {
     Box(
         Modifier
             .size(34.dp)
@@ -207,6 +210,21 @@ private fun TabGroupBarItem(tab: TabPreview, active: Boolean, groupColor: Int, o
                 modifier = Modifier.size(18.dp)
             )
         }
+    }
+    if (onClose != null) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .size(18.dp)
+                .clip(CircleShape)
+                .background(colors.popupBackground)
+                .border(1.dp, colors.popupStroke, CircleShape)
+                .clickable(onClickLabel = stringResource(R.string.close_tab), onClick = onClose)
+        ) {
+            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.close_tab), tint = colors.onSurface, modifier = Modifier.size(11.dp))
+        }
+    }
     }
 }
 

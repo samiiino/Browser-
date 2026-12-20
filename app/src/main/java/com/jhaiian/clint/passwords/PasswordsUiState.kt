@@ -23,6 +23,7 @@ class PasswordsUiState {
     var csvWarning by mutableStateOf(false)
     var importBytes by mutableStateOf<ByteArray?>(null)
     var importPasswordWrong by mutableStateOf(false)
+    var importProgress by mutableStateOf<ImportProgress?>(null)
 
     fun openEditor(entry: PasswordEntry?) {
         editor = entry ?: PasswordEntry()
@@ -40,11 +41,14 @@ class PasswordsUiState {
         csvWarning = false
         importBytes = null
         importPasswordWrong = false
+        importProgress = null
         searchActive = false
         query = ""
         isLoading = true
     }
 }
+
+class ImportProgress(val stageRes: Int, val done: Int = 0, val total: Int = 0)
 
 class PasswordsActions(
     val onBack: () -> Unit,

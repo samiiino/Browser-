@@ -1,4 +1,5 @@
 package com.jhaiian.clint.browser
+import com.jhaiian.clint.browser.delegates.closeTabFromStrip
 import com.jhaiian.clint.browser.delegates.performLeadingAction
 import com.jhaiian.clint.browser.home.ClintHomeScreen
 import androidx.compose.animation.AnimatedVisibility
@@ -696,7 +697,8 @@ private fun TabGroupBarSlot(activity: MainActivity, state: MainUiState, onOpenTa
                 state = shown,
                 onSelectTab = { id -> activity.focusTabById(id) },
                 onNewTab = { activity.openNewTabInGroup(shown.group.id) },
-                onOpenGroup = { onOpenTabGroup(shown.group.id) }
+                onOpenGroup = { onOpenTabGroup(shown.group.id) },
+                onCloseTab = { id -> activity.closeTabFromStrip(id) }
             )
         }
     }

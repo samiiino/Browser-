@@ -396,6 +396,7 @@ internal fun MainActivity.onPageFinished(url: String) {
         injectScrollTracker(wv)
         injectBottomNavDetector(wv)
         injectCanvasTouchDetector(wv)
+        offerPasswordAutofill(wv, url)
         val follow = resolveWebThemeFollow(url, tabManager.activeTab?.isIncognito == true)
         if (WebAppearance.darkensPages(prefs, follow) && !WebAppearance.hasNativeDarkening()) {
             wv.evaluateJavascript(loadJsAsset("dark_mode.js"), null)

@@ -24,7 +24,7 @@ object PasswordManager {
 
     fun deleteAll(context: Context) = db(context).deleteAll()
 
-    fun importEntries(context: Context, incoming: List<PasswordEntry>): ImportSummary {
+    fun importEntries(context: Context, incoming: List<PasswordEntry>, onProgress: ((Int, Int) -> Unit)? = null): ImportSummary {
         val database = db(context)
         val seen = HashSet<String>()
         database.readAll().forEach { seen.add(signature(it)) }
@@ -33,7 +33,7 @@ object PasswordManager {
         for (entry in incoming) {
             if (seen.add(signature(entry))) fresh.add(entry) else duplicates++
         }
-        database.insertAll(fresh)
+        database.insertAll(fresh, onProgress)
         return ImportSummary(imported = fresh.size, duplicates = duplicates)
     }
 

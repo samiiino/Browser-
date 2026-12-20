@@ -1937,6 +1937,15 @@
     <string name="passwords_import_failed">Couldn\'t read that file</string>
     <string name="passwords_import_unsupported">This CSV has no password column, so nothing was imported</string>
     <string name="passwords_import_empty">No passwords found in that file</string>
+    <string name="passwords_importing_title">Importing passwords</string>
+    <string name="passwords_import_reading">Reading file</string>
+    <string name="passwords_import_decrypting">Decrypting</string>
+    <string name="passwords_import_saving">Saving securely</string>
+    <string name="passwords_autofill_prompt">Fill saved login for %1$s?</string>
+    <string name="passwords_autofill_action">Fill</string>
+    <string name="passwords_autofill_pick">Choose an account</string>
+    <string name="passwords_autofill_auth_title">Fill password</string>
+    <string name="passwords_autofill_auth_subtitle">Confirm it\'s you to fill your saved login</string>
     <string name="passwords_import_done">Imported %1$d passwords (%2$d duplicates skipped)</string>
     <string name="passwords_exported">Passwords exported</string>
     <string name="passwords_export_failed">Export failed</string>
