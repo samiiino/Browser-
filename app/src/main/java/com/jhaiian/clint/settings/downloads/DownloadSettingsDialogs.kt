@@ -1,11 +1,11 @@
 package com.jhaiian.clint.settings.downloads
+import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.ArrowDownward
+import androidx.compose.material.icons.outlined.Warning
 import com.jhaiian.clint.ui.ClintDropdownTextItem
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import com.jhaiian.clint.ui.ClintDialogButton
 import com.jhaiian.clint.ui.ClintDialogFooter
-import androidx.compose.material.icons.rounded.Apps
-import androidx.compose.material.icons.rounded.ArrowDownward
-import androidx.compose.material.icons.rounded.Warning
 import androidx.core.graphics.drawable.toBitmap
 
 import androidx.compose.foundation.BorderStroke
@@ -189,7 +189,7 @@ fun DownloadManagerDialog(
         SettingsSection(colors.dialogSectionBackground, bottomSpacing = 12.dp) {
             Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.Top) {
                 Icon(
-                    Icons.Rounded.Warning, contentDescription = null, tint = colors.colorError,
+                    Icons.Outlined.Warning, contentDescription = null, tint = colors.colorError,
                     modifier = Modifier.padding(top = 1.dp).size(20.dp)
                 )
                 Column(Modifier.padding(start = 10.dp)) {
@@ -311,7 +311,7 @@ private fun CustomDownloadManagerPickerDialog(
                         )
                     } else {
                         Icon(
-                            Icons.Rounded.Apps, contentDescription = null, tint = colors.iconTint,
+                            Icons.Outlined.Apps, contentDescription = null, tint = colors.iconTint,
                             modifier = Modifier.size(36.dp)
                         )
                     }
@@ -448,7 +448,7 @@ fun SpeedLimitDialog(
                         ) {
                             Text(unitLabel, color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                             Icon(
-                                Icons.Rounded.ArrowDownward, contentDescription = null,
+                                Icons.Outlined.ArrowDownward, contentDescription = null,
                                 tint = colors.iconTint, modifier = Modifier.padding(start = 4.dp)
                             )
                         }

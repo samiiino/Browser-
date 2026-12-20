@@ -1,8 +1,8 @@
 package com.jhaiian.clint.quiver
+import androidx.compose.material.icons.outlined.Cached
+import androidx.compose.material.icons.outlined.RestartAlt
+import androidx.compose.material.icons.outlined.Update
 import com.jhaiian.clint.ui.ClintDropdownMenu
-import androidx.compose.material.icons.rounded.Cached
-import androidx.compose.material.icons.rounded.RestartAlt
-import androidx.compose.material.icons.rounded.Update
 
 import com.jhaiian.clint.R
 
@@ -28,12 +28,12 @@ fun FilterListActionsMenu(
         expanded = expanded,
         onDismissRequest = onDismiss
     ) {
-        ListMenuItem(Icons.Rounded.Update, stringResource(R.string.filter_list_check_update_active), false) { onDismiss(); onCheckUpdateActive() }
-        ListMenuItem(Icons.Rounded.Update, stringResource(R.string.filter_list_check_update_all), false) { onDismiss(); onCheckUpdateAll() }
+        ListMenuItem(Icons.Outlined.Update, stringResource(R.string.filter_list_check_update_active), false) { onDismiss(); onCheckUpdateActive() }
+        ListMenuItem(Icons.Outlined.Update, stringResource(R.string.filter_list_check_update_all), false) { onDismiss(); onCheckUpdateAll() }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Rounded.RestartAlt, stringResource(R.string.filter_list_force_update_active), false) { onDismiss(); onForceUpdateActive() }
-        ListMenuItem(Icons.Rounded.RestartAlt, stringResource(R.string.filter_list_force_update_all), false) { onDismiss(); onForceUpdateAll() }
+        ListMenuItem(Icons.Outlined.RestartAlt, stringResource(R.string.filter_list_force_update_active), false) { onDismiss(); onForceUpdateActive() }
+        ListMenuItem(Icons.Outlined.RestartAlt, stringResource(R.string.filter_list_force_update_all), false) { onDismiss(); onForceUpdateAll() }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Rounded.Cached, stringResource(R.string.filter_list_recompile), false) { onDismiss(); onRecompile() }
+        ListMenuItem(Icons.Outlined.Cached, stringResource(R.string.filter_list_recompile), false) { onDismiss(); onRecompile() }
     }
 }

@@ -1,5 +1,18 @@
 package com.jhaiian.clint.tabs
 
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.CreateNewFolder
+import androidx.compose.material.icons.outlined.DragIndicator
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.LinkOff
+import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.Public
+import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.automirrored.outlined.DriveFileMove
 import androidx.compose.foundation.layout.defaultMinSize
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import androidx.compose.animation.core.animateFloatAsState
@@ -29,19 +42,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.DriveFileMove
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Checklist
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.CreateNewFolder
-import androidx.compose.material.icons.rounded.DragIndicator
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.LinkOff
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Public
-import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
@@ -151,7 +151,7 @@ internal fun TabGroupBar(
                     .semantics { contentDescription = openDescription },
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Rounded.ExpandLess, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(26.dp))
+                Icon(Icons.Outlined.ExpandLess, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(26.dp))
                 Box(
                     Modifier
                         .align(Alignment.TopEnd)
@@ -197,7 +197,7 @@ internal fun TabGroupBar(
                     .clickable(onClickLabel = stringResource(R.string.tab_group_new_tab_in_group), onClick = onNewTab),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.tab_group_new_tab_in_group), tint = colors.onSurface, modifier = Modifier.size(24.dp))
+                Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.tab_group_new_tab_in_group), tint = colors.onSurface, modifier = Modifier.size(24.dp))
             }
         }
     }
@@ -222,7 +222,7 @@ private fun TabGroupBarItem(tab: TabPreview, active: Boolean, groupColor: Int, o
             Image(favicon.asImageBitmap(), contentDescription = tab.title, modifier = Modifier.size(22.dp))
         } else {
             Icon(
-                if (tab.isIncognito) Icons.Rounded.VisibilityOff else Icons.Rounded.Public,
+                if (tab.isIncognito) Icons.Outlined.VisibilityOff else Icons.Outlined.Public,
                 contentDescription = tab.title,
                 tint = colors.secondaryText,
                 modifier = Modifier.size(22.dp)
@@ -239,7 +239,7 @@ private fun TabGroupBarItem(tab: TabPreview, active: Boolean, groupColor: Int, o
                 .background(colors.colorError)
                 .clickable(onClickLabel = stringResource(R.string.close_tab), onClick = onClose)
         ) {
-            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.close_tab), tint = Color.White, modifier = Modifier.size(12.dp))
+            Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.close_tab), tint = Color.White, modifier = Modifier.size(12.dp))
         }
     }
     }
@@ -314,7 +314,7 @@ internal fun TabGroupChipsRow(
                     .padding(horizontal = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Rounded.Add, contentDescription = null, tint = colors.primary, modifier = Modifier.size(16.dp))
+                Icon(Icons.Outlined.Add, contentDescription = null, tint = colors.primary, modifier = Modifier.size(16.dp))
                 Text(
                     stringResource(R.string.tab_group_new),
                     color = colors.onSurface,
@@ -368,7 +368,7 @@ internal fun TabGroupHeader(
     ) {
         if (dragHandle != null) {
             Icon(
-                Icons.Rounded.DragIndicator,
+                Icons.Outlined.DragIndicator,
                 contentDescription = stringResource(R.string.tab_menu_drag_handle_desc),
                 tint = colors.iconTint,
                 modifier = dragHandle.padding(end = 6.dp).size(24.dp).padding(2.dp)
@@ -429,11 +429,11 @@ internal fun TabGroupHeader(
                     .clickable(onClickLabel = stringResource(R.string.tab_group_new_tab_in_group), onClick = onNewTab),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.tab_group_new_tab_in_group), tint = colors.onSurface, modifier = Modifier.size(20.dp))
+                Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.tab_group_new_tab_in_group), tint = colors.onSurface, modifier = Modifier.size(20.dp))
             }
         }
         Icon(
-            Icons.Rounded.ExpandMore,
+            Icons.Outlined.ExpandMore,
             contentDescription = stringResource(if (group.collapsed) R.string.tab_group_expand else R.string.tab_group_collapse),
             tint = colors.iconTint,
             modifier = Modifier.size(22.dp).rotate(chevronRotation)
@@ -441,7 +441,7 @@ internal fun TabGroupHeader(
         if (!selectionMode) {
             Box {
                 IconButton(onClick = { menuExpanded = true }, modifier = Modifier.size(36.dp)) {
-                    Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.tab_group_options_desc), tint = colors.iconTint, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.tab_group_options_desc), tint = colors.iconTint, modifier = Modifier.size(20.dp))
                 }
                 TabGroupMenu(
                     expanded = menuExpanded,
@@ -484,7 +484,7 @@ private fun TabGroupFaviconStack(tabs: List<TabPreview>, modifier: Modifier = Mo
                     Image(favicon.asImageBitmap(), contentDescription = null, modifier = Modifier.size(16.dp))
                 } else {
                     Icon(
-                        if (tab.isIncognito) Icons.Rounded.VisibilityOff else Icons.Rounded.Public,
+                        if (tab.isIncognito) Icons.Outlined.VisibilityOff else Icons.Outlined.Public,
                         contentDescription = null,
                         tint = colors.secondaryText,
                         modifier = Modifier.size(14.dp)
@@ -511,16 +511,16 @@ private fun TabGroupMenu(
         expanded = expanded,
         onDismissRequest = onDismiss
     ) {
-        ListMenuItem(Icons.Rounded.Add, stringResource(R.string.tab_group_new_tab_in_group), checked = false) { onDismiss(); onNewTab() }
-        ListMenuItem(Icons.Rounded.Edit, stringResource(R.string.tab_group_edit), checked = false) { onDismiss(); onEdit() }
+        ListMenuItem(Icons.Outlined.Add, stringResource(R.string.tab_group_new_tab_in_group), checked = false) { onDismiss(); onNewTab() }
+        ListMenuItem(Icons.Outlined.Edit, stringResource(R.string.tab_group_edit), checked = false) { onDismiss(); onEdit() }
         ListMenuItem(
-            if (collapsed) Icons.Rounded.ExpandMore else Icons.Rounded.ExpandLess,
+            if (collapsed) Icons.Outlined.ExpandMore else Icons.Outlined.ExpandLess,
             stringResource(if (collapsed) R.string.tab_group_expand else R.string.tab_group_collapse),
             checked = false
         ) { onDismiss(); onToggleCollapsed() }
-        ListMenuItem(Icons.Rounded.Checklist, stringResource(R.string.tab_group_select_tabs), checked = false) { onDismiss(); onSelectTabs() }
-        ListMenuItem(Icons.Rounded.LinkOff, stringResource(R.string.tab_group_ungroup), checked = false) { onDismiss(); onUngroup() }
-        ListMenuItem(Icons.Rounded.Close, stringResource(R.string.tab_group_close), checked = false) { onDismiss(); onCloseGroup() }
+        ListMenuItem(Icons.Outlined.Checklist, stringResource(R.string.tab_group_select_tabs), checked = false) { onDismiss(); onSelectTabs() }
+        ListMenuItem(Icons.Outlined.LinkOff, stringResource(R.string.tab_group_ungroup), checked = false) { onDismiss(); onUngroup() }
+        ListMenuItem(Icons.Outlined.Close, stringResource(R.string.tab_group_close), checked = false) { onDismiss(); onCloseGroup() }
     }
 }
 
@@ -544,11 +544,11 @@ internal fun TabSelectionActionBar(
     ) {
         Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
             if (groupsEnabled) {
-                SelectionAction(Icons.Rounded.CreateNewFolder, stringResource(R.string.tab_selection_group), hasSelection, onGroup)
-                SelectionAction(Icons.AutoMirrored.Rounded.DriveFileMove, stringResource(R.string.tab_selection_move), hasSelection, onMove)
-                SelectionAction(Icons.Rounded.LinkOff, stringResource(R.string.tab_group_ungroup), hasSelection && canUngroup, onUngroup)
+                SelectionAction(Icons.Outlined.CreateNewFolder, stringResource(R.string.tab_selection_group), hasSelection, onGroup)
+                SelectionAction(Icons.AutoMirrored.Outlined.DriveFileMove, stringResource(R.string.tab_selection_move), hasSelection, onMove)
+                SelectionAction(Icons.Outlined.LinkOff, stringResource(R.string.tab_group_ungroup), hasSelection && canUngroup, onUngroup)
             }
-            SelectionAction(Icons.Rounded.Close, stringResource(R.string.action_close), hasSelection, onClose)
+            SelectionAction(Icons.Outlined.Close, stringResource(R.string.action_close), hasSelection, onClose)
         }
     }
 }
@@ -674,7 +674,7 @@ internal fun TabGroupPickerDialog(
                     modifier = Modifier.weight(1f).padding(start = 14.dp)
                 )
                 if (group.isIncognito) {
-                    Icon(Icons.Rounded.VisibilityOff, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.padding(start = 8.dp).size(16.dp))
+                    Icon(Icons.Outlined.VisibilityOff, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.padding(start = 8.dp).size(16.dp))
                 }
                 Text(
                     pluralStringResource(R.plurals.tab_menu_tab_count, counts[group.id] ?: 0, counts[group.id] ?: 0),
@@ -692,7 +692,7 @@ internal fun TabGroupPickerDialog(
                 .padding(horizontal = 14.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(Icons.Rounded.Add, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp))
+            Icon(Icons.Outlined.Add, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp))
             Text(
                 stringResource(R.string.tab_group_new),
                 color = colors.primary,

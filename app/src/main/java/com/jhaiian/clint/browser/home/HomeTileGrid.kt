@@ -1,5 +1,7 @@
 package com.jhaiian.clint.browser.home
 
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Folder
 import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector2D
@@ -27,8 +29,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -385,7 +385,7 @@ internal fun HomeTileVisual(
             is HomeSiteTile -> HomeSiteIcon(tile, size, iconVersion)
             is HomeFolderTile -> if (LocalHomeTileStyle.current.folderPlain) {
                 Icon(
-                    imageVector = Icons.Rounded.Folder,
+                    imageVector = Icons.Outlined.Folder,
                     contentDescription = null,
                     tint = colors.primary,
                     modifier = Modifier.size(size * 0.55f)
@@ -466,7 +466,7 @@ private fun HomeAddCell(desktop: Boolean, onClick: () -> Unit) {
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Rounded.Add,
+                imageVector = Icons.Outlined.Add,
                 contentDescription = null,
                 tint = colors.primary,
                 modifier = Modifier.size(26.dp)

@@ -1,4 +1,8 @@
 package com.jhaiian.clint.browser
+import androidx.compose.material.icons.outlined.Bookmark
+import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Refresh
 import com.jhaiian.clint.browser.delegates.closeTabFromStrip
 import com.jhaiian.clint.browser.delegates.performLeadingAction
 import com.jhaiian.clint.browser.home.ClintHomeScreen
@@ -10,10 +14,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.material.icons.rounded.Bookmark
-import androidx.compose.material.icons.rounded.BookmarkBorder
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Refresh
 
 import com.jhaiian.clint.browser.find.FindBar
 import com.jhaiian.clint.browser.find.onSuggestionFindChosen
@@ -884,8 +884,8 @@ private fun bottomActionEnabled(action: BottomBarAction, state: MainUiState): Bo
 }
 
 private fun bottomActionIcon(action: BottomBarAction, state: MainUiState): ImageVector = when (action) {
-    BottomBarAction.RELOAD -> if (state.isPageLoading) Icons.Rounded.Close else Icons.Rounded.Refresh
-    BottomBarAction.BOOKMARK -> if (state.isBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder
+    BottomBarAction.RELOAD -> if (state.isPageLoading) Icons.Outlined.Close else Icons.Outlined.Refresh
+    BottomBarAction.BOOKMARK -> if (state.isBookmarked) Icons.Outlined.Bookmark else Icons.Outlined.BookmarkBorder
     else -> action.icon()
 }
 

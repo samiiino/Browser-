@@ -1,5 +1,8 @@
 package com.jhaiian.clint.grabber
 
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.DownloadDone
+import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -23,9 +26,6 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.DownloadDone
-import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -210,7 +210,7 @@ internal fun GrabberLibrary(
                                     modifier = Modifier.align(Alignment.CenterEnd).size(moreSize)
                                 ) {
                                     Icon(
-                                        Icons.Rounded.MoreVert,
+                                        Icons.Outlined.MoreVert,
                                         contentDescription = stringResource(R.string.download_more_desc),
                                         tint = colors.iconTint
                                     )
@@ -377,7 +377,7 @@ private fun GrabberArt(
         }
         if (selected) {
             Icon(
-                Icons.Rounded.Check,
+                Icons.Outlined.Check,
                 contentDescription = null,
                 tint = colors.onPrimary,
                 modifier = Modifier.size((style.iconSize.value * 0.9f).dp)
@@ -400,7 +400,7 @@ private fun GrabberArt(
         }
         if (downloaded) {
             Icon(
-                Icons.Rounded.DownloadDone,
+                Icons.Outlined.DownloadDone,
                 contentDescription = stringResource(R.string.grabber_downloaded),
                 tint = colors.onPrimary,
                 modifier = Modifier

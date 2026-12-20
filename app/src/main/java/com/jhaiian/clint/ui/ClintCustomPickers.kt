@@ -1,5 +1,8 @@
 package com.jhaiian.clint.ui
 
+import androidx.compose.material.icons.outlined.ArrowDropDown
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import android.content.Context
 import android.text.format.DateFormat
 import android.text.format.DateUtils
@@ -35,9 +38,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
@@ -177,7 +177,7 @@ private fun PickerNavRow(
         ) {
             Text(label, color = colors.onSurface, fontSize = 14.sp, fontWeight = FontWeight.Medium)
             Icon(
-                Icons.Rounded.ArrowDropDown,
+                Icons.Outlined.ArrowDropDown,
                 contentDescription = null,
                 tint = colors.iconTint,
                 modifier = Modifier.rotate(if (yearsVisible) 180f else 0f)
@@ -186,10 +186,10 @@ private fun PickerNavRow(
         Spacer(Modifier.weight(1f))
         if (!yearsVisible) {
             IconButton(onClick = onPrevious) {
-                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, contentDescription = previousDescription, tint = colors.iconTint)
+                Icon(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, contentDescription = previousDescription, tint = colors.iconTint)
             }
             IconButton(onClick = onNext) {
-                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = nextDescription, tint = colors.iconTint)
+                Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = nextDescription, tint = colors.iconTint)
             }
         }
     }

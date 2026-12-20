@@ -1,10 +1,10 @@
 package com.jhaiian.clint.browser
+import androidx.compose.material.icons.outlined.Translate
+import androidx.compose.material.icons.outlined.VisibilityOff
 import com.jhaiian.clint.ui.status.formatCompactCount
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Translate
-import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.outlined.PlayCircle
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Search
@@ -13,7 +13,6 @@ import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.GppMaybe
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.icons.rounded.VisibilityOff
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
@@ -191,7 +190,7 @@ internal fun AddressBarRow(
     ) {
         if (isIncognito) {
             Icon(
-                imageVector = Icons.Rounded.VisibilityOff,
+                imageVector = Icons.Outlined.VisibilityOff,
                 contentDescription = stringResource(R.string.incognito),
                 tint = colors.onSurface.copy(alpha = 0.8f),
                 modifier = Modifier.padding(end = 8.dp).size(20.dp)
@@ -365,7 +364,7 @@ internal fun AddressBarRow(
                             )
                         } else {
                             Icon(
-                                imageVector = Icons.Rounded.Translate,
+                                imageVector = Icons.Outlined.Translate,
                                 contentDescription = stringResource(R.string.translation_menu_translate),
                                 tint = if (translationState.isTranslated) colors.primary else colors.onSurface.copy(alpha = 0.8f),
                                 modifier = Modifier.size(20.dp)
@@ -394,7 +393,7 @@ internal fun AddressBarRow(
                                     .clickable(onClick = onMediaCaptureClick)
                             ) {
                                 Icon(
-                                    imageVector = if (mediaCaptureCount > 0) Icons.Rounded.PlayCircle else Icons.Outlined.PlayCircle,
+                                    imageVector = if (mediaCaptureCount > 0) Icons.Outlined.PlayCircle else Icons.Outlined.PlayCircle,
                                     contentDescription = stringResource(R.string.menu_media_capture),
                                     tint = if (mediaCaptureCount > 0) colors.primary else colors.onSurface.copy(alpha = 0.8f),
                                     modifier = Modifier.size(22.dp)

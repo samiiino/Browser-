@@ -1,5 +1,7 @@
 package com.jhaiian.clint.browser.dialogs
 
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Public
 import com.jhaiian.clint.ui.ClintDialogButton
 import com.jhaiian.clint.ui.ClintDialogFooter
 import android.graphics.Bitmap
@@ -18,8 +20,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -201,7 +201,7 @@ internal fun CreateShortcutDialog(
                         Modifier.size(56.dp).clip(CircleShape).background(colors.surfaceVariant),
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(Icons.Rounded.Public, contentDescription = null, tint = colors.iconTint)
+                        Icon(Icons.Outlined.Public, contentDescription = null, tint = colors.iconTint)
                     }
                 }
                 Box(
@@ -213,7 +213,7 @@ internal fun CreateShortcutDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        Icons.Rounded.Edit,
+                        Icons.Outlined.Edit,
                         contentDescription = stringResource(R.string.shortcut_icon_editor_title),
                         tint = colors.onPrimary,
                         modifier = Modifier.size(12.dp)

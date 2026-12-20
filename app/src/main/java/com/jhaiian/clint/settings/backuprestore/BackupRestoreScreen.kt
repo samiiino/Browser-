@@ -1,5 +1,20 @@
 package com.jhaiian.clint.settings.backuprestore
 
+import androidx.compose.material.icons.outlined.AppShortcut
+import androidx.compose.material.icons.outlined.Bookmark
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.Cookie
+import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.PrivacyTip
+import androidx.compose.material.icons.outlined.Security
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.SwitchAccount
+import androidx.compose.material.icons.outlined.SystemUpdate
+import androidx.compose.material.icons.outlined.Tab
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
 import com.jhaiian.clint.ui.ClintDialogButton
 import com.jhaiian.clint.ui.ClintDialogFooter
 import com.jhaiian.clint.settings.common.SettingsGroup
@@ -14,21 +29,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AppShortcut
-import androidx.compose.material.icons.rounded.Bookmark
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.Cookie
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.PrivacyTip
-import androidx.compose.material.icons.rounded.Security
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Shield
-import androidx.compose.material.icons.rounded.SwitchAccount
-import androidx.compose.material.icons.rounded.SystemUpdate
-import androidx.compose.material.icons.rounded.Tab
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -109,19 +109,19 @@ private fun categoryDescRes(category: BackupCategory): Int = when (category) {
 }
 
 private fun categoryIcon(category: BackupCategory): ImageVector = when (category) {
-    BackupCategory.SETTINGS -> Icons.Rounded.Settings
-    BackupCategory.TABS -> Icons.Rounded.Tab
-    BackupCategory.DOWNLOADS -> Icons.Rounded.Download
-    BackupCategory.USER_SCRIPTS -> Icons.Rounded.Code
-    BackupCategory.WEBSITE_BLOCKER -> Icons.Rounded.Shield
-    BackupCategory.QUIVER_GUARD -> Icons.Rounded.Security
-    BackupCategory.COOKIES -> Icons.Rounded.Cookie
-    BackupCategory.PROFILES -> Icons.Rounded.SwitchAccount
-    BackupCategory.BOOKMARKS -> Icons.Rounded.Bookmark
-    BackupCategory.SEARCH_HISTORY -> Icons.Rounded.History
-    BackupCategory.SITE_PERMISSIONS -> Icons.Rounded.PrivacyTip
-    BackupCategory.SHORTCUTS -> Icons.Rounded.AppShortcut
-    BackupCategory.UPDATE_SETTINGS -> Icons.Rounded.SystemUpdate
+    BackupCategory.SETTINGS -> Icons.Outlined.Settings
+    BackupCategory.TABS -> Icons.Outlined.Tab
+    BackupCategory.DOWNLOADS -> Icons.Outlined.Download
+    BackupCategory.USER_SCRIPTS -> Icons.Outlined.Code
+    BackupCategory.WEBSITE_BLOCKER -> Icons.Outlined.Shield
+    BackupCategory.QUIVER_GUARD -> Icons.Outlined.Security
+    BackupCategory.COOKIES -> Icons.Outlined.Cookie
+    BackupCategory.PROFILES -> Icons.Outlined.SwitchAccount
+    BackupCategory.BOOKMARKS -> Icons.Outlined.Bookmark
+    BackupCategory.SEARCH_HISTORY -> Icons.Outlined.History
+    BackupCategory.SITE_PERMISSIONS -> Icons.Outlined.PrivacyTip
+    BackupCategory.SHORTCUTS -> Icons.Outlined.AppShortcut
+    BackupCategory.UPDATE_SETTINGS -> Icons.Outlined.SystemUpdate
 }
 
 private fun categoryNames(context: Context, categories: Collection<BackupCategory>): String =
@@ -132,7 +132,7 @@ internal fun PasswordVisibilityToggle(visible: Boolean, onToggle: () -> Unit) {
     val colors = LocalClintColors.current
     IconButton(onClick = onToggle) {
         Icon(
-            imageVector = if (visible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+            imageVector = if (visible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
             contentDescription = stringResource(if (visible) R.string.backup_password_hide else R.string.backup_password_show),
             tint = colors.iconTint
         )

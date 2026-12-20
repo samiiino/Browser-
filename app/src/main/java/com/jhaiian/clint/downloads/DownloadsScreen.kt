@@ -1,5 +1,18 @@
 package com.jhaiian.clint.downloads
 
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.ContentPaste
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Link
+import androidx.compose.material.icons.outlined.MoreHoriz
+import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.Sort
 import com.jhaiian.clint.ui.ClintDialogButton
 import com.jhaiian.clint.ui.ClintDialogFooter
 import androidx.compose.foundation.background
@@ -20,19 +33,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.Sort
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Checklist
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.ContentPaste
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Link
-import androidx.compose.material.icons.rounded.MoreHoriz
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -237,12 +237,12 @@ fun DownloadsScreen(
                             shape = RoundedCornerShape(24.dp),
                             containerColor = colors.buttonBackground, contentColor = colors.buttonIconTint
                         ) {
-                            Icon(Icons.Rounded.ContentPaste, contentDescription = stringResource(R.string.download_clipboard_fab_desc))
+                            Icon(Icons.Outlined.ContentPaste, contentDescription = stringResource(R.string.download_clipboard_fab_desc))
                         }
                         ExtendedFloatingActionButton(
                             onClick = onAddClick,
                             expanded = fabExpanded,
-                            icon = { Icon(Icons.Rounded.Add, contentDescription = null) },
+                            icon = { Icon(Icons.Outlined.Add, contentDescription = null) },
                             text = { Text(stringResource(R.string.download_manual_fab_desc), fontWeight = FontWeight.Bold) },
                             shape = RoundedCornerShape(24.dp),
                             containerColor = colors.primary, contentColor = colors.onPrimary
@@ -374,7 +374,7 @@ private fun DownloadsToolbar(
     Row(Modifier.fillMaxWidth().height(60.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onBack) {
             Icon(
-                if (state.isInSelectionMode) Icons.Rounded.Close else Icons.AutoMirrored.Rounded.ArrowBack,
+                if (state.isInSelectionMode) Icons.Outlined.Close else Icons.AutoMirrored.Outlined.ArrowBack,
                 contentDescription = stringResource(if (state.isInSelectionMode) R.string.history_cancel_selection_desc else R.string.back),
                 tint = colors.onSurface
             )
@@ -398,12 +398,12 @@ private fun DownloadsToolbar(
 
         if (showToolbarIcons) {
             IconButton(onClick = { state.isSearchMode = true }) {
-                Icon(Icons.Rounded.Search, contentDescription = stringResource(R.string.downloads_search), tint = colors.iconTint)
+                Icon(Icons.Outlined.Search, contentDescription = stringResource(R.string.downloads_search), tint = colors.iconTint)
             }
             if (state.section == DownloadsSection.LIBRARY) {
                 Box {
                     IconButton(onClick = { state.sortMenuOpen = true }) {
-                        Icon(Icons.AutoMirrored.Rounded.Sort, contentDescription = stringResource(R.string.downloads_sort), tint = colors.iconTint)
+                        Icon(Icons.AutoMirrored.Outlined.Sort, contentDescription = stringResource(R.string.downloads_sort), tint = colors.iconTint)
                     }
                     DownloadsSortMenu(
                         expanded = state.sortMenuOpen,
@@ -420,7 +420,7 @@ private fun DownloadsToolbar(
             }
             Box {
                 IconButton(onClick = { state.overflowMenuOpen = true }) {
-                    Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.downloads_overflow_menu_desc), tint = colors.iconTint)
+                    Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.downloads_overflow_menu_desc), tint = colors.iconTint)
                 }
                 DownloadsOverflowMenu(
                     expanded = state.overflowMenuOpen,
@@ -438,12 +438,12 @@ private fun DownloadsToolbar(
         if (state.isInSelectionMode) {
             if (!state.isSearchMode) {
                 IconButton(onClick = { state.isSearchMode = true }) {
-                    Icon(Icons.Rounded.Search, contentDescription = stringResource(R.string.downloads_search), tint = colors.iconTint)
+                    Icon(Icons.Outlined.Search, contentDescription = stringResource(R.string.downloads_search), tint = colors.iconTint)
                 }
             }
             Box {
                 IconButton(onClick = { state.selectionOptionsMenuOpen = true }) {
-                    Icon(Icons.Rounded.Checklist, contentDescription = stringResource(R.string.downloads_more_options), tint = colors.primary)
+                    Icon(Icons.Outlined.Checklist, contentDescription = stringResource(R.string.downloads_more_options), tint = colors.primary)
                 }
                 SelectionOptionsMenu(
                     expanded = state.selectionOptionsMenuOpen,
@@ -538,11 +538,11 @@ private fun SelectionActionBar(
             .padding(horizontal = 6.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.SpaceEvenly
     ) {
-        SelectionAction(Icons.Rounded.Refresh, stringResource(R.string.downloads_sheet_redownload), enabled, false, onRedownload, Modifier.weight(1f))
-        SelectionAction(Icons.Rounded.Link, stringResource(R.string.downloads_sheet_copy_link), enabled, false, onCopyLink, Modifier.weight(1f))
-        SelectionAction(Icons.Rounded.ContentCopy, stringResource(R.string.downloads_sheet_copy_name), enabled, false, onCopyName, Modifier.weight(1f))
-        SelectionAction(Icons.Rounded.Delete, stringResource(R.string.action_delete), enabled, true, onDelete, Modifier.weight(1f))
-        SelectionAction(Icons.Rounded.MoreHoriz, stringResource(R.string.downloads_selection_more), enabled, false, onMore, Modifier.weight(1f))
+        SelectionAction(Icons.Outlined.Refresh, stringResource(R.string.downloads_sheet_redownload), enabled, false, onRedownload, Modifier.weight(1f))
+        SelectionAction(Icons.Outlined.Link, stringResource(R.string.downloads_sheet_copy_link), enabled, false, onCopyLink, Modifier.weight(1f))
+        SelectionAction(Icons.Outlined.ContentCopy, stringResource(R.string.downloads_sheet_copy_name), enabled, false, onCopyName, Modifier.weight(1f))
+        SelectionAction(Icons.Outlined.Delete, stringResource(R.string.action_delete), enabled, true, onDelete, Modifier.weight(1f))
+        SelectionAction(Icons.Outlined.MoreHoriz, stringResource(R.string.downloads_selection_more), enabled, false, onMore, Modifier.weight(1f))
     }
 }
 

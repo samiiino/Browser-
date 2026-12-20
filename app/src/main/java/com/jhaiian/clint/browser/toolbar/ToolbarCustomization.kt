@@ -1,22 +1,22 @@
 package com.jhaiian.clint.browser.toolbar
 
+import androidx.compose.material.icons.outlined.AccountCircle
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.FindInPage
+import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.SmartDisplay
+import androidx.compose.material.icons.outlined.Tab
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import android.content.SharedPreferences
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.rounded.AccountCircle
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.BookmarkBorder
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.FindInPage
-import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.Tab
-import androidx.compose.material.icons.rounded.SmartDisplay
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
@@ -56,10 +56,10 @@ enum class ToolbarButton(val id: String, val canHide: Boolean) {
 }
 
 fun ToolbarButton.icon(): ImageVector = when (this) {
-    ToolbarButton.MEDIA_CAPTURE -> Icons.Rounded.SmartDisplay
-    ToolbarButton.PROFILE -> Icons.Rounded.AccountCircle
-    ToolbarButton.TAB_COUNT -> Icons.Rounded.Tab
-    ToolbarButton.MENU -> Icons.Rounded.MoreVert
+    ToolbarButton.MEDIA_CAPTURE -> Icons.Outlined.SmartDisplay
+    ToolbarButton.PROFILE -> Icons.Outlined.AccountCircle
+    ToolbarButton.TAB_COUNT -> Icons.Outlined.Tab
+    ToolbarButton.MENU -> Icons.Outlined.MoreVert
 }
 
 fun ToolbarButton.titleRes(): Int = when (this) {
@@ -92,18 +92,18 @@ enum class BottomBarAction(val id: String) {
 }
 
 fun BottomBarAction.icon(): ImageVector = when (this) {
-    BottomBarAction.BACK -> Icons.AutoMirrored.Rounded.ArrowBack
-    BottomBarAction.FORWARD -> Icons.AutoMirrored.Rounded.ArrowForward
-    BottomBarAction.HOME -> Icons.Rounded.Home
-    BottomBarAction.RELOAD -> Icons.Rounded.Refresh
-    BottomBarAction.BOOKMARK -> Icons.Rounded.BookmarkBorder
-    BottomBarAction.SHARE -> Icons.Rounded.Share
-    BottomBarAction.NEW_TAB -> Icons.Rounded.Add
-    BottomBarAction.TABS -> Icons.Rounded.Tab
-    BottomBarAction.DOWNLOADS -> Icons.Rounded.Download
-    BottomBarAction.HISTORY -> Icons.Rounded.History
-    BottomBarAction.FIND_IN_PAGE -> Icons.Rounded.FindInPage
-    BottomBarAction.MENU -> Icons.Rounded.MoreVert
+    BottomBarAction.BACK -> Icons.AutoMirrored.Outlined.ArrowBack
+    BottomBarAction.FORWARD -> Icons.AutoMirrored.Outlined.ArrowForward
+    BottomBarAction.HOME -> Icons.Outlined.Home
+    BottomBarAction.RELOAD -> Icons.Outlined.Refresh
+    BottomBarAction.BOOKMARK -> Icons.Outlined.BookmarkBorder
+    BottomBarAction.SHARE -> Icons.Outlined.Share
+    BottomBarAction.NEW_TAB -> Icons.Outlined.Add
+    BottomBarAction.TABS -> Icons.Outlined.Tab
+    BottomBarAction.DOWNLOADS -> Icons.Outlined.Download
+    BottomBarAction.HISTORY -> Icons.Outlined.History
+    BottomBarAction.FIND_IN_PAGE -> Icons.Outlined.FindInPage
+    BottomBarAction.MENU -> Icons.Outlined.MoreVert
 }
 
 fun BottomBarAction.titleRes(): Int = when (this) {

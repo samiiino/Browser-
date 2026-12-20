@@ -1,5 +1,8 @@
 package com.jhaiian.clint.browser.dialogs
 
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.FileDownload
+import androidx.compose.material.icons.outlined.FileUpload
 import com.jhaiian.clint.ui.ClintDialogButton
 import com.jhaiian.clint.ui.ClintDialogFooter
 import android.content.ClipData
@@ -15,9 +18,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.FileDownload
-import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -77,21 +77,21 @@ internal fun CookiesControlDialog(request: CookiesControlRequest, onDismiss: () 
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 8.dp)
             )
             CookiesControlActionRow(
-                icon = Icons.Rounded.Delete,
+                icon = Icons.Outlined.Delete,
                 title = stringResource(R.string.cookies_control_delete_cookies),
                 summary = stringResource(R.string.cookies_control_delete_cookies_summary),
                 enabled = hasCookies,
                 onClick = { onDismiss(); request.onDelete() }
             )
             CookiesControlActionRow(
-                icon = Icons.Rounded.FileUpload,
+                icon = Icons.Outlined.FileUpload,
                 title = stringResource(R.string.cookies_control_export_cookies),
                 summary = stringResource(R.string.cookies_control_export_cookies_summary),
                 enabled = hasCookies,
                 onClick = { onDismiss(); request.onExport() }
             )
             CookiesControlActionRow(
-                icon = Icons.Rounded.FileDownload,
+                icon = Icons.Outlined.FileDownload,
                 title = stringResource(R.string.cookies_control_import_cookies),
                 summary = stringResource(R.string.cookies_control_import_cookies_summary),
                 enabled = true,

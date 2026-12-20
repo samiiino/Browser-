@@ -1,5 +1,7 @@
 package com.jhaiian.clint.tabs
 
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -37,8 +39,6 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -590,13 +590,13 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
             ) {
                 NewTabButton(
                     text = stringResource(R.string.new_tab),
-                    iconRes = Icons.Rounded.Add,
+                    iconRes = Icons.Outlined.Add,
                     modifier = Modifier.weight(1f).padding(end = 6.dp),
                     onClick = { activity.onNewTab(); onDismiss() }
                 )
                 NewTabButton(
                     text = stringResource(R.string.new_incognito_tab),
-                    iconRes = Icons.Rounded.VisibilityOff,
+                    iconRes = Icons.Outlined.VisibilityOff,
                     modifier = Modifier.weight(1f).padding(start = 6.dp),
                     tonal = true,
                     onClick = { activity.onNewIncognitoTab(); onDismiss() }

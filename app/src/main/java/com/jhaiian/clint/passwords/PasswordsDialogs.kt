@@ -1,5 +1,10 @@
 package com.jhaiian.clint.passwords
 
+import androidx.compose.material.icons.outlined.Casino
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -13,13 +18,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Casino
-import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -274,7 +274,7 @@ private fun VisibilityToggle(visible: Boolean, onToggle: () -> Unit) {
     val colors = LocalClintColors.current
     IconButton(onClick = onToggle) {
         Icon(
-            if (visible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+            if (visible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
             contentDescription = stringResource(if (visible) R.string.passwords_hide else R.string.passwords_show),
             tint = colors.iconTint
         )
@@ -307,7 +307,7 @@ private fun DetailDialog(entry: PasswordEntry, state: PasswordsUiState, actions:
                 DetailField(
                     label = stringResource(R.string.passwords_field_website),
                     value = entry.url,
-                    actionIcon = Icons.AutoMirrored.Rounded.OpenInNew,
+                    actionIcon = Icons.AutoMirrored.Outlined.OpenInNew,
                     actionDescription = stringResource(R.string.passwords_open_site),
                     onAction = { actions.onOpenSite(entry) }
                 )
@@ -316,7 +316,7 @@ private fun DetailDialog(entry: PasswordEntry, state: PasswordsUiState, actions:
                 DetailField(
                     label = stringResource(R.string.passwords_field_username),
                     value = entry.username,
-                    actionIcon = Icons.Rounded.ContentCopy,
+                    actionIcon = Icons.Outlined.ContentCopy,
                     actionDescription = stringResource(R.string.passwords_copy_username),
                     onAction = { actions.onCopyUsername(entry) }
                 )
@@ -325,10 +325,10 @@ private fun DetailDialog(entry: PasswordEntry, state: PasswordsUiState, actions:
                 label = stringResource(R.string.passwords_field_password),
                 value = if (revealed) entry.password else "\u2022".repeat(entry.password.length.coerceIn(8, 20)),
                 monospace = revealed,
-                actionIcon = Icons.Rounded.ContentCopy,
+                actionIcon = Icons.Outlined.ContentCopy,
                 actionDescription = stringResource(R.string.passwords_copy_password),
                 onAction = { actions.onCopyPassword(entry) },
-                secondaryIcon = if (revealed) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                secondaryIcon = if (revealed) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
                 secondaryDescription = stringResource(if (revealed) R.string.passwords_hide else R.string.passwords_show),
                 onSecondary = { revealed = !revealed }
             )
@@ -455,7 +455,7 @@ private fun EditorDialog(initial: PasswordEntry, onDismiss: () -> Unit, onSave: 
                     Row {
                         IconButton(onClick = { showGenerator = !showGenerator }) {
                             Icon(
-                                Icons.Rounded.Casino,
+                                Icons.Outlined.Casino,
                                 contentDescription = stringResource(R.string.passwords_generate),
                                 tint = if (showGenerator) colors.primary else colors.iconTint
                             )

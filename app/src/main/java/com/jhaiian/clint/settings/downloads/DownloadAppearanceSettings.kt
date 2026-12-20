@@ -1,21 +1,21 @@
 package com.jhaiian.clint.settings.downloads
 
+import androidx.compose.material.icons.outlined.Bolt
+import androidx.compose.material.icons.outlined.DonutLarge
+import androidx.compose.material.icons.outlined.Image
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.LinearScale
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.NotificationsOff
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.SmartButton
+import androidx.compose.material.icons.outlined.Speed
+import androidx.compose.material.icons.outlined.Splitscreen
+import androidx.compose.material.icons.outlined.TouchApp
+import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.automirrored.outlined.ShowChart
+import androidx.compose.material.icons.automirrored.outlined.Sort
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ShowChart
-import androidx.compose.material.icons.automirrored.rounded.Sort
-import androidx.compose.material.icons.rounded.Bolt
-import androidx.compose.material.icons.rounded.DonutLarge
-import androidx.compose.material.icons.rounded.Image
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.LinearScale
-import androidx.compose.material.icons.rounded.Notifications
-import androidx.compose.material.icons.rounded.NotificationsOff
-import androidx.compose.material.icons.rounded.Schedule
-import androidx.compose.material.icons.rounded.SmartButton
-import androidx.compose.material.icons.rounded.Speed
-import androidx.compose.material.icons.rounded.Splitscreen
-import androidx.compose.material.icons.rounded.TouchApp
-import androidx.compose.material.icons.rounded.Tune
 import com.jhaiian.clint.R
 import com.jhaiian.clint.downloads.DownloadNotificationHelper
 import com.jhaiian.clint.settings.common.SettingSpec
@@ -23,41 +23,41 @@ import com.jhaiian.clint.settings.common.SettingsGroupSpec
 
 object DownloadAppearanceSettings {
     val PROGRESS = SettingSpec(
-        R.string.download_appearance_progress_title, Icons.Rounded.DonutLarge,
+        R.string.download_appearance_progress_title, Icons.Outlined.DonutLarge,
         keywords = listOf(R.string.download_appearance_progress_ring, R.string.download_appearance_progress_bar)
     )
     val DENSITY = SettingSpec(
-        R.string.download_appearance_density_title, Icons.Rounded.LinearScale,
+        R.string.download_appearance_density_title, Icons.Outlined.LinearScale,
         keywords = listOf(R.string.download_appearance_density_compact, R.string.download_appearance_density_comfortable, R.string.download_appearance_density_spacious)
     )
-    val THUMBNAIL = SettingSpec(R.string.download_appearance_thumbnail_title, Icons.Rounded.Image, R.string.download_appearance_thumbnail_summary)
-    val SPEED = SettingSpec(R.string.download_appearance_speed_title, Icons.Rounded.Bolt, R.string.download_appearance_speed_summary)
-    val ETA = SettingSpec(R.string.download_appearance_eta_title, Icons.Rounded.Schedule, R.string.download_appearance_eta_summary)
-    val SOURCE = SettingSpec(R.string.download_appearance_source_title, Icons.Rounded.Language, R.string.download_appearance_source_summary)
-    val PARTS = SettingSpec(R.string.download_appearance_parts_title, Icons.Rounded.Splitscreen, R.string.download_appearance_parts_summary)
-    val LIVE_STATS = SettingSpec(R.string.download_appearance_live_stats_title, Icons.Rounded.Speed, R.string.download_appearance_live_stats_summary)
-    val ITEM_GRAPH = SettingSpec(R.string.download_appearance_item_graph_title, Icons.AutoMirrored.Rounded.ShowChart, R.string.download_appearance_item_graph_summary)
-    val TOTAL_GRAPH = SettingSpec(R.string.download_appearance_total_graph_title, Icons.AutoMirrored.Rounded.ShowChart, R.string.download_appearance_total_graph_summary)
+    val THUMBNAIL = SettingSpec(R.string.download_appearance_thumbnail_title, Icons.Outlined.Image, R.string.download_appearance_thumbnail_summary)
+    val SPEED = SettingSpec(R.string.download_appearance_speed_title, Icons.Outlined.Bolt, R.string.download_appearance_speed_summary)
+    val ETA = SettingSpec(R.string.download_appearance_eta_title, Icons.Outlined.Schedule, R.string.download_appearance_eta_summary)
+    val SOURCE = SettingSpec(R.string.download_appearance_source_title, Icons.Outlined.Language, R.string.download_appearance_source_summary)
+    val PARTS = SettingSpec(R.string.download_appearance_parts_title, Icons.Outlined.Splitscreen, R.string.download_appearance_parts_summary)
+    val LIVE_STATS = SettingSpec(R.string.download_appearance_live_stats_title, Icons.Outlined.Speed, R.string.download_appearance_live_stats_summary)
+    val ITEM_GRAPH = SettingSpec(R.string.download_appearance_item_graph_title, Icons.AutoMirrored.Outlined.ShowChart, R.string.download_appearance_item_graph_summary)
+    val TOTAL_GRAPH = SettingSpec(R.string.download_appearance_total_graph_title, Icons.AutoMirrored.Outlined.ShowChart, R.string.download_appearance_total_graph_summary)
     val SORT = SettingSpec(
-        R.string.download_appearance_sort_title, Icons.AutoMirrored.Rounded.Sort,
+        R.string.download_appearance_sort_title, Icons.AutoMirrored.Outlined.Sort,
         keywords = listOf(R.string.downloads_sort_by_date, R.string.downloads_sort_by_name, R.string.downloads_sort_by_size, R.string.downloads_sort_by_status)
     )
     val TAP = SettingSpec(
-        R.string.download_appearance_tap_title, Icons.Rounded.TouchApp,
+        R.string.download_appearance_tap_title, Icons.Outlined.TouchApp,
         keywords = listOf(R.string.download_appearance_tap_open, R.string.download_appearance_tap_details, R.string.download_appearance_tap_share)
     )
-    val SHEET = SettingSpec(R.string.download_appearance_sheet_title, Icons.Rounded.Tune)
-    val PUSH_NOTIFICATIONS = SettingSpec(R.string.download_push_notifications_title, Icons.Rounded.Notifications, R.string.download_push_notifications_summary)
-    val NOTIF_ACTIONS = SettingSpec(R.string.download_appearance_notif_actions_title, Icons.Rounded.SmartButton, R.string.download_appearance_notif_actions_summary)
-    val NOTIF_SPEED = SettingSpec(R.string.download_appearance_notif_speed_title, Icons.AutoMirrored.Rounded.ShowChart, R.string.download_appearance_notif_speed_summary)
-    val NOTIF_PROGRESS = SettingSpec(R.string.download_appearance_notif_progress_title, Icons.Rounded.LinearScale, R.string.download_appearance_notif_progress_summary)
-    val NOTIF_QUIET = SettingSpec(R.string.download_appearance_notif_quiet_title, Icons.Rounded.NotificationsOff, R.string.download_appearance_notif_quiet_summary)
+    val SHEET = SettingSpec(R.string.download_appearance_sheet_title, Icons.Outlined.Tune)
+    val PUSH_NOTIFICATIONS = SettingSpec(R.string.download_push_notifications_title, Icons.Outlined.Notifications, R.string.download_push_notifications_summary)
+    val NOTIF_ACTIONS = SettingSpec(R.string.download_appearance_notif_actions_title, Icons.Outlined.SmartButton, R.string.download_appearance_notif_actions_summary)
+    val NOTIF_SPEED = SettingSpec(R.string.download_appearance_notif_speed_title, Icons.AutoMirrored.Outlined.ShowChart, R.string.download_appearance_notif_speed_summary)
+    val NOTIF_PROGRESS = SettingSpec(R.string.download_appearance_notif_progress_title, Icons.Outlined.LinearScale, R.string.download_appearance_notif_progress_summary)
+    val NOTIF_QUIET = SettingSpec(R.string.download_appearance_notif_quiet_title, Icons.Outlined.NotificationsOff, R.string.download_appearance_notif_quiet_summary)
     val NOTIF_LIVE = SettingSpec(
-        R.string.download_appearance_notif_live_title, Icons.Rounded.Bolt, R.string.download_appearance_notif_live_summary,
+        R.string.download_appearance_notif_live_title, Icons.Outlined.Bolt, R.string.download_appearance_notif_live_summary,
         isAvailable = { DownloadNotificationHelper.supportsLiveUpdates() }
     )
     val NOTIF_LIVE_BLOCKED = SettingSpec(
-        R.string.download_appearance_notif_live_blocked_title, Icons.Rounded.Notifications, R.string.download_appearance_notif_live_blocked_summary
+        R.string.download_appearance_notif_live_blocked_title, Icons.Outlined.Notifications, R.string.download_appearance_notif_live_blocked_summary
     )
 
     val LAYOUT = SettingsGroupSpec(

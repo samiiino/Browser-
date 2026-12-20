@@ -1,16 +1,33 @@
 package com.jhaiian.clint.grabber
 
+import androidx.compose.material.icons.outlined.Abc
+import androidx.compose.material.icons.outlined.ArrowDownward
+import androidx.compose.material.icons.outlined.ArrowUpward
+import androidx.compose.material.icons.outlined.Cached
+import androidx.compose.material.icons.outlined.CloudOff
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Deselect
+import androidx.compose.material.icons.outlined.DownloadDone
+import androidx.compose.material.icons.outlined.FilterAlt
+import androidx.compose.material.icons.outlined.FilterListOff
+import androidx.compose.material.icons.outlined.FormatListNumbered
+import androidx.compose.material.icons.outlined.FormatSize
+import androidx.compose.material.icons.outlined.GridView
+import androidx.compose.material.icons.outlined.Layers
+import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.SearchOff
+import androidx.compose.material.icons.outlined.SelectAll
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.Title
+import androidx.compose.material.icons.outlined.TravelExplore
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.Sort
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.rounded.Cached
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.DownloadDone
-import androidx.compose.material.icons.rounded.FilterAlt
-import androidx.compose.material.icons.rounded.GridView
-import androidx.compose.material.icons.rounded.Layers
-import androidx.compose.material.icons.rounded.Share
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
@@ -38,23 +55,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.Sort
-import androidx.compose.material.icons.rounded.Abc
-import androidx.compose.material.icons.rounded.ArrowDownward
-import androidx.compose.material.icons.rounded.ArrowUpward
-import androidx.compose.material.icons.rounded.CloudOff
-import androidx.compose.material.icons.rounded.Deselect
-import androidx.compose.material.icons.rounded.FilterListOff
-import androidx.compose.material.icons.rounded.FormatListNumbered
-import androidx.compose.material.icons.rounded.FormatSize
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.SearchOff
-import androidx.compose.material.icons.rounded.SelectAll
-import androidx.compose.material.icons.rounded.Title
-import androidx.compose.material.icons.rounded.TravelExplore
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -282,7 +282,7 @@ private fun GrabberToolbar(
     Surface(color = colors.background, modifier = Modifier.statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { if (state.isSearchMode) state.closeSearch() else onExit() }) {
-                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
+                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
             }
             if (state.isSearchMode) {
                 ClintSearchField(
@@ -302,17 +302,17 @@ private fun GrabberToolbar(
                     modifier = Modifier.weight(1f).padding(start = 4.dp)
                 )
                 IconButton(onClick = { state.isSearchMode = true }) {
-                    Icon(Icons.Rounded.Search, contentDescription = stringResource(R.string.downloads_search), tint = colors.iconTint)
+                    Icon(Icons.Outlined.Search, contentDescription = stringResource(R.string.downloads_search), tint = colors.iconTint)
                 }
                 Box {
                     IconButton(onClick = { state.sortMenuOpen = true }) {
-                        Icon(Icons.AutoMirrored.Rounded.Sort, contentDescription = stringResource(R.string.downloads_sort), tint = colors.iconTint)
+                        Icon(Icons.AutoMirrored.Outlined.Sort, contentDescription = stringResource(R.string.downloads_sort), tint = colors.iconTint)
                     }
                     GrabberSortMenu(state)
                 }
                 Box {
                     IconButton(onClick = { state.overflowMenuOpen = true }) {
-                        Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.downloads_overflow_menu_desc), tint = colors.iconTint)
+                        Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.downloads_overflow_menu_desc), tint = colors.iconTint)
                     }
                     GrabberOverflowMenu(state, actions, onRescan, onFullNamesChange, onGroupByTypeChange, onHideDownloadedChange)
                 }
@@ -325,27 +325,27 @@ private fun GrabberToolbar(
 private fun GrabberSortMenu(state: GrabberUiState) {
     val colors = LocalClintColors.current
     ClintDropdownMenu(expanded = state.sortMenuOpen, onDismissRequest = { state.sortMenuOpen = false }) {
-        ListMenuItem(Icons.Rounded.FormatListNumbered, stringResource(R.string.grabber_sort_found), state.sortKey == GrabberSortKey.FOUND) {
+        ListMenuItem(Icons.Outlined.FormatListNumbered, stringResource(R.string.grabber_sort_found), state.sortKey == GrabberSortKey.FOUND) {
             state.sortMenuOpen = false
             state.sortKey = GrabberSortKey.FOUND
             state.sortOrder = ListSortOrder.ASCENDING
         }
-        ListMenuItem(Icons.Rounded.Abc, stringResource(R.string.downloads_sort_by_name), state.sortKey == GrabberSortKey.NAME) {
+        ListMenuItem(Icons.Outlined.Abc, stringResource(R.string.downloads_sort_by_name), state.sortKey == GrabberSortKey.NAME) {
             state.sortMenuOpen = false
             state.sortKey = GrabberSortKey.NAME
             state.sortOrder = ListSortOrder.ASCENDING
         }
-        ListMenuItem(Icons.Rounded.FormatSize, stringResource(R.string.downloads_sort_by_size), state.sortKey == GrabberSortKey.SIZE) {
+        ListMenuItem(Icons.Outlined.FormatSize, stringResource(R.string.downloads_sort_by_size), state.sortKey == GrabberSortKey.SIZE) {
             state.sortMenuOpen = false
             state.sortKey = GrabberSortKey.SIZE
             state.sortOrder = ListSortOrder.DESCENDING
         }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Rounded.ArrowUpward, stringResource(R.string.history_sort_ascending), state.sortOrder == ListSortOrder.ASCENDING) {
+        ListMenuItem(Icons.Outlined.ArrowUpward, stringResource(R.string.history_sort_ascending), state.sortOrder == ListSortOrder.ASCENDING) {
             state.sortMenuOpen = false
             state.sortOrder = ListSortOrder.ASCENDING
         }
-        ListMenuItem(Icons.Rounded.ArrowDownward, stringResource(R.string.history_sort_descending), state.sortOrder == ListSortOrder.DESCENDING) {
+        ListMenuItem(Icons.Outlined.ArrowDownward, stringResource(R.string.history_sort_descending), state.sortOrder == ListSortOrder.DESCENDING) {
             state.sortMenuOpen = false
             state.sortOrder = ListSortOrder.DESCENDING
         }
@@ -366,51 +366,51 @@ private fun GrabberOverflowMenu(
         state.overflowMenuOpen = false
     }
     ClintDropdownMenu(expanded = state.overflowMenuOpen, onDismissRequest = ::close) {
-        ListMenuItem(Icons.Rounded.GridView, stringResource(R.string.downloads_view_mode), false) {
+        ListMenuItem(Icons.Outlined.GridView, stringResource(R.string.downloads_view_mode), false) {
             close()
             state.viewModeDialogOpen = true
         }
-        ListMenuItem(Icons.Rounded.Layers, stringResource(R.string.grabber_menu_group_by_type), state.groupByType) {
+        ListMenuItem(Icons.Outlined.Layers, stringResource(R.string.grabber_menu_group_by_type), state.groupByType) {
             close()
             onGroupByTypeChange(!state.groupByType)
         }
-        ListMenuItem(Icons.Rounded.Title, stringResource(R.string.grabber_menu_full_names), state.showFullNames) {
+        ListMenuItem(Icons.Outlined.Title, stringResource(R.string.grabber_menu_full_names), state.showFullNames) {
             close()
             onFullNamesChange(!state.showFullNames)
         }
-        ListMenuItem(Icons.Rounded.FilterAlt, stringResource(R.string.grabber_menu_min_size), state.minSizeBytes > 0L) {
+        ListMenuItem(Icons.Outlined.FilterAlt, stringResource(R.string.grabber_menu_min_size), state.minSizeBytes > 0L) {
             close()
             state.sizeDialogOpen = true
         }
-        ListMenuItem(Icons.Rounded.DownloadDone, stringResource(R.string.grabber_menu_hide_downloaded), state.hideDownloaded) {
+        ListMenuItem(Icons.Outlined.DownloadDone, stringResource(R.string.grabber_menu_hide_downloaded), state.hideDownloaded) {
             close()
             onHideDownloadedChange(!state.hideDownloaded)
         }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Rounded.SelectAll, stringResource(R.string.history_select_all), false) {
+        ListMenuItem(Icons.Outlined.SelectAll, stringResource(R.string.history_select_all), false) {
             close()
             state.selectAllVisible()
         }
-        ListMenuItem(Icons.Rounded.Deselect, stringResource(R.string.history_deselect_all), false) {
+        ListMenuItem(Icons.Outlined.Deselect, stringResource(R.string.history_deselect_all), false) {
             close()
             state.clearSelection()
         }
-        ListMenuItem(Icons.Rounded.Cached, stringResource(R.string.grabber_menu_invert_selection), false) {
+        ListMenuItem(Icons.Outlined.Cached, stringResource(R.string.grabber_menu_invert_selection), false) {
             close()
             state.invertSelection()
         }
         if (state.selected.isNotEmpty()) {
-            ListMenuItem(Icons.Rounded.ContentCopy, stringResource(R.string.grabber_menu_copy_links), false) {
+            ListMenuItem(Icons.Outlined.ContentCopy, stringResource(R.string.grabber_menu_copy_links), false) {
                 close()
                 actions.onCopyLinks(state.selectedLinks)
             }
-            ListMenuItem(Icons.Rounded.Share, stringResource(R.string.grabber_menu_share_links), false) {
+            ListMenuItem(Icons.Outlined.Share, stringResource(R.string.grabber_menu_share_links), false) {
                 close()
                 actions.onShareLinks(state.selectedLinks)
             }
         }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Rounded.Refresh, stringResource(R.string.grabber_menu_rescan), false) {
+        ListMenuItem(Icons.Outlined.Refresh, stringResource(R.string.grabber_menu_rescan), false) {
             close()
             onRescan()
         }
@@ -470,7 +470,7 @@ private fun GrabberResults(
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 when {
                     state.url.isBlank() -> GrabberMessage(
-                        icon = Icons.Rounded.TravelExplore,
+                        icon = Icons.Outlined.TravelExplore,
                         title = stringResource(R.string.grabber_start_title),
                         hint = stringResource(R.string.grabber_start_hint),
                         modifier = Modifier.align(Alignment.Center)
@@ -492,7 +492,7 @@ private fun GrabberResults(
                     )
                     state.scanning -> Unit
                     state.failed -> GrabberMessage(
-                        icon = Icons.Rounded.CloudOff,
+                        icon = Icons.Outlined.CloudOff,
                         title = stringResource(R.string.grabber_error_title),
                         hint = stringResource(R.string.grabber_error_hint),
                         modifier = Modifier.align(Alignment.Center)
@@ -506,13 +506,13 @@ private fun GrabberResults(
                         )
                     }
                     state.links.isNotEmpty() -> GrabberMessage(
-                        icon = Icons.Rounded.FilterListOff,
+                        icon = Icons.Outlined.FilterListOff,
                         title = stringResource(R.string.grabber_no_match_title),
                         hint = stringResource(if (state.hasActiveFilters) R.string.grabber_no_match_filters_hint else R.string.grabber_no_match_hint),
                         modifier = Modifier.align(Alignment.Center)
                     )
                     else -> GrabberMessage(
-                        icon = Icons.Rounded.SearchOff,
+                        icon = Icons.Outlined.SearchOff,
                         title = stringResource(R.string.grabber_empty_title),
                         hint = stringResource(R.string.grabber_empty_hint),
                         modifier = Modifier.align(Alignment.Center)

@@ -1,5 +1,23 @@
 package com.jhaiian.clint.quiver
 
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.GppGood
+import androidx.compose.material.icons.outlined.Link
+import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.Save
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Security
+import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.outlined.Update
+import androidx.compose.material.icons.outlined.Warning
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.outlined.Sort
 import android.icu.text.CompactDecimalFormat
 import android.text.format.DateFormat
 import androidx.compose.animation.AnimatedVisibility
@@ -34,24 +52,6 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.rounded.Sort
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Checklist
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Description
-import androidx.compose.material.icons.rounded.GppGood
-import androidx.compose.material.icons.rounded.Link
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Save
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Security
-import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.rounded.Update
-import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material.icons.outlined.CloudDownload
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material3.CircularProgressIndicator
@@ -300,7 +300,7 @@ private fun QuiverGuardBanner(message: String) {
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Rounded.Warning, contentDescription = null, tint = colors.colorError, modifier = Modifier.size(20.dp))
+        Icon(Icons.Outlined.Warning, contentDescription = null, tint = colors.colorError, modifier = Modifier.size(20.dp))
         Text(message, color = colors.colorOnErrorContainer, fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.padding(start = 12.dp))
     }
 }
@@ -342,7 +342,7 @@ private fun QuiverGuardHero(
         ) {
             Box(Modifier.size(52.dp).clip(CircleShape).background(badgeColor), contentAlignment = Alignment.Center) {
                 Icon(
-                    if (masterEnabled) Icons.Rounded.GppGood else Icons.Outlined.Shield,
+                    if (masterEnabled) Icons.Outlined.GppGood else Icons.Outlined.Shield,
                     contentDescription = null,
                     tint = if (masterEnabled) colors.onPrimary else colors.iconTint,
                     modifier = Modifier.size(28.dp)
@@ -434,7 +434,7 @@ private fun QuiverGuardToolTiles(
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         ToolTile(
-            icon = Icons.Rounded.Update,
+            icon = Icons.Outlined.Update,
             title = stringResource(R.string.quiver_guard_auto_update_short),
             summary = stringResource(
                 if (autoUpdateEnabled) R.string.quiver_guard_auto_update_on_summary else R.string.quiver_guard_auto_update_off_summary
@@ -449,14 +449,14 @@ private fun QuiverGuardToolTiles(
             trailing = { ClintSwitch(checked = autoUpdateEnabled) }
         )
         ToolTile(
-            icon = Icons.Rounded.Tune,
+            icon = Icons.Outlined.Tune,
             title = stringResource(R.string.quiver_guard_manual_filter_title),
             summary = manualStatus,
             modifier = Modifier.weight(1f).fillMaxHeight(),
             interaction = Modifier.clickable(enabled = masterEnabled && !interactionLocked, onClick = onManualFilterClick),
             trailing = {
                 Icon(
-                    Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                    Icons.AutoMirrored.Outlined.KeyboardArrowRight,
                     contentDescription = null, tint = colors.iconTint,
                     modifier = Modifier.size(24.dp)
                 )
@@ -594,7 +594,7 @@ private fun FilterListRow(
         }
         Box {
             IconButton(onClick = { optionsMenuOpen = true }, enabled = masterEnabled && !interactionLocked) {
-                Icon(Icons.Rounded.MoreVert, contentDescription = null, tint = colors.iconTint)
+                Icon(Icons.Outlined.MoreVert, contentDescription = null, tint = colors.iconTint)
             }
             FilterListItemOptionsMenu(
                 expanded = optionsMenuOpen,
@@ -618,10 +618,10 @@ private fun FilterListIcon(filterList: FilterList, isSelected: Boolean) {
     val background by animateColorAsState(if (isSelected) colors.primary else colors.surfaceVariant, label = "quiverListIcon")
     Box(Modifier.size(44.dp).clip(RoundedCornerShape(16.dp)).background(background), contentAlignment = Alignment.Center) {
         when {
-            isSelected -> Icon(Icons.Rounded.Check, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(22.dp))
+            isSelected -> Icon(Icons.Outlined.Check, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(22.dp))
             favicon != null -> Image(bitmap = favicon.asImageBitmap(), contentDescription = null, modifier = Modifier.size(24.dp))
-            filterList.isLocal -> Icon(Icons.Rounded.Description, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(22.dp))
-            else -> Icon(Icons.Rounded.Security, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(22.dp))
+            filterList.isLocal -> Icon(Icons.Outlined.Description, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(22.dp))
+            else -> Icon(Icons.Outlined.Security, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(22.dp))
         }
     }
 }
@@ -705,7 +705,7 @@ private fun QuiverGuardToolbar(
         Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
                 Icon(
-                    if (state.isInSelectionMode) Icons.Rounded.Close else Icons.AutoMirrored.Rounded.ArrowBack,
+                    if (state.isInSelectionMode) Icons.Outlined.Close else Icons.AutoMirrored.Outlined.ArrowBack,
                     contentDescription = null, tint = colors.onSurface
                 )
             }
@@ -728,14 +728,14 @@ private fun QuiverGuardToolbar(
 
             if (showToolbarIcons) {
                 IconButton(onClick = { state.isSearchMode = true }) {
-                    Icon(Icons.Rounded.Search, contentDescription = null, tint = colors.iconTint)
+                    Icon(Icons.Outlined.Search, contentDescription = null, tint = colors.iconTint)
                 }
                 IconButton(onClick = onRefreshClick) {
-                    Icon(Icons.Rounded.Update, contentDescription = null, tint = colors.iconTint)
+                    Icon(Icons.Outlined.Update, contentDescription = null, tint = colors.iconTint)
                 }
                 Box {
                     IconButton(onClick = { state.sortMenuOpen = true }) {
-                        Icon(Icons.AutoMirrored.Rounded.Sort, contentDescription = null, tint = colors.iconTint)
+                        Icon(Icons.AutoMirrored.Outlined.Sort, contentDescription = null, tint = colors.iconTint)
                     }
                     SortMenu(
                         expanded = state.sortMenuOpen,
@@ -749,7 +749,7 @@ private fun QuiverGuardToolbar(
                 }
                 Box {
                     IconButton(onClick = onFilterListActionsClick) {
-                        Icon(Icons.Rounded.MoreVert, contentDescription = null, tint = colors.iconTint)
+                        Icon(Icons.Outlined.MoreVert, contentDescription = null, tint = colors.iconTint)
                     }
                     FilterListActionsMenu(
                         expanded = state.filterListActionsMenuOpen,
@@ -765,7 +765,7 @@ private fun QuiverGuardToolbar(
             if (state.isInSelectionMode) {
                 Box {
                     IconButton(onClick = { state.selectionOptionsMenuOpen = true }) {
-                        Icon(Icons.Rounded.Checklist, contentDescription = null, tint = colors.iconTint)
+                        Icon(Icons.Outlined.Checklist, contentDescription = null, tint = colors.iconTint)
                     }
                     SelectionOptionsMenu(
                         expanded = state.selectionOptionsMenuOpen,
@@ -777,7 +777,7 @@ private fun QuiverGuardToolbar(
                 if (state.selectedKeys.isNotEmpty()) {
                     Box {
                         IconButton(onClick = { selectionItemOptionsMenuOpen = true }) {
-                            Icon(Icons.Rounded.MoreVert, contentDescription = null, tint = colors.iconTint)
+                            Icon(Icons.Outlined.MoreVert, contentDescription = null, tint = colors.iconTint)
                         }
                         FilterListItemOptionsMenu(
                             expanded = selectionItemOptionsMenuOpen,
@@ -825,7 +825,7 @@ private fun BoxScope.QuiverGuardFab(
             containerColor = colors.buttonBackground, contentColor = colors.buttonIconTint,
             modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(bottom = 24.dp, end = 20.dp)
         ) {
-            Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.action_delete))
+            Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.action_delete))
         }
     }
 
@@ -836,9 +836,9 @@ private fun BoxScope.QuiverGuardFab(
             enter = fadeIn(), exit = fadeOut()
         ) {
             Column(horizontalAlignment = Alignment.End) {
-                FabMenuPill(text = stringResource(R.string.filter_list_add_menu_from_file), icon = Icons.Rounded.Description, onClick = onFileClick)
+                FabMenuPill(text = stringResource(R.string.filter_list_add_menu_from_file), icon = Icons.Outlined.Description, onClick = onFileClick)
                 Spacer(Modifier.height(10.dp))
-                FabMenuPill(text = stringResource(R.string.filter_list_add_menu_from_link), icon = Icons.Rounded.Link, onClick = onLinkClick)
+                FabMenuPill(text = stringResource(R.string.filter_list_add_menu_from_link), icon = Icons.Outlined.Link, onClick = onLinkClick)
             }
         }
 
@@ -848,7 +848,7 @@ private fun BoxScope.QuiverGuardFab(
             containerColor = colors.buttonBackground, contentColor = colors.buttonIconTint,
             icon = {
                 Icon(
-                    if (dirty) Icons.Rounded.Save else Icons.Rounded.Add,
+                    if (dirty) Icons.Outlined.Save else Icons.Outlined.Add,
                     contentDescription = null,
                     modifier = if (dirty) Modifier else Modifier.rotate(rotation)
                 )

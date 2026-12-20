@@ -1,35 +1,35 @@
 package com.jhaiian.clint.browser.menu
 
+import androidx.compose.material.icons.outlined.AccountCircle
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.Contrast
+import androidx.compose.material.icons.outlined.DataSaverOff
+import androidx.compose.material.icons.outlined.DataSaverOn
+import androidx.compose.material.icons.outlined.DesktopWindows
+import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.FindInPage
+import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.PowerSettingsNew
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Security
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.StarBorder
+import androidx.compose.material.icons.outlined.Translate
+import androidx.compose.material.icons.outlined.TravelExplore
+import androidx.compose.material.icons.outlined.VideoLibrary
+import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.automirrored.outlined.AddToHomeScreen
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.ArrowForward
+import androidx.compose.material.icons.automirrored.outlined.ChromeReaderMode
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import androidx.compose.material.icons.automirrored.outlined.VolumeOff
 import android.content.SharedPreferences
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.StarBorder
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.automirrored.rounded.ChromeReaderMode
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.automirrored.rounded.VolumeOff
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.AccountCircle
-import androidx.compose.material.icons.automirrored.rounded.AddToHomeScreen
-import androidx.compose.material.icons.rounded.BookmarkBorder
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.Contrast
-import androidx.compose.material.icons.rounded.DataSaverOff
-import androidx.compose.material.icons.rounded.DataSaverOn
-import androidx.compose.material.icons.rounded.DesktopWindows
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.FindInPage
-import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.PowerSettingsNew
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Security
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.Shield
-import androidx.compose.material.icons.rounded.Translate
-import androidx.compose.material.icons.rounded.TravelExplore
-import androidx.compose.material.icons.rounded.VideoLibrary
-import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.jhaiian.clint.R
 import com.jhaiian.clint.util.BoolPref
@@ -113,13 +113,13 @@ enum class MenuNavSlot(val id: String) {
 }
 
 fun MenuNavSlot.icon(): ImageVector = when (this) {
-    MenuNavSlot.BACK -> Icons.AutoMirrored.Rounded.ArrowBack
-    MenuNavSlot.FORWARD -> Icons.AutoMirrored.Rounded.ArrowForward
-    MenuNavSlot.HOME -> Icons.Rounded.Home
-    MenuNavSlot.RELOAD -> Icons.Rounded.Refresh
-    MenuNavSlot.BOOKMARK -> Icons.Rounded.BookmarkBorder
-    MenuNavSlot.SHARE -> Icons.Rounded.Share
-    MenuNavSlot.NEW_TAB -> Icons.Rounded.Add
+    MenuNavSlot.BACK -> Icons.AutoMirrored.Outlined.ArrowBack
+    MenuNavSlot.FORWARD -> Icons.AutoMirrored.Outlined.ArrowForward
+    MenuNavSlot.HOME -> Icons.Outlined.Home
+    MenuNavSlot.RELOAD -> Icons.Outlined.Refresh
+    MenuNavSlot.BOOKMARK -> Icons.Outlined.BookmarkBorder
+    MenuNavSlot.SHARE -> Icons.Outlined.Share
+    MenuNavSlot.NEW_TAB -> Icons.Outlined.Add
 }
 
 fun MenuNavSlot.titleRes(): Int = when (this) {
@@ -147,32 +147,32 @@ data class BrowserMenuLayout(
 }
 
 fun CustomizableMenuItem.icon(): ImageVector = when (this) {
-    CustomizableMenuItem.NEW_TAB -> Icons.Rounded.Add
-    CustomizableMenuItem.NEW_INCOGNITO_TAB -> Icons.Rounded.VisibilityOff
-    CustomizableMenuItem.NEW_PROFILE_TAB -> Icons.Rounded.AccountCircle
-    CustomizableMenuItem.SHARE -> Icons.Rounded.Share
-    CustomizableMenuItem.OPEN_IN_APP -> Icons.AutoMirrored.Rounded.OpenInNew
-    CustomizableMenuItem.CREATE_SHORTCUT -> Icons.AutoMirrored.Rounded.AddToHomeScreen
-    CustomizableMenuItem.CREATE_FAVORITE -> Icons.Rounded.StarBorder
-    CustomizableMenuItem.DOWNLOADS -> Icons.Rounded.Download
-    CustomizableMenuItem.MEDIA_CAPTURE -> Icons.Rounded.VideoLibrary
-    CustomizableMenuItem.GRABBER -> Icons.Rounded.TravelExplore
-    CustomizableMenuItem.USER_SCRIPTS -> Icons.Rounded.Code
-    CustomizableMenuItem.QUIVER_GUARD -> Icons.Rounded.Security
-    CustomizableMenuItem.DISABLE_QUIVER_GUARD_FOR_SITE -> Icons.Rounded.Security
-    CustomizableMenuItem.WEBSITE_BLOCKER -> Icons.Rounded.Shield
-    CustomizableMenuItem.BOOKMARKS -> Icons.Rounded.BookmarkBorder
-    CustomizableMenuItem.HISTORY -> Icons.Rounded.History
-    CustomizableMenuItem.READER_MODE -> Icons.AutoMirrored.Rounded.ChromeReaderMode
-    CustomizableMenuItem.FIND_IN_PAGE -> Icons.Rounded.FindInPage
-    CustomizableMenuItem.TRANSLATE -> Icons.Rounded.Translate
-    CustomizableMenuItem.DESKTOP_MODE -> Icons.Rounded.DesktopWindows
-    CustomizableMenuItem.WEB_THEME -> Icons.Rounded.Contrast
-    CustomizableMenuItem.DATA_SAVER -> Icons.Rounded.DataSaverOn
-    CustomizableMenuItem.DISABLE_DATA_SAVER_FOR_SITE -> Icons.Rounded.DataSaverOff
-    CustomizableMenuItem.MUTE_TAB -> Icons.AutoMirrored.Rounded.VolumeOff
+    CustomizableMenuItem.NEW_TAB -> Icons.Outlined.Add
+    CustomizableMenuItem.NEW_INCOGNITO_TAB -> Icons.Outlined.VisibilityOff
+    CustomizableMenuItem.NEW_PROFILE_TAB -> Icons.Outlined.AccountCircle
+    CustomizableMenuItem.SHARE -> Icons.Outlined.Share
+    CustomizableMenuItem.OPEN_IN_APP -> Icons.AutoMirrored.Outlined.OpenInNew
+    CustomizableMenuItem.CREATE_SHORTCUT -> Icons.AutoMirrored.Outlined.AddToHomeScreen
+    CustomizableMenuItem.CREATE_FAVORITE -> Icons.Outlined.StarBorder
+    CustomizableMenuItem.DOWNLOADS -> Icons.Outlined.Download
+    CustomizableMenuItem.MEDIA_CAPTURE -> Icons.Outlined.VideoLibrary
+    CustomizableMenuItem.GRABBER -> Icons.Outlined.TravelExplore
+    CustomizableMenuItem.USER_SCRIPTS -> Icons.Outlined.Code
+    CustomizableMenuItem.QUIVER_GUARD -> Icons.Outlined.Security
+    CustomizableMenuItem.DISABLE_QUIVER_GUARD_FOR_SITE -> Icons.Outlined.Security
+    CustomizableMenuItem.WEBSITE_BLOCKER -> Icons.Outlined.Shield
+    CustomizableMenuItem.BOOKMARKS -> Icons.Outlined.BookmarkBorder
+    CustomizableMenuItem.HISTORY -> Icons.Outlined.History
+    CustomizableMenuItem.READER_MODE -> Icons.AutoMirrored.Outlined.ChromeReaderMode
+    CustomizableMenuItem.FIND_IN_PAGE -> Icons.Outlined.FindInPage
+    CustomizableMenuItem.TRANSLATE -> Icons.Outlined.Translate
+    CustomizableMenuItem.DESKTOP_MODE -> Icons.Outlined.DesktopWindows
+    CustomizableMenuItem.WEB_THEME -> Icons.Outlined.Contrast
+    CustomizableMenuItem.DATA_SAVER -> Icons.Outlined.DataSaverOn
+    CustomizableMenuItem.DISABLE_DATA_SAVER_FOR_SITE -> Icons.Outlined.DataSaverOff
+    CustomizableMenuItem.MUTE_TAB -> Icons.AutoMirrored.Outlined.VolumeOff
     CustomizableMenuItem.COOKIES_CONTROL -> CookieIcon
-    CustomizableMenuItem.EXIT -> Icons.Rounded.PowerSettingsNew
+    CustomizableMenuItem.EXIT -> Icons.Outlined.PowerSettingsNew
 }
 
 fun CustomizableMenuItem.titleRes(): Int = when (this) {

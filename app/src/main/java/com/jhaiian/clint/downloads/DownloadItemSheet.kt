@@ -1,5 +1,13 @@
 package com.jhaiian.clint.downloads
 
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.Link
+import androidx.compose.material.icons.outlined.PlayArrow
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -20,19 +28,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.BugReport
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Link
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.VerticalAlignTop
 import androidx.compose.material3.BottomSheetDefaults
@@ -137,7 +137,7 @@ internal fun DownloadItemSheet(
                         DownloadThumb(item = item, modifier = Modifier.fillMaxSize(), requestPx = requestPx, corner = 22.dp, iconSize = 48.dp, thumbnail = thumbnail)
                         if (kind == DownloadFileKind.VIDEO) {
                             Box(Modifier.size(58.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.5f)), contentAlignment = Alignment.Center) {
-                                Icon(Icons.Rounded.PlayArrow, contentDescription = stringResource(R.string.action_open), tint = Color.White, modifier = Modifier.size(30.dp))
+                                Icon(Icons.Outlined.PlayArrow, contentDescription = stringResource(R.string.action_open), tint = Color.White, modifier = Modifier.size(30.dp))
                             }
                         }
                     }
@@ -205,14 +205,14 @@ internal fun DownloadItemSheet(
 
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (isComplete) {
-                        PillButton(stringResource(R.string.action_open), Icons.AutoMirrored.Rounded.OpenInNew, filled = true, onClick = dismissThen { itemActions.onOpen(item) }, modifier = Modifier.weight(1f))
-                        PillButton(stringResource(R.string.download_menu_share), Icons.Rounded.Share, filled = false, onClick = dismissThen { itemActions.onShare(item) }, modifier = Modifier.weight(1f))
+                        PillButton(stringResource(R.string.action_open), Icons.AutoMirrored.Outlined.OpenInNew, filled = true, onClick = dismissThen { itemActions.onOpen(item) }, modifier = Modifier.weight(1f))
+                        PillButton(stringResource(R.string.download_menu_share), Icons.Outlined.Share, filled = false, onClick = dismissThen { itemActions.onShare(item) }, modifier = Modifier.weight(1f))
                     } else {
                         val action = info.action
                         if (action != null) {
                             PillButton(info.actionLabel, info.actionIcon, filled = true, onClick = action, modifier = Modifier.weight(1f))
                         }
-                        PillButton(stringResource(R.string.download_menu_open_folder), Icons.Rounded.FolderOpen, filled = false, onClick = dismissThen { itemActions.onOpenFolder(item) }, modifier = Modifier.weight(1f))
+                        PillButton(stringResource(R.string.download_menu_open_folder), Icons.Outlined.FolderOpen, filled = false, onClick = dismissThen { itemActions.onOpenFolder(item) }, modifier = Modifier.weight(1f))
                     }
                 }
 
@@ -235,7 +235,7 @@ internal fun DownloadItemSheet(
 
                 PillButton(
                     label = stringResource(R.string.downloads_sheet_delete),
-                    icon = Icons.Rounded.Delete,
+                    icon = Icons.Outlined.Delete,
                     filled = false,
                     danger = true,
                     onClick = dismissThen { itemActions.onRemove(item) },
@@ -261,10 +261,10 @@ internal fun DownloadsSelectionSheet(
     val sheetState = rememberClintSheetState()
     fun dismissThen(action: () -> Unit): () -> Unit = { onDismiss(); action() }
     val actions = listOf(
-        SheetAction(stringResource(R.string.downloads_sheet_redownload), Icons.Rounded.Refresh, dismissThen(onRedownload)),
-        SheetAction(stringResource(R.string.downloads_sheet_copy_link), Icons.Rounded.Link, dismissThen(onCopyLink)),
-        SheetAction(stringResource(R.string.downloads_sheet_copy_name), Icons.Rounded.ContentCopy, dismissThen(onCopyName)),
-        SheetAction(stringResource(R.string.downloads_sheet_copy_path), Icons.Rounded.ContentCopy, dismissThen(onCopyPath))
+        SheetAction(stringResource(R.string.downloads_sheet_redownload), Icons.Outlined.Refresh, dismissThen(onRedownload)),
+        SheetAction(stringResource(R.string.downloads_sheet_copy_link), Icons.Outlined.Link, dismissThen(onCopyLink)),
+        SheetAction(stringResource(R.string.downloads_sheet_copy_name), Icons.Outlined.ContentCopy, dismissThen(onCopyName)),
+        SheetAction(stringResource(R.string.downloads_sheet_copy_path), Icons.Outlined.ContentCopy, dismissThen(onCopyPath))
     )
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -292,7 +292,7 @@ internal fun DownloadsSelectionSheet(
                 }
                 PillButton(
                     label = stringResource(R.string.action_delete),
-                    icon = Icons.Rounded.Delete,
+                    icon = Icons.Outlined.Delete,
                     filled = false,
                     danger = true,
                     onClick = dismissThen(onDelete),

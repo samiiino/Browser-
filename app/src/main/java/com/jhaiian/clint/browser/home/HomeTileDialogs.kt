@@ -1,5 +1,9 @@
 package com.jhaiian.clint.browser.home
 
+import androidx.compose.material.icons.outlined.CreateNewFolder
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Public
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import android.graphics.Bitmap
 import androidx.activity.result.PickVisualMediaRequest
@@ -18,10 +22,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CreateNewFolder
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -153,7 +153,7 @@ internal fun HomeSiteEditDialog(
                         background = colors.surfaceVariant,
                         iconVersion = iconVersion
                     )
-                    else -> Icon(Icons.Rounded.Public, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(28.dp))
+                    else -> Icon(Icons.Outlined.Public, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(28.dp))
                 }
                 Box(
                     modifier = Modifier
@@ -165,7 +165,7 @@ internal fun HomeSiteEditDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        Icons.Rounded.Edit,
+                        Icons.Outlined.Edit,
                         contentDescription = stringResource(R.string.create_shortcut_change_icon),
                         tint = colors.onPrimary,
                         modifier = Modifier.size(12.dp)
@@ -304,12 +304,12 @@ internal fun HomeMoveToFolderDialog(
         onDismiss = onDismiss
     ) {
         folders.forEach { folder ->
-            HomeFolderRow(Icons.Rounded.Folder, folder.name.ifBlank { stringResource(R.string.home_folder_default_name) }) {
+            HomeFolderRow(Icons.Outlined.Folder, folder.name.ifBlank { stringResource(R.string.home_folder_default_name) }) {
                 onDismiss()
                 onPick(folder.id)
             }
         }
-        HomeFolderRow(Icons.Rounded.CreateNewFolder, stringResource(R.string.home_folder_new), colors.primary) {
+        HomeFolderRow(Icons.Outlined.CreateNewFolder, stringResource(R.string.home_folder_new), colors.primary) {
             onDismiss()
             onPick(null)
         }

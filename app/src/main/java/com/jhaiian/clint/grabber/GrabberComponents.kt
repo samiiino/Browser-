@@ -1,5 +1,12 @@
 package com.jhaiian.clint.grabber
 
+import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.KeyboardArrowDown
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.Pause
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -35,13 +42,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -149,7 +149,7 @@ private fun SourceIdentity(
             if (favicon != null) {
                 Image(bitmap = favicon.asImageBitmap(), contentDescription = null, modifier = Modifier.size(24.dp))
             } else {
-                Icon(Icons.Rounded.Language, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(22.dp))
+                Icon(Icons.Outlined.Language, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(22.dp))
             }
         }
         Column(Modifier.weight(1f)) {
@@ -169,7 +169,7 @@ private fun SourceIdentity(
                 overflow = TextOverflow.MiddleEllipsis
             )
         }
-        Icon(Icons.Rounded.Edit, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(16.dp))
+        Icon(Icons.Outlined.Edit, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(16.dp))
     }
 }
 
@@ -302,7 +302,7 @@ internal fun GrabberGroupHeader(
         Text(count.toString(), color = colors.secondaryText, fontSize = 13.sp)
         Spacer(Modifier.width(4.dp))
         Icon(
-            if (collapsed) Icons.Rounded.ExpandMore else Icons.Rounded.ExpandLess,
+            if (collapsed) Icons.Outlined.ExpandMore else Icons.Outlined.ExpandLess,
             contentDescription = null,
             tint = colors.secondaryText,
             modifier = Modifier.size(20.dp)
@@ -381,7 +381,7 @@ private fun DownloadSplitButton(onDownload: () -> Unit, onAddPaused: () -> Unit)
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Icon(Icons.Rounded.Download, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(18.dp))
+            Icon(Icons.Outlined.Download, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(18.dp))
             Text(
                 stringResource(R.string.action_download),
                 color = colors.onPrimary,
@@ -400,14 +400,14 @@ private fun DownloadSplitButton(onDownload: () -> Unit, onAddPaused: () -> Unit)
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    Icons.Rounded.KeyboardArrowDown,
+                    Icons.Outlined.KeyboardArrowDown,
                     contentDescription = stringResource(R.string.grabber_more_download_options),
                     tint = colors.onPrimary,
                     modifier = Modifier.size(22.dp)
                 )
             }
             ClintDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                ListMenuItem(Icons.Rounded.Pause, stringResource(R.string.grabber_add_paused), false) {
+                ListMenuItem(Icons.Outlined.Pause, stringResource(R.string.grabber_add_paused), false) {
                     menuOpen = false
                     onAddPaused()
                 }

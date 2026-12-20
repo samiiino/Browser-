@@ -1,5 +1,9 @@
 package com.jhaiian.clint.browser.home
 
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Mic
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -22,10 +26,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Mic
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -86,7 +86,7 @@ internal fun HomeHero(isIncognito: Boolean, showGlow: Boolean, compact: Boolean,
             ) {
                 if (isIncognito) {
                     Icon(
-                        imageVector = Icons.Rounded.VisibilityOff,
+                        imageVector = Icons.Outlined.VisibilityOff,
                         contentDescription = null,
                         tint = colors.primary,
                         modifier = Modifier.size(if (compact) 28.dp else 36.dp)
@@ -161,7 +161,7 @@ internal fun HomeSearchPill(
             modifier = Modifier.padding(start = 18.dp, end = if (showVoice) 6.dp else 18.dp)
         ) {
             Icon(
-                imageVector = Icons.Rounded.Search,
+                imageVector = Icons.Outlined.Search,
                 contentDescription = null,
                 tint = colors.primary,
                 modifier = Modifier.size(22.dp)
@@ -177,7 +177,7 @@ internal fun HomeSearchPill(
             if (showVoice) {
                 IconButton(onClick = onVoice) {
                     Icon(
-                        imageVector = Icons.Rounded.Mic,
+                        imageVector = Icons.Outlined.Mic,
                         contentDescription = stringResource(R.string.voice_search),
                         tint = colors.iconTint
                     )
@@ -260,7 +260,7 @@ internal fun HomeEmptyFavorites(onAdd: () -> Unit) {
             modifier = Modifier.padding(horizontal = 18.dp, vertical = 20.dp)
         ) {
             Icon(
-                imageVector = Icons.Rounded.Add,
+                imageVector = Icons.Outlined.Add,
                 contentDescription = null,
                 tint = colors.primary,
                 modifier = Modifier.size(24.dp)
@@ -422,7 +422,7 @@ internal fun HomeDesktopHero(isIncognito: Boolean, showGlow: Boolean, compact: B
                 ) {
                     if (isIncognito) {
                         Icon(
-                            imageVector = Icons.Rounded.VisibilityOff,
+                            imageVector = Icons.Outlined.VisibilityOff,
                             contentDescription = null,
                             tint = colors.primary,
                             modifier = Modifier.size(if (compact) 28.dp else 38.dp)

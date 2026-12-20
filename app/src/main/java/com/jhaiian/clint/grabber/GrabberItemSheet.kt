@@ -1,5 +1,11 @@
 package com.jhaiian.clint.grabber
 
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Deselect
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,12 +19,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.Deselect
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -102,16 +102,16 @@ internal fun GrabberItemSheet(
                     }
                 }
                 if (canPreview) {
-                    SheetRow(Icons.Rounded.Visibility, stringResource(R.string.grabber_item_preview), dismissThen(onPreview))
+                    SheetRow(Icons.Outlined.Visibility, stringResource(R.string.grabber_item_preview), dismissThen(onPreview))
                 }
                 SheetRow(
-                    if (selected) Icons.Rounded.Deselect else Icons.Rounded.Check,
+                    if (selected) Icons.Outlined.Deselect else Icons.Outlined.Check,
                     stringResource(if (selected) R.string.grabber_item_deselect else R.string.grabber_item_select),
                     dismissThen(onToggleSelect)
                 )
-                SheetRow(Icons.Rounded.ContentCopy, stringResource(R.string.downloads_sheet_copy_link), dismissThen(onCopyLink))
-                SheetRow(Icons.Rounded.Share, stringResource(R.string.download_menu_share), dismissThen(onShareLink))
-                SheetRow(Icons.Rounded.Language, stringResource(R.string.link_open_in_new_tab), dismissThen(onOpenInBrowser))
+                SheetRow(Icons.Outlined.ContentCopy, stringResource(R.string.downloads_sheet_copy_link), dismissThen(onCopyLink))
+                SheetRow(Icons.Outlined.Share, stringResource(R.string.download_menu_share), dismissThen(onShareLink))
+                SheetRow(Icons.Outlined.Language, stringResource(R.string.link_open_in_new_tab), dismissThen(onOpenInBrowser))
             }
         }
     }

@@ -1,5 +1,6 @@
 package com.jhaiian.clint.mediacapture
 
+import androidx.compose.material.icons.outlined.Download
 import android.content.res.Configuration
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
@@ -19,7 +20,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -296,7 +296,7 @@ fun MediaCaptureDialog(
                             ),
                             shape = RoundedCornerShape(28.dp)
                         ) {
-                            Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(18.dp))
                             Text(
                                 stringResource(R.string.media_capture_download_selected, selectedEntries.size),
                                 fontSize = 14.sp,

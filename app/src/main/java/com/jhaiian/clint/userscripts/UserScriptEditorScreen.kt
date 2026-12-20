@@ -1,5 +1,11 @@
 package com.jhaiian.clint.userscripts
 
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -18,12 +24,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -83,7 +83,7 @@ fun UserScriptEditorScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.iconTint)
+                    Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.iconTint)
                 }
                 Row(Modifier.weight(1f).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(
@@ -107,13 +107,13 @@ fun UserScriptEditorScreen(
                 }
                 IconButton(onClick = { findBarVisible = !findBarVisible }) {
                     Icon(
-                        Icons.Rounded.Search,
+                        Icons.Outlined.Search,
                         contentDescription = stringResource(R.string.user_scripts_editor_search_desc),
                         tint = if (findBarVisible) colors.primary else colors.iconTint
                     )
                 }
                 IconButton(onClick = { infoSheetVisible = true }) {
-                    Icon(Icons.Rounded.Info, contentDescription = stringResource(R.string.user_scripts_editor_info_desc), tint = colors.iconTint)
+                    Icon(Icons.Outlined.Info, contentDescription = stringResource(R.string.user_scripts_editor_info_desc), tint = colors.iconTint)
                 }
                 if (state.isSaving) {
                     Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
@@ -121,19 +121,19 @@ fun UserScriptEditorScreen(
                     }
                 } else {
                     IconButton(onClick = onSave) {
-                        Icon(Icons.Rounded.Check, contentDescription = stringResource(R.string.user_scripts_save_desc), tint = colors.primary)
+                        Icon(Icons.Outlined.Check, contentDescription = stringResource(R.string.user_scripts_save_desc), tint = colors.primary)
                     }
                 }
                 Box {
                     IconButton(onClick = { overflowExpanded = true }) {
-                        Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.user_scripts_editor_more_desc), tint = colors.iconTint)
+                        Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.user_scripts_editor_more_desc), tint = colors.iconTint)
                     }
                     ClintDropdownMenu(
                         expanded = overflowExpanded,
                         onDismissRequest = { overflowExpanded = false }
                     ) {
                         if (!state.isNew) {
-                            ListMenuItem(Icons.Rounded.Delete, stringResource(R.string.action_delete), checked = false) {
+                            ListMenuItem(Icons.Outlined.Delete, stringResource(R.string.action_delete), checked = false) {
                                 overflowExpanded = false
                                 onDeleteClick()
                             }

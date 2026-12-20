@@ -107,11 +107,11 @@ val LocalSettingsDividerInset = compositionLocalOf { 0.dp }
 @Composable
 fun SettingsSectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
-        text = text,
-        color = LocalClintColors.current.primary,
-        fontSize = 14.sp,
-        fontWeight = FontWeight.SemiBold,
-        letterSpacing = 0.1.sp,
+        text = text.uppercase(),
+        color = LocalClintColors.current.secondaryText,
+        fontSize = 12.sp,
+        fontWeight = FontWeight.Medium,
+        letterSpacing = 0.8.sp,
         modifier = modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 10.dp)
     )
 }
@@ -119,13 +119,10 @@ fun SettingsSectionLabel(text: String, modifier: Modifier = Modifier) {
 @Composable
 fun SettingsIconTile(icon: ImageVector, colors: ClintColors, modifier: Modifier = Modifier) {
     Box(
-        modifier
-            .size(40.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(colors.primary.copy(alpha = 0.12f)),
+        modifier.size(40.dp),
         contentAlignment = Alignment.Center
     ) {
-        Icon(icon, contentDescription = null, tint = colors.primary, modifier = Modifier.size(22.dp))
+        Icon(icon, contentDescription = null, tint = colors.onSurface.copy(alpha = 0.92f), modifier = Modifier.size(24.dp))
     }
 }
 
@@ -195,8 +192,8 @@ fun SettingsRow(
             .then(if (selected) Modifier.background(colors.primary.copy(alpha = 0.12f)) else Modifier)
             .clickable(onClick = onClick)
             .alpha(if (enabled) 1f else 0.45f)
-            .heightIn(min = 72.dp)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .heightIn(min = 64.dp)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         SettingsIconTile(icon, colors)

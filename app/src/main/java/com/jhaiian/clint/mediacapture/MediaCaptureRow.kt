@@ -1,5 +1,15 @@
 package com.jhaiian.clint.mediacapture
 
+import androidx.compose.material.icons.outlined.AudioFile
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.PlayCircle
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.Subtitles
+import androidx.compose.material.icons.outlined.VideoFile
+import androidx.compose.material.icons.automirrored.outlined.VolumeOff
+import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import android.content.Intent
 import android.net.Uri
@@ -16,16 +26,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.VolumeOff
-import androidx.compose.material.icons.automirrored.rounded.VolumeUp
-import androidx.compose.material.icons.rounded.AudioFile
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.PlayCircle
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.Subtitles
-import androidx.compose.material.icons.rounded.VideoFile
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -57,9 +57,9 @@ import com.jhaiian.clint.util.get
 import com.jhaiian.clint.util.set
 
 private fun mediaKindIcon(kind: MediaKind): ImageVector = when (kind) {
-    MediaKind.VIDEO -> Icons.Rounded.VideoFile
-    MediaKind.AUDIO -> Icons.Rounded.AudioFile
-    MediaKind.SUBTITLE -> Icons.Rounded.Subtitles
+    MediaKind.VIDEO -> Icons.Outlined.VideoFile
+    MediaKind.AUDIO -> Icons.Outlined.AudioFile
+    MediaKind.SUBTITLE -> Icons.Outlined.Subtitles
 }
 
 private fun formatBitrate(bitsPerSec: Long): String {
@@ -268,14 +268,14 @@ internal fun MediaCaptureRow(
                 ) {
                     if (audio != null) {
                         Icon(
-                            Icons.AutoMirrored.Rounded.VolumeUp,
+                            Icons.AutoMirrored.Outlined.VolumeUp,
                             contentDescription = null,
                             tint = colors.primary,
                             modifier = Modifier.size(12.dp)
                         )
                     } else {
                         Icon(
-                            Icons.AutoMirrored.Rounded.VolumeOff,
+                            Icons.AutoMirrored.Outlined.VolumeOff,
                             contentDescription = stringResource(R.string.media_capture_no_audio_badge),
                             tint = colors.colorError,
                             modifier = Modifier.size(12.dp)
@@ -334,7 +334,7 @@ internal fun MediaCaptureRow(
         if (!selectionMode) Box {
             IconButton(onClick = { menuExpanded = true }, modifier = Modifier.size(40.dp)) {
                 Icon(
-                    Icons.Rounded.MoreVert,
+                    Icons.Outlined.MoreVert,
                     contentDescription = stringResource(R.string.media_capture_more_options),
                     tint = colors.iconTint.copy(alpha = 0.7f),
                     modifier = Modifier.size(20.dp)
@@ -345,7 +345,7 @@ internal fun MediaCaptureRow(
                 onDismissRequest = { menuExpanded = false }
             ) {
                 if (onPreview != null) {
-                    ListMenuItem(Icons.Rounded.PlayCircle, stringResource(R.string.media_capture_menu_play), checked = false) {
+                    ListMenuItem(Icons.Outlined.PlayCircle, stringResource(R.string.media_capture_menu_play), checked = false) {
                         menuExpanded = false
                         onPreview()
                     }
@@ -356,21 +356,21 @@ internal fun MediaCaptureRow(
                         onPlayWithLucky()
                     }
                 }
-                ListMenuItem(Icons.Rounded.Download, stringResource(R.string.media_capture_download), checked = false) {
+                ListMenuItem(Icons.Outlined.Download, stringResource(R.string.media_capture_download), checked = false) {
                     menuExpanded = false
                     onDownload(optionBytes, estimate?.containerExtension)
                 }
                 if (audio != null) {
-                    ListMenuItem(Icons.Rounded.ContentCopy, stringResource(R.string.media_capture_menu_copy_audio_link), checked = false) {
+                    ListMenuItem(Icons.Outlined.ContentCopy, stringResource(R.string.media_capture_menu_copy_audio_link), checked = false) {
                         menuExpanded = false
                         onCopyLink(audio.url)
                     }
                 }
-                ListMenuItem(Icons.Rounded.ContentCopy, stringResource(R.string.media_capture_menu_copy_link), checked = false) {
+                ListMenuItem(Icons.Outlined.ContentCopy, stringResource(R.string.media_capture_menu_copy_link), checked = false) {
                     menuExpanded = false
                     onCopyLink(media.url)
                 }
-                ListMenuItem(Icons.Rounded.Share, stringResource(R.string.media_capture_menu_share_link), checked = false) {
+                ListMenuItem(Icons.Outlined.Share, stringResource(R.string.media_capture_menu_share_link), checked = false) {
                     menuExpanded = false
                     shareDownloadLink(context, media.url)
                 }

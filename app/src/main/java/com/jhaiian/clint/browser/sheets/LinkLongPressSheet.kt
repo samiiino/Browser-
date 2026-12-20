@@ -1,16 +1,16 @@
 package com.jhaiian.clint.browser.sheets
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.Link
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.Tab
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.VisibilityOff
-import androidx.compose.material.icons.rounded.Workspaces
-import androidx.compose.material.icons.rounded.ZoomIn
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Image
 
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.Image
+import androidx.compose.material.icons.outlined.Link
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.Tab
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.outlined.Workspaces
+import androidx.compose.material.icons.outlined.ZoomIn
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -124,38 +124,38 @@ internal fun LinkLongPressSheet(request: LinkLongPressRequest, activity: MainAct
 
             LongPressSheetDivider()
 
-            LongPressActionRow(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.link_open_in_new_tab)) {
+            LongPressActionRow(Icons.AutoMirrored.Outlined.OpenInNew, stringResource(R.string.link_open_in_new_tab)) {
                 dismissAnd { activity.onLinkOpenInNewTab(request.url) }
             }
-            LongPressActionRow(Icons.Rounded.Tab, stringResource(R.string.link_open_new_tab_background)) {
+            LongPressActionRow(Icons.Outlined.Tab, stringResource(R.string.link_open_new_tab_background)) {
                 dismissAnd { activity.onLinkOpenNewTabBackground(request.url) }
             }
             if (groupsEnabled) {
-                LongPressActionRow(Icons.Rounded.Workspaces, stringResource(R.string.link_open_in_new_tab_in_group)) {
+                LongPressActionRow(Icons.Outlined.Workspaces, stringResource(R.string.link_open_in_new_tab_in_group)) {
                     dismissAnd { activity.onLinkOpenInNewTabInGroup(request.url) }
                 }
             }
             if (incognito) {
-                LongPressActionRow(Icons.Rounded.Visibility, stringResource(R.string.link_open_in_normal_tab)) {
+                LongPressActionRow(Icons.Outlined.Visibility, stringResource(R.string.link_open_in_normal_tab)) {
                     dismissAnd { activity.onLinkOpenInNormalTab(request.url) }
                 }
             } else {
-                LongPressActionRow(Icons.Rounded.VisibilityOff, stringResource(R.string.link_open_incognito)) {
+                LongPressActionRow(Icons.Outlined.VisibilityOff, stringResource(R.string.link_open_incognito)) {
                     dismissAnd { activity.onLinkOpenIncognito(request.url) }
                 }
             }
-            LongPressActionRow(Icons.Rounded.ZoomIn, stringResource(R.string.link_preview_page)) {
+            LongPressActionRow(Icons.Outlined.ZoomIn, stringResource(R.string.link_preview_page)) {
                 dismissAnd { activity.onLinkPreviewPage(request.url) }
             }
-            LongPressActionRow(Icons.Rounded.ContentCopy, stringResource(R.string.link_copy_address)) {
+            LongPressActionRow(Icons.Outlined.ContentCopy, stringResource(R.string.link_copy_address)) {
                 dismissAnd { activity.onLinkCopyAddress(request.url) }
             }
             if (hasLinkText) {
-                LongPressActionRow(Icons.Rounded.ContentCopy, stringResource(R.string.link_copy_text)) {
+                LongPressActionRow(Icons.Outlined.ContentCopy, stringResource(R.string.link_copy_text)) {
                     dismissAnd { activity.onLinkCopyText(request.url, request.linkText) }
                 }
             }
-            LongPressActionRow(Icons.Rounded.Share, stringResource(R.string.link_share)) {
+            LongPressActionRow(Icons.Outlined.Share, stringResource(R.string.link_share)) {
                 dismissAnd { activity.onLinkShare(request.url) }
             }
             if (isVideoLink) {
@@ -165,19 +165,19 @@ internal fun LinkLongPressSheet(request: LinkLongPressRequest, activity: MainAct
             }
             if (request.imageUrl.isNotEmpty()) {
                 LongPressSheetDivider()
-                LongPressActionRow(Icons.Rounded.Download, stringResource(R.string.image_download)) {
+                LongPressActionRow(Icons.Outlined.Download, stringResource(R.string.image_download)) {
                     dismissAnd { activity.onImageDownload(request.imageUrl, request.imageAlt) }
                 }
-                LongPressActionRow(Icons.Rounded.Image, stringResource(R.string.image_preview)) {
+                LongPressActionRow(Icons.Outlined.Image, stringResource(R.string.image_preview)) {
                     dismissAnd { activity.onImagePreview(request.imageUrl) }
                 }
-                LongPressActionRow(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.image_open_in_new_tab)) {
+                LongPressActionRow(Icons.AutoMirrored.Outlined.OpenInNew, stringResource(R.string.image_open_in_new_tab)) {
                     dismissAnd { activity.onImageOpenInNewTab(request.imageUrl) }
                 }
-                LongPressActionRow(Icons.Rounded.ContentCopy, stringResource(R.string.image_copy)) {
+                LongPressActionRow(Icons.Outlined.ContentCopy, stringResource(R.string.image_copy)) {
                     dismissAnd { activity.onImageCopy(request.imageUrl) }
                 }
-                LongPressActionRow(Icons.Rounded.Share, stringResource(R.string.image_share)) {
+                LongPressActionRow(Icons.Outlined.Share, stringResource(R.string.image_share)) {
                     dismissAnd { activity.onImageShare(request.imageUrl) }
                 }
             }
@@ -198,7 +198,7 @@ private fun LinkFaviconChip(favicon: Bitmap?, colors: ClintColors) {
         if (favicon != null) {
             Image(favicon.asImageBitmap(), contentDescription = null, modifier = Modifier.size(22.dp))
         } else {
-            Icon(Icons.Rounded.Link, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
+            Icon(Icons.Outlined.Link, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
         }
     }
 }

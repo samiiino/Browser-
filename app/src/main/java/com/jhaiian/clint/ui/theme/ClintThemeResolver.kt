@@ -131,7 +131,7 @@ private fun accentTheme(tones: AccentTones, darkButton: Color, isLight: Boolean)
         buttonTextColor = if (isLight) readableOn(accent) else ON_DARK,
         buttonIconTint = if (isLight) readableOn(accent) else ON_DARK,
         iconTint = accent,
-        cardBackground = surfaces.surface,
+        cardBackground = androidx.compose.ui.graphics.lerp(surfaces.background, onSurface.copy(alpha = 1f), if (isLight) 0.05f else 0.075f),
         error = scheme.error,
         errorContainer = scheme.errorContainer,
         onErrorContainer = scheme.onErrorContainer,
@@ -146,7 +146,7 @@ private fun ClintResolvedTheme.withSurfaces(surfaces: Surfaces): ClintResolvedTh
     navigationBar = surfaces.surface,
     addressBar = surfaces.addressBar,
     popupBackground = surfaces.surface,
-    cardBackground = surfaces.surface
+    cardBackground = androidx.compose.ui.graphics.lerp(surfaces.background, onSurface.copy(alpha = 1f), if (isLight) 0.05f else 0.075f)
 )
 
 private fun ClintResolvedTheme.withPureSurfaces(addressBar: Color?, card: Color?): ClintResolvedTheme {

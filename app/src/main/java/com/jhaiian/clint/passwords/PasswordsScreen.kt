@@ -1,5 +1,14 @@
 package com.jhaiian.clint.passwords
 
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Key
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.SearchOff
+import androidx.compose.material.icons.outlined.Warning
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -21,15 +30,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.Key
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.SearchOff
-import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -84,7 +84,7 @@ fun PasswordsScreen(
                     onClick = { state.openEditor(null) },
                     containerColor = colors.buttonBackground,
                     contentColor = colors.buttonIconTint,
-                    icon = { Icon(Icons.Rounded.Add, contentDescription = null) },
+                    icon = { Icon(Icons.Outlined.Add, contentDescription = null) },
                     text = { Text(stringResource(R.string.passwords_add), fontWeight = FontWeight.SemiBold) },
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
@@ -120,7 +120,7 @@ private fun PasswordsTopBar(state: PasswordsUiState, actions: PasswordsActions) 
             }
         }) {
             Icon(
-                Icons.AutoMirrored.Rounded.ArrowBack,
+                Icons.AutoMirrored.Outlined.ArrowBack,
                 contentDescription = stringResource(R.string.back),
                 tint = colors.onSurface
             )
@@ -149,7 +149,7 @@ private fun PasswordsTopBar(state: PasswordsUiState, actions: PasswordsActions) 
                 if (state.entries.isNotEmpty()) {
                     IconButton(onClick = { state.searchActive = true }) {
                         Icon(
-                            Icons.Rounded.Search,
+                            Icons.Outlined.Search,
                             contentDescription = stringResource(R.string.passwords_search_hint),
                             tint = colors.iconTint
                         )
@@ -157,7 +157,7 @@ private fun PasswordsTopBar(state: PasswordsUiState, actions: PasswordsActions) 
                 }
                 Box {
                     IconButton(onClick = { menuOpen = true }) {
-                        Icon(Icons.Rounded.MoreVert, contentDescription = null, tint = colors.iconTint)
+                        Icon(Icons.Outlined.MoreVert, contentDescription = null, tint = colors.iconTint)
                     }
                     ClintDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                         ClintDropdownTextItem(stringResource(R.string.passwords_import)) {
@@ -195,7 +195,7 @@ private fun LockedContent(onUnlock: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        HeroIcon(Icons.Rounded.Lock)
+        HeroIcon(Icons.Outlined.Lock)
         Text(
             stringResource(R.string.passwords_locked_title),
             color = colors.onSurface,
@@ -296,7 +296,7 @@ private fun PasswordRow(entry: PasswordEntry, onClick: () -> Unit, onCopyPasswor
         }
         IconButton(onClick = onCopyPassword) {
             Icon(
-                Icons.Rounded.ContentCopy,
+                Icons.Outlined.ContentCopy,
                 contentDescription = stringResource(R.string.passwords_copy_password),
                 tint = colors.iconTint
             )
@@ -338,7 +338,7 @@ private fun EmptyVault(onImport: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        HeroIcon(Icons.Rounded.Key)
+        HeroIcon(Icons.Outlined.Key)
         Text(
             stringResource(R.string.passwords_empty_title),
             color = colors.onSurface,
@@ -376,7 +376,7 @@ private fun NoResults() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Icon(Icons.Rounded.SearchOff, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(48.dp))
+        Icon(Icons.Outlined.SearchOff, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(48.dp))
         Spacer(Modifier.height(12.dp))
         Text(stringResource(R.string.passwords_no_results), color = colors.secondaryText, fontSize = 15.sp)
     }
@@ -394,7 +394,7 @@ private fun NoScreenLockBanner() {
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Rounded.Warning, contentDescription = null, tint = colors.colorOnErrorContainer, modifier = Modifier.size(22.dp))
+        Icon(Icons.Outlined.Warning, contentDescription = null, tint = colors.colorOnErrorContainer, modifier = Modifier.size(22.dp))
         Text(
             stringResource(R.string.passwords_no_screen_lock),
             color = colors.colorOnErrorContainer,

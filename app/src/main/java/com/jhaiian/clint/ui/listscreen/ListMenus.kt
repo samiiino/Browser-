@@ -1,12 +1,12 @@
 package com.jhaiian.clint.ui.listscreen
+import androidx.compose.material.icons.outlined.Abc
+import androidx.compose.material.icons.outlined.ArrowDownward
+import androidx.compose.material.icons.outlined.ArrowUpward
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.DateRange
+import androidx.compose.material.icons.outlined.SwapVert
 import com.jhaiian.clint.ui.ClintDropdownMenu
-import androidx.compose.material.icons.rounded.Abc
-import androidx.compose.material.icons.rounded.ArrowDownward
-import androidx.compose.material.icons.rounded.ArrowUpward
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.DateRange
-import androidx.compose.material.icons.rounded.SwapVert
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -45,17 +45,17 @@ fun SortMenu(
         expanded = expanded,
         onDismissRequest = onDismiss
     ) {
-        ListMenuItem(Icons.Rounded.Abc, stringResource(R.string.history_sort_by_title), sortKey == ListSortKey.TITLE) {
+        ListMenuItem(Icons.Outlined.Abc, stringResource(R.string.history_sort_by_title), sortKey == ListSortKey.TITLE) {
             onDismiss(); onSortByTitle()
         }
-        ListMenuItem(Icons.Rounded.DateRange, secondarySortLabel, sortKey == ListSortKey.DATE_ADDED) {
+        ListMenuItem(Icons.Outlined.DateRange, secondarySortLabel, sortKey == ListSortKey.DATE_ADDED) {
             onDismiss(); onSortByDateAdded()
         }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Rounded.ArrowUpward, stringResource(R.string.history_sort_ascending), sortOrder == ListSortOrder.ASCENDING) {
+        ListMenuItem(Icons.Outlined.ArrowUpward, stringResource(R.string.history_sort_ascending), sortOrder == ListSortOrder.ASCENDING) {
             onDismiss(); onSortAscending()
         }
-        ListMenuItem(Icons.Rounded.ArrowDownward, stringResource(R.string.history_sort_descending), sortOrder == ListSortOrder.DESCENDING) {
+        ListMenuItem(Icons.Outlined.ArrowDownward, stringResource(R.string.history_sort_descending), sortOrder == ListSortOrder.DESCENDING) {
             onDismiss(); onSortDescending()
         }
     }
@@ -74,15 +74,15 @@ fun SelectionOptionsMenu(
         expanded = expanded,
         onDismissRequest = onDismiss
     ) {
-        ListMenuItem(Icons.Rounded.Check, stringResource(R.string.history_select_all), checked = false) {
+        ListMenuItem(Icons.Outlined.Check, stringResource(R.string.history_select_all), checked = false) {
             onDismiss(); onSelectAll()
         }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Rounded.SwapVert, stringResource(R.string.history_invert_selection), checked = false) {
+        ListMenuItem(Icons.Outlined.SwapVert, stringResource(R.string.history_invert_selection), checked = false) {
             onDismiss(); onInvertSelection()
         }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Rounded.Close, stringResource(R.string.history_deselect_all), checked = false) {
+        ListMenuItem(Icons.Outlined.Close, stringResource(R.string.history_deselect_all), checked = false) {
             onDismiss(); onDeselectAll()
         }
     }
@@ -102,7 +102,7 @@ fun ListMenuItem(icon: ImageVector, label: String, checked: Boolean, onClick: ()
         trailingIcon = if (checked) {
             {
                 Icon(
-                    Icons.Rounded.Check, contentDescription = null,
+                    Icons.Outlined.Check, contentDescription = null,
                     tint = colors.primary, modifier = Modifier.size(18.dp)
                 )
             }

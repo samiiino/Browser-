@@ -1,5 +1,8 @@
 package com.jhaiian.clint.userscripts
 
+import androidx.compose.material.icons.outlined.ArrowDownward
+import androidx.compose.material.icons.outlined.ArrowUpward
+import androidx.compose.material.icons.outlined.Close
 import android.content.Context
 import android.graphics.Color as AndroidColor
 import android.graphics.Typeface
@@ -37,9 +40,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldDecorator
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ArrowDownward
-import androidx.compose.material.icons.rounded.ArrowUpward
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -408,7 +408,7 @@ private fun FindReplaceBar(
         Column(Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
             Row(Modifier.fillMaxWidth().height(44.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = { codeView?.clearMatches(); onClose() }) {
-                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.action_close_search), tint = colors.iconTint)
+                    Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.action_close_search), tint = colors.iconTint)
                 }
                 val queryState = rememberSyncedTextFieldState(query) { runSearch(it) }
                 BasicTextField(
@@ -439,7 +439,7 @@ private fun FindReplaceBar(
                         matchIndex = if (matchIndex <= 1) matchCount else matchIndex - 1
                     }
                 }) {
-                    Icon(Icons.Rounded.ArrowUpward, contentDescription = stringResource(R.string.user_scripts_editor_find_prev_desc), tint = colors.iconTint)
+                    Icon(Icons.Outlined.ArrowUpward, contentDescription = stringResource(R.string.user_scripts_editor_find_prev_desc), tint = colors.iconTint)
                 }
                 IconButton(onClick = {
                     if (matchCount > 0) {
@@ -447,7 +447,7 @@ private fun FindReplaceBar(
                         matchIndex = if (matchIndex >= matchCount) 1 else matchIndex + 1
                     }
                 }) {
-                    Icon(Icons.Rounded.ArrowDownward, contentDescription = stringResource(R.string.user_scripts_editor_find_next_desc), tint = colors.iconTint)
+                    Icon(Icons.Outlined.ArrowDownward, contentDescription = stringResource(R.string.user_scripts_editor_find_next_desc), tint = colors.iconTint)
                 }
             }
             Row(Modifier.fillMaxWidth().height(44.dp), verticalAlignment = Alignment.CenterVertically) {

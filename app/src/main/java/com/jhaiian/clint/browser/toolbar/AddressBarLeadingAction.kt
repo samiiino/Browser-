@@ -1,13 +1,13 @@
 package com.jhaiian.clint.browser.toolbar
 
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Refresh
 import android.content.SharedPreferences
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Layers
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.jhaiian.clint.R
 
@@ -26,9 +26,9 @@ enum class AddressBarLeadingAction(
 
     fun icon(isLoading: Boolean = false): ImageVector = when (this) {
         NONE, HOME -> Icons.Outlined.Home
-        NEW_TAB -> Icons.Rounded.Add
+        NEW_TAB -> Icons.Outlined.Add
         NEW_TAB_GROUPED -> Icons.Outlined.Layers
-        RELOAD -> if (isLoading) Icons.Rounded.Close else Icons.Rounded.Refresh
+        RELOAD -> if (isLoading) Icons.Outlined.Close else Icons.Outlined.Refresh
     }
 
     companion object {

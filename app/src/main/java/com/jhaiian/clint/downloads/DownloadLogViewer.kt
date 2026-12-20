@@ -1,5 +1,8 @@
 package com.jhaiian.clint.downloads
 
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.DeleteSweep
+import androidx.compose.material.icons.outlined.Share
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -18,9 +21,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.DeleteSweep
-import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
@@ -88,7 +88,7 @@ internal fun DownloadLogViewer(
             Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
                 Row(Modifier.fillMaxWidth().height(60.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.action_cancel), tint = colors.onSurface)
+                        Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.action_cancel), tint = colors.onSurface)
                     }
                     Text(
                         title, color = colors.onSurface, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold,
@@ -107,7 +107,7 @@ internal fun DownloadLogViewer(
                             ignoreErrors { context.startActivity(Intent.createChooser(send, shareTitle).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                         }
                     }) {
-                        Icon(Icons.Rounded.Share, contentDescription = stringResource(R.string.download_log_share), tint = colors.iconTint)
+                        Icon(Icons.Outlined.Share, contentDescription = stringResource(R.string.download_log_share), tint = colors.iconTint)
                     }
                     IconButton(onClick = {
                         scope.launch {
@@ -115,7 +115,7 @@ internal fun DownloadLogViewer(
                             reload++
                         }
                     }) {
-                        Icon(Icons.Rounded.DeleteSweep, contentDescription = stringResource(R.string.download_log_clear), tint = colors.iconTint)
+                        Icon(Icons.Outlined.DeleteSweep, contentDescription = stringResource(R.string.download_log_clear), tint = colors.iconTint)
                     }
                 }
                 Row(

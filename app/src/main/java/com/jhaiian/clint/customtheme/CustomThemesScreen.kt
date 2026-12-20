@@ -1,5 +1,12 @@
 package com.jhaiian.clint.customtheme
 
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.ColorLens
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,13 +25,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.ColorLens
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -73,7 +73,7 @@ internal fun ThemeTopBar(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, tint = colors.onSurface)
+                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = null, tint = colors.onSurface)
             }
             Text(
                 title,
@@ -128,7 +128,7 @@ fun CustomThemesScreen(
                     SettingsSection(colors.cardBackground) {
                         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.Top) {
                             Icon(
-                                Icons.Rounded.ColorLens,
+                                Icons.Outlined.ColorLens,
                                 contentDescription = null,
                                 tint = colors.primary,
                                 modifier = Modifier.size(24.dp)
@@ -150,7 +150,7 @@ fun CustomThemesScreen(
                             contentColor = colors.onPrimary
                         )
                     ) {
-                        Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(
                             stringResource(R.string.custom_theme_create),
@@ -192,7 +192,7 @@ private fun EmptyState() {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Icon(
-            Icons.Rounded.ColorLens,
+            Icons.Outlined.ColorLens,
             contentDescription = null,
             tint = colors.iconTint,
             modifier = Modifier.size(56.dp)
@@ -271,7 +271,7 @@ private fun ThemeCard(
         }
         IconButton(onClick = onEdit) {
             Icon(
-                Icons.Rounded.Edit,
+                Icons.Outlined.Edit,
                 contentDescription = stringResource(R.string.custom_theme_edit),
                 tint = colors.iconTint
             )
@@ -279,7 +279,7 @@ private fun ThemeCard(
         Box {
             IconButton(onClick = { menuOpen = true }) {
                 Icon(
-                    Icons.Rounded.MoreVert,
+                    Icons.Outlined.MoreVert,
                     contentDescription = stringResource(R.string.custom_theme_more),
                     tint = colors.iconTint
                 )
@@ -288,11 +288,11 @@ private fun ThemeCard(
                 expanded = menuOpen,
                 onDismissRequest = { menuOpen = false }
             ) {
-                ListMenuItem(Icons.Rounded.ContentCopy, stringResource(R.string.custom_theme_duplicate), checked = false) {
+                ListMenuItem(Icons.Outlined.ContentCopy, stringResource(R.string.custom_theme_duplicate), checked = false) {
                     menuOpen = false
                     onDuplicate()
                 }
-                ListMenuItem(Icons.Rounded.Delete, stringResource(R.string.custom_theme_delete), checked = false) {
+                ListMenuItem(Icons.Outlined.Delete, stringResource(R.string.custom_theme_delete), checked = false) {
                     menuOpen = false
                     onDelete()
                 }

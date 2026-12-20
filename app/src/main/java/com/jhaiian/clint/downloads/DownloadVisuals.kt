@@ -1,5 +1,26 @@
 package com.jhaiian.clint.downloads
 
+import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.CloudDownload
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Event
+import androidx.compose.material.icons.outlined.FolderZip
+import androidx.compose.material.icons.outlined.FontDownload
+import androidx.compose.material.icons.outlined.Image
+import androidx.compose.material.icons.outlined.InstallMobile
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Movie
+import androidx.compose.material.icons.outlined.MusicNote
+import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.PictureAsPdf
+import androidx.compose.material.icons.outlined.Slideshow
+import androidx.compose.material.icons.outlined.Storage
+import androidx.compose.material.icons.outlined.Subtitles
+import androidx.compose.material.icons.outlined.TableChart
+import androidx.compose.material.icons.automirrored.outlined.InsertDriveFile
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -26,27 +47,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.MenuBook
-import androidx.compose.material.icons.rounded.Apps
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.CloudDownload
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.Description
-import androidx.compose.material.icons.rounded.Event
-import androidx.compose.material.icons.rounded.FolderZip
-import androidx.compose.material.icons.rounded.FontDownload
-import androidx.compose.material.icons.rounded.Image
-import androidx.compose.material.icons.automirrored.rounded.InsertDriveFile
-import androidx.compose.material.icons.rounded.InstallMobile
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.Movie
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.rounded.PictureAsPdf
-import androidx.compose.material.icons.rounded.Slideshow
-import androidx.compose.material.icons.rounded.Storage
-import androidx.compose.material.icons.rounded.Subtitles
-import androidx.compose.material.icons.rounded.TableChart
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -235,7 +235,7 @@ internal fun DownloadThumb(
         }
         if (selected) {
             Box(Modifier.fillMaxSize().background(colors.primary.copy(alpha = 0.82f)), contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.Check, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(iconSize))
+                Icon(Icons.Outlined.Check, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(iconSize))
             }
         }
     }
@@ -397,36 +397,36 @@ internal fun sourceHost(item: DownloadItem): String? {
 }
 
 internal fun downloadKindIcon(kind: DownloadFileKind): ImageVector = when (kind) {
-    DownloadFileKind.VIDEO -> Icons.Rounded.Movie
-    DownloadFileKind.AUDIO -> Icons.Rounded.MusicNote
-    DownloadFileKind.IMAGE -> Icons.Rounded.Image
-    DownloadFileKind.DOCUMENT -> Icons.Rounded.Description
-    DownloadFileKind.ARCHIVE -> Icons.Rounded.FolderZip
-    DownloadFileKind.APP -> Icons.Rounded.Apps
-    DownloadFileKind.OTHER -> Icons.AutoMirrored.Rounded.InsertDriveFile
+    DownloadFileKind.VIDEO -> Icons.Outlined.Movie
+    DownloadFileKind.AUDIO -> Icons.Outlined.MusicNote
+    DownloadFileKind.IMAGE -> Icons.Outlined.Image
+    DownloadFileKind.DOCUMENT -> Icons.Outlined.Description
+    DownloadFileKind.ARCHIVE -> Icons.Outlined.FolderZip
+    DownloadFileKind.APP -> Icons.Outlined.Apps
+    DownloadFileKind.OTHER -> Icons.AutoMirrored.Outlined.InsertDriveFile
 }
 
 @Composable
 internal fun fileTypePainter(filename: String): Painter {
     val ext = filename.substringAfterLast('.', "").lowercase()
     val vector: ImageVector? = when (ext) {
-        "apk", "apks", "apkm", "xapk", "apkz", "aab" -> Icons.Rounded.InstallMobile
-        "pdf" -> Icons.Rounded.PictureAsPdf
-        "xls", "xlsx", "xlsm", "ods", "csv", "tsv", "numbers" -> Icons.Rounded.TableChart
-        "ppt", "pptx", "pptm", "odp", "key" -> Icons.Rounded.Slideshow
-        "epub", "mobi", "azw", "azw3", "azw4", "fb2", "djvu", "cbz", "cbr" -> Icons.AutoMirrored.Rounded.MenuBook
-        "srt", "vtt", "ass", "sub", "ssa", "sbv", "smi" -> Icons.Rounded.Subtitles
+        "apk", "apks", "apkm", "xapk", "apkz", "aab" -> Icons.Outlined.InstallMobile
+        "pdf" -> Icons.Outlined.PictureAsPdf
+        "xls", "xlsx", "xlsm", "ods", "csv", "tsv", "numbers" -> Icons.Outlined.TableChart
+        "ppt", "pptx", "pptm", "odp", "key" -> Icons.Outlined.Slideshow
+        "epub", "mobi", "azw", "azw3", "azw4", "fb2", "djvu", "cbz", "cbr" -> Icons.AutoMirrored.Outlined.MenuBook
+        "srt", "vtt", "ass", "sub", "ssa", "sbv", "smi" -> Icons.Outlined.Subtitles
         "kt", "kts", "java", "py", "js", "mjs", "jsx", "tsx",
         "c", "cpp", "cc", "h", "hpp", "cs", "go", "rs", "rb",
         "php", "swift", "sh", "ps1", "lua", "sql", "yaml", "yml",
         "toml", "ini", "cfg", "conf", "gradle", "json", "xml",
-        "html", "htm", "css", "scss", "less", "vue", "dart", "tex" -> Icons.Rounded.Code
-        "ttf", "otf", "woff", "woff2", "eot" -> Icons.Rounded.FontDownload
-        "psd", "ai", "xd", "sketch", "fig", "indd", "eps", "odg" -> Icons.Rounded.Palette
-        "db", "sqlite", "sqlite3", "mdb", "accdb", "dbf" -> Icons.Rounded.Storage
-        "pem", "crt", "cer", "pfx", "p12", "der", "csr", "gpg", "pgp", "asc" -> Icons.Rounded.Lock
-        "ics", "ical", "vcs", "vcf" -> Icons.Rounded.Event
-        "torrent" -> Icons.Rounded.CloudDownload
+        "html", "htm", "css", "scss", "less", "vue", "dart", "tex" -> Icons.Outlined.Code
+        "ttf", "otf", "woff", "woff2", "eot" -> Icons.Outlined.FontDownload
+        "psd", "ai", "xd", "sketch", "fig", "indd", "eps", "odg" -> Icons.Outlined.Palette
+        "db", "sqlite", "sqlite3", "mdb", "accdb", "dbf" -> Icons.Outlined.Storage
+        "pem", "crt", "cer", "pfx", "p12", "der", "csr", "gpg", "pgp", "asc" -> Icons.Outlined.Lock
+        "ics", "ical", "vcs", "vcf" -> Icons.Outlined.Event
+        "torrent" -> Icons.Outlined.CloudDownload
         else -> when (val kind = downloadFileKind(filename)) {
             DownloadFileKind.OTHER -> null
             else -> downloadKindIcon(kind)

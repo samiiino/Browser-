@@ -1,10 +1,10 @@
 package com.jhaiian.clint.crash
+import androidx.compose.material.icons.outlined.BugReport
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.ContentCopy
 import com.jhaiian.clint.ui.ClintDialogButton
 import com.jhaiian.clint.ui.ClintDialogFooter
-import androidx.compose.material.icons.rounded.BugReport
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.ContentCopy
 
 import android.util.TypedValue
 import android.widget.TextView
@@ -63,14 +63,14 @@ private fun CrashReportCard(
                 .padding(start = 16.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(Icons.Rounded.BugReport, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp))
+            Icon(Icons.Outlined.BugReport, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(12.dp))
             Text(item.title, color = colors.onSurface, fontSize = 13.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
             IconButton(onClick = onCopy) {
-                Icon(Icons.Rounded.ContentCopy, contentDescription = stringResource(R.string.crash_copy), tint = colors.primary)
+                Icon(Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.crash_copy), tint = colors.primary)
             }
             IconButton(onClick = onDelete) {
-                Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.crash_delete), tint = colors.secondaryText)
+                Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.crash_delete), tint = colors.secondaryText)
             }
         }
     }
@@ -270,7 +270,7 @@ fun CrashReportScreen(
                         modifier = Modifier.weight(1f)
                     )
                     IconButton(onClick = onCopyTemplate) {
-                        Icon(Icons.Rounded.ContentCopy, contentDescription = stringResource(R.string.crash_copy_template), tint = colors.primary)
+                        Icon(Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.crash_copy_template), tint = colors.primary)
                     }
                 }
                 Text(
@@ -288,7 +288,7 @@ fun CrashReportScreen(
             onClick = onOpenGithub,
             backgroundColor = colors.buttonBackground,
             textColor = colors.buttonTextColor,
-            icon = Icons.Rounded.Code,
+            icon = Icons.Outlined.Code,
             iconTint = colors.buttonIconTint,
             modifier = Modifier.padding(bottom = 24.dp)
         )

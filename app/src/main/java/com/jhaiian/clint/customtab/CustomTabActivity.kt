@@ -1,5 +1,11 @@
 package com.jhaiian.clint.customtab
 
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.DesktopWindows
+import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -27,12 +33,6 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.DesktopWindows
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -368,7 +368,7 @@ private fun CustomTabBar(
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(onClick = onClose) {
-            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.action_close), tint = colors.iconTint)
+            Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.action_close), tint = colors.iconTint)
         }
         Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
             Text(
@@ -388,22 +388,22 @@ private fun CustomTabBar(
         }
         Box {
             IconButton(onClick = { menuOpen = true }) {
-                Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.shortcut_manager_more_options), tint = colors.iconTint)
+                Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.shortcut_manager_more_options), tint = colors.iconTint)
             }
             ClintDropdownMenu(
                 expanded = menuOpen,
                 onDismissRequest = { menuOpen = false }
             ) {
-                ListMenuItem(Icons.Rounded.Share, stringResource(R.string.download_menu_share), checked = false) {
+                ListMenuItem(Icons.Outlined.Share, stringResource(R.string.download_menu_share), checked = false) {
                     menuOpen = false; onShare()
                 }
-                ListMenuItem(Icons.Rounded.ContentCopy, stringResource(R.string.downloads_sheet_copy_link), checked = false) {
+                ListMenuItem(Icons.Outlined.ContentCopy, stringResource(R.string.downloads_sheet_copy_link), checked = false) {
                     menuOpen = false; onCopy()
                 }
-                ListMenuItem(Icons.Rounded.DesktopWindows, stringResource(R.string.desktop_mode), checked = isDesktopMode) {
+                ListMenuItem(Icons.Outlined.DesktopWindows, stringResource(R.string.desktop_mode), checked = isDesktopMode) {
                     menuOpen = false; onDesktopMode()
                 }
-                ListMenuItem(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.custom_tab_open_in_clint), checked = false) {
+                ListMenuItem(Icons.AutoMirrored.Outlined.OpenInNew, stringResource(R.string.custom_tab_open_in_clint), checked = false) {
                     menuOpen = false; onOpenInClint()
                 }
             }

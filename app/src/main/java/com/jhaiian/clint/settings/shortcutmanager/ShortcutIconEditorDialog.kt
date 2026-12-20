@@ -1,5 +1,6 @@
 package com.jhaiian.clint.settings.shortcutmanager
 
+import androidx.compose.material.icons.outlined.Image
 import android.graphics.Bitmap
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -14,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -128,7 +128,7 @@ fun ShortcutIconEditorDialog(
                 icon?.let { ShortcutIconImage(it, 96.dp) }
             }
             TextButton(onClick = onPickIcon, modifier = Modifier.padding(top = 4.dp)) {
-                Icon(Icons.Rounded.Image, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp))
+                Icon(Icons.Outlined.Image, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp))
                 Text(
                     stringResource(R.string.shortcut_icon_choose_image),
                     color = colors.primary,

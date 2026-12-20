@@ -1,5 +1,9 @@
 package com.jhaiian.clint.settings.translations
 
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.PrivacyTip
 import com.jhaiian.clint.ui.ClintDialogButton
 import com.jhaiian.clint.ui.ClintDialogFooter
 import com.jhaiian.clint.settings.common.SettingsGroup
@@ -14,10 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -202,7 +202,7 @@ fun TranslationsSettingsPane(activity: SettingsActivity) {
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth().padding(16.dp)
             ) {
-                SettingsIconTile(Icons.Rounded.PrivacyTip, colors)
+                SettingsIconTile(Icons.Outlined.PrivacyTip, colors)
                 Text(
                     stringResource(R.string.translation_settings_privacy),
                     color = colors.secondaryText,
@@ -377,7 +377,7 @@ private fun TranslationModelRow(model: TranslationModel, busy: Boolean, onClick:
             } else {
                 IconButton(onClick = onClick) {
                     Icon(
-                        imageVector = if (model.isDownloaded) Icons.Rounded.Delete else Icons.Rounded.Download,
+                        imageVector = if (model.isDownloaded) Icons.Outlined.Delete else Icons.Outlined.Download,
                         contentDescription = stringResource(
                             if (model.isDownloaded) R.string.translation_model_delete else R.string.translation_model_download,
                             name
@@ -523,7 +523,7 @@ private fun NeverTranslateSitesDialog(
                 )
                 IconButton(onClick = { onRemove(site) }) {
                     Icon(
-                        Icons.Rounded.Close,
+                        Icons.Outlined.Close,
                         contentDescription = stringResource(R.string.translation_remove_site, label),
                         tint = colors.iconTint
                     )

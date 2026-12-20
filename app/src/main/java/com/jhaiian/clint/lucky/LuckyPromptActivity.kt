@@ -1,5 +1,10 @@
 package com.jhaiian.clint.lucky
 
+import androidx.compose.material.icons.outlined.Favorite
+import androidx.compose.material.icons.outlined.HdrOn
+import androidx.compose.material.icons.outlined.Link
+import androidx.compose.material.icons.outlined.Movie
+import androidx.compose.material.icons.outlined.SystemUpdate
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -15,11 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.HdrOn
-import androidx.compose.material.icons.rounded.Link
-import androidx.compose.material.icons.rounded.Movie
-import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -115,7 +115,7 @@ private fun LuckyPromptDialog(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    if (update) Icons.Rounded.SystemUpdate else luckyIcon(),
+                    if (update) Icons.Outlined.SystemUpdate else luckyIcon(),
                     contentDescription = null,
                     tint = colors.primary,
                     modifier = Modifier.size(28.dp)
@@ -129,10 +129,10 @@ private fun LuckyPromptDialog(
                 modifier = Modifier.weight(1f).padding(start = 14.dp)
             )
         }
-        LuckyFeatureRow(Icons.Rounded.Movie, R.string.lucky_feature_formats_title, R.string.lucky_feature_formats_summary)
-        LuckyFeatureRow(Icons.Rounded.HdrOn, R.string.lucky_feature_picture_title, R.string.lucky_feature_picture_summary)
-        LuckyFeatureRow(Icons.Rounded.Link, R.string.lucky_feature_handoff_title, R.string.lucky_feature_handoff_summary)
-        LuckyFeatureRow(Icons.Rounded.Favorite, R.string.lucky_feature_free_title, R.string.lucky_feature_free_summary)
+        LuckyFeatureRow(Icons.Outlined.Movie, R.string.lucky_feature_formats_title, R.string.lucky_feature_formats_summary)
+        LuckyFeatureRow(Icons.Outlined.HdrOn, R.string.lucky_feature_picture_title, R.string.lucky_feature_picture_summary)
+        LuckyFeatureRow(Icons.Outlined.Link, R.string.lucky_feature_handoff_title, R.string.lucky_feature_handoff_summary)
+        LuckyFeatureRow(Icons.Outlined.Favorite, R.string.lucky_feature_free_title, R.string.lucky_feature_free_summary)
     }
 }
 

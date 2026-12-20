@@ -1,5 +1,22 @@
 package com.jhaiian.clint.browser.siteinfo
 
+import androidx.compose.material.icons.outlined.Block
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.ContentPaste
+import androidx.compose.material.icons.outlined.Cookie
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.LocationOn
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.LockOpen
+import androidx.compose.material.icons.outlined.Mic
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Public
+import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.outlined.Verified
+import androidx.compose.material.icons.outlined.Videocam
+import androidx.compose.material.icons.outlined.Warning
+import androidx.compose.material.icons.automirrored.outlined.HelpOutline
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -28,23 +45,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.rounded.Block
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.ContentPaste
-import androidx.compose.material.icons.rounded.Cookie
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.automirrored.rounded.HelpOutline
-import androidx.compose.material.icons.rounded.LocationOn
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.LockOpen
-import androidx.compose.material.icons.rounded.Mic
-import androidx.compose.material.icons.rounded.Notifications
-import androidx.compose.material.icons.rounded.Public
-import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.rounded.Verified
-import androidx.compose.material.icons.rounded.Videocam
-import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -148,7 +148,7 @@ internal fun SiteInfoSheet(
                 SiteInfoCard {
                     if (request.canManageCookies) {
                         SiteInfoActionRow(
-                            icon = Icons.Rounded.Cookie,
+                            icon = Icons.Outlined.Cookie,
                             title = stringResource(R.string.cookies_control_title),
                             summary = stringResource(R.string.site_info_cookies_desc),
                             onClick = onCookiesClick
@@ -156,7 +156,7 @@ internal fun SiteInfoSheet(
                         SiteInfoDivider()
                     }
                     SiteInfoActionRow(
-                        icon = Icons.Rounded.Tune,
+                        icon = Icons.Outlined.Tune,
                         title = stringResource(R.string.site_settings),
                         summary = stringResource(R.string.site_info_site_settings_desc),
                         onClick = onSiteSettingsClick
@@ -183,7 +183,7 @@ private fun SiteInfoHeader(request: SiteInfoRequest) {
                     modifier = Modifier.size(26.dp).clip(RoundedCornerShape(8.dp))
                 )
             } else {
-                Icon(Icons.Rounded.Public, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(24.dp))
+                Icon(Icons.Outlined.Public, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(24.dp))
             }
         }
         Column(Modifier.weight(1f).padding(start = 14.dp)) {
@@ -220,7 +220,7 @@ private fun ConnectionCard(request: SiteInfoRequest) {
             verticalAlignment = Alignment.Top,
             modifier = Modifier.fillMaxWidth().padding(16.dp)
         ) {
-            SiteInfoIconTile(if (request.isSecure) Icons.Rounded.Lock else Icons.Rounded.LockOpen, accent)
+            SiteInfoIconTile(if (request.isSecure) Icons.Outlined.Lock else Icons.Outlined.LockOpen, accent)
             Column(Modifier.weight(1f).padding(start = 14.dp)) {
                 Text(
                     stringResource(if (request.isSecure) R.string.site_info_connection_secure else R.string.site_info_connection_not_secure),
@@ -247,7 +247,7 @@ private fun ConnectionCard(request: SiteInfoRequest) {
                     .background(colors.colorErrorContainer)
                     .padding(12.dp)
             ) {
-                Icon(Icons.Rounded.Warning, contentDescription = null, tint = colors.colorOnErrorContainer, modifier = Modifier.size(20.dp))
+                Icon(Icons.Outlined.Warning, contentDescription = null, tint = colors.colorOnErrorContainer, modifier = Modifier.size(20.dp))
                 Text(
                     stringResource(R.string.site_info_certificate_exception),
                     color = colors.colorOnErrorContainer,
@@ -267,7 +267,7 @@ private fun ConnectionCard(request: SiteInfoRequest) {
                     .heightIn(min = 56.dp)
                     .padding(horizontal = 16.dp, vertical = 10.dp)
             ) {
-                SiteInfoIconTile(Icons.Rounded.Verified, colors.primary)
+                SiteInfoIconTile(Icons.Outlined.Verified, colors.primary)
                 Column(Modifier.weight(1f).padding(start = 14.dp, end = 8.dp)) {
                     Text(
                         stringResource(R.string.site_info_certificate),
@@ -287,7 +287,7 @@ private fun ConnectionCard(request: SiteInfoRequest) {
                     }
                 }
                 Icon(
-                    Icons.Rounded.ExpandMore,
+                    Icons.Outlined.ExpandMore,
                     contentDescription = null,
                     tint = colors.iconTint,
                     modifier = Modifier.size(22.dp).rotate(chevronRotation)
@@ -395,7 +395,7 @@ private fun PermissionRow(permission: SiteInfoPermission, onPermissionChange: (t
                     .padding(horizontal = 10.dp, vertical = 4.dp)
             ) {
                 Icon(
-                    if (allowed) Icons.Rounded.Check else Icons.Rounded.Block,
+                    if (allowed) Icons.Outlined.Check else Icons.Outlined.Block,
                     contentDescription = null,
                     tint = if (allowed) colors.primary else colors.colorError,
                     modifier = Modifier.size(14.dp)
@@ -413,16 +413,16 @@ private fun PermissionRow(permission: SiteInfoPermission, onPermissionChange: (t
             expanded = menuOpen,
             onDismissRequest = { menuOpen = false }
         ) {
-            ListMenuItem(Icons.Rounded.Check, stringResource(R.string.site_permission_always_allow), checked = allowed) {
+            ListMenuItem(Icons.Outlined.Check, stringResource(R.string.site_permission_always_allow), checked = allowed) {
                 menuOpen = false
                 onPermissionChange(permission.type, SitePermissionDatabase.STATE_ALLOW)
             }
-            ListMenuItem(Icons.Rounded.Block, stringResource(R.string.site_permission_always_deny), checked = !allowed) {
+            ListMenuItem(Icons.Outlined.Block, stringResource(R.string.site_permission_always_deny), checked = !allowed) {
                 menuOpen = false
                 onPermissionChange(permission.type, SitePermissionDatabase.STATE_DENY)
             }
             HorizontalDivider(color = colors.divider)
-            ListMenuItem(Icons.AutoMirrored.Rounded.HelpOutline, stringResource(R.string.site_permission_ask_first), checked = false) {
+            ListMenuItem(Icons.AutoMirrored.Outlined.HelpOutline, stringResource(R.string.site_permission_ask_first), checked = false) {
                 menuOpen = false
                 onPermissionChange(permission.type, null)
             }
@@ -447,7 +447,7 @@ private fun SiteInfoActionRow(icon: ImageVector, title: String, summary: String,
             Text(summary, color = colors.secondaryText, fontSize = 12.sp, lineHeight = 16.sp, modifier = Modifier.padding(top = 2.dp))
         }
         Icon(
-            Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+            Icons.AutoMirrored.Outlined.KeyboardArrowRight,
             contentDescription = null,
             tint = colors.iconTint,
             modifier = Modifier.size(22.dp)
@@ -486,11 +486,11 @@ private fun SiteInfoDivider() {
 }
 
 private fun permissionIcon(type: String): ImageVector = when (type) {
-    SitePermissionDatabase.TYPE_CAMERA -> Icons.Rounded.Videocam
-    SitePermissionDatabase.TYPE_MIC -> Icons.Rounded.Mic
-    SitePermissionDatabase.TYPE_LOCATION -> Icons.Rounded.LocationOn
-    SitePermissionDatabase.TYPE_NOTIFICATION -> Icons.Rounded.Notifications
-    else -> Icons.Rounded.ContentPaste
+    SitePermissionDatabase.TYPE_CAMERA -> Icons.Outlined.Videocam
+    SitePermissionDatabase.TYPE_MIC -> Icons.Outlined.Mic
+    SitePermissionDatabase.TYPE_LOCATION -> Icons.Outlined.LocationOn
+    SitePermissionDatabase.TYPE_NOTIFICATION -> Icons.Outlined.Notifications
+    else -> Icons.Outlined.ContentPaste
 }
 
 private fun permissionTitleRes(type: String): Int = when (type) {

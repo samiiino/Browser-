@@ -1,5 +1,13 @@
 package com.jhaiian.clint.profiles
 
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.CleaningServices
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.Warning
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import com.jhaiian.clint.ui.ClintDialogButton
 import com.jhaiian.clint.ui.ClintDialogFooter
@@ -22,14 +30,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.CleaningServices
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -107,7 +107,7 @@ fun ProfilesScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(onClick = onExit) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, tint = colors.onSurface)
+                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = null, tint = colors.onSurface)
                     }
                     Text(
                         text = stringResource(R.string.profiles_title),
@@ -133,7 +133,7 @@ fun ProfilesScreen(
                         if (!supported) {
                             SettingsSection(colors.cardBackground, bottomSpacing = 12.dp) {
                                 Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.Top) {
-                                    Icon(Icons.Rounded.Warning, contentDescription = null, tint = colors.colorError, modifier = Modifier.size(24.dp))
+                                    Icon(Icons.Outlined.Warning, contentDescription = null, tint = colors.colorError, modifier = Modifier.size(24.dp))
                                     Column(Modifier.padding(start = 16.dp)) {
                                         Text(
                                             stringResource(R.string.profiles_unsupported_title),
@@ -196,7 +196,7 @@ fun ProfilesScreen(
                                     Modifier.size(40.dp).clip(CircleShape).background(colors.surfaceVariant),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Icon(Icons.Rounded.Add, contentDescription = null, tint = colors.primary)
+                                    Icon(Icons.Outlined.Add, contentDescription = null, tint = colors.primary)
                                 }
                                 Text(
                                     stringResource(R.string.profiles_add),
@@ -311,7 +311,7 @@ private fun ProfileRow(
             }
         }
         if (selected) {
-            Icon(Icons.Rounded.Check, contentDescription = null, tint = colors.primary, modifier = Modifier.padding(horizontal = 8.dp).size(22.dp))
+            Icon(Icons.Outlined.Check, contentDescription = null, tint = colors.primary, modifier = Modifier.padding(horizontal = 8.dp).size(22.dp))
         }
         menu?.invoke()
     }
@@ -323,19 +323,19 @@ private fun ProfileMenu(onEdit: () -> Unit, onClear: () -> Unit, onDelete: () ->
     var expanded by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { expanded = true }) {
-            Icon(Icons.Rounded.MoreVert, contentDescription = null, tint = colors.iconTint)
+            Icon(Icons.Outlined.MoreVert, contentDescription = null, tint = colors.iconTint)
         }
         ClintDropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false }
         ) {
-            ListMenuItem(Icons.Rounded.Edit, stringResource(R.string.action_edit), checked = false) {
+            ListMenuItem(Icons.Outlined.Edit, stringResource(R.string.action_edit), checked = false) {
                 expanded = false; onEdit()
             }
-            ListMenuItem(Icons.Rounded.CleaningServices, stringResource(R.string.profiles_menu_clear_data), checked = false) {
+            ListMenuItem(Icons.Outlined.CleaningServices, stringResource(R.string.profiles_menu_clear_data), checked = false) {
                 expanded = false; onClear()
             }
-            ListMenuItem(Icons.Rounded.Delete, stringResource(R.string.action_delete), checked = false) {
+            ListMenuItem(Icons.Outlined.Delete, stringResource(R.string.action_delete), checked = false) {
                 expanded = false; onDelete()
             }
         }

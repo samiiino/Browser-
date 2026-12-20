@@ -1,5 +1,7 @@
 package com.jhaiian.clint.settings.supportclint
 
+import androidx.compose.material.icons.outlined.Groups
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import android.text.method.LinkMovementMethod
 import android.util.TypedValue
 import android.widget.TextView
@@ -12,8 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
@@ -55,7 +55,7 @@ fun SupportClintScreen(
                 }
                 SettingsSection(colors.cardBackground) {
                     SettingsRow(
-                        icon = Icons.Rounded.Groups,
+                        icon = Icons.Outlined.Groups,
                         title = stringResource(R.string.support_clint_view_supporters_title),
                         summary = stringResource(R.string.support_clint_view_supporters_summary),
                         colors = colors,
@@ -73,7 +73,7 @@ private fun SupportClintToolbar(onBack: () -> Unit) {
     Surface(color = colors.background, modifier = Modifier.statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
+                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
             }
             Text(
                 stringResource(R.string.support_clint_title),
