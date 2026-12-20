@@ -189,25 +189,25 @@ internal fun TabGroupBar(
 private fun TabGroupBarItem(tab: TabPreview, active: Boolean, groupColor: Int, onClick: () -> Unit, onClose: (() -> Unit)? = null) {
     val colors = LocalClintColors.current
     val favicon = rememberTabFavicon(tab)
-    val shape = RoundedCornerShape(14.dp)
-    Box(Modifier.size(width = 42.dp, height = 40.dp), contentAlignment = Alignment.CenterStart) {
+    val shape = CircleShape
+    Box(Modifier.size(width = 52.dp, height = 50.dp), contentAlignment = Alignment.CenterStart) {
     Box(
         Modifier
-            .size(34.dp)
+            .size(44.dp)
             .clip(shape)
             .background(if (active) tabGroupTint(groupColor, colors.isLight, strong = true) else colors.surfaceVariant)
-            .border(if (active) 2.dp else 0.dp, if (active) Color(groupColor) else Color.Transparent, shape)
+            .border(if (active) 2.5.dp else 0.dp, if (active) Color(groupColor) else Color.Transparent, shape)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         if (favicon != null && !tab.isIncognito) {
-            Image(favicon.asImageBitmap(), contentDescription = tab.title, modifier = Modifier.size(18.dp))
+            Image(favicon.asImageBitmap(), contentDescription = tab.title, modifier = Modifier.size(22.dp))
         } else {
             Icon(
                 if (tab.isIncognito) Icons.Rounded.VisibilityOff else Icons.Rounded.Public,
                 contentDescription = tab.title,
                 tint = colors.secondaryText,
-                modifier = Modifier.size(18.dp)
+                modifier = Modifier.size(22.dp)
             )
         }
     }
@@ -216,13 +216,12 @@ private fun TabGroupBarItem(tab: TabPreview, active: Boolean, groupColor: Int, o
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .size(18.dp)
+                .size(20.dp)
                 .clip(CircleShape)
-                .background(colors.popupBackground)
-                .border(1.dp, colors.popupStroke, CircleShape)
+                .background(colors.colorError)
                 .clickable(onClickLabel = stringResource(R.string.close_tab), onClick = onClose)
         ) {
-            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.close_tab), tint = colors.onSurface, modifier = Modifier.size(11.dp))
+            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.close_tab), tint = Color.White, modifier = Modifier.size(12.dp))
         }
     }
     }
