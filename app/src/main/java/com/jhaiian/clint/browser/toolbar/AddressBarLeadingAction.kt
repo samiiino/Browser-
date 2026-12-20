@@ -5,8 +5,8 @@ import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.LibraryAdd
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.jhaiian.clint.R
@@ -25,9 +25,9 @@ enum class AddressBarLeadingAction(
     RELOAD("reload", R.string.refresh, R.string.leading_action_reload_desc);
 
     fun icon(isLoading: Boolean = false): ImageVector = when (this) {
-        NONE, HOME -> Icons.Rounded.Home
+        NONE, HOME -> Icons.Outlined.Home
         NEW_TAB -> Icons.Rounded.Add
-        NEW_TAB_GROUPED -> Icons.Rounded.LibraryAdd
+        NEW_TAB_GROUPED -> Icons.Outlined.Layers
         RELOAD -> if (isLoading) Icons.Rounded.Close else Icons.Rounded.Refresh
     }
 

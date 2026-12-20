@@ -4,7 +4,11 @@ import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Translate
-import androidx.compose.material.icons.rounded.SmartDisplay
+import androidx.compose.material.icons.rounded.PlayCircle
+import androidx.compose.material.icons.outlined.PlayCircle
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.GppMaybe
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -115,7 +119,7 @@ private fun AddressBarLeadingButton(
         Icon(
             imageVector = action.icon(isPageLoading),
             contentDescription = description,
-            tint = colors.iconTint,
+            tint = colors.onSurface.copy(alpha = 0.8f),
             modifier = Modifier.size(22.dp)
         )
     }
@@ -189,14 +193,14 @@ internal fun AddressBarRow(
             Icon(
                 imageVector = Icons.Rounded.VisibilityOff,
                 contentDescription = stringResource(R.string.incognito),
-                tint = colors.iconTint,
+                tint = colors.onSurface.copy(alpha = 0.8f),
                 modifier = Modifier.padding(end = 8.dp).size(20.dp)
             )
         }
         val showLeading = leadingAction != AddressBarLeadingAction.NONE
         val compactBar = activity.uiState.toolbarLayout.compact
         Surface(
-            color = colors.addressBarColor,
+            color = androidx.compose.ui.graphics.lerp(colors.surface, colors.onSurface.copy(alpha = 1f), if (colors.isLight) 0.07f else 0.10f),
             shape = searchBarShape(activity.uiState.toolbarLayout.searchShape),
             modifier = Modifier
                 .weight(1f)
@@ -225,9 +229,9 @@ internal fun AddressBarRow(
                         )
                 ) {
                     Icon(
-                        imageVector = if (!hasSiteInfo) Icons.Rounded.Search else if (isSecure) Icons.Rounded.Security else Icons.Rounded.GppMaybe,
+                        imageVector = if (!hasSiteInfo) Icons.Outlined.Search else if (isSecure) Icons.Outlined.Lock else Icons.Outlined.WarningAmber,
                         contentDescription = if (hasSiteInfo) stringResource(R.string.site_info_title) else null,
-                        tint = if (hasSiteInfo && !isSecure) colors.colorError else colors.iconTint,
+                        tint = if (hasSiteInfo && !isSecure) colors.colorError else colors.onSurface.copy(alpha = 0.8f),
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -363,7 +367,7 @@ internal fun AddressBarRow(
                             Icon(
                                 imageVector = Icons.Rounded.Translate,
                                 contentDescription = stringResource(R.string.translation_menu_translate),
-                                tint = if (translationState.isTranslated) colors.primary else colors.iconTint,
+                                tint = if (translationState.isTranslated) colors.primary else colors.onSurface.copy(alpha = 0.8f),
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -390,9 +394,9 @@ internal fun AddressBarRow(
                                     .clickable(onClick = onMediaCaptureClick)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.SmartDisplay,
+                                    imageVector = if (mediaCaptureCount > 0) Icons.Rounded.PlayCircle else Icons.Outlined.PlayCircle,
                                     contentDescription = stringResource(R.string.menu_media_capture),
-                                    tint = if (mediaCaptureCount > 0) colors.primary else colors.iconTint,
+                                    tint = if (mediaCaptureCount > 0) colors.primary else colors.onSurface.copy(alpha = 0.8f),
                                     modifier = Modifier.size(22.dp)
                                 )
                             }

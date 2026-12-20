@@ -1,5 +1,6 @@
 package com.jhaiian.clint.ui.theme
 
+import androidx.compose.ui.graphics.luminance
 import android.content.Context
 import android.os.Build
 import androidx.compose.material3.ColorScheme
@@ -83,13 +84,36 @@ private val ON_DARK_MEDIUM = Color(0x99FFFFFF)
 private val ON_LIGHT = Color(0xDE000000)
 private val ON_LIGHT_MEDIUM = Color(0x99000000)
 
+private fun contrastRatio(a: Color, b: Color): Float {
+    val la = a.luminance() + 0.05f
+    val lb = b.luminance() + 0.05f
+    return if (la > lb) la / lb else lb / la
+}
+
+/** Nudges a colour toward white (dark themes) or black (light themes) until it reads clearly on the surface. */
+private fun ensureContrast(color: Color, surface: Color, isLight: Boolean, minimum: Float = 3.5f): Color {
+    var result = color
+    var step = 0
+    val target = if (isLight) Color.Black else Color.White
+    while (contrastRatio(result, surface) < minimum && step < 12) {
+        step++
+        result = androidx.compose.ui.graphics.lerp(color, target, step * 0.07f)
+    }
+    return result.copy(alpha = color.alpha)
+}
+
+/** Picks black or white text, whichever is easier to read on the given fill. */
+private fun readableOn(fill: Color): Color =
+    if (contrastRatio(Color.White, fill) >= contrastRatio(Color.Black, fill)) Color.White else Color(0xFF111111)
+
 private fun accentTheme(tones: AccentTones, darkButton: Color, isLight: Boolean): ClintResolvedTheme {
     val surfaces = tones.base
     val onSurface = if (isLight) ON_LIGHT else ON_DARK
     val scheme = if (isLight) M3_LIGHT else M3_DARK
+    val accent = ensureContrast(tones.primary, surfaces.surface, isLight)
     return ClintResolvedTheme(
-        primary = tones.primary,
-        onPrimary = if (isLight) ON_DARK else surfaces.background,
+        primary = accent,
+        onPrimary = readableOn(accent),
         surface = surfaces.surface,
         onSurface = onSurface,
         background = surfaces.background,
@@ -99,14 +123,14 @@ private fun accentTheme(tones: AccentTones, darkButton: Color, isLight: Boolean)
         popupBackground = surfaces.surface,
         popupText = onSurface,
         popupStroke = tones.popupStroke,
-        popupCheck = tones.primary,
+        popupCheck = accent,
         secondaryText = if (isLight) ON_LIGHT_MEDIUM else ON_DARK_MEDIUM,
         divider = if (isLight) Color(0x1A000000) else Color(0x22FFFFFF),
         surfaceVariant = if (isLight) Color(0x0A000000) else Color(0x1AFFFFFF),
-        buttonBackground = if (isLight) tones.primary else darkButton,
-        buttonTextColor = ON_DARK,
-        buttonIconTint = ON_DARK,
-        iconTint = tones.primary,
+        buttonBackground = if (isLight) accent else darkButton,
+        buttonTextColor = if (isLight) readableOn(accent) else ON_DARK,
+        buttonIconTint = if (isLight) readableOn(accent) else ON_DARK,
+        iconTint = accent,
         cardBackground = surfaces.surface,
         error = scheme.error,
         errorContainer = scheme.errorContainer,

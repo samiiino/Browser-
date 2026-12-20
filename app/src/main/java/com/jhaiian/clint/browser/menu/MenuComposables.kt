@@ -127,7 +127,7 @@ internal fun MenuTriggerButton(activity: MainActivity, modifier: Modifier = Modi
             Icon(
                 imageVector = Icons.Rounded.MoreVert,
                 contentDescription = stringResource(R.string.menu),
-                tint = colors.iconTint
+                tint = colors.onSurface.copy(alpha = 0.8f)
             )
         }
 
