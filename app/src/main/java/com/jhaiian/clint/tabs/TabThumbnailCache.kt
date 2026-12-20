@@ -17,6 +17,18 @@ import java.util.concurrent.Executors
 
 object TabThumbnailCache {
     private const val MAX_DIMENSION_PX = 1024
+    private const val MAX_DIMENSION_PX_LOW_END = 512
+
+    private fun maxDimension(context: Context): Int =
+        if (com.jhaiian.clint.util.LowEndDevice.isLowEnd(context)) MAX_DIMENSION_PX_LOW_END else MAX_DIMENSION_PX
+
+    private fun bitmapConfig(context: Context): Bitmap.Config =
+        if (com.jhaiian.clint.util.LowEndDevice.isLowEnd(context)) Bitmap.Config.RGB_565 else Bitmap.Config.ARGB_8888
+
+    /** Frees in-memory thumbnails when the system is short on RAM; they reload from disk when needed. */
+    fun trimMemory() {
+        cache.evictAll()
+    }
     const val DIR_NAME = "tab_thumbnails"
     private const val WEBP_QUALITY = 85
 
@@ -36,11 +48,11 @@ object TabThumbnailCache {
         val width = webView.width
         val height = webView.height
         if (width <= 0 || height <= 0) return
-        val scale = (MAX_DIMENSION_PX.toFloat() / maxOf(width, height)).coerceAtMost(1f)
+        val scale = (maxDimension(webView.context).toFloat() / maxOf(width, height)).coerceAtMost(1f)
         val scaledWidth = (width * scale).toInt().coerceAtLeast(1)
         val scaledHeight = (height * scale).toInt().coerceAtLeast(1)
         ignoreErrors {
-            val bitmap = Bitmap.createBitmap(scaledWidth, scaledHeight, Bitmap.Config.ARGB_8888)
+            val bitmap = Bitmap.createBitmap(scaledWidth, scaledHeight, bitmapConfig(webView.context))
             val canvas = Canvas(bitmap)
             canvas.drawFilter = PaintFlagsDrawFilter(0, Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
             canvas.scale(scale, scale)
@@ -53,7 +65,7 @@ object TabThumbnailCache {
         val width = source.width
         val height = source.height
         if (width <= 0 || height <= 0) return
-        val scale = (MAX_DIMENSION_PX.toFloat() / maxOf(width, height)).coerceAtMost(1f)
+        val scale = (maxDimension(context).toFloat() / maxOf(width, height)).coerceAtMost(1f)
         ignoreErrors {
             val bitmap = if (scale < 1f) {
                 Bitmap.createScaledBitmap(

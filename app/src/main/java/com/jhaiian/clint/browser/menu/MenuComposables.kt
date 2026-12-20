@@ -402,12 +402,14 @@ private fun BrowserMenuContent(
 ) {
     val layout = snapshot.layout
     val grid = layout.itemsIn(MenuSection.GRID).mapNotNull { menuEntryFor(it, snapshot, actions) }
-    val toggles = layout.itemsIn(MenuSection.TOGGLES).mapNotNull { menuEntryFor(it, snapshot, actions) }
-    val list = layout.itemsIn(MenuSection.LIST).mapNotNull { menuEntryFor(it, snapshot, actions) }
+    val switchItems = layout.itemsIn(MenuSection.TOGGLES).toSet()
+    val grouped = layout.order
+        .filter { (layout.sections[it] ?: it.defaultSection).let { section -> section == MenuSection.TOGGLES || section == MenuSection.LIST } }
+        .mapNotNull { menuEntryFor(it, snapshot, actions) }
     if (popup) {
-        PopupMenuLayout(snapshot, actions, grid, toggles, list, modifier)
+        PopupMenuLayout(snapshot, actions, grid, grouped, switchItems, modifier)
     } else {
-        SheetMenuLayout(snapshot, actions, grid, toggles, list, preview, modifier)
+        SheetMenuLayout(snapshot, actions, grid, grouped, switchItems, preview, modifier)
     }
 }
 
@@ -416,8 +418,8 @@ private fun SheetMenuLayout(
     snapshot: BrowserMenuSnapshot,
     actions: BrowserMenuActions,
     grid: List<MenuEntryUi>,
-    toggles: List<MenuEntryUi>,
-    list: List<MenuEntryUi>,
+    grouped: List<MenuEntryUi>,
+    switchItems: Set<CustomizableMenuItem>,
     preview: Boolean,
     modifier: Modifier
 ) {
@@ -442,21 +444,7 @@ private fun SheetMenuLayout(
                 rowGap = if (compact) 4.dp else 8.dp
             )
         }
-        if (toggles.isNotEmpty()) {
-            MenuChips(toggles, compact)
-        }
-        if (list.isNotEmpty()) {
-            val listBackground = LocalClintColors.current.surfaceVariant
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(24.dp))
-                    .background(listBackground.copy(alpha = listBackground.alpha * 0.5f))
-                    .padding(vertical = 4.dp)
-            ) {
-                list.forEach { entry -> MenuItemRow(entry, height = if (compact) 46.dp else 52.dp) }
-            }
-        }
+        MenuCategorySections(grouped, switchItems, rowHeight = if (compact) 46.dp else 52.dp, cardCorner = 24.dp, spacing = if (compact) 12.dp else 16.dp)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             MenuFooterButton(Icons.Rounded.Settings, stringResource(R.string.settings), filled = true, onClick = actions.onSettings, modifier = Modifier.weight(1f))
             MenuFooterButton(Icons.Rounded.Edit, stringResource(R.string.menu_customize), filled = false, onClick = actions.onCustomize, modifier = Modifier.weight(1f))
@@ -469,8 +457,8 @@ private fun PopupMenuLayout(
     snapshot: BrowserMenuSnapshot,
     actions: BrowserMenuActions,
     grid: List<MenuEntryUi>,
-    toggles: List<MenuEntryUi>,
-    list: List<MenuEntryUi>,
+    grouped: List<MenuEntryUi>,
+    switchItems: Set<CustomizableMenuItem>,
     modifier: Modifier
 ) {
     val colors = LocalClintColors.current
@@ -491,15 +479,8 @@ private fun PopupMenuLayout(
                 )
             }
         }
-        if (toggles.isNotEmpty()) {
-            MenuDivider()
-            toggles.forEach { entry -> MenuItemRow(entry, height = rowHeight, switchStyle = true) }
-        }
-        if (list.isNotEmpty()) {
-            MenuDivider()
-            list.forEach { entry -> MenuItemRow(entry, height = rowHeight) }
-        }
-        MenuDivider()
+        MenuCategorySections(grouped, switchItems, rowHeight = rowHeight, cardCorner = 20.dp, spacing = 6.dp)
+        Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) {
                 MenuItemRow(
@@ -819,6 +800,71 @@ private fun MenuItemRow(entry: MenuEntryUi, height: Dp, switchStyle: Boolean = f
                 tint = colors.popupCheck,
                 modifier = Modifier.size(18.dp)
             )
+        }
+    }
+}
+
+private enum class MenuCategory(val titleRes: Int) {
+    PAGE(R.string.menu_cat_page),
+    PRIVACY(R.string.menu_cat_privacy),
+    VIEW(R.string.menu_cat_view),
+    MORE(R.string.menu_cat_more)
+}
+
+private fun CustomizableMenuItem.category(): MenuCategory = when (this) {
+    CustomizableMenuItem.FIND_IN_PAGE,
+    CustomizableMenuItem.READER_MODE,
+    CustomizableMenuItem.CREATE_FAVORITE,
+    CustomizableMenuItem.CREATE_SHORTCUT,
+    CustomizableMenuItem.OPEN_IN_APP,
+    CustomizableMenuItem.MUTE_TAB,
+    CustomizableMenuItem.GRABBER,
+    CustomizableMenuItem.MEDIA_CAPTURE,
+    CustomizableMenuItem.SHARE,
+    CustomizableMenuItem.TRANSLATE -> MenuCategory.PAGE
+    CustomizableMenuItem.QUIVER_GUARD,
+    CustomizableMenuItem.DISABLE_QUIVER_GUARD_FOR_SITE,
+    CustomizableMenuItem.WEBSITE_BLOCKER,
+    CustomizableMenuItem.COOKIES_CONTROL,
+    CustomizableMenuItem.DATA_SAVER,
+    CustomizableMenuItem.DISABLE_DATA_SAVER_FOR_SITE -> MenuCategory.PRIVACY
+    CustomizableMenuItem.DESKTOP_MODE,
+    CustomizableMenuItem.WEB_THEME,
+    CustomizableMenuItem.USER_SCRIPTS -> MenuCategory.VIEW
+    else -> MenuCategory.MORE
+}
+
+@Composable
+private fun MenuCategorySections(
+    entries: List<MenuEntryUi>,
+    switchItems: Set<CustomizableMenuItem>,
+    rowHeight: Dp,
+    cardCorner: Dp,
+    spacing: Dp
+) {
+    val colors = LocalClintColors.current
+    val cardBackground = colors.surfaceVariant
+    MenuCategory.entries.forEach { category ->
+        val inCategory = entries.filter { (it.item?.category() ?: MenuCategory.MORE) == category }
+        if (inCategory.isEmpty()) return@forEach
+        Column(Modifier.fillMaxWidth().padding(top = spacing / 2)) {
+            Text(
+                text = stringResource(category.titleRes).uppercase(),
+                color = colors.primary,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 0.8.sp,
+                modifier = Modifier.padding(start = 12.dp, bottom = 4.dp)
+            )
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(cardCorner))
+                    .background(cardBackground.copy(alpha = cardBackground.alpha * 0.5f))
+                    .padding(vertical = 2.dp)
+            ) {
+                inCategory.forEach { entry -> MenuItemRow(entry, rowHeight, switchStyle = entry.item in switchItems) }
+            }
         }
     }
 }

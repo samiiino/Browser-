@@ -563,6 +563,13 @@ open class MainActivity : ClintActivity(), OverlayHostActivity, SnackbarHostActi
         if (::swipeRefreshView.isInitialized) updateSwipeRefreshColors(uiState.isIncognito)
     }
 
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) {
+            com.jhaiian.clint.tabs.TabThumbnailCache.trimMemory()
+        }
+    }
+
     override fun onDestroy() {
         if (isFinishing && !isWebApp && !NetworkSwitchMonitor.engineRestarting) ProfileWiper.purgeTemporary(this, synchronous = false)
         releaseVideoPipReceiver()
