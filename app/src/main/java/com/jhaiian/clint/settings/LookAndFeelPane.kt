@@ -46,9 +46,9 @@ fun LookAndFeelPane(activity: SettingsActivity) {
         menuRememberScroll = prefs[MenuPrefs.REMEMBER_SCROLL]
         hideStatusBar = activity.systemBars.hideStatusBar
         hideSystemNavigation = activity.systemBars.hideSystemNavigation
-        showHomeButton = prefs.getBoolean("show_home_button", true)
+        leadingAction = com.jhaiian.clint.browser.toolbar.AddressBarLeadingAction.resolve(prefs).key
         homeButtonOnRight = prefs.getBoolean("home_button_right", false)
-        stripUrlScheme = prefs.getBoolean(PREF_STRIP_URL_SCHEME, true)
+        urlDisplay = com.jhaiian.clint.util.UrlDisplayMode.resolve(prefs).key
         showTabStrip = TabStripPrefs.isEnabled(activity, prefs)
         tabStripPosition = TabBarPlacement.normalize(prefs.getString(TabBarPlacement.PREF_TAB_STRIP_POSITION, null))
         tabGroupsEnabled = TabGroupPrefs.isEnabled(prefs)
@@ -125,23 +125,29 @@ fun LookAndFeelPane(activity: SettingsActivity) {
         uiState.webFollowAppTheme = newValue
     }
 
-    fun onShowHomeButtonRowClicked() {
-        val newValue = !uiState.showHomeButton
-        prefs.edit().putBoolean("show_home_button", newValue).apply()
-        uiState.showHomeButton = newValue
+    fun onLeadingActionSelected(value: String) {
+        prefs.edit()
+            .putString(com.jhaiian.clint.browser.toolbar.PREF_ADDRESS_BAR_LEADING_ACTION, value)
+            .putBoolean("show_home_button", value != "none")
+            .apply()
+        uiState.leadingAction = value
+        uiState.openDialog = null
     }
 
     fun onHomeButtonOnRightRowClicked() {
-        if (uiState.addressBarPosition != "bottom" || !uiState.showHomeButton) return
+        if (uiState.addressBarPosition != "bottom" || uiState.leadingAction == "none") return
         val newValue = !uiState.homeButtonOnRight
         prefs.edit().putBoolean("home_button_right", newValue).apply()
         uiState.homeButtonOnRight = newValue
     }
 
-    fun onStripUrlSchemeRowClicked() {
-        val newValue = !uiState.stripUrlScheme
-        prefs.edit().putBoolean(PREF_STRIP_URL_SCHEME, newValue).apply()
-        uiState.stripUrlScheme = newValue
+    fun onUrlDisplaySelected(value: String) {
+        prefs.edit()
+            .putString(com.jhaiian.clint.util.PREF_URL_DISPLAY_MODE, value)
+            .putBoolean(PREF_STRIP_URL_SCHEME, value != "full")
+            .apply()
+        uiState.urlDisplay = value
+        uiState.openDialog = null
     }
 
     fun onShowTabStripRowClicked() {
@@ -229,9 +235,9 @@ fun LookAndFeelPane(activity: SettingsActivity) {
         onScrollHideModeSelected = ::selectScrollHideMode,
         onHideStatusBarRowClicked = ::onHideStatusBarRowClicked,
         onHideSystemNavigationRowClicked = ::onHideSystemNavigationRowClicked,
-        onShowHomeButtonRowClicked = ::onShowHomeButtonRowClicked,
+        onLeadingActionSelected = ::onLeadingActionSelected,
+        onUrlDisplaySelected = ::onUrlDisplaySelected,
         onHomeButtonOnRightRowClicked = ::onHomeButtonOnRightRowClicked,
-        onStripUrlSchemeRowClicked = ::onStripUrlSchemeRowClicked,
         onShowTabStripRowClicked = ::onShowTabStripRowClicked,
         onTabStripPositionSelected = { value ->
             prefs.edit().putString(TabBarPlacement.PREF_TAB_STRIP_POSITION, value).apply()

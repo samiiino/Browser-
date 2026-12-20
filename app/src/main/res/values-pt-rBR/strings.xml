@@ -429,13 +429,6 @@
     <string name="hide_status_bar_summary">Oculta a barra de status do sistema para uma navegação mais imersiva</string>
     <string name="hide_system_navigation">Ocultar barra de navegação</string>
     <string name="hide_system_navigation_summary">Oculta a barra de navegação do sistema para uma navegação mais imersiva</string>
-    <string name="pref_show_home_button_title">Botão Início</string>
-    <string name="pref_show_home_button_summary">Mostrar um botão Início ao lado da barra de endereço</string>
-    <string name="pref_home_button_right_title">Botão de início à direita</string>
-    <string name="pref_home_button_right_summary">Coloca o botão de início à direita da barra de endereço para facilitar o uso com uma mão só</string>
-    <string name="pref_home_button_right_unavailable">Disponível quando a barra de endereço está embaixo e o botão de início está visível</string>
-    <string name="pref_strip_url_scheme_title">Ocultar HTTP/HTTPS/WWW nos URLs</string>
-    <string name="pref_strip_url_scheme_summary">Oculta http://, https:// e www. dos URLs na barra de endereço e na bandeja de abas</string>
     <string name="pref_tab_strip_title">Faixa de guias</string>
     <string name="pref_tab_strip_summary">Mostrar as guias abertas acima da barra de endereço, como em um navegador de computador</string>
     <string name="tab_strip_close_others">Fechar outras guias</string>

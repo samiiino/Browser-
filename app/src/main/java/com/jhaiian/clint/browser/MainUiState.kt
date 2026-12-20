@@ -1,5 +1,7 @@
 package com.jhaiian.clint.browser
 
+import com.jhaiian.clint.browser.toolbar.AddressBarLeadingAction
+import com.jhaiian.clint.util.UrlDisplayMode
 import com.jhaiian.clint.shortcuts.ShortcutLinkScope
 import com.jhaiian.clint.shortcuts.ShortcutOverrides
 import com.jhaiian.clint.shortcuts.WebAppShortcut
@@ -96,9 +98,9 @@ internal class MainUiState(private val desktopMode: DesktopMode) {
     var tabCountText by mutableStateOf("1")
     var isIncognito by mutableStateOf(false)
     var isMediaCaptureEnabled by mutableStateOf(true)
-    var showHomeButton by mutableStateOf(true)
+    var leadingAction by mutableStateOf(AddressBarLeadingAction.HOME)
     var homeButtonOnRight by mutableStateOf(false)
-    var stripUrlScheme by mutableStateOf(true)
+    var urlDisplayMode by mutableStateOf(UrlDisplayMode.SIMPLE)
     var toolbarLayout by mutableStateOf(ToolbarLayout.DEFAULT)
     var activeTabId by mutableStateOf<String?>(null)
     val megaOffers = mutableStateMapOf<String, MegaOffer>()

@@ -1,11 +1,10 @@
 package com.jhaiian.clint.browser
 import com.jhaiian.clint.ui.status.formatCompactCount
-import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Translate
-import androidx.compose.material.icons.rounded.VideoLibrary
+import androidx.compose.material.icons.rounded.SmartDisplay
 import androidx.compose.material.icons.rounded.VisibilityOff
 
 import androidx.compose.animation.AnimatedContent
@@ -83,22 +82,37 @@ import com.jhaiian.clint.browser.toolbar.searchBarShape
 import com.jhaiian.clint.mediacapture.MediaCaptureStore
 import com.jhaiian.clint.profiles.ProfileToolbarButton
 import com.jhaiian.clint.translation.EmptyPageTranslationState
-import com.jhaiian.clint.util.stripUrlForDisplay
+import com.jhaiian.clint.browser.toolbar.AddressBarLeadingAction
+import com.jhaiian.clint.util.UrlDisplayMode
+import com.jhaiian.clint.util.urlDisplayParts
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 
 @Composable
-private fun AddressBarHomeButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun AddressBarLeadingButton(
+    action: AddressBarLeadingAction,
+    isPageLoading: Boolean,
+    compact: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     val colors = LocalClintColors.current
+    val description = stringResource(
+        if (action == AddressBarLeadingAction.RELOAD && isPageLoading) R.string.stop else action.titleRes
+    )
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
-            .size(40.dp)
+            .size(if (compact) 38.dp else 44.dp)
             .clip(CircleShape)
-            .clickable(onClick = onClick)
+            .background(colors.addressBarColor)
+            .clickable(onClickLabel = description, onClick = onClick)
     ) {
         Icon(
-            imageVector = Icons.Rounded.Home,
-            contentDescription = stringResource(R.string.home),
-            tint = colors.iconTint,
+            imageVector = action.icon(isPageLoading),
+            contentDescription = description,
+            tint = if (action == AddressBarLeadingAction.NEW_TAB || action == AddressBarLeadingAction.NEW_TAB_GROUPED) colors.primary else colors.iconTint,
             modifier = Modifier.size(22.dp)
         )
     }
@@ -118,10 +132,11 @@ internal fun AddressBarRow(
     onMediaCaptureClick: () -> Unit,
     onSwipeTabChange: (Int) -> Boolean,
     onSiteInfoClick: () -> Unit = {},
-    showHomeButton: Boolean = false,
+    leadingAction: AddressBarLeadingAction = AddressBarLeadingAction.NONE,
     homeButtonOnRight: Boolean = false,
-    stripUrlScheme: Boolean = false,
-    onHomeClick: () -> Unit = {},
+    urlDisplayMode: UrlDisplayMode = UrlDisplayMode.SIMPLE,
+    onLeadingClick: () -> Unit = {},
+    isPageLoading: Boolean = false,
     openTabsSwipeDirection: Int = 0,
     isBottomBar: Boolean = false,
     modifier: Modifier = Modifier
@@ -175,12 +190,14 @@ internal fun AddressBarRow(
                 modifier = Modifier.padding(end = 8.dp).size(20.dp)
             )
         }
-        if (showHomeButton && !homeButtonOnRight) {
-            AddressBarHomeButton(onClick = onHomeClick, modifier = Modifier.padding(end = 6.dp))
+        val showLeading = leadingAction != AddressBarLeadingAction.NONE
+        if (showLeading && !homeButtonOnRight) {
+            AddressBarLeadingButton(leadingAction, isPageLoading, activity.uiState.toolbarLayout.compact, onLeadingClick, Modifier.padding(end = 8.dp))
         }
         Surface(
             color = colors.addressBarColor,
             shape = searchBarShape(activity.uiState.toolbarLayout.searchShape),
+            border = BorderStroke(1.dp, colors.divider.copy(alpha = 0.55f)),
             modifier = Modifier
                 .weight(1f)
                 .height(if (activity.uiState.toolbarLayout.compact) 40.dp else 48.dp)
@@ -276,7 +293,7 @@ internal fun AddressBarRow(
                     Icon(
                         imageVector = if (!hasSiteInfo) Icons.Rounded.Search else if (isSecure) Icons.Rounded.Lock else Icons.Rounded.LockOpen,
                         contentDescription = if (hasSiteInfo) stringResource(R.string.site_info_title) else null,
-                        tint = colors.iconTint,
+                        tint = if (hasSiteInfo && !isSecure) colors.colorError else colors.iconTint,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -295,8 +312,19 @@ internal fun AddressBarRow(
                     },
                     modifier = Modifier.padding(start = 4.dp).weight(1f)
                 ) { text ->
+                    val dim = colors.secondaryText
+                    val display = if (text.isEmpty()) {
+                        buildAnnotatedString { append(addressBarHint) }
+                    } else {
+                        val parts = urlDisplayParts(text, urlDisplayMode)
+                        buildAnnotatedString {
+                            if (parts.prefix.isNotEmpty()) withStyle(SpanStyle(color = dim)) { append(parts.prefix) }
+                            withStyle(SpanStyle(color = colors.onSurface, fontWeight = FontWeight.Medium)) { append(parts.host) }
+                            if (parts.rest.isNotEmpty()) withStyle(SpanStyle(color = dim)) { append(parts.rest) }
+                        }
+                    }
                     Text(
-                        text = if (text.isEmpty()) addressBarHint else if (stripUrlScheme) stripUrlForDisplay(text) else text,
+                        text = display,
                         color = if (text.isEmpty()) colors.secondaryText else colors.onSurface,
                         fontSize = 16.sp,
                         maxLines = 1,
@@ -333,8 +361,8 @@ internal fun AddressBarRow(
                 }
             }
         }
-        if (showHomeButton && homeButtonOnRight) {
-            AddressBarHomeButton(onClick = onHomeClick, modifier = Modifier.padding(start = 6.dp))
+        if (showLeading && homeButtonOnRight) {
+            AddressBarLeadingButton(leadingAction, isPageLoading, activity.uiState.toolbarLayout.compact, onLeadingClick, Modifier.padding(start = 8.dp))
         }
         activity.uiState.toolbarLayout.visibleButtons.forEach { button ->
             when (button) {
@@ -349,14 +377,15 @@ internal fun AddressBarRow(
                                 contentAlignment = Alignment.Center,
                                 modifier = Modifier
                                     .matchParentSize()
-                                    .clip(RoundedCornerShape(10.dp))
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(if (mediaCaptureCount > 0) colors.primary.copy(alpha = 0.16f) else androidx.compose.ui.graphics.Color.Transparent)
                                     .clickable(onClick = onMediaCaptureClick)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.VideoLibrary,
+                                    imageVector = Icons.Rounded.SmartDisplay,
                                     contentDescription = stringResource(R.string.menu_media_capture),
-                                    tint = colors.iconTint,
-                                    modifier = Modifier.size(20.dp)
+                                    tint = if (mediaCaptureCount > 0) colors.primary else colors.iconTint,
+                                    modifier = Modifier.size(22.dp)
                                 )
                             }
                             if (mediaCaptureCount > 0) {
@@ -392,8 +421,8 @@ internal fun AddressBarRow(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
                             .padding(start = 10.dp)
-                            .size(width = 34.dp, height = 26.dp)
-                            .border(2.dp, colors.primary, RoundedCornerShape(7.dp))
+                            .size(width = 36.dp, height = 28.dp)
+                            .border(2.dp, colors.primary, RoundedCornerShape(9.dp))
                             .combinedClickable(
                                 onClick = onTabCountClick,
                                 onLongClickLabel = stringResource(if (isIncognito) R.string.new_incognito_tab else R.string.new_tab),

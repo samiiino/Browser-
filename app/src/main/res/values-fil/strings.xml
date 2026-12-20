@@ -429,13 +429,6 @@
     <string name="hide_status_bar_summary">Itago ang status bar ng system para sa mas immersive na karanasan sa pag-browse</string>
     <string name="hide_system_navigation">Itago ang navigation bar</string>
     <string name="hide_system_navigation_summary">Itago ang navigation bar ng system para sa mas immersive na karanasan sa pag-browse</string>
-    <string name="pref_show_home_button_title">Home button</string>
-    <string name="pref_show_home_button_summary">Ipakita ang home button sa tabi ng address bar</string>
-    <string name="pref_home_button_right_title">Home button sa kanan</string>
-    <string name="pref_home_button_right_summary">Ilipat ang home button sa kanan ng address bar para mas madaling abutin gamit ang isang kamay</string>
-    <string name="pref_home_button_right_unavailable">Magagamit kapag nasa ibaba ang address bar at naka-on ang home button</string>
-    <string name="pref_strip_url_scheme_title">Alisin ang HTTP/HTTPS/WWW sa mga URL</string>
-    <string name="pref_strip_url_scheme_summary">Itago ang http://, https://, at www. sa mga URL sa address bar at tab tray</string>
     <string name="pref_tab_strip_title">Tab strip</string>
     <string name="pref_tab_strip_summary">Ipakita ang mga bukas mong tab sa itaas ng address bar, gaya ng sa desktop browser</string>
     <string name="tab_strip_close_others">Isara ang Ibang Tab</string>

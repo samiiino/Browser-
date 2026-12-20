@@ -58,9 +58,15 @@ object LookAndFeelSettings {
         R.string.pref_nested_scroll_title, Icons.Rounded.SwapVert,
         keywords = listOf(R.string.nested_scroll_off, R.string.nested_scroll_search_bar, R.string.nested_scroll_nav_bar, R.string.nested_scroll_both)
     )
-    val SHOW_HOME_BUTTON = SettingSpec(R.string.pref_show_home_button_title, Icons.Rounded.Home, R.string.pref_show_home_button_summary)
+    val SHOW_HOME_BUTTON = SettingSpec(
+        R.string.pref_show_home_button_title, Icons.Rounded.Home, R.string.pref_show_home_button_summary,
+        keywords = listOf(R.string.home, R.string.new_tab, R.string.new_tab_in_group, R.string.leading_action_new_tab_grouped, R.string.refresh)
+    )
     val HOME_BUTTON_RIGHT = SettingSpec(R.string.pref_home_button_right_title, Icons.Rounded.PanTool, R.string.pref_home_button_right_summary)
-    val STRIP_URL_SCHEME = SettingSpec(R.string.pref_strip_url_scheme_title, Icons.Rounded.Link, R.string.pref_strip_url_scheme_summary)
+    val STRIP_URL_SCHEME = SettingSpec(
+        R.string.pref_strip_url_scheme_title, Icons.Rounded.Link, R.string.pref_strip_url_scheme_summary,
+        keywords = listOf(R.string.url_display_domain, R.string.url_display_simple, R.string.url_display_full)
+    )
     val TOOLBAR_CUSTOMIZATION = SettingSpec(
         R.string.toolbar_customization_title, Icons.Rounded.Reorder, R.string.toolbar_customization_settings_summary,
         listOf(

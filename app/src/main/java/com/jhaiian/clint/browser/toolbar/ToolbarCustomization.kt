@@ -16,7 +16,7 @@ import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Tab
-import androidx.compose.material.icons.rounded.VideoLibrary
+import androidx.compose.material.icons.rounded.SmartDisplay
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
@@ -56,7 +56,7 @@ enum class ToolbarButton(val id: String, val canHide: Boolean) {
 }
 
 fun ToolbarButton.icon(): ImageVector = when (this) {
-    ToolbarButton.MEDIA_CAPTURE -> Icons.Rounded.VideoLibrary
+    ToolbarButton.MEDIA_CAPTURE -> Icons.Rounded.SmartDisplay
     ToolbarButton.PROFILE -> Icons.Rounded.AccountCircle
     ToolbarButton.TAB_COUNT -> Icons.Rounded.Tab
     ToolbarButton.MENU -> Icons.Rounded.MoreVert

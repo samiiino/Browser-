@@ -424,13 +424,6 @@
     <string name="hide_status_bar_summary">Sembunyikan status bar sistem agar pengalaman menjelajah lebih imersif</string>
     <string name="hide_system_navigation">Sembunyikan menu navigasi</string>
     <string name="hide_system_navigation_summary">Sembunyikan menu navigasi sistem agar pengalaman menjelajah lebih imersif</string>
-    <string name="pref_show_home_button_title">Tombol beranda</string>
-    <string name="pref_show_home_button_summary">Tampilkan tombol beranda di samping kolom alamat</string>
-    <string name="pref_home_button_right_title">Tombol beranda di kanan</string>
-    <string name="pref_home_button_right_summary">Pindahkan tombol beranda ke kanan kolom alamat agar lebih mudah dijangkau dengan satu tangan</string>
-    <string name="pref_home_button_right_unavailable">Tersedia jika kolom alamat ada di bawah dan tombol beranda ditampilkan</string>
-    <string name="pref_strip_url_scheme_title">Hapus HTTP/HTTPS/WWW dari URL</string>
-    <string name="pref_strip_url_scheme_summary">Sembunyikan http://, https://, dan www. dari URL di kolom alamat dan daftar tab</string>
     <string name="pref_tab_strip_title">Strip tab</string>
     <string name="pref_tab_strip_summary">Tampilkan tab yang terbuka di atas kolom alamat, seperti browser desktop</string>
     <string name="tab_strip_close_others">Tutup Tab Lainnya</string>

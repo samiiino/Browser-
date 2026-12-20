@@ -34,9 +34,9 @@ fun LookAndFeelScreen(
     onScrollHideModeSelected: (String) -> Unit,
     onHideStatusBarRowClicked: () -> Unit,
     onHideSystemNavigationRowClicked: () -> Unit,
-    onShowHomeButtonRowClicked: () -> Unit,
+    onLeadingActionSelected: (String) -> Unit,
+    onUrlDisplaySelected: (String) -> Unit,
     onHomeButtonOnRightRowClicked: () -> Unit,
-    onStripUrlSchemeRowClicked: () -> Unit,
     onShowTabStripRowClicked: () -> Unit,
     onTabStripPositionSelected: (String) -> Unit,
     onTabGroupsRowClicked: () -> Unit,
@@ -81,6 +81,12 @@ fun LookAndFeelScreen(
                 )
                 LookAndFeelDialog.EXIT_CONFIRMATION -> ExitConfirmationDialog(
                     current = state.exitConfirmation, onConfirm = onExitConfirmationConfirmed, onDismiss = { state.openDialog = null }
+                )
+                LookAndFeelDialog.LEADING_ACTION -> LeadingActionDialog(
+                    current = state.leadingAction, onSelect = onLeadingActionSelected, onDismiss = { state.openDialog = null }
+                )
+                LookAndFeelDialog.URL_DISPLAY -> UrlDisplayDialog(
+                    current = state.urlDisplay, onSelect = onUrlDisplaySelected, onDismiss = { state.openDialog = null }
                 )
                 LookAndFeelDialog.BACK_CLOSE_TAB -> BackCloseTabDialog(
                     current = state.backCloseTab, onSelect = onBackCloseTabSelected, onDismiss = { state.openDialog = null }
@@ -162,11 +168,13 @@ fun LookAndFeelScreen(
             RowDivider(colors.divider)
             SettingsRow(
                 LookAndFeelSettings.SHOW_HOME_BUTTON,
-                onClick = onShowHomeButtonRowClicked,
-                trailing = { ClintSwitch(checked = state.showHomeButton) }
+                onClick = { state.openDialog = LookAndFeelDialog.LEADING_ACTION },
+                summary = stringResource(
+                    com.jhaiian.clint.browser.toolbar.AddressBarLeadingAction.fromKey(state.leadingAction)?.titleRes ?: R.string.home
+                )
             )
             RowDivider(colors.divider)
-            val homeButtonOnRightEnabled = state.addressBarPosition == "bottom" && state.showHomeButton
+            val homeButtonOnRightEnabled = state.addressBarPosition == "bottom" && state.leadingAction != "none"
             SettingsRow(
                 LookAndFeelSettings.HOME_BUTTON_RIGHT,
                 onClick = onHomeButtonOnRightRowClicked,
@@ -177,8 +185,16 @@ fun LookAndFeelScreen(
             RowDivider(colors.divider)
             SettingsRow(
                 LookAndFeelSettings.STRIP_URL_SCHEME,
-                onClick = onStripUrlSchemeRowClicked,
-                trailing = { ClintSwitch(checked = state.stripUrlScheme) }
+                onClick = { state.openDialog = LookAndFeelDialog.URL_DISPLAY },
+                summary = stringResource(
+                    com.jhaiian.clint.util.UrlDisplayMode.fromKey(state.urlDisplay).let {
+                        when (it) {
+                            com.jhaiian.clint.util.UrlDisplayMode.DOMAIN -> R.string.url_display_domain
+                            com.jhaiian.clint.util.UrlDisplayMode.FULL -> R.string.url_display_full
+                            else -> R.string.url_display_simple
+                        }
+                    }
+                )
             )
             RowDivider(colors.divider)
             SettingsRow(LookAndFeelSettings.TOOLBAR_CUSTOMIZATION, onClick = onCustomizeToolbarRowClicked)

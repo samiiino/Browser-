@@ -1,4 +1,5 @@
 package com.jhaiian.clint.browser
+import com.jhaiian.clint.browser.delegates.performLeadingAction
 import com.jhaiian.clint.browser.home.ClintHomeScreen
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -551,9 +552,10 @@ private fun TopToolbar(
             onAddressBarClick = { activity.openSearchOverlay(isBottom = false) },
             onTabCountClick = onTabCountClick,
             onMediaCaptureClick = { activity.mountMediaCaptureDialog() },
-            showHomeButton = state.showHomeButton,
-            stripUrlScheme = state.stripUrlScheme,
-            onHomeClick = { activity.navGoHome() },
+            leadingAction = state.leadingAction,
+            urlDisplayMode = state.urlDisplayMode,
+            onLeadingClick = { activity.performLeadingAction(state.leadingAction) },
+            isPageLoading = state.isPageLoading,
             onSwipeTabChange = { direction -> activity.onSwipeTabChange(direction) },
             onSiteInfoClick = { if (!activity.openSiteInfo()) activity.openSearchOverlay(isBottom = false) },
             openTabsSwipeDirection = 1
@@ -765,10 +767,11 @@ private fun BottomToolbar(
             onAddressBarClick = { activity.openSearchOverlay(isBottom = true) },
             onTabCountClick = onTabCountClick,
             onMediaCaptureClick = { activity.mountMediaCaptureDialog() },
-            showHomeButton = state.showHomeButton,
+            leadingAction = state.leadingAction,
             homeButtonOnRight = state.homeButtonOnRight,
-            stripUrlScheme = state.stripUrlScheme,
-            onHomeClick = { activity.navGoHome() },
+            urlDisplayMode = state.urlDisplayMode,
+            onLeadingClick = { activity.performLeadingAction(state.leadingAction) },
+            isPageLoading = state.isPageLoading,
             onSwipeTabChange = { direction -> activity.onSwipeTabChange(direction) },
             onSiteInfoClick = { if (!activity.openSiteInfo()) activity.openSearchOverlay(isBottom = true) },
             openTabsSwipeDirection = -1,

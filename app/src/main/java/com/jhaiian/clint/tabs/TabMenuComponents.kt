@@ -332,8 +332,8 @@ internal fun TabMenuListRow(
     val context = LocalContext.current
     val stripUrlScheme = remember {
         runCatching {
-            PreferenceManager.getDefaultSharedPreferences(context)
-                .getBoolean(PREF_STRIP_URL_SCHEME, true)
+            com.jhaiian.clint.util.UrlDisplayMode.resolve(PreferenceManager.getDefaultSharedPreferences(context)) !=
+                com.jhaiian.clint.util.UrlDisplayMode.FULL
         }.getOrDefault(true)
     }
     val host = remember(preview.url, stripUrlScheme) {

@@ -449,13 +449,6 @@
     <string name="hide_status_bar_summary">إخفاء شريط حالة النظام لتجربة تصفح أكثر انغماسًا</string>
     <string name="hide_system_navigation">إخفاء شريط التنقل</string>
     <string name="hide_system_navigation_summary">إخفاء شريط التنقل الخاص بالنظام لتجربة تصفح أكثر انغماسًا</string>
-    <string name="pref_show_home_button_title">زر الصفحة الرئيسية</string>
-    <string name="pref_show_home_button_summary">إظهار زر الصفحة الرئيسية بجانب شريط العنوان</string>
-    <string name="pref_home_button_right_title">زر الصفحة الرئيسية بعد شريط العنوان</string>
-    <string name="pref_home_button_right_summary">انقل زر الصفحة الرئيسية إلى الجهة الأخرى من شريط العنوان ليسهل الوصول إليه بيد واحدة</string>
-    <string name="pref_home_button_right_unavailable">متاح عندما يكون شريط العنوان في الأسفل وزر الصفحة الرئيسية ظاهرًا</string>
-    <string name="pref_strip_url_scheme_title">إزالة HTTP/HTTPS/WWW من عناوين URL</string>
-    <string name="pref_strip_url_scheme_summary">إخفاء http:// وhttps:// وwww. من عناوين URL في شريط العنوان وصندوق علامات التبويب</string>
     <string name="pref_tab_strip_title">شريط علامات التبويب</string>
     <string name="pref_tab_strip_summary">إظهار علامات التبويب المفتوحة فوق شريط العنوان، مثل متصفحات سطح المكتب</string>
     <string name="tab_strip_close_others">إغلاق علامات التبويب الأخرى</string>

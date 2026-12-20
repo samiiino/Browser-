@@ -439,13 +439,6 @@
     <string name="hide_status_bar_summary">Скрывать системную строку состояния для более полного погружения при просмотре</string>
     <string name="hide_system_navigation">Скрыть панель навигации</string>
     <string name="hide_system_navigation_summary">Скрывать системную панель навигации для более полного погружения при просмотре</string>
-    <string name="pref_show_home_button_title">Кнопка «Главная»</string>
-    <string name="pref_show_home_button_summary">Показывать кнопку перехода на главную страницу рядом с адресной строкой</string>
-    <string name="pref_home_button_right_title">Кнопка «Домой» справа</string>
-    <string name="pref_home_button_right_summary">Перенести кнопку «Домой» вправо от адресной строки, чтобы до неё было удобно дотянуться одной рукой</string>
-    <string name="pref_home_button_right_unavailable">Доступно, когда адресная строка внизу и кнопка «Домой» включена</string>
-    <string name="pref_strip_url_scheme_title">Скрывать HTTP/HTTPS/WWW в адресах</string>
-    <string name="pref_strip_url_scheme_summary">Убирает http://, https:// и www. из адресов в адресной строке и списке вкладок</string>
     <string name="pref_tab_strip_title">Панель вкладок</string>
     <string name="pref_tab_strip_summary">Показывать открытые вкладки над адресной строкой, как в браузере для компьютера</string>
     <string name="tab_strip_close_others">Закрыть другие вкладки</string>

@@ -429,13 +429,6 @@
     <string name="hide_status_bar_summary">ब्राउज़िंग में पूरी तरह डूब जाने के लिए सिस्टम स्टेटस बार छिपाएं</string>
     <string name="hide_system_navigation">नेविगेशन बार छिपाएं</string>
     <string name="hide_system_navigation_summary">ब्राउज़िंग में पूरी तरह डूब जाने के लिए सिस्टम नेविगेशन बार छिपाएं</string>
-    <string name="pref_show_home_button_title">होम बटन</string>
-    <string name="pref_show_home_button_summary">पता बार के बगल में होम बटन दिखाएं</string>
-    <string name="pref_home_button_right_title">होम बटन दाईं ओर</string>
-    <string name="pref_home_button_right_summary">होम बटन को पता बार के दाईं ओर ले जाएं, ताकि एक हाथ से चलाना आसान रहे</string>
-    <string name="pref_home_button_right_unavailable">यह तभी उपलब्ध है जब पता बार नीचे हो और होम बटन दिख रहा हो</string>
-    <string name="pref_strip_url_scheme_title">URL से HTTP/HTTPS/WWW हटाएं</string>
-    <string name="pref_strip_url_scheme_summary">पता बार और टैब ट्रे में URL से http://, https:// और www. छिपाएं</string>
     <string name="pref_tab_strip_title">टैब स्ट्रिप</string>
     <string name="pref_tab_strip_summary">डेस्कटॉप ब्राउज़र की तरह खुले हुए टैब पता बार के ऊपर दिखाएं</string>
     <string name="tab_strip_close_others">बाकी टैब बंद करें</string>

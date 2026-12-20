@@ -11,6 +11,7 @@ import com.jhaiian.clint.tabs.TabGroup
 import com.jhaiian.clint.tabs.TabGroupBarState
 import com.jhaiian.clint.tabs.TabGroupPrefs
 import com.jhaiian.clint.tabs.TabSessionManager
+import com.jhaiian.clint.tabs.suggestGroupName
 import com.jhaiian.clint.ui.UNDO_SNACKBAR_TIMEOUT_MS
 import com.jhaiian.clint.ui.showClintSnackbar
 import java.util.UUID
@@ -180,4 +181,31 @@ private fun MainActivity.reopenClosedTabs(
     }
     if (targetId == null || !activateTab(targetId)) attachActiveWebView()
     onTabGroupsChanged()
+}
+
+internal fun MainActivity.openNewTabInActiveGroup() {
+    val current = tabManager.activeTab
+    val group = if (current != null && TabGroupPrefs.isEnabled(prefs)) {
+        tabManager.groupOf(current) ?: tabManager.createGroup(
+            suggestGroupName(listOf(current.url)),
+            com.jhaiian.clint.tabs.TabGroupColor.next(tabManager.groups.map { it.color }),
+            listOf(current.id)
+        )
+    } else null
+    if (group == null) {
+        if (uiState.isIncognito) onNewIncognitoTab() else onNewTab()
+        return
+    }
+    openNewTabInGroup(group.id)
+}
+
+internal fun MainActivity.performLeadingAction(action: com.jhaiian.clint.browser.toolbar.AddressBarLeadingAction) {
+    when (action) {
+        com.jhaiian.clint.browser.toolbar.AddressBarLeadingAction.NONE -> Unit
+        com.jhaiian.clint.browser.toolbar.AddressBarLeadingAction.HOME -> navGoHome()
+        com.jhaiian.clint.browser.toolbar.AddressBarLeadingAction.NEW_TAB ->
+            if (uiState.isIncognito) onNewIncognitoTab() else onNewTab()
+        com.jhaiian.clint.browser.toolbar.AddressBarLeadingAction.NEW_TAB_GROUPED -> openNewTabInActiveGroup()
+        com.jhaiian.clint.browser.toolbar.AddressBarLeadingAction.RELOAD -> navRefreshOrStop()
+    }
 }

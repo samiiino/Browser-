@@ -424,13 +424,6 @@
     <string name="hide_status_bar_summary">隐藏手机顶部的电量、时间与信号状态栏，提供全屏体验</string>
     <string name="hide_system_navigation">隐藏系统手势导航栏</string>
     <string name="hide_system_navigation_summary">隐藏系统底部的导航手势横条，享受更沉浸的网页浏览体验</string>
-    <string name="pref_show_home_button_title">主页按钮</string>
-    <string name="pref_show_home_button_summary">在地址栏左侧显示快速返回主页的按钮</string>
-    <string name="pref_home_button_right_title">主页按钮放在右侧</string>
-    <string name="pref_home_button_right_summary">将主页按钮移到地址栏右侧，单手操作更顺手</string>
-    <string name="pref_home_button_right_unavailable">仅在地址栏位于底部且已显示主页按钮时可用</string>
-    <string name="pref_strip_url_scheme_title">隐藏网址中的 HTTP/HTTPS/WWW</string>
-    <string name="pref_strip_url_scheme_summary">在地址栏和标签页列表中隐藏网址里的 http://、https:// 和 www.</string>
     <string name="pref_tab_strip_title">标签页栏</string>
     <string name="pref_tab_strip_summary">仿照桌面浏览器样式，在地址栏上方显示已打开的标签页</string>
     <string name="tab_strip_close_others">关闭其他标签页</string>

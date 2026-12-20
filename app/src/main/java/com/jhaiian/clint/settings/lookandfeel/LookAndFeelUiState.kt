@@ -7,7 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
 enum class LookAndFeelDialog {
-    THEME, ACCENT, SURFACE_INTENSITY, APP_ICON, ADDRESS_BAR_POSITION, MENU_STYLE, SCROLL_HIDE_MODE, EXIT_CONFIRMATION, BACK_CLOSE_TAB, POPUP_ALERT_STYLE, LANGUAGE,
+    THEME, ACCENT, SURFACE_INTENSITY, APP_ICON, ADDRESS_BAR_POSITION, MENU_STYLE, SCROLL_HIDE_MODE, EXIT_CONFIRMATION, BACK_CLOSE_TAB, POPUP_ALERT_STYLE, LANGUAGE, LEADING_ACTION, URL_DISPLAY,
     TAB_STRIP_POSITION, TAB_GROUP_BAR_POSITION
 }
 
@@ -25,9 +25,9 @@ class LookAndFeelUiState {
     var menuRememberScroll by mutableStateOf(false)
     var hideStatusBar by mutableStateOf(false)
     var hideSystemNavigation by mutableStateOf(false)
-    var showHomeButton by mutableStateOf(false)
+    var leadingAction by mutableStateOf("home")
     var homeButtonOnRight by mutableStateOf(false)
-    var stripUrlScheme by mutableStateOf(false)
+    var urlDisplay by mutableStateOf("simple")
     var showTabStrip by mutableStateOf(false)
     var tabStripPosition by mutableStateOf("")
     var tabGroupsEnabled by mutableStateOf(false)

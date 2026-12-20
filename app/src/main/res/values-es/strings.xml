@@ -432,13 +432,6 @@
     <string name="hide_status_bar_summary">Oculta la barra de estado del sistema para una experiencia más inmersiva</string>
     <string name="hide_system_navigation">Ocultar barra de navegación</string>
     <string name="hide_system_navigation_summary">Oculta la barra de navegación del sistema para una experiencia más inmersiva</string>
-    <string name="pref_show_home_button_title">Botón de inicio</string>
-    <string name="pref_show_home_button_summary">Muestra un botón de inicio junto a la barra de direcciones</string>
-    <string name="pref_home_button_right_title">Botón de inicio a la derecha</string>
-    <string name="pref_home_button_right_summary">Coloca el botón de inicio a la derecha de la barra de direcciones para usarlo cómodamente con una mano</string>
-    <string name="pref_home_button_right_unavailable">Disponible cuando la barra de direcciones está abajo y el botón de inicio está visible</string>
-    <string name="pref_strip_url_scheme_title">Ocultar HTTP/HTTPS/WWW en las URL</string>
-    <string name="pref_strip_url_scheme_summary">Oculta http://, https:// y www. de las direcciones en la barra de direcciones y en la bandeja de pestañas</string>
     <string name="pref_tab_strip_title">Barra de pestañas</string>
     <string name="pref_tab_strip_summary">Muestra tus pestañas abiertas sobre la barra de direcciones, como en un navegador de escritorio</string>
     <string name="tab_strip_close_others">Cerrar las demás pestañas</string>

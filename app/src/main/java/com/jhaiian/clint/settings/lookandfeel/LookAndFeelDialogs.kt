@@ -523,3 +523,72 @@ fun LanguageSelectorDialog(current: String, onSelect: (String) -> Unit, onDismis
         }
     }
 }
+
+@Composable
+fun LeadingActionDialog(
+    current: String,
+    onSelect: (String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val colors = LocalClintColors.current
+    val scrollState = rememberScrollState()
+    ClintDialog(
+        title = stringResource(R.string.leading_action_title),
+        onDismiss = onDismiss,
+        scrollState = scrollState
+    ) {
+        com.jhaiian.clint.browser.toolbar.AddressBarLeadingAction.entries.forEach { option ->
+            val sel = current == option.key
+            SelectableCard(
+                selected = sel, onClick = { onSelect(option.key) },
+                cardBackground = colors.surfaceVariant, primary = colors.primary,
+                contentPadding = OptionContentPadding, bottomSpacing = OptionBottomSpacing,
+                modifier = Modifier.scrollToSelection(scrollState, sel)
+            ) {
+                ClintRadioButton(selected = sel)
+                Column(Modifier.weight(1f).padding(start = 12.dp, end = 8.dp)) {
+                    Text(stringResource(option.titleRes), color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                    Text(stringResource(option.descRes), color = colors.secondaryText, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp))
+                }
+                if (option == com.jhaiian.clint.browser.toolbar.AddressBarLeadingAction.HOME) DefaultChip(stringResource(R.string.default_label), colors.primary)
+            }
+        }
+    }
+}
+
+@Composable
+fun UrlDisplayDialog(
+    current: String,
+    onSelect: (String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val colors = LocalClintColors.current
+    val scrollState = rememberScrollState()
+    ClintDialog(
+        title = stringResource(R.string.url_display_title),
+        onDismiss = onDismiss,
+        scrollState = scrollState
+    ) {
+        data class UrlOption(val key: String, val titleRes: Int, val descRes: Int, val showDefault: Boolean)
+        listOf(
+            UrlOption("domain", R.string.url_display_domain, R.string.url_display_domain_desc, false),
+            UrlOption("simple", R.string.url_display_simple, R.string.url_display_simple_desc, true),
+            UrlOption("full", R.string.url_display_full, R.string.url_display_full_desc, false)
+        ).forEach { option ->
+            val sel = current == option.key
+            SelectableCard(
+                selected = sel, onClick = { onSelect(option.key) },
+                cardBackground = colors.surfaceVariant, primary = colors.primary,
+                contentPadding = OptionContentPadding, bottomSpacing = OptionBottomSpacing,
+                modifier = Modifier.scrollToSelection(scrollState, sel)
+            ) {
+                ClintRadioButton(selected = sel)
+                Column(Modifier.weight(1f).padding(start = 12.dp, end = 8.dp)) {
+                    Text(stringResource(option.titleRes), color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                    Text(stringResource(option.descRes), color = colors.secondaryText, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp))
+                }
+                if (option.showDefault) DefaultChip(stringResource(R.string.default_label), colors.primary)
+            }
+        }
+    }
+}

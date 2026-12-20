@@ -457,12 +457,12 @@ internal fun MainActivity.updateToolbarLayout() {
 }
 
 internal fun MainActivity.updateHomeButtonState() {
-    uiState.showHomeButton = prefs.getBoolean("show_home_button", true)
+    uiState.leadingAction = com.jhaiian.clint.browser.toolbar.AddressBarLeadingAction.resolve(prefs)
     uiState.homeButtonOnRight = prefs.getBoolean("home_button_right", false)
 }
 
 internal fun MainActivity.updateStripUrlSchemeState() {
-    uiState.stripUrlScheme = prefs.getBoolean(PREF_STRIP_URL_SCHEME, true)
+    uiState.urlDisplayMode = com.jhaiian.clint.util.UrlDisplayMode.resolve(prefs)
 }
 
 internal fun MainActivity.updateSwipeRefreshColors(isIncognito: Boolean) {
