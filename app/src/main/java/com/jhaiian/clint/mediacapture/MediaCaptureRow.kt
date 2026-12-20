@@ -16,16 +16,16 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.VolumeOff
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.AudioFile
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.PlayCircle
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Subtitles
-import androidx.compose.material.icons.filled.VideoFile
+import androidx.compose.material.icons.automirrored.rounded.VolumeOff
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.AudioFile
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.PlayCircle
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Subtitles
+import androidx.compose.material.icons.rounded.VideoFile
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -57,9 +57,9 @@ import com.jhaiian.clint.util.get
 import com.jhaiian.clint.util.set
 
 private fun mediaKindIcon(kind: MediaKind): ImageVector = when (kind) {
-    MediaKind.VIDEO -> Icons.Filled.VideoFile
-    MediaKind.AUDIO -> Icons.Filled.AudioFile
-    MediaKind.SUBTITLE -> Icons.Filled.Subtitles
+    MediaKind.VIDEO -> Icons.Rounded.VideoFile
+    MediaKind.AUDIO -> Icons.Rounded.AudioFile
+    MediaKind.SUBTITLE -> Icons.Rounded.Subtitles
 }
 
 private fun formatBitrate(bitsPerSec: Long): String {
@@ -196,7 +196,7 @@ private fun MediaInfoChipView(chip: MediaInfoChip) {
         lineHeight = 14.sp,
         fontWeight = if (highlighted) FontWeight.SemiBold else FontWeight.Normal,
         modifier = Modifier
-            .clip(RoundedCornerShape(6.dp))
+            .clip(RoundedCornerShape(8.dp))
             .background(if (highlighted) accent.copy(alpha = 0.14f) else colors.onSurface.copy(alpha = 0.07f))
             .padding(horizontal = 6.dp, vertical = 2.dp)
     )
@@ -238,7 +238,7 @@ internal fun MediaCaptureRow(
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 10.dp, vertical = 3.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(18.dp))
             .background(if (selected) colors.primary.copy(alpha = 0.14f) else colors.cardBackground)
             .combinedClickable(
                 onClick = { if (selectionMode) onToggleSelect() else onDownload(optionBytes, estimate?.containerExtension) },
@@ -268,14 +268,14 @@ internal fun MediaCaptureRow(
                 ) {
                     if (audio != null) {
                         Icon(
-                            Icons.AutoMirrored.Filled.VolumeUp,
+                            Icons.AutoMirrored.Rounded.VolumeUp,
                             contentDescription = null,
                             tint = colors.primary,
                             modifier = Modifier.size(12.dp)
                         )
                     } else {
                         Icon(
-                            Icons.AutoMirrored.Filled.VolumeOff,
+                            Icons.AutoMirrored.Rounded.VolumeOff,
                             contentDescription = stringResource(R.string.media_capture_no_audio_badge),
                             tint = colors.colorError,
                             modifier = Modifier.size(12.dp)
@@ -301,7 +301,7 @@ internal fun MediaCaptureRow(
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier
                             .padding(top = 2.dp)
-                            .clip(RoundedCornerShape(4.dp))
+                            .clip(RoundedCornerShape(6.dp))
                             .background(colors.primary.copy(alpha = 0.16f))
                             .padding(horizontal = 5.dp, vertical = 1.dp)
                     )
@@ -334,7 +334,7 @@ internal fun MediaCaptureRow(
         if (!selectionMode) Box {
             IconButton(onClick = { menuExpanded = true }, modifier = Modifier.size(40.dp)) {
                 Icon(
-                    Icons.Filled.MoreVert,
+                    Icons.Rounded.MoreVert,
                     contentDescription = stringResource(R.string.media_capture_more_options),
                     tint = colors.iconTint.copy(alpha = 0.7f),
                     modifier = Modifier.size(20.dp)
@@ -345,7 +345,7 @@ internal fun MediaCaptureRow(
                 onDismissRequest = { menuExpanded = false }
             ) {
                 if (onPreview != null) {
-                    ListMenuItem(Icons.Filled.PlayCircle, stringResource(R.string.media_capture_menu_play), checked = false) {
+                    ListMenuItem(Icons.Rounded.PlayCircle, stringResource(R.string.media_capture_menu_play), checked = false) {
                         menuExpanded = false
                         onPreview()
                     }
@@ -356,21 +356,21 @@ internal fun MediaCaptureRow(
                         onPlayWithLucky()
                     }
                 }
-                ListMenuItem(Icons.Filled.Download, stringResource(R.string.media_capture_download), checked = false) {
+                ListMenuItem(Icons.Rounded.Download, stringResource(R.string.media_capture_download), checked = false) {
                     menuExpanded = false
                     onDownload(optionBytes, estimate?.containerExtension)
                 }
                 if (audio != null) {
-                    ListMenuItem(Icons.Filled.ContentCopy, stringResource(R.string.media_capture_menu_copy_audio_link), checked = false) {
+                    ListMenuItem(Icons.Rounded.ContentCopy, stringResource(R.string.media_capture_menu_copy_audio_link), checked = false) {
                         menuExpanded = false
                         onCopyLink(audio.url)
                     }
                 }
-                ListMenuItem(Icons.Filled.ContentCopy, stringResource(R.string.media_capture_menu_copy_link), checked = false) {
+                ListMenuItem(Icons.Rounded.ContentCopy, stringResource(R.string.media_capture_menu_copy_link), checked = false) {
                     menuExpanded = false
                     onCopyLink(media.url)
                 }
-                ListMenuItem(Icons.Filled.Share, stringResource(R.string.media_capture_menu_share_link), checked = false) {
+                ListMenuItem(Icons.Rounded.Share, stringResource(R.string.media_capture_menu_share_link), checked = false) {
                     menuExpanded = false
                     shareDownloadLink(context, media.url)
                 }

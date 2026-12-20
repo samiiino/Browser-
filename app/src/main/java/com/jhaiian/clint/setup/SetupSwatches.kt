@@ -1,5 +1,5 @@
 package com.jhaiian.clint.setup
-import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.runtime.getValue
 
 import androidx.compose.animation.core.Easing
@@ -56,14 +56,14 @@ fun AccentSwatch(bg: Color, surface: Color, accent: Color, modifier: Modifier = 
     Box(
         modifier
             .size(44.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(14.dp))
             .background(bg)
     ) {
         Box(
             Modifier
                 .fillMaxSize()
                 .padding(top = 22.dp)
-                .clip(RoundedCornerShape(bottomStart = 10.dp, bottomEnd = 10.dp))
+                .clip(RoundedCornerShape(bottomStart = 14.dp, bottomEnd = 14.dp))
                 .background(surface)
         )
         Box(
@@ -145,7 +145,7 @@ fun AddressBarPreview(position: String, bg: Color, surface: Color, onSurface: Co
     Box(
         Modifier
             .size(PreviewWidth, PreviewHeight)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(10.dp))
             .background(bg)
     ) {
         when (position) {
@@ -189,7 +189,7 @@ fun MenuStylePreview(
     Box(
         Modifier
             .size(PreviewWidth, PreviewHeight)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(10.dp))
             .background(bg)
     ) {
         Box(Modifier.fillMaxWidth().height(BarHeight).align(Alignment.TopCenter).background(topColor))
@@ -206,7 +206,7 @@ fun MenuStylePreview(
                         bottom = if (cardAtTop) 0.dp else 14.dp
                     )
                     .size(28.dp, 30.dp)
-                    .clip(RoundedCornerShape(4.dp))
+                    .clip(RoundedCornerShape(6.dp))
                     .background(panelBg)
             ) {
                 Box(Modifier.align(Alignment.TopCenter).padding(top = 5.dp).width(18.dp).height(2.dp).alpha(0.20f).background(onSurface))
@@ -220,7 +220,7 @@ fun MenuStylePreview(
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
                     .height(30.dp)
-                    .clip(RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp))
+                    .clip(RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp))
                     .background(panelBg)
             ) {
                 Box(Modifier.align(Alignment.TopCenter).padding(top = 4.dp).width(10.dp).height(2.dp).alpha(0.30f).background(onSurface))
@@ -284,7 +284,7 @@ fun ScrollHidePreview(
     Box(
         Modifier
             .size(PreviewWidth, PreviewHeight)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(10.dp))
             .background(bg)
     ) {
         Box(

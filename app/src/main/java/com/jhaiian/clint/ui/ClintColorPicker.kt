@@ -128,7 +128,7 @@ fun ClintColorPickerDialog(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    val previewShape = RoundedCornerShape(12.dp)
+                    val previewShape = RoundedCornerShape(16.dp)
                     Row(
                         Modifier.width(72.dp).height(56.dp).clip(previewShape).border(1.dp, colors.divider, previewShape)
                     ) {

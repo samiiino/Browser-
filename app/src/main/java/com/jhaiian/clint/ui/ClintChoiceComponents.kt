@@ -1,5 +1,5 @@
 package com.jhaiian.clint.ui
-import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.rounded.Check
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -64,7 +64,7 @@ fun SelectableCard(
             .padding(bottom = bottomSpacing)
             .alpha(if (selected) 1.0f else 0.45f)
             .semantics { this.selected = selected },
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = cardBackground),
         border = if (selected) BorderStroke(3.dp, primary) else null
     ) {
@@ -83,7 +83,7 @@ fun RowScope.CheckSlot(visible: Boolean, tint: Color) {
     Box(Modifier.size(22.dp), contentAlignment = Alignment.Center) {
         if (visible) {
             Icon(
-                imageVector = Icons.Filled.Check,
+                imageVector = Icons.Rounded.Check,
                 contentDescription = null,
                 tint = tint
             )
@@ -121,7 +121,7 @@ fun ClintPrimaryButton(
             .fillMaxWidth()
             .height(52.dp)
             .alpha(if (enabled) 1.0f else 0.5f),
-        shape = RoundedCornerShape(26.dp),
+        shape = RoundedCornerShape(30.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = backgroundColor,
             disabledContainerColor = backgroundColor
@@ -140,9 +140,9 @@ fun DefaultChip(text: String, color: Color, modifier: Modifier = Modifier) {
     val colors = LocalClintColors.current
     Box(
         modifier
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .background(colors.surfaceVariant)
-            .border(1.dp, color, RoundedCornerShape(12.dp))
+            .border(1.dp, color, RoundedCornerShape(16.dp))
     ) {
         Text(
             text = text,

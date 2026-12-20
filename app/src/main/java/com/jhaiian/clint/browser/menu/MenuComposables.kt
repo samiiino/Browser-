@@ -36,16 +36,16 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.LockOpen
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.LockOpen
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -125,7 +125,7 @@ internal fun MenuTriggerButton(activity: MainActivity, modifier: Modifier = Modi
             expanded = true
         }) {
             Icon(
-                imageVector = Icons.Filled.MoreVert,
+                imageVector = Icons.Rounded.MoreVert,
                 contentDescription = stringResource(R.string.menu),
                 tint = colors.iconTint
             )
@@ -372,7 +372,7 @@ private fun menuEntryFor(
         CustomizableMenuItem.MUTE_TAB -> if (snapshot.canToggleTabMute) {
             MenuEntryUi(
                 item,
-                if (snapshot.isTabMuted) Icons.AutoMirrored.Filled.VolumeUp else item.icon(),
+                if (snapshot.isTabMuted) Icons.AutoMirrored.Rounded.VolumeUp else item.icon(),
                 stringResource(if (snapshot.isTabMuted) R.string.menu_unmute_tab else item.titleRes()),
                 onClick = actions.onToggleTabMute
             )
@@ -450,7 +450,7 @@ private fun SheetMenuLayout(
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(RoundedCornerShape(24.dp))
                     .background(listBackground.copy(alpha = listBackground.alpha * 0.5f))
                     .padding(vertical = 4.dp)
             ) {
@@ -458,8 +458,8 @@ private fun SheetMenuLayout(
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MenuFooterButton(Icons.Filled.Settings, stringResource(R.string.settings), filled = true, onClick = actions.onSettings, modifier = Modifier.weight(1f))
-            MenuFooterButton(Icons.Filled.Edit, stringResource(R.string.menu_customize), filled = false, onClick = actions.onCustomize, modifier = Modifier.weight(1f))
+            MenuFooterButton(Icons.Rounded.Settings, stringResource(R.string.settings), filled = true, onClick = actions.onSettings, modifier = Modifier.weight(1f))
+            MenuFooterButton(Icons.Rounded.Edit, stringResource(R.string.menu_customize), filled = false, onClick = actions.onCustomize, modifier = Modifier.weight(1f))
         }
     }
 }
@@ -503,7 +503,7 @@ private fun PopupMenuLayout(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) {
                 MenuItemRow(
-                    MenuEntryUi(null, Icons.Filled.Settings, stringResource(R.string.settings), onClick = actions.onSettings),
+                    MenuEntryUi(null, Icons.Rounded.Settings, stringResource(R.string.settings), onClick = actions.onSettings),
                     height = rowHeight
                 )
             }
@@ -511,7 +511,7 @@ private fun PopupMenuLayout(
                 onClick = actions.onCustomize,
                 modifier = Modifier.padding(start = 4.dp).size(42.dp).clip(CircleShape).background(colors.surfaceVariant)
             ) {
-                Icon(Icons.Filled.Edit, contentDescription = stringResource(R.string.menu_customize), tint = colors.iconTint, modifier = Modifier.size(18.dp))
+                Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.menu_customize), tint = colors.iconTint, modifier = Modifier.size(18.dp))
             }
         }
     }
@@ -526,7 +526,7 @@ private fun MenuPageHeader(snapshot: BrowserMenuSnapshot, preview: Boolean, onSi
     }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Box(
-            Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(colors.surfaceVariant),
+            Modifier.size(40.dp).clip(RoundedCornerShape(16.dp)).background(colors.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
             if (favicon != null) {
@@ -551,7 +551,7 @@ private fun MenuPageHeader(snapshot: BrowserMenuSnapshot, preview: Boolean, onSi
             )
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
                 Icon(
-                    if (snapshot.isSecure) Icons.Filled.Lock else Icons.Filled.LockOpen,
+                    if (snapshot.isSecure) Icons.Rounded.Lock else Icons.Rounded.LockOpen,
                     contentDescription = null,
                     tint = if (snapshot.isSecure) colors.secondaryText else colors.colorError,
                     modifier = Modifier.size(13.dp)
@@ -570,7 +570,7 @@ private fun MenuPageHeader(snapshot: BrowserMenuSnapshot, preview: Boolean, onSi
             onClick = onSiteInfo,
             modifier = Modifier.size(44.dp).clip(CircleShape).background(colors.surfaceVariant)
         ) {
-            Icon(Icons.Filled.Info, contentDescription = stringResource(R.string.site_info_title), tint = colors.iconTint, modifier = Modifier.size(20.dp))
+            Icon(Icons.Rounded.Info, contentDescription = stringResource(R.string.site_info_title), tint = colors.iconTint, modifier = Modifier.size(20.dp))
         }
     }
 }
@@ -591,8 +591,8 @@ private fun MenuNavRow(snapshot: BrowserMenuSnapshot, actions: BrowserMenuAction
                 MenuNavSlot.BACK -> MenuNavIcon(slot.icon(), label, snapshot.canGoBack, actions.onGoBack)
                 MenuNavSlot.FORWARD -> MenuNavIcon(slot.icon(), label, snapshot.canGoForward, actions.onGoForward)
                 MenuNavSlot.HOME -> MenuNavIcon(slot.icon(), label, true, actions.onHome)
-                MenuNavSlot.RELOAD -> MenuNavIcon(if (snapshot.isLoading) Icons.Filled.Close else slot.icon(), label, true, actions.onRefreshOrStop)
-                MenuNavSlot.BOOKMARK -> MenuNavIcon(if (snapshot.page.isBookmarked) Icons.Filled.Bookmark else slot.icon(), label, true, actions.onToggleBookmark)
+                MenuNavSlot.RELOAD -> MenuNavIcon(if (snapshot.isLoading) Icons.Rounded.Close else slot.icon(), label, true, actions.onRefreshOrStop)
+                MenuNavSlot.BOOKMARK -> MenuNavIcon(if (snapshot.page.isBookmarked) Icons.Rounded.Bookmark else slot.icon(), label, true, actions.onToggleBookmark)
                 MenuNavSlot.SHARE -> MenuNavIcon(slot.icon(), label, snapshot.isWebPage, actions.onShare)
                 MenuNavSlot.NEW_TAB -> MenuNavIcon(slot.icon(), label, true, actions.onNewTab)
             }
@@ -643,7 +643,7 @@ private fun MenuGridTile(entry: MenuEntryUi, iconBox: Dp, labels: Boolean, modif
     val colors = LocalClintColors.current
     Column(
         modifier
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(20.dp))
             .menuClickable(entry)
             .alpha(if (entry.enabled) 1f else 0.38f)
             .padding(vertical = 6.dp, horizontal = 2.dp),
@@ -757,9 +757,9 @@ private fun MenuBadge(text: String, modifier: Modifier = Modifier) {
         modifier = modifier
             .defaultMinSize(minWidth = 18.dp)
             .height(18.dp)
-            .clip(RoundedCornerShape(9.dp))
+            .clip(RoundedCornerShape(11.dp))
             .background(colors.primary)
-            .border(2.dp, colors.popupBackground, RoundedCornerShape(9.dp))
+            .border(2.dp, colors.popupBackground, RoundedCornerShape(11.dp))
             .padding(horizontal = 4.dp)
     ) {
         Text(
@@ -782,7 +782,7 @@ private fun MenuItemRow(entry: MenuEntryUi, height: Dp, switchStyle: Boolean = f
         modifier = Modifier
             .fillMaxWidth()
             .height(height)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(18.dp))
             .menuClickable(entry)
             .alpha(if (entry.enabled) 1f else 0.38f)
             .padding(horizontal = 10.dp)
@@ -791,7 +791,7 @@ private fun MenuItemRow(entry: MenuEntryUi, height: Dp, switchStyle: Boolean = f
             Box(
                 modifier = Modifier
                     .matchParentSize()
-                    .clip(RoundedCornerShape(10.dp))
+                    .clip(RoundedCornerShape(14.dp))
                     .background(colors.primary.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center
             ) {
@@ -814,7 +814,7 @@ private fun MenuItemRow(entry: MenuEntryUi, height: Dp, switchStyle: Boolean = f
                 modifier = Modifier.graphicsLayer { scaleX = 0.8f; scaleY = 0.8f }
             )
             entry.checked == true -> Icon(
-                imageVector = Icons.Filled.Check,
+                imageVector = Icons.Rounded.Check,
                 contentDescription = null,
                 tint = colors.popupCheck,
                 modifier = Modifier.size(18.dp)

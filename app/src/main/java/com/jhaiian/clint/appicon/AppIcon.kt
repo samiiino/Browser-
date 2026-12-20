@@ -15,7 +15,7 @@ enum class AppIcon(
     @DrawableRes val foregroundRes: Int
 ) {
     CLASSIC("Classic", R.string.app_icon_classic, R.color.ic_launcher_bg, R.drawable.ic_launcher_foreground),
-    DAYLIGHT("Daylight", R.string.app_icon_daylight, R.color.ic_launcher_bg_daylight, R.drawable.ic_launcher_foreground),
+    DAYLIGHT("Daylight", R.string.app_icon_daylight, R.color.ic_launcher_bg_daylight, R.drawable.ic_launcher_foreground_violet),
     VIOLET("Violet", R.string.app_icon_violet, R.color.ic_launcher_bg_violet, R.drawable.ic_launcher_foreground_white),
     OCEAN("Ocean", R.string.app_icon_ocean, R.color.ic_launcher_bg_ocean, R.drawable.ic_launcher_foreground_white),
     FOREST("Forest", R.string.app_icon_forest, R.color.ic_launcher_bg_forest, R.drawable.ic_launcher_foreground_white),

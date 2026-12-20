@@ -1,13 +1,13 @@
 package com.jhaiian.clint.browser.sheets
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.filled.Public
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Tab
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material.icons.filled.ZoomIn
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Tab
+import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material.icons.rounded.ZoomIn
 import androidx.compose.ui.graphics.asAndroidBitmap
 
 import android.graphics.Bitmap
@@ -160,36 +160,36 @@ internal fun ImageLongPressSheet(request: ImageLongPressRequest, activity: MainA
             LongPressSheetDivider()
 
             if (showTabActions) {
-                LongPressActionRow(Icons.AutoMirrored.Filled.OpenInNew, stringResource(R.string.image_open_in_new_tab)) {
+                LongPressActionRow(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.image_open_in_new_tab)) {
                     dismissAnd { activity.onImageOpenInNewTab(request.imageUrl) }
                 }
                 if (activity.isIncognitoActive()) {
-                    LongPressActionRow(Icons.Filled.Visibility, stringResource(R.string.image_open_in_normal_tab)) {
+                    LongPressActionRow(Icons.Rounded.Visibility, stringResource(R.string.image_open_in_normal_tab)) {
                         dismissAnd { activity.onImageOpenInNormalTab(request.imageUrl) }
                     }
                 } else {
-                    LongPressActionRow(Icons.Filled.VisibilityOff, stringResource(R.string.image_open_incognito)) {
+                    LongPressActionRow(Icons.Rounded.VisibilityOff, stringResource(R.string.image_open_incognito)) {
                         dismissAnd { activity.onImageOpenIncognito(request.imageUrl) }
                     }
                 }
             }
-            LongPressActionRow(Icons.Filled.Download, stringResource(R.string.image_download)) {
+            LongPressActionRow(Icons.Rounded.Download, stringResource(R.string.image_download)) {
                 dismissAnd { activity.onImageDownload(request.imageUrl, request.pageTitle) }
             }
             if (request.isPreviewContext) {
-                LongPressActionRow(Icons.Filled.Tab, stringResource(R.string.image_open_in_current_tab)) {
+                LongPressActionRow(Icons.Rounded.Tab, stringResource(R.string.image_open_in_current_tab)) {
                     dismissAnd { activity.onImageOpenInCurrentTab(request.imageUrl) }
                 }
             }
             if (showTabActions && !request.isPreviewContext) {
-                LongPressActionRow(Icons.Filled.ZoomIn, stringResource(R.string.image_preview)) {
+                LongPressActionRow(Icons.Rounded.ZoomIn, stringResource(R.string.image_preview)) {
                     dismissAnd { activity.onImagePreview(request.imageUrl) }
                 }
             }
-            LongPressActionRow(Icons.Filled.ContentCopy, stringResource(R.string.image_copy)) {
+            LongPressActionRow(Icons.Rounded.ContentCopy, stringResource(R.string.image_copy)) {
                 dismissAnd { activity.onImageCopy(request.imageUrl) }
             }
-            LongPressActionRow(Icons.Filled.Share, stringResource(R.string.image_share)) {
+            LongPressActionRow(Icons.Rounded.Share, stringResource(R.string.image_share)) {
                 dismissAnd { activity.onImageShare(request.imageUrl) }
             }
         }
@@ -212,7 +212,7 @@ private fun ImageThumbnail(imageUrl: String, referer: String) {
         drawable = withContext(Dispatchers.IO) { decodeThumbnailDrawable(bytes) }
     }
 
-    val placeholderDrawable = rememberVectorDrawable(Icons.Filled.Public, 48)
+    val placeholderDrawable = rememberVectorDrawable(Icons.Rounded.Public, 48)
     val cardShape = RoundedCornerShape(LongPressCardCorner)
 
     AndroidView(

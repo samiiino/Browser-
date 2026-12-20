@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.jhaiian.clint.ui.theme.LocalClintColors
 
-internal val LongPressCardCorner = 16.dp
+internal val LongPressCardCorner = 20.dp
 
 internal val LongPressContentMaxWidth = 480.dp
 
@@ -34,7 +34,7 @@ internal fun LongPressActionRow(icon: ImageVector, text: String, onClick: () -> 
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
-            Modifier.size(36.dp).clip(RoundedCornerShape(11.dp)).background(colors.primary.copy(alpha = 0.12f)),
+            Modifier.size(36.dp).clip(RoundedCornerShape(15.dp)).background(colors.primary.copy(alpha = 0.12f)),
             contentAlignment = Alignment.Center
         ) {
             Icon(icon, contentDescription = null, tint = colors.primary, modifier = Modifier.size(19.dp))

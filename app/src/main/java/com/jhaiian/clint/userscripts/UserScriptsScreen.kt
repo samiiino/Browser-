@@ -1,17 +1,17 @@
 package com.jhaiian.clint.userscripts
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Checklist
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.filled.Update
-import androidx.compose.material.icons.filled.UploadFile
-import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.automirrored.rounded.Sort
+import androidx.compose.material.icons.rounded.Update
+import androidx.compose.material.icons.rounded.UploadFile
+import androidx.compose.material.icons.rounded.Warning
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 
 import com.jhaiian.clint.R
 
@@ -157,7 +157,7 @@ fun UserScriptsScreen(
                     Modifier.fillMaxWidth().background(colors.colorErrorContainer).padding(horizontal = 20.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Filled.Warning, contentDescription = null, tint = colors.colorError, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Rounded.Warning, contentDescription = null, tint = colors.colorError, modifier = Modifier.size(20.dp))
                     Text(message, color = colors.colorOnErrorContainer, fontSize = 13.sp, modifier = Modifier.padding(start = 12.dp))
                 }
             }
@@ -235,7 +235,7 @@ fun UserScriptsScreen(
 private fun MasterSwitchRow(masterEnabled: Boolean, onToggle: (Boolean) -> Unit) {
     val colors = LocalClintColors.current
     SettingsRow(
-        icon = Icons.Filled.Code,
+        icon = Icons.Rounded.Code,
         title = stringResource(R.string.user_scripts_master_switch_title),
         summary = stringResource(R.string.user_scripts_master_switch_summary),
         colors = colors,
@@ -273,7 +273,7 @@ private fun UserScriptsToolbar(
         Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
                 Icon(
-                    if (state.isInSelectionMode) Icons.Filled.Close else Icons.AutoMirrored.Filled.ArrowBack,
+                    if (state.isInSelectionMode) Icons.Rounded.Close else Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = stringResource(if (state.isInSelectionMode) R.string.history_cancel_selection_desc else R.string.back),
                     tint = colors.onSurface
                 )
@@ -297,14 +297,14 @@ private fun UserScriptsToolbar(
 
             if (showToolbarIcons) {
                 IconButton(onClick = { state.isSearchMode = true }) {
-                    Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.history_search), tint = colors.iconTint)
+                    Icon(Icons.Rounded.Search, contentDescription = stringResource(R.string.history_search), tint = colors.iconTint)
                 }
                 IconButton(onClick = onRefreshClick) {
-                    Icon(Icons.Filled.Update, contentDescription = null, tint = colors.iconTint)
+                    Icon(Icons.Rounded.Update, contentDescription = null, tint = colors.iconTint)
                 }
                 Box {
                     IconButton(onClick = { state.sortMenuOpen = true }) {
-                        Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = null, tint = colors.iconTint)
+                        Icon(Icons.AutoMirrored.Rounded.Sort, contentDescription = null, tint = colors.iconTint)
                     }
                     SortMenu(
                         expanded = state.sortMenuOpen,
@@ -318,7 +318,7 @@ private fun UserScriptsToolbar(
                 }
                 Box {
                     IconButton(onClick = onScriptActionsClick) {
-                        Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.history_more_options), tint = colors.iconTint)
+                        Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.history_more_options), tint = colors.iconTint)
                     }
                     UserScriptActionsMenu(
                         expanded = state.scriptActionsMenuOpen,
@@ -333,7 +333,7 @@ private fun UserScriptsToolbar(
             if (state.isInSelectionMode) {
                 Box {
                     IconButton(onClick = { state.selectionOptionsMenuOpen = true }) {
-                        Icon(Icons.Filled.Checklist, contentDescription = stringResource(R.string.history_more_options), tint = colors.primary)
+                        Icon(Icons.Rounded.Checklist, contentDescription = stringResource(R.string.history_more_options), tint = colors.primary)
                     }
                     SelectionOptionsMenu(
                         expanded = state.selectionOptionsMenuOpen,
@@ -345,7 +345,7 @@ private fun UserScriptsToolbar(
                 if (state.selectedKeys.isNotEmpty()) {
                     Box {
                         IconButton(onClick = { selectionItemOptionsMenuOpen = true }) {
-                            Icon(Icons.Filled.MoreVert, contentDescription = null, tint = colors.iconTint)
+                            Icon(Icons.Rounded.MoreVert, contentDescription = null, tint = colors.iconTint)
                         }
                         UserScriptItemOptionsMenu(
                             expanded = selectionItemOptionsMenuOpen,
@@ -403,7 +403,7 @@ private fun UserScriptRow(
             .fillMaxWidth()
             .padding(horizontal = 10.dp, vertical = 3.dp)
             .alpha(rowAlpha)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(18.dp))
             .background(cardColor)
             .combinedClickable(enabled = masterEnabled && !interactionLocked, onClick = onClick, onLongClick = onLongClick)
             .padding(start = 14.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
@@ -419,7 +419,7 @@ private fun UserScriptRow(
             if (favicon != null) {
                 Image(bitmap = favicon.asImageBitmap(), contentDescription = null, modifier = Modifier.size(22.dp))
             } else {
-                Icon(Icons.Filled.Code, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
+                Icon(Icons.Rounded.Code, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
             }
         }
         Column(Modifier.weight(1f).padding(start = 12.dp, end = 4.dp)) {
@@ -440,7 +440,7 @@ private fun UserScriptRow(
         }
         Box {
             IconButton(onClick = { optionsMenuOpen = true }, enabled = masterEnabled && !interactionLocked) {
-                Icon(Icons.Filled.MoreVert, contentDescription = null, tint = colors.iconTint)
+                Icon(Icons.Rounded.MoreVert, contentDescription = null, tint = colors.iconTint)
             }
             UserScriptItemOptionsMenu(
                 expanded = optionsMenuOpen,
@@ -483,7 +483,7 @@ private fun BoxScope.UserScriptsFabMenu(
             containerColor = colors.buttonBackground, contentColor = colors.buttonIconTint,
             modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(bottom = 24.dp, end = 20.dp)
         ) {
-            Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.action_delete))
+            Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.action_delete))
         }
     }
 
@@ -494,11 +494,11 @@ private fun BoxScope.UserScriptsFabMenu(
             enter = fadeIn(), exit = fadeOut()
         ) {
             Column(horizontalAlignment = Alignment.End) {
-                FabMenuPill(text = stringResource(R.string.user_scripts_add_menu_link), icon = Icons.Filled.Link, onClick = onLinkClick)
+                FabMenuPill(text = stringResource(R.string.user_scripts_add_menu_link), icon = Icons.Rounded.Link, onClick = onLinkClick)
                 Spacer(Modifier.height(10.dp))
-                FabMenuPill(text = stringResource(R.string.user_scripts_add_menu_create), icon = Icons.Filled.Code, onClick = onCreateClick)
+                FabMenuPill(text = stringResource(R.string.user_scripts_add_menu_create), icon = Icons.Rounded.Code, onClick = onCreateClick)
                 Spacer(Modifier.height(10.dp))
-                FabMenuPill(text = stringResource(R.string.user_scripts_add_menu_upload), icon = Icons.Filled.UploadFile, onClick = onUploadClick)
+                FabMenuPill(text = stringResource(R.string.user_scripts_add_menu_upload), icon = Icons.Rounded.UploadFile, onClick = onUploadClick)
             }
         }
 
@@ -510,7 +510,7 @@ private fun BoxScope.UserScriptsFabMenu(
                 .alpha(if (!enabled) 0.38f else 1f)
         ) {
             Icon(
-                Icons.Filled.Add,
+                Icons.Rounded.Add,
                 contentDescription = stringResource(if (isOpen) R.string.action_close else R.string.user_scripts_add_fab_desc),
                 modifier = Modifier.rotate(rotation)
             )
@@ -523,7 +523,7 @@ private fun FabMenuPill(text: String, icon: ImageVector, onClick: () -> Unit) {
     val colors = LocalClintColors.current
     Row(
         Modifier
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(24.dp))
             .background(colors.buttonBackground)
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 10.dp),

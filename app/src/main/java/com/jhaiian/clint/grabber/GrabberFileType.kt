@@ -2,17 +2,17 @@ package com.jhaiian.clint.grabber
 
 import android.content.SharedPreferences
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Android
-import androidx.compose.material.icons.filled.Category
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.Description
-import androidx.compose.material.icons.filled.FolderZip
-import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.filled.SelectAll
-import androidx.compose.material.icons.filled.Subtitles
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.Videocam
+import androidx.compose.material.icons.rounded.Android
+import androidx.compose.material.icons.rounded.Category
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.FolderZip
+import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.SelectAll
+import androidx.compose.material.icons.rounded.Subtitles
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.jhaiian.clint.R
 import com.jhaiian.clint.downloads.DownloadCategories
@@ -51,17 +51,17 @@ internal enum class GrabberFileType(val id: String, val extensions: Set<String>,
 }
 
 internal fun GrabberFileType.icon(): ImageVector = when (this) {
-    GrabberFileType.VIDEO -> Icons.Filled.Videocam
-    GrabberFileType.SUBTITLE -> Icons.Filled.Subtitles
-    GrabberFileType.AUDIO -> Icons.Filled.MusicNote
-    GrabberFileType.IMAGE -> Icons.Filled.Image
-    GrabberFileType.DOCUMENT -> Icons.Filled.Description
-    GrabberFileType.COMPRESSED -> Icons.Filled.FolderZip
-    GrabberFileType.PROGRAM -> Icons.Filled.Android
-    GrabberFileType.TORRENT -> Icons.Filled.CloudDownload
-    GrabberFileType.OTHER -> Icons.Filled.Category
-    GrabberFileType.ALL -> Icons.Filled.SelectAll
-    GrabberFileType.CUSTOM -> Icons.Filled.Tune
+    GrabberFileType.VIDEO -> Icons.Rounded.Videocam
+    GrabberFileType.SUBTITLE -> Icons.Rounded.Subtitles
+    GrabberFileType.AUDIO -> Icons.Rounded.MusicNote
+    GrabberFileType.IMAGE -> Icons.Rounded.Image
+    GrabberFileType.DOCUMENT -> Icons.Rounded.Description
+    GrabberFileType.COMPRESSED -> Icons.Rounded.FolderZip
+    GrabberFileType.PROGRAM -> Icons.Rounded.Android
+    GrabberFileType.TORRENT -> Icons.Rounded.CloudDownload
+    GrabberFileType.OTHER -> Icons.Rounded.Category
+    GrabberFileType.ALL -> Icons.Rounded.SelectAll
+    GrabberFileType.CUSTOM -> Icons.Rounded.Tune
 }
 
 internal fun GrabberFileType.labelRes(): Int = when (this) {

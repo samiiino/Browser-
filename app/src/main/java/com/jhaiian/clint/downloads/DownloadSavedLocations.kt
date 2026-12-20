@@ -11,10 +11,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDownward
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.CreateNewFolder
-import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.rounded.ArrowDownward
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.CreateNewFolder
+import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -128,7 +128,7 @@ internal fun SavedLocationFolderRow(
                 .padding(vertical = if (compact) 4.dp else 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(Icons.Filled.Folder, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(iconSize))
+            Icon(Icons.Rounded.Folder, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(iconSize))
             Text(
                 customUri?.let { uriToDisplayPath(it) } ?: stringResource(R.string.download_location_tap_to_choose),
                 color = colors.onSurface, fontSize = if (compact) 12.sp else 13.sp,
@@ -137,7 +137,7 @@ internal fun SavedLocationFolderRow(
             )
             if (saved.isNotEmpty()) {
                 Icon(
-                    Icons.Filled.ArrowDownward, contentDescription = null, tint = colors.iconTint,
+                    Icons.Rounded.ArrowDownward, contentDescription = null, tint = colors.iconTint,
                     modifier = Modifier.padding(start = 4.dp).size(iconSize)
                 )
             }
@@ -152,7 +152,7 @@ internal fun SavedLocationFolderRow(
                 DropdownMenuItem(
                     leadingIcon = {
                         Icon(
-                            if (isSelected) Icons.Filled.Check else Icons.Filled.Folder,
+                            if (isSelected) Icons.Rounded.Check else Icons.Rounded.Folder,
                             contentDescription = null,
                             tint = if (isSelected) colors.primary else colors.iconTint,
                             modifier = Modifier.size(18.dp)
@@ -170,7 +170,7 @@ internal fun SavedLocationFolderRow(
                 )
             }
             DropdownMenuItem(
-                leadingIcon = { Icon(Icons.Filled.CreateNewFolder, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp)) },
+                leadingIcon = { Icon(Icons.Rounded.CreateNewFolder, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp)) },
                 text = { Text(stringResource(R.string.download_location_add_new), color = colors.primary, fontSize = 13.sp, fontWeight = FontWeight.Medium) },
                 onClick = { menuOpen = false; onAddNew() }
             )

@@ -206,7 +206,7 @@ fun ClintSnackbarHost(hostState: SnackbarHostState) {
                                 Text(visuals.actionLabel, color = colors.primary, fontWeight = FontWeight.Medium)
                             }
                         },
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(16.dp),
                         containerColor = colors.popupBackground,
                         contentColor = colors.popupText
                     ) {
@@ -235,7 +235,7 @@ fun ClintSnackbarHost(hostState: SnackbarHostState) {
                                 }
                             }
                         },
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(16.dp),
                         containerColor = colors.popupBackground,
                         contentColor = colors.popupText
                     ) {
@@ -244,7 +244,7 @@ fun ClintSnackbarHost(hostState: SnackbarHostState) {
                 } else {
                     Snackbar(
                         snackbarData = data,
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(16.dp),
                         containerColor = colors.popupBackground,
                         contentColor = colors.popupText,
                         actionColor = colors.primary

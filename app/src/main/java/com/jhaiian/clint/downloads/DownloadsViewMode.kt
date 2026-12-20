@@ -73,7 +73,7 @@ internal fun LibraryViewModeDialog(
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(16.dp))
                     .background(if (selected) colors.primary.copy(alpha = 0.10f) else Color.Transparent)
                     .clickable { onSelect(mode) }
                     .padding(horizontal = 12.dp, vertical = 12.dp),

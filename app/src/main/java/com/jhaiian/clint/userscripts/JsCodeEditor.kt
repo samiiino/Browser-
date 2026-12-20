@@ -37,9 +37,9 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldDecorator
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDownward
-import androidx.compose.material.icons.filled.ArrowUpward
-import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.rounded.ArrowDownward
+import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -350,8 +350,8 @@ private fun KeyCapButton(
     var boxModifier = Modifier
         .padding(end = 6.dp)
         .size(width = 38.dp, height = 34.dp)
-        .background(colors.cardBackground, RoundedCornerShape(6.dp))
-        .border(1.dp, colors.divider, RoundedCornerShape(6.dp))
+        .background(colors.cardBackground, RoundedCornerShape(8.dp))
+        .border(1.dp, colors.divider, RoundedCornerShape(8.dp))
         .clickable(enabled = enabled, onClick = onClick)
     if (description != null) {
         boxModifier = boxModifier.semantics { contentDescription = description }
@@ -408,7 +408,7 @@ private fun FindReplaceBar(
         Column(Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
             Row(Modifier.fillMaxWidth().height(44.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = { codeView?.clearMatches(); onClose() }) {
-                    Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.action_close_search), tint = colors.iconTint)
+                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.action_close_search), tint = colors.iconTint)
                 }
                 val queryState = rememberSyncedTextFieldState(query) { runSearch(it) }
                 BasicTextField(
@@ -439,7 +439,7 @@ private fun FindReplaceBar(
                         matchIndex = if (matchIndex <= 1) matchCount else matchIndex - 1
                     }
                 }) {
-                    Icon(Icons.Filled.ArrowUpward, contentDescription = stringResource(R.string.user_scripts_editor_find_prev_desc), tint = colors.iconTint)
+                    Icon(Icons.Rounded.ArrowUpward, contentDescription = stringResource(R.string.user_scripts_editor_find_prev_desc), tint = colors.iconTint)
                 }
                 IconButton(onClick = {
                     if (matchCount > 0) {
@@ -447,7 +447,7 @@ private fun FindReplaceBar(
                         matchIndex = if (matchIndex >= matchCount) 1 else matchIndex + 1
                     }
                 }) {
-                    Icon(Icons.Filled.ArrowDownward, contentDescription = stringResource(R.string.user_scripts_editor_find_next_desc), tint = colors.iconTint)
+                    Icon(Icons.Rounded.ArrowDownward, contentDescription = stringResource(R.string.user_scripts_editor_find_next_desc), tint = colors.iconTint)
                 }
             }
             Row(Modifier.fillMaxWidth().height(44.dp), verticalAlignment = Alignment.CenterVertically) {

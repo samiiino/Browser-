@@ -1,0 +1,127 @@
+name: Build APK
+
+# Builds an installable, signed release APK and uploads it as a workflow artifact.
+# Works out of the box with no secrets: a throwaway signing key is generated for the run.
+#
+# To keep the same signature across builds (so new APKs install over old ones), add these
+# repository secrets (Settings > Secrets and variables > Actions):
+#   BASE_64_SIGNING_KEY   base64 of your .jks keystore
+#   LOCAL_PROPERTIES      contents of a local.properties with the signingConfig.* entries
+#                         (storePassword, keyAlias, keyPassword, optional storeFile)
+
+on:
+  push:
+    branches: [ main, master, clint-plus ]
+  workflow_dispatch:
+    inputs:
+      abi:
+        description: "Which ABI to build"
+        type: choice
+        default: arm64-v8a
+        options:
+          - arm64-v8a
+          - armeabi-v7a
+          - x86_64
+          - x86
+          - all
+      flavor:
+        description: "Distribution flavor"
+        type: choice
+        default: github
+        options:
+          - github
+          - foss
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    env:
+      ABI: ${{ inputs.abi || 'arm64-v8a' }}
+      FLAVOR: ${{ inputs.flavor || 'github' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Cache Gradle Wrapper JAR
+        id: cache-wrapper-jar
+        uses: actions/cache@v5
+        with:
+          path: gradle/wrapper/gradle-wrapper.jar
+          key: gradle-wrapper-jar-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties') }}
+
+      - name: Provision Gradle Wrapper JAR
+        if: steps.cache-wrapper-jar.outputs.cache-hit != 'true'
+        run: |
+          GRADLE_VERSION=$(grep -oP '(?<=gradle-)[0-9]+\.[0-9]+(\.[0-9]+)?(?=-bin\.zip)' gradle/wrapper/gradle-wrapper.properties)
+          cp gradle/wrapper/gradle-wrapper.properties /tmp/gradle-wrapper.properties.bak
+          curl -fL -o /tmp/gradle-bin.zip "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip"
+          unzip -q /tmp/gradle-bin.zip -d /tmp/gradle-dist
+          "/tmp/gradle-dist/gradle-${GRADLE_VERSION}/bin/gradle" wrapper --gradle-version "$GRADLE_VERSION" --distribution-type bin
+          cp /tmp/gradle-wrapper.properties.bak gradle/wrapper/gradle-wrapper.properties
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Prepare signing (your key if provided, otherwise a generated one)
+        env:
+          BASE_64_SIGNING_KEY: ${{ secrets.BASE_64_SIGNING_KEY }}
+          LOCAL_PROPERTIES: ${{ secrets.LOCAL_PROPERTIES }}
+        run: |
+          if [ -n "$BASE_64_SIGNING_KEY" ] && [ -n "$LOCAL_PROPERTIES" ]; then
+            printf '%s' "$BASE_64_SIGNING_KEY" | tr -d '\n' | base64 -d > app/release_keystore.jks
+            printf '%s\n' "$LOCAL_PROPERTIES" > local.properties
+            echo "Using signing key from repository secrets."
+          else
+            PASS="$(openssl rand -hex 16)"
+            keytool -genkeypair -v \
+              -keystore app/release_keystore.jks -storetype PKCS12 \
+              -alias clint -keyalg RSA -keysize 4096 -validity 36500 \
+              -storepass "$PASS" -keypass "$PASS" \
+              -dname "CN=Clint Browser Build, O=Clint, C=US"
+            {
+              echo "signingConfig.storeFile=app/release_keystore.jks"
+              echo "signingConfig.storePassword=$PASS"
+              echo "signingConfig.keyAlias=clint"
+              echo "signingConfig.keyPassword=$PASS"
+            } > local.properties
+            echo "No signing secrets found: generated a one-off key for this build."
+          fi
+
+      - name: Build release APK
+        run: |
+          TASK="assemble$(echo "${FLAVOR:0:1}" | tr '[:lower:]' '[:upper:]')${FLAVOR:1}Release"
+          if [ "$ABI" = "all" ]; then
+            ./gradlew "$TASK" --stacktrace
+          else
+            ./gradlew "$TASK" -PonlyAbi="$ABI" --stacktrace
+          fi
+
+      - name: List generated APKs
+        run: find app/build/outputs/apk -name "*.apk" | sort
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: Clint-${{ env.FLAVOR }}-${{ env.ABI }}
+          path: app/build/outputs/apk/${{ env.FLAVOR }}/release/*.apk
+          if-no-files-found: error

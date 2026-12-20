@@ -7,11 +7,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.RestartAlt
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Update
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.RestartAlt
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Update
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
@@ -124,16 +124,16 @@ fun FilterListItemOptionsMenu(
         onDismissRequest = onDismiss
     ) {
         if (!isLocal) {
-            ListMenuItem(Icons.Filled.Update, stringResource(R.string.filter_list_menu_check_update), false) { onDismiss(); onCheckUpdate() }
-            ListMenuItem(Icons.Filled.RestartAlt, stringResource(R.string.filter_list_menu_force_update), false) { onDismiss(); onForceUpdate() }
+            ListMenuItem(Icons.Rounded.Update, stringResource(R.string.filter_list_menu_check_update), false) { onDismiss(); onCheckUpdate() }
+            ListMenuItem(Icons.Rounded.RestartAlt, stringResource(R.string.filter_list_menu_force_update), false) { onDismiss(); onForceUpdate() }
             HorizontalDivider(color = colors.divider)
         }
-        ListMenuItem(Icons.Filled.Delete, stringResource(R.string.filter_list_menu_remove), false) { onDismiss(); onRemove() }
+        ListMenuItem(Icons.Rounded.Delete, stringResource(R.string.filter_list_menu_remove), false) { onDismiss(); onRemove() }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Filled.ContentCopy, stringResource(R.string.filter_list_menu_copy_name), false) { onDismiss(); onCopyName() }
+        ListMenuItem(Icons.Rounded.ContentCopy, stringResource(R.string.filter_list_menu_copy_name), false) { onDismiss(); onCopyName() }
         if (!isLocal) {
-            ListMenuItem(Icons.Filled.ContentCopy, stringResource(R.string.filter_list_menu_copy_link), false) { onDismiss(); onCopyLink() }
-            ListMenuItem(Icons.Filled.Share, stringResource(R.string.filter_list_menu_share_link), false) { onDismiss(); onShareLink() }
+            ListMenuItem(Icons.Rounded.ContentCopy, stringResource(R.string.filter_list_menu_copy_link), false) { onDismiss(); onCopyLink() }
+            ListMenuItem(Icons.Rounded.Share, stringResource(R.string.filter_list_menu_share_link), false) { onDismiss(); onShareLink() }
         }
     }
 }

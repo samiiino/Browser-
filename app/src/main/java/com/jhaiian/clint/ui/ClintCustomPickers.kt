@@ -35,9 +35,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
@@ -116,7 +116,7 @@ internal fun ClintPickerDialogShell(
         ) {
             val wide = expandable && maxWidth >= 620.dp
             Surface(
-                shape = RoundedCornerShape(28.dp),
+                shape = RoundedCornerShape(32.dp),
                 color = colors.popupBackground,
                 modifier = Modifier.widthIn(max = if (wide) 640.dp else 380.dp).fillMaxWidth()
             ) {
@@ -171,13 +171,13 @@ private fun PickerNavRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Row(
-            Modifier.clip(RoundedCornerShape(20.dp)).clickable(onClick = onToggleYears)
+            Modifier.clip(RoundedCornerShape(24.dp)).clickable(onClick = onToggleYears)
                 .padding(start = 12.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(label, color = colors.onSurface, fontSize = 14.sp, fontWeight = FontWeight.Medium)
             Icon(
-                Icons.Filled.ArrowDropDown,
+                Icons.Rounded.ArrowDropDown,
                 contentDescription = null,
                 tint = colors.iconTint,
                 modifier = Modifier.rotate(if (yearsVisible) 180f else 0f)
@@ -186,10 +186,10 @@ private fun PickerNavRow(
         Spacer(Modifier.weight(1f))
         if (!yearsVisible) {
             IconButton(onClick = onPrevious) {
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = previousDescription, tint = colors.iconTint)
+                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, contentDescription = previousDescription, tint = colors.iconTint)
             }
             IconButton(onClick = onNext) {
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = nextDescription, tint = colors.iconTint)
+                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = nextDescription, tint = colors.iconTint)
             }
         }
     }
@@ -215,7 +215,7 @@ private fun ClintYearGrid(selectedYear: Int, onYearSelected: (Int) -> Unit, modi
         items(count) { index ->
             val year = minYear + index
             val selected = year == selectedYear
-            val shape = RoundedCornerShape(20.dp)
+            val shape = RoundedCornerShape(24.dp)
             Box(
                 Modifier.height(40.dp).clip(shape)
                     .background(if (selected) colors.primary else Color.Transparent)
@@ -306,7 +306,7 @@ private fun ClintCalendar(
                     val rowStart = gridStart.plusWeeks(row.toLong())
                     val rowSelected = weekSelection && rowStart == selectedMonday
                     val rowModifier = Modifier.fillMaxWidth().height(CalendarRowHeight)
-                        .clip(RoundedCornerShape(20.dp))
+                        .clip(RoundedCornerShape(24.dp))
                         .background(if (rowSelected) colors.primary.copy(alpha = 0.18f) else Color.Transparent)
                     Row(
                         if (weekSelection) rowModifier.clickable { onDateSelected(rowStart) } else rowModifier,
@@ -389,7 +389,7 @@ private fun ClintWheelColumn(
     Box(modifier.height(WheelItemHeight * WheelVisibleItems), contentAlignment = Alignment.Center) {
         Box(
             Modifier.fillMaxWidth().height(WheelItemHeight)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(16.dp))
                 .background(colors.primary.copy(alpha = 0.12f))
         )
         LazyColumn(
@@ -458,7 +458,7 @@ private fun ClintTimeWheels(
 private fun PickerChip(text: String, active: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val colors = LocalClintColors.current
     Box(
-        modifier.clip(RoundedCornerShape(12.dp))
+        modifier.clip(RoundedCornerShape(16.dp))
             .background(if (active) colors.primary.copy(alpha = 0.24f) else colors.surfaceVariant)
             .clickable(onClick = onClick)
             .padding(vertical = 12.dp),
@@ -546,7 +546,7 @@ fun ClintMonthPickerDialog(
                                 val m = r * 3 + c + 1
                                 val selected = m == month
                                 val isCurrent = year == currentMonth.year && m == currentMonth.monthValue
-                                val shape = RoundedCornerShape(24.dp)
+                                val shape = RoundedCornerShape(28.dp)
                                 Box(
                                     Modifier.weight(1f).fillMaxHeight().clip(shape)
                                         .background(if (selected) colors.primary else Color.Transparent)

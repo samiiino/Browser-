@@ -29,26 +29,26 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.filled.BugReport
-import androidx.compose.material.icons.filled.Casino
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Checklist
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Copyright
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.GppBad
-import androidx.compose.material.icons.filled.Groups
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.NoAdultContent
-import androidx.compose.material.icons.filled.PendingActions
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.Update
-import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.Sort
+import androidx.compose.material.icons.rounded.BugReport
+import androidx.compose.material.icons.rounded.Casino
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Copyright
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.GppBad
+import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.NoAdultContent
+import androidx.compose.material.icons.rounded.PendingActions
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.Update
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -113,13 +113,13 @@ fun categoryDescriptionRes(id: String): Int = when (id) {
 }
 
 private fun categoryIcon(id: String): ImageVector = when (id) {
-    WebsiteBlockerCategoryIds.GAMBLING -> Icons.Filled.Casino
-    WebsiteBlockerCategoryIds.MALWARE -> Icons.Filled.BugReport
-    WebsiteBlockerCategoryIds.PIRACY -> Icons.Filled.Copyright
-    WebsiteBlockerCategoryIds.PORN -> Icons.Filled.NoAdultContent
-    WebsiteBlockerCategoryIds.SCAM -> Icons.Filled.GppBad
-    WebsiteBlockerCategoryIds.SOCIAL -> Icons.Filled.Groups
-    else -> Icons.Filled.Language
+    WebsiteBlockerCategoryIds.GAMBLING -> Icons.Rounded.Casino
+    WebsiteBlockerCategoryIds.MALWARE -> Icons.Rounded.BugReport
+    WebsiteBlockerCategoryIds.PIRACY -> Icons.Rounded.Copyright
+    WebsiteBlockerCategoryIds.PORN -> Icons.Rounded.NoAdultContent
+    WebsiteBlockerCategoryIds.SCAM -> Icons.Rounded.GppBad
+    WebsiteBlockerCategoryIds.SOCIAL -> Icons.Rounded.Groups
+    else -> Icons.Rounded.Language
 }
 
 private fun compactCount(value: Long): String =
@@ -311,11 +311,11 @@ private fun WebsiteBlockerHeroCard(
     Box(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(26.dp))
+            .clip(RoundedCornerShape(30.dp))
             .background(Brush.linearGradient(listOf(start, end)))
     ) {
         Icon(
-            Icons.Filled.Shield,
+            Icons.Rounded.Shield,
             contentDescription = null,
             tint = Color.White,
             modifier = Modifier
@@ -348,13 +348,13 @@ private fun WebsiteBlockerHeroCard(
                 Modifier
                     .padding(top = 12.dp)
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(20.dp))
                     .background(Color.White)
                     .toggleable(value = masterEnabled, enabled = !working, role = Role.Switch, onValueChange = onToggle)
                     .padding(start = 16.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Filled.Shield, contentDescription = null, tint = deep, modifier = Modifier.size(22.dp))
+                Icon(Icons.Rounded.Shield, contentDescription = null, tint = deep, modifier = Modifier.size(22.dp))
                 Text(
                     stringResource(R.string.website_blocker_master_switch_title),
                     color = deep,
@@ -374,7 +374,7 @@ private fun WebsiteBlockerHeroCard(
 private fun HeroStat(value: String, label: String, modifier: Modifier) {
     Column(
         modifier
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(20.dp))
             .background(Color.White.copy(alpha = 0.16f))
             .padding(horizontal = 12.dp, vertical = 10.dp)
     ) {
@@ -397,12 +397,12 @@ private fun PendingChangesCard(onApply: () -> Unit, modifier: Modifier = Modifie
     Row(
         modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(24.dp))
             .background(lerp(colors.cardBackground, colors.primary, 0.16f))
             .padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Filled.PendingActions, contentDescription = null, tint = colors.primary, modifier = Modifier.size(24.dp))
+        Icon(Icons.Rounded.PendingActions, contentDescription = null, tint = colors.primary, modifier = Modifier.size(24.dp))
         Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
             Text(stringResource(R.string.website_blocker_pending_title), color = colors.onSurface, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
             Text(
@@ -434,12 +434,12 @@ private fun ErrorBannerCard(message: String, modifier: Modifier = Modifier) {
     Row(
         modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(24.dp))
             .background(colors.colorErrorContainer)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Filled.Warning, contentDescription = null, tint = colors.colorError, modifier = Modifier.size(20.dp))
+        Icon(Icons.Rounded.Warning, contentDescription = null, tint = colors.colorError, modifier = Modifier.size(20.dp))
         Text(message, color = colors.colorOnErrorContainer, fontSize = 13.sp, modifier = Modifier.padding(start = 12.dp))
     }
 }
@@ -456,13 +456,13 @@ private fun AdditionalWebsitesCard(
         Modifier
             .fillMaxWidth()
             .alpha(if (masterEnabled) 1f else 0.38f)
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(24.dp))
             .background(colors.cardBackground)
             .clickable(enabled = masterEnabled && !interactionLocked, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        CategoryIconTile(Icons.Filled.Language, highlighted = count > 0)
+        CategoryIconTile(Icons.Rounded.Language, highlighted = count > 0)
         Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
             Text(stringResource(R.string.additional_websites_title), color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             Text(
@@ -470,7 +470,7 @@ private fun AdditionalWebsitesCard(
                 color = colors.secondaryText, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp)
             )
         }
-        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
+        Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
     }
 }
 
@@ -529,7 +529,7 @@ private fun CategoryIconTile(icon: ImageVector, highlighted: Boolean) {
     Box(
         Modifier
             .size(44.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(18.dp))
             .background(if (highlighted) colors.primary.copy(alpha = 0.18f) else colors.surfaceVariant),
         contentAlignment = Alignment.Center
     ) {
@@ -564,7 +564,7 @@ private fun WebsiteBlockerToolbar(
         Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
                 Icon(
-                    if (state.isInSelectionMode) Icons.Filled.Close else Icons.AutoMirrored.Filled.ArrowBack,
+                    if (state.isInSelectionMode) Icons.Rounded.Close else Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = stringResource(if (state.isInSelectionMode) R.string.history_cancel_selection_desc else R.string.back),
                     tint = colors.onSurface
                 )
@@ -588,14 +588,14 @@ private fun WebsiteBlockerToolbar(
 
             if (showToolbarIcons) {
                 IconButton(onClick = { state.isSearchMode = true }) {
-                    Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.history_search), tint = colors.iconTint)
+                    Icon(Icons.Rounded.Search, contentDescription = stringResource(R.string.history_search), tint = colors.iconTint)
                 }
                 IconButton(onClick = onRefreshClick) {
-                    Icon(Icons.Filled.Update, contentDescription = stringResource(R.string.filter_list_check_update_all), tint = colors.iconTint)
+                    Icon(Icons.Rounded.Update, contentDescription = stringResource(R.string.filter_list_check_update_all), tint = colors.iconTint)
                 }
                 Box {
                     IconButton(onClick = { state.sortMenuOpen = true }) {
-                        Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = stringResource(R.string.history_sort), tint = colors.iconTint)
+                        Icon(Icons.AutoMirrored.Rounded.Sort, contentDescription = stringResource(R.string.history_sort), tint = colors.iconTint)
                     }
                     SortMenu(
                         expanded = state.sortMenuOpen,
@@ -609,7 +609,7 @@ private fun WebsiteBlockerToolbar(
                 }
                 Box {
                     IconButton(onClick = { state.actionsMenuOpen = true }) {
-                        Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.history_more_options), tint = colors.iconTint)
+                        Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.history_more_options), tint = colors.iconTint)
                     }
                     WebsiteBlockerActionsMenu(
                         expanded = state.actionsMenuOpen,
@@ -625,7 +625,7 @@ private fun WebsiteBlockerToolbar(
             if (state.isInSelectionMode) {
                 Box {
                     IconButton(onClick = { state.selectionOptionsMenuOpen = true }) {
-                        Icon(Icons.Filled.Checklist, contentDescription = stringResource(R.string.history_more_options), tint = colors.iconTint)
+                        Icon(Icons.Rounded.Checklist, contentDescription = stringResource(R.string.history_more_options), tint = colors.iconTint)
                     }
                     SelectionOptionsMenu(
                         expanded = state.selectionOptionsMenuOpen,
@@ -637,7 +637,7 @@ private fun WebsiteBlockerToolbar(
                 if (state.selectedKeys.isNotEmpty()) {
                     Box {
                         IconButton(onClick = { selectionItemOptionsMenuOpen = true }) {
-                            Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.history_more_options), tint = colors.iconTint)
+                            Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.history_more_options), tint = colors.iconTint)
                         }
                         FilterListItemOptionsMenu(
                             expanded = selectionItemOptionsMenuOpen,
@@ -700,7 +700,7 @@ private fun WebsiteBlockerCategoryCard(
         modifier
             .fillMaxWidth()
             .alpha(cardAlpha)
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(24.dp))
             .background(cardColor)
             .combinedClickable(enabled = masterEnabled && !interactionLocked, onClick = onClick, onLongClick = onLongClick)
             .padding(start = 14.dp, end = 4.dp, top = 12.dp, bottom = 12.dp),
@@ -727,14 +727,14 @@ private fun WebsiteBlockerCategoryCard(
         if (isInSelectionMode) {
             Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
                 if (isSelected) {
-                    Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = colors.primary, modifier = Modifier.size(24.dp))
+                    Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = colors.primary, modifier = Modifier.size(24.dp))
                 }
             }
         } else {
             ClintSwitch(checked = category.isEnabled)
             Box {
                 IconButton(onClick = { optionsMenuOpen = true }, enabled = masterEnabled && !interactionLocked) {
-                    Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.history_more_options), tint = colors.iconTint)
+                    Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.history_more_options), tint = colors.iconTint)
                 }
                 FilterListItemOptionsMenu(
                     expanded = optionsMenuOpen,
@@ -760,6 +760,6 @@ private fun BoxScope.DeleteSelectionFab(onClick: () -> Unit) {
         containerColor = colors.buttonBackground, contentColor = colors.buttonIconTint,
         modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(bottom = 24.dp, end = 20.dp)
     ) {
-        Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.action_delete))
+        Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.action_delete))
     }
 }

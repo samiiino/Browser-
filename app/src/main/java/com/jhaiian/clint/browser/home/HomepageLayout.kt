@@ -3,12 +3,12 @@ package com.jhaiian.clint.browser.home
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountCircle
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.rounded.AccountCircle
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -261,12 +261,12 @@ internal fun resetHomepageProfile(context: Context, prefs: SharedPreferences, pr
 }
 
 fun homepageActionIcon(key: String): ImageVector = when (key) {
-    HOMEPAGE_ACTION_BOOKMARKS -> Icons.Filled.Bookmark
-    HOMEPAGE_ACTION_HISTORY -> Icons.Filled.History
-    HOMEPAGE_ACTION_DOWNLOADS -> Icons.Filled.Download
-    HOMEPAGE_ACTION_SETTINGS -> Icons.Filled.Settings
-    HOMEPAGE_ACTION_PROFILES -> Icons.Filled.AccountCircle
-    else -> Icons.Filled.VisibilityOff
+    HOMEPAGE_ACTION_BOOKMARKS -> Icons.Rounded.Bookmark
+    HOMEPAGE_ACTION_HISTORY -> Icons.Rounded.History
+    HOMEPAGE_ACTION_DOWNLOADS -> Icons.Rounded.Download
+    HOMEPAGE_ACTION_SETTINGS -> Icons.Rounded.Settings
+    HOMEPAGE_ACTION_PROFILES -> Icons.Rounded.AccountCircle
+    else -> Icons.Rounded.VisibilityOff
 }
 
 fun homepageActionLabel(key: String): Int = when (key) {

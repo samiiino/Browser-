@@ -14,21 +14,21 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AppShortcut
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.Cookie
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.PrivacyTip
-import androidx.compose.material.icons.filled.Security
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.SwitchAccount
-import androidx.compose.material.icons.filled.SystemUpdate
-import androidx.compose.material.icons.filled.Tab
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.rounded.AppShortcut
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.Cookie
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.PrivacyTip
+import androidx.compose.material.icons.rounded.Security
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.SwitchAccount
+import androidx.compose.material.icons.rounded.SystemUpdate
+import androidx.compose.material.icons.rounded.Tab
+import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -109,19 +109,19 @@ private fun categoryDescRes(category: BackupCategory): Int = when (category) {
 }
 
 private fun categoryIcon(category: BackupCategory): ImageVector = when (category) {
-    BackupCategory.SETTINGS -> Icons.Filled.Settings
-    BackupCategory.TABS -> Icons.Filled.Tab
-    BackupCategory.DOWNLOADS -> Icons.Filled.Download
-    BackupCategory.USER_SCRIPTS -> Icons.Filled.Code
-    BackupCategory.WEBSITE_BLOCKER -> Icons.Filled.Shield
-    BackupCategory.QUIVER_GUARD -> Icons.Filled.Security
-    BackupCategory.COOKIES -> Icons.Filled.Cookie
-    BackupCategory.PROFILES -> Icons.Filled.SwitchAccount
-    BackupCategory.BOOKMARKS -> Icons.Filled.Bookmark
-    BackupCategory.SEARCH_HISTORY -> Icons.Filled.History
-    BackupCategory.SITE_PERMISSIONS -> Icons.Filled.PrivacyTip
-    BackupCategory.SHORTCUTS -> Icons.Filled.AppShortcut
-    BackupCategory.UPDATE_SETTINGS -> Icons.Filled.SystemUpdate
+    BackupCategory.SETTINGS -> Icons.Rounded.Settings
+    BackupCategory.TABS -> Icons.Rounded.Tab
+    BackupCategory.DOWNLOADS -> Icons.Rounded.Download
+    BackupCategory.USER_SCRIPTS -> Icons.Rounded.Code
+    BackupCategory.WEBSITE_BLOCKER -> Icons.Rounded.Shield
+    BackupCategory.QUIVER_GUARD -> Icons.Rounded.Security
+    BackupCategory.COOKIES -> Icons.Rounded.Cookie
+    BackupCategory.PROFILES -> Icons.Rounded.SwitchAccount
+    BackupCategory.BOOKMARKS -> Icons.Rounded.Bookmark
+    BackupCategory.SEARCH_HISTORY -> Icons.Rounded.History
+    BackupCategory.SITE_PERMISSIONS -> Icons.Rounded.PrivacyTip
+    BackupCategory.SHORTCUTS -> Icons.Rounded.AppShortcut
+    BackupCategory.UPDATE_SETTINGS -> Icons.Rounded.SystemUpdate
 }
 
 private fun categoryNames(context: Context, categories: Collection<BackupCategory>): String =
@@ -132,7 +132,7 @@ internal fun PasswordVisibilityToggle(visible: Boolean, onToggle: () -> Unit) {
     val colors = LocalClintColors.current
     IconButton(onClick = onToggle) {
         Icon(
-            imageVector = if (visible) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+            imageVector = if (visible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
             contentDescription = stringResource(if (visible) R.string.backup_password_hide else R.string.backup_password_show),
             tint = colors.iconTint
         )

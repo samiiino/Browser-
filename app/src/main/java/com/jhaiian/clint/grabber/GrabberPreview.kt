@@ -24,11 +24,11 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BrokenImage
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.RadioButtonUnchecked
+import androidx.compose.material.icons.rounded.BrokenImage
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -197,7 +197,7 @@ private fun ViewerBar(
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(onClick = onClose) {
-            Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.action_close), tint = Color.White)
+            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.action_close), tint = Color.White)
         }
         Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
             Text(
@@ -212,13 +212,13 @@ private fun ViewerBar(
         }
         IconButton(onClick = onToggleSelect) {
             Icon(
-                if (selected) Icons.Filled.CheckCircle else Icons.Filled.RadioButtonUnchecked,
+                if (selected) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
                 contentDescription = stringResource(if (selected) R.string.grabber_item_deselect else R.string.grabber_item_select),
                 tint = Color.White
             )
         }
         IconButton(onClick = onDownload) {
-            Icon(Icons.Filled.Download, contentDescription = stringResource(R.string.action_download), tint = Color.White)
+            Icon(Icons.Rounded.Download, contentDescription = stringResource(R.string.action_download), tint = Color.White)
         }
     }
 }
@@ -302,7 +302,7 @@ private fun ViewerPage(link: GrabberLink, session: GrabberSession, referer: Stri
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.padding(32.dp)
             ) {
-                Icon(Icons.Filled.BrokenImage, contentDescription = null, tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(48.dp))
+                Icon(Icons.Rounded.BrokenImage, contentDescription = null, tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(48.dp))
                 Text(
                     stringResource(R.string.grabber_preview_error),
                     color = Color.White.copy(alpha = 0.8f),

@@ -28,11 +28,11 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ViewList
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.GridView
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.automirrored.rounded.ViewList
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.GridView
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -268,8 +268,8 @@ private fun LibraryMorphList(
                             SwipeActionsBox(
                                 enabled = !state.isInSelectionMode,
                                 shape = RectangleShape,
-                                startAction = SwipeAction(stringResource(R.string.download_menu_share), Icons.Filled.Share, colors.primary, colors.onPrimary) { onShare(item) },
-                                endAction = SwipeAction(stringResource(R.string.action_delete), Icons.Filled.Delete, colors.colorErrorContainer, colors.colorOnErrorContainer) { onRemove(item) },
+                                startAction = SwipeAction(stringResource(R.string.download_menu_share), Icons.Rounded.Share, colors.primary, colors.onPrimary) { onShare(item) },
+                                endAction = SwipeAction(stringResource(R.string.action_delete), Icons.Rounded.Delete, colors.colorErrorContainer, colors.colorOnErrorContainer) { onRemove(item) },
                                 modifier = Modifier.exactSize(geometry.rowWidth, geometry.rowHeight)
                             ) {
                                 Box(Modifier.fillMaxSize()) {
@@ -289,7 +289,7 @@ private fun LibraryMorphList(
                                             onClick = { onShowSheet(item) },
                                             modifier = Modifier.align(Alignment.CenterEnd).size(moreSize)
                                         ) {
-                                            Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.download_more_desc), tint = colors.iconTint)
+                                            Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.download_more_desc), tint = colors.iconTint)
                                         }
                                     }
                                 }
@@ -416,7 +416,7 @@ private fun LibraryFilterRow(
         }
         IconButton(onClick = onOpenViewModes, modifier = Modifier.padding(end = 6.dp)) {
             Icon(
-                if (viewMode.isGrid) Icons.Filled.GridView else Icons.AutoMirrored.Filled.ViewList,
+                if (viewMode.isGrid) Icons.Rounded.GridView else Icons.AutoMirrored.Rounded.ViewList,
                 contentDescription = stringResource(R.string.downloads_view_mode),
                 tint = colors.iconTint
             )

@@ -7,6 +7,17 @@ class AccentOption(val key: String, @StringRes val titleRes: Int, @StringRes val
 
 val ACCENT_OPTIONS = listOf(
     AccentOption("material_you", R.string.accent_material_you, R.string.accent_material_you_desc),
+    AccentOption("aurora", R.string.accent_aurora, R.string.accent_aurora_desc),
+    AccentOption("nord", R.string.accent_nord, R.string.accent_nord_desc),
+    AccentOption("dracula", R.string.accent_dracula, R.string.accent_dracula_desc),
+    AccentOption("rose_pine", R.string.accent_rose_pine, R.string.accent_rose_pine_desc),
+    AccentOption("tokyo_night", R.string.accent_tokyo_night, R.string.accent_tokyo_night_desc),
+    AccentOption("catppuccin", R.string.accent_catppuccin, R.string.accent_catppuccin_desc),
+    AccentOption("gruvbox", R.string.accent_gruvbox, R.string.accent_gruvbox_desc),
+    AccentOption("sunset_glow", R.string.accent_sunset_glow, R.string.accent_sunset_glow_desc),
+    AccentOption("matcha", R.string.accent_matcha, R.string.accent_matcha_desc),
+    AccentOption("sakura", R.string.accent_sakura, R.string.accent_sakura_desc),
+    AccentOption("mocha", R.string.accent_mocha, R.string.accent_mocha_desc),
     AccentOption("purple", R.string.accent_purple, R.string.accent_purple_desc),
     AccentOption("deep_purple", R.string.accent_deep_purple, R.string.accent_deep_purple_desc),
     AccentOption("royal_purple", R.string.accent_royal_purple, R.string.accent_royal_purple_desc),

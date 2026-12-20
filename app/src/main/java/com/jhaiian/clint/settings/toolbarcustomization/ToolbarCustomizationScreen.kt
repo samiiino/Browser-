@@ -22,14 +22,14 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.TouchApp
-import androidx.compose.material.icons.filled.DragIndicator
-import androidx.compose.material.icons.filled.RemoveCircleOutline
-import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Block
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.TouchApp
+import androidx.compose.material.icons.rounded.DragIndicator
+import androidx.compose.material.icons.rounded.RemoveCircleOutline
+import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -158,7 +158,7 @@ fun ToolbarCustomizationScreen(
             Surface(color = colors.background, modifier = Modifier.statusBarsPadding()) {
                 Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = onExit) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
                     }
                     Text(
                         stringResource(R.string.toolbar_customization_title),
@@ -170,7 +170,7 @@ fun ToolbarCustomizationScreen(
                         modifier = Modifier.weight(1f).padding(start = 4.dp)
                     )
                     IconButton(onClick = onResetClick) {
-                        Icon(Icons.Filled.RestartAlt, contentDescription = stringResource(R.string.menu_customization_reset_desc), tint = colors.iconTint)
+                        Icon(Icons.Rounded.RestartAlt, contentDescription = stringResource(R.string.menu_customization_reset_desc), tint = colors.iconTint)
                     }
                 }
             }
@@ -207,7 +207,7 @@ fun ToolbarCustomizationScreen(
                     ) {
                         SectionLabel(stringResource(R.string.toolbar_customization_layout_section))
                         Column(
-                            Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(colors.cardBackground).padding(12.dp)
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(colors.cardBackground).padding(12.dp)
                         ) {
                             ToggleRow(
                                 title = stringResource(R.string.toolbar_customization_compact),
@@ -221,7 +221,7 @@ fun ToolbarCustomizationScreen(
 
                         SectionLabel(stringResource(R.string.toolbar_customization_style_section))
                         Column(
-                            Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(colors.cardBackground).padding(12.dp)
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(colors.cardBackground).padding(12.dp)
                         ) {
                             ChoiceRow(
                                 title = stringResource(R.string.homepage_search_shape_title),
@@ -242,7 +242,7 @@ fun ToolbarCustomizationScreen(
 
                         SectionLabel(stringResource(R.string.toolbar_customization_top_section))
                         Column(
-                            Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(colors.cardBackground).padding(12.dp)
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(colors.cardBackground).padding(12.dp)
                         ) {
                             ToggleRow(
                                 title = stringResource(R.string.pref_show_home_button_title),
@@ -277,7 +277,7 @@ fun ToolbarCustomizationScreen(
                                     val on = button !in state.hidden
                                     Box(
                                         Modifier
-                                            .clip(RoundedCornerShape(12.dp))
+                                            .clip(RoundedCornerShape(16.dp))
                                             .toggleable(value = on, role = Role.Switch, onValueChange = {
                                                 state.toggleHidden(button)
                                                 onChanged()
@@ -297,7 +297,7 @@ fun ToolbarCustomizationScreen(
 
                         SectionLabel(stringResource(R.string.toolbar_customization_bottom_section))
                         Column(
-                            Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(colors.cardBackground).padding(12.dp)
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(colors.cardBackground).padding(12.dp)
                         ) {
                             ToggleRow(
                                 title = stringResource(R.string.toolbar_customization_labels),
@@ -339,7 +339,7 @@ fun ToolbarCustomizationScreen(
                                     }
                                 ) {
                                     Icon(
-                                        Icons.Filled.RemoveCircleOutline,
+                                        Icons.Rounded.RemoveCircleOutline,
                                         contentDescription = stringResource(R.string.toolbar_customization_remove_action, label),
                                         tint = colors.iconTint
                                     )
@@ -363,7 +363,7 @@ private fun ChoiceRow(title: String, value: String, onClick: () -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .clickable(role = Role.Button, onClick = onClick)
             .heightIn(min = 56.dp)
             .padding(horizontal = 4.dp),
@@ -392,7 +392,7 @@ private fun ToggleRow(title: String, summary: String, checked: Boolean, onToggle
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .toggleable(value = checked, role = Role.Switch, onValueChange = { onToggle() })
             .heightIn(min = 56.dp)
             .padding(horizontal = 4.dp),
@@ -434,7 +434,7 @@ private fun <T : Any> ReorderableList(
                             scaleY = lift
                         }
                         .padding(vertical = 3.dp)
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(RoundedCornerShape(18.dp))
                         .background(if (isDragging) colors.surface else colors.surfaceVariant)
                         .padding(start = 4.dp, end = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -473,14 +473,14 @@ private fun <T : Any> ReorderableList(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            Icons.Filled.DragIndicator,
+                            Icons.Rounded.DragIndicator,
                             contentDescription = stringResource(R.string.menu_customization_drag_handle_desc),
                             tint = colors.secondaryText,
                             modifier = Modifier.size(22.dp)
                         )
                     }
                     Box(
-                        Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(colors.primary.copy(alpha = 0.12f)),
+                        Modifier.size(34.dp).clip(RoundedCornerShape(14.dp)).background(colors.primary.copy(alpha = 0.12f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(icon(item), contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp))
@@ -509,7 +509,7 @@ private fun LongPressPicker(action: BottomBarAction, state: ToolbarCustomization
     Box {
         IconButton(modifier = Modifier.size(40.dp), onClick = { open = true }) {
             Icon(
-                target?.icon() ?: Icons.Filled.TouchApp,
+                target?.icon() ?: Icons.Rounded.TouchApp,
                 contentDescription = stringResource(R.string.toolbar_customization_long_press, stringResource(action.titleRes())),
                 tint = if (target != null) colors.primary else colors.secondaryText
             )
@@ -520,9 +520,9 @@ private fun LongPressPicker(action: BottomBarAction, state: ToolbarCustomization
         ) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.toolbar_customization_long_press_none), color = colors.popupText, fontSize = 14.sp, fontWeight = FontWeight.Medium) },
-                leadingIcon = { Icon(Icons.Filled.Block, contentDescription = null, tint = colors.primary, modifier = Modifier.size(20.dp)) },
+                leadingIcon = { Icon(Icons.Rounded.Block, contentDescription = null, tint = colors.primary, modifier = Modifier.size(20.dp)) },
                 trailingIcon = if (target == null) {
-                    { Icon(Icons.Filled.Check, contentDescription = null, tint = colors.popupCheck, modifier = Modifier.size(18.dp)) }
+                    { Icon(Icons.Rounded.Check, contentDescription = null, tint = colors.popupCheck, modifier = Modifier.size(18.dp)) }
                 } else null,
                 onClick = {
                     open = false
@@ -535,7 +535,7 @@ private fun LongPressPicker(action: BottomBarAction, state: ToolbarCustomization
                     text = { Text(stringResource(option.titleRes()), color = colors.popupText, fontSize = 14.sp, fontWeight = FontWeight.Medium) },
                     leadingIcon = { Icon(option.icon(), contentDescription = null, tint = colors.primary, modifier = Modifier.size(20.dp)) },
                     trailingIcon = if (target == option) {
-                        { Icon(Icons.Filled.Check, contentDescription = null, tint = colors.popupCheck, modifier = Modifier.size(18.dp)) }
+                        { Icon(Icons.Rounded.Check, contentDescription = null, tint = colors.popupCheck, modifier = Modifier.size(18.dp)) }
                     } else null,
                     onClick = {
                         open = false
@@ -559,13 +559,13 @@ private fun AddActionButton(current: List<BottomBarAction>, onPick: (BottomBarAc
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = 48.dp)
-                .clip(RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(18.dp))
                 .clickable(enabled = enabled, role = Role.Button) { open = true }
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Icon(Icons.Filled.Add, contentDescription = null, tint = if (enabled) colors.primary else colors.secondaryText, modifier = Modifier.size(20.dp))
+            Icon(Icons.Rounded.Add, contentDescription = null, tint = if (enabled) colors.primary else colors.secondaryText, modifier = Modifier.size(20.dp))
             Text(
                 stringResource(R.string.toolbar_customization_add_action),
                 color = if (enabled) colors.primary else colors.secondaryText,

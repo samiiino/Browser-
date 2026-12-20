@@ -33,15 +33,15 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.delete
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.FindInPage
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.Public
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.FindInPage
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -95,13 +95,13 @@ import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.material.icons.filled.ContentPaste
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.rounded.ContentPaste
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.ui.unit.Dp
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Tab
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Tab
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -131,8 +131,8 @@ import androidx.compose.ui.graphics.Shape
 import com.jhaiian.clint.privacy.IncognitoKeyboardScope
 
 private val SuggestionContentMaxWidth = 720.dp
-private val SuggestionCardShape = RoundedCornerShape(18.dp)
-private val SuggestionRowShape = RoundedCornerShape(14.dp)
+private val SuggestionCardShape = RoundedCornerShape(22.dp)
+private val SuggestionRowShape = RoundedCornerShape(18.dp)
 
 internal data class SearchEngineOption(val key: String, val name: String, val homeUrl: String)
 
@@ -263,7 +263,7 @@ internal fun SearchOverlay(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
                                 .height(40.dp)
-                                .clip(RoundedCornerShape(20.dp))
+                                .clip(RoundedCornerShape(24.dp))
                                 .background(colors.background)
                                 .clickable { engineMenuOpen = true }
                                 .semantics { contentDescription = activeEngine.name }
@@ -271,7 +271,7 @@ internal fun SearchOverlay(
                         ) {
                             EngineIcon(activeEngine, 24.dp)
                             Icon(
-                                imageVector = Icons.Filled.ExpandMore,
+                                imageVector = Icons.Rounded.ExpandMore,
                                 contentDescription = null,
                                 tint = colors.secondaryText,
                                 modifier = Modifier.padding(start = 2.dp).size(18.dp)
@@ -292,7 +292,7 @@ internal fun SearchOverlay(
                                     text = { Text(engine.name, color = colors.popupText, fontSize = 15.sp) },
                                     leadingIcon = { EngineIcon(engine, 24.dp) },
                                     trailingIcon = if (engine.key == activeEngine.key) {
-                                        { Icon(Icons.Filled.Check, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp)) }
+                                        { Icon(Icons.Rounded.Check, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp)) }
                                     } else null,
                                     onClick = {
                                         oneTimeEngine = engine.key.takeIf { it != currentEngine }
@@ -329,9 +329,9 @@ internal fun SearchOverlay(
                     }
                 }
                 if (fieldState.text.isNotEmpty()) {
-                    FieldIconButton(Icons.Filled.Close, stringResource(R.string.action_clear_search)) { fill("") }
+                    FieldIconButton(Icons.Rounded.Close, stringResource(R.string.action_clear_search)) { fill("") }
                 } else {
-                    FieldIconButton(Icons.Filled.Mic, stringResource(R.string.voice_search), onVoiceSearch)
+                    FieldIconButton(Icons.Rounded.Mic, stringResource(R.string.voice_search), onVoiceSearch)
                 }
             }
         }
@@ -450,7 +450,7 @@ private fun EngineIcon(engine: SearchEngineOption, size: Dp) {
             )
         } else {
             Icon(
-                imageVector = Icons.Filled.Search,
+                imageVector = Icons.Rounded.Search,
                 contentDescription = null,
                 tint = colors.primary,
                 modifier = Modifier.size(size * 0.8f)
@@ -477,7 +477,7 @@ private fun PasteChip(onClick: () -> Unit, modifier: Modifier = Modifier) {
                 .padding(horizontal = 14.dp, vertical = 10.dp)
         ) {
             Icon(
-                imageVector = Icons.Filled.ContentPaste,
+                imageVector = Icons.Rounded.ContentPaste,
                 contentDescription = null,
                 tint = colors.primary,
                 modifier = Modifier.size(18.dp)
@@ -672,7 +672,7 @@ private fun SuggestionRow(
                     .background(colors.colorErrorContainer)
             ) {
                 Icon(
-                    imageVector = Icons.Filled.DeleteOutline,
+                    imageVector = Icons.Rounded.DeleteOutline,
                     contentDescription = null,
                     tint = colors.colorOnErrorContainer,
                     modifier = Modifier.padding(horizontal = 20.dp).size(22.dp)
@@ -712,23 +712,23 @@ private fun SuggestionRow(
             Box(
                 modifier = Modifier
                     .size(if (compact) 24.dp else 36.dp)
-                    .then(if (compact) Modifier else Modifier.clip(RoundedCornerShape(10.dp)).background(colors.surfaceVariant)),
+                    .then(if (compact) Modifier else Modifier.clip(RoundedCornerShape(14.dp)).background(colors.surfaceVariant)),
                 contentAlignment = Alignment.Center
             ) {
                 if (favicon != null) {
                     Image(
                         bitmap = favicon.asImageBitmap(),
                         contentDescription = null,
-                        modifier = Modifier.size(20.dp).clip(RoundedCornerShape(4.dp))
+                        modifier = Modifier.size(20.dp).clip(RoundedCornerShape(6.dp))
                     )
                 } else {
                     val fallbackIcon = when {
-                        item.type == SuggestionType.FIND_IN_PAGE -> Icons.Filled.FindInPage
-                        isTab -> Icons.Filled.Tab
-                        item.type == SuggestionType.BOOKMARK -> Icons.Filled.Bookmark
-                        item.type == SuggestionType.HISTORY && !isUrl -> Icons.Filled.History
-                        isUrl -> Icons.Filled.Public
-                        else -> Icons.Filled.Search
+                        item.type == SuggestionType.FIND_IN_PAGE -> Icons.Rounded.FindInPage
+                        isTab -> Icons.Rounded.Tab
+                        item.type == SuggestionType.BOOKMARK -> Icons.Rounded.Bookmark
+                        item.type == SuggestionType.HISTORY && !isUrl -> Icons.Rounded.History
+                        isUrl -> Icons.Rounded.Public
+                        else -> Icons.Rounded.Search
                     }
                     Icon(
                         imageVector = fallbackIcon,
@@ -763,7 +763,7 @@ private fun SuggestionRow(
             if (display.showFill && canFill) {
                 IconButton(onClick = onFill) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                         contentDescription = fillLabel,
                         tint = if (compact) colors.secondaryText.copy(alpha = 0.7f) else colors.secondaryText,
                         modifier = Modifier.size(if (compact) 18.dp else 20.dp).rotate(if (isBottom) -45f else 45f)
@@ -779,13 +779,13 @@ private fun SuggestionRow(
             onDismissRequest = { menuOpen = false }
         ) {
             if (canFill) {
-                ListMenuItem(Icons.Filled.Edit, fillLabel, checked = false) {
+                ListMenuItem(Icons.Rounded.Edit, fillLabel, checked = false) {
                     menuOpen = false
                     onFill()
                 }
             }
             if (canRemove) {
-                ListMenuItem(Icons.Filled.DeleteOutline, removeLabel, checked = false) {
+                ListMenuItem(Icons.Rounded.DeleteOutline, removeLabel, checked = false) {
                     menuOpen = false
                     onDelete()
                 }

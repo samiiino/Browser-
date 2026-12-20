@@ -6,8 +6,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -125,10 +125,10 @@ fun HomepageOrderDialog(
                     modifier = Modifier.weight(1f).padding(start = 12.dp, end = 4.dp)
                 )
                 IconButton(onClick = { move(index, -1) }, enabled = index > 0, modifier = Modifier.size(36.dp)) {
-                    Icon(Icons.Filled.KeyboardArrowUp, contentDescription = null, tint = colors.iconTint)
+                    Icon(Icons.Rounded.KeyboardArrowUp, contentDescription = null, tint = colors.iconTint)
                 }
                 IconButton(onClick = { move(index, 1) }, enabled = index < order.lastIndex, modifier = Modifier.size(36.dp)) {
-                    Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = colors.iconTint)
+                    Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = null, tint = colors.iconTint)
                 }
             }
         }

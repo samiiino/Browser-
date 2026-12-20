@@ -27,28 +27,28 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.AddToHomeScreen
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.DriveFileMove
-import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.filled.Abc
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowDownward
-import androidx.compose.material.icons.filled.ArrowUpward
-import androidx.compose.material.icons.filled.Checklist
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.DragHandle
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.FolderOff
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.SwapVert
+import androidx.compose.material.icons.automirrored.rounded.AddToHomeScreen
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.DriveFileMove
+import androidx.compose.material.icons.automirrored.rounded.Sort
+import androidx.compose.material.icons.rounded.Abc
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.ArrowDownward
+import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.DateRange
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.DragHandle
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material.icons.rounded.FolderOff
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.SwapVert
 import androidx.compose.material.icons.outlined.MobileOff
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
@@ -182,7 +182,7 @@ fun ShortcutManagerScreen(
                             }
                         }
                         items(folders, key = { "folder:$it" }) { folder ->
-                            FilterChipPill(folder, state.shortcuts.count { it.folder == folder }, Icons.Filled.Folder, state.folderFilter == folder) {
+                            FilterChipPill(folder, state.shortcuts.count { it.folder == folder }, Icons.Rounded.Folder, state.folderFilter == folder) {
                                 state.folderFilter = folder
                             }
                         }
@@ -268,7 +268,7 @@ fun ShortcutManagerScreen(
                         contentColor = colors.buttonIconTint,
                         modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(bottom = 24.dp, end = 20.dp)
                     ) {
-                        Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.shortcut_manager_delete_selected_desc))
+                        Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.shortcut_manager_delete_selected_desc))
                     }
                 }
 
@@ -279,7 +279,7 @@ fun ShortcutManagerScreen(
                         contentColor = colors.buttonIconTint,
                         modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(bottom = 24.dp, end = 20.dp)
                     ) {
-                        Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.shortcut_manager_add_desc))
+                        Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.shortcut_manager_add_desc))
                     }
                 }
             }
@@ -308,7 +308,7 @@ private fun ShortcutManagerToolbar(
         ) {
             IconButton(onClick = onBack) {
                 Icon(
-                    if (state.isInSelectionMode) Icons.Filled.Close else Icons.AutoMirrored.Filled.ArrowBack,
+                    if (state.isInSelectionMode) Icons.Rounded.Close else Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = stringResource(if (state.isInSelectionMode) R.string.history_cancel_selection_desc else R.string.back),
                     tint = colors.onSurface
                 )
@@ -337,11 +337,11 @@ private fun ShortcutManagerToolbar(
             }
             if (!state.isInSelectionMode && !state.isSearchMode) {
                 IconButton(onClick = { state.isSearchMode = true }) {
-                    Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.history_search), tint = colors.iconTint)
+                    Icon(Icons.Rounded.Search, contentDescription = stringResource(R.string.history_search), tint = colors.iconTint)
                 }
                 Box {
                     IconButton(onClick = { state.sortMenuOpen = true }) {
-                        Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = stringResource(R.string.history_sort), tint = colors.primary)
+                        Icon(Icons.AutoMirrored.Rounded.Sort, contentDescription = stringResource(R.string.history_sort), tint = colors.primary)
                     }
                     ShortcutSortMenu(
                         expanded = state.sortMenuOpen,
@@ -354,7 +354,7 @@ private fun ShortcutManagerToolbar(
                 if (missingCount > 0 || folder != null) {
                     Box {
                         IconButton(onClick = { state.overflowMenuOpen = true }) {
-                            Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.history_more_options), tint = colors.iconTint)
+                            Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.history_more_options), tint = colors.iconTint)
                         }
                         ClintDropdownMenu(
                             expanded = state.overflowMenuOpen,
@@ -362,7 +362,7 @@ private fun ShortcutManagerToolbar(
                         ) {
                             if (missingCount > 0) {
                                 ListMenuItem(
-                                    Icons.AutoMirrored.Filled.AddToHomeScreen,
+                                    Icons.AutoMirrored.Rounded.AddToHomeScreen,
                                     pluralStringResource(R.plurals.shortcut_manager_repin_missing, missingCount, missingCount),
                                     checked = false
                                 ) {
@@ -372,12 +372,12 @@ private fun ShortcutManagerToolbar(
                             }
                             if (folder != null) {
                                 if (missingCount > 0) HorizontalDivider(color = colors.divider)
-                                ListMenuItem(Icons.Filled.Edit, stringResource(R.string.shortcut_folder_rename), checked = false) {
+                                ListMenuItem(Icons.Rounded.Edit, stringResource(R.string.shortcut_folder_rename), checked = false) {
                                     state.overflowMenuOpen = false
                                     state.renamingFolder = folder
                                 }
                                 HorizontalDivider(color = colors.divider)
-                                ListMenuItem(Icons.Filled.FolderOff, stringResource(R.string.shortcut_folder_remove), checked = false) {
+                                ListMenuItem(Icons.Rounded.FolderOff, stringResource(R.string.shortcut_folder_remove), checked = false) {
                                     state.overflowMenuOpen = false
                                     onRemoveFolder(folder)
                                 }
@@ -389,12 +389,12 @@ private fun ShortcutManagerToolbar(
             if (state.isInSelectionMode) {
                 if (state.selectedKeys.isNotEmpty()) {
                     IconButton(onClick = { state.moveToFolderIds = state.selectedKeys.toList() }) {
-                        Icon(Icons.AutoMirrored.Filled.DriveFileMove, contentDescription = stringResource(R.string.shortcut_manager_move_to_folder), tint = colors.iconTint)
+                        Icon(Icons.AutoMirrored.Rounded.DriveFileMove, contentDescription = stringResource(R.string.shortcut_manager_move_to_folder), tint = colors.iconTint)
                     }
                 }
                 Box {
                     IconButton(onClick = { state.selectionOptionsMenuOpen = true }) {
-                        Icon(Icons.Filled.Checklist, contentDescription = stringResource(R.string.history_more_options), tint = colors.primary)
+                        Icon(Icons.Rounded.Checklist, contentDescription = stringResource(R.string.history_more_options), tint = colors.primary)
                     }
                     SelectionOptionsMenu(
                         expanded = state.selectionOptionsMenuOpen,
@@ -423,24 +423,24 @@ private fun ShortcutSortMenu(
         onSortChange(key, order)
     }
     ClintDropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
-        ListMenuItem(Icons.Filled.SwapVert, stringResource(R.string.shortcut_manager_sort_custom), sortKey == ShortcutSortKey.CUSTOM) {
+        ListMenuItem(Icons.Rounded.SwapVert, stringResource(R.string.shortcut_manager_sort_custom), sortKey == ShortcutSortKey.CUSTOM) {
             pick(ShortcutSortKey.CUSTOM, sortOrder)
         }
-        ListMenuItem(Icons.Filled.Abc, stringResource(R.string.shortcut_manager_sort_name), sortKey == ShortcutSortKey.NAME) {
+        ListMenuItem(Icons.Rounded.Abc, stringResource(R.string.shortcut_manager_sort_name), sortKey == ShortcutSortKey.NAME) {
             pick(ShortcutSortKey.NAME, ListSortOrder.ASCENDING)
         }
-        ListMenuItem(Icons.Filled.DateRange, stringResource(R.string.shortcut_manager_sort_by_created), sortKey == ShortcutSortKey.CREATED) {
+        ListMenuItem(Icons.Rounded.DateRange, stringResource(R.string.shortcut_manager_sort_by_created), sortKey == ShortcutSortKey.CREATED) {
             pick(ShortcutSortKey.CREATED, ListSortOrder.DESCENDING)
         }
-        ListMenuItem(Icons.Filled.History, stringResource(R.string.shortcut_manager_sort_last_opened), sortKey == ShortcutSortKey.LAST_OPENED) {
+        ListMenuItem(Icons.Rounded.History, stringResource(R.string.shortcut_manager_sort_last_opened), sortKey == ShortcutSortKey.LAST_OPENED) {
             pick(ShortcutSortKey.LAST_OPENED, ListSortOrder.DESCENDING)
         }
         if (sortKey != ShortcutSortKey.CUSTOM) {
             HorizontalDivider(color = colors.divider)
-            ListMenuItem(Icons.Filled.ArrowUpward, stringResource(R.string.history_sort_ascending), sortOrder == ListSortOrder.ASCENDING) {
+            ListMenuItem(Icons.Rounded.ArrowUpward, stringResource(R.string.history_sort_ascending), sortOrder == ListSortOrder.ASCENDING) {
                 pick(sortKey, ListSortOrder.ASCENDING)
             }
-            ListMenuItem(Icons.Filled.ArrowDownward, stringResource(R.string.history_sort_descending), sortOrder == ListSortOrder.DESCENDING) {
+            ListMenuItem(Icons.Rounded.ArrowDownward, stringResource(R.string.history_sort_descending), sortOrder == ListSortOrder.DESCENDING) {
                 pick(sortKey, ListSortOrder.DESCENDING)
             }
         }
@@ -481,7 +481,7 @@ private fun ShortcutCard(
         cardColor,
         modifier = modifier
             .padding(bottom = 12.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(18.dp))
             .combinedClickable(onClick = onClick, onLongClick = onLongClick),
         elevation = if (dragging) 6.dp else 0.dp,
         bottomSpacing = 0.dp
@@ -531,7 +531,7 @@ private fun ShortcutCard(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         if (folder != null) {
-                            CardBadge(Icons.Filled.Folder, folder, colors.secondaryText, Modifier.weight(1f, fill = false))
+                            CardBadge(Icons.Rounded.Folder, folder, colors.secondaryText, Modifier.weight(1f, fill = false))
                         }
                         if (notPinned) {
                             CardBadge(Icons.Outlined.MobileOff, stringResource(R.string.shortcut_manager_not_pinned), colors.primary)
@@ -545,7 +545,7 @@ private fun ShortcutCard(
                 Box {
                     IconButton(onClick = { menuOpen = true }) {
                         Icon(
-                            Icons.Filled.MoreVert,
+                            Icons.Rounded.MoreVert,
                             contentDescription = stringResource(R.string.shortcut_manager_more_options),
                             tint = colors.iconTint
                         )
@@ -554,27 +554,27 @@ private fun ShortcutCard(
                         expanded = menuOpen,
                         onDismissRequest = { menuOpen = false }
                     ) {
-                        ListMenuItem(Icons.Filled.Settings, stringResource(R.string.settings), checked = false) {
+                        ListMenuItem(Icons.Rounded.Settings, stringResource(R.string.settings), checked = false) {
                             menuOpen = false
                             onOpenSettings()
                         }
                         HorizontalDivider(color = colors.divider)
-                        ListMenuItem(Icons.AutoMirrored.Filled.AddToHomeScreen, stringResource(R.string.menu_create_shortcut), checked = false) {
+                        ListMenuItem(Icons.AutoMirrored.Rounded.AddToHomeScreen, stringResource(R.string.menu_create_shortcut), checked = false) {
                             menuOpen = false
                             onCreateShortcut()
                         }
                         HorizontalDivider(color = colors.divider)
-                        ListMenuItem(Icons.Filled.ContentCopy, stringResource(R.string.shortcut_manager_duplicate), checked = false) {
+                        ListMenuItem(Icons.Rounded.ContentCopy, stringResource(R.string.shortcut_manager_duplicate), checked = false) {
                             menuOpen = false
                             onDuplicate()
                         }
                         HorizontalDivider(color = colors.divider)
-                        ListMenuItem(Icons.AutoMirrored.Filled.DriveFileMove, stringResource(R.string.shortcut_manager_move_to_folder), checked = false) {
+                        ListMenuItem(Icons.AutoMirrored.Rounded.DriveFileMove, stringResource(R.string.shortcut_manager_move_to_folder), checked = false) {
                             menuOpen = false
                             onMoveToFolder()
                         }
                         HorizontalDivider(color = colors.divider)
-                        ListMenuItem(Icons.Filled.Delete, stringResource(R.string.action_delete), checked = false) {
+                        ListMenuItem(Icons.Rounded.Delete, stringResource(R.string.action_delete), checked = false) {
                             menuOpen = false
                             onDelete()
                         }
@@ -582,7 +582,7 @@ private fun ShortcutCard(
                 }
                 if (dragHandle != null) {
                     Icon(
-                        Icons.Filled.DragHandle,
+                        Icons.Rounded.DragHandle,
                         contentDescription = stringResource(R.string.shortcut_manager_reorder),
                         tint = if (dragging) colors.primary else colors.iconTint,
                         modifier = Modifier

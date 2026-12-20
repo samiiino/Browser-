@@ -2,15 +2,15 @@ package com.jhaiian.clint.quiver
 import com.jhaiian.clint.ui.ClintDialogButton
 import com.jhaiian.clint.ui.ClintDialogFooter
 import com.jhaiian.clint.ui.listscreen.SelectionState
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Checklist
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.automirrored.rounded.Sort
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 
 import com.jhaiian.clint.R
 
@@ -185,7 +185,7 @@ fun ManualFilterScreen(
                         containerColor = colors.buttonBackground, contentColor = colors.buttonIconTint,
                         modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(bottom = 24.dp, end = 20.dp)
                     ) {
-                        Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.history_delete_selected_desc))
+                        Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.history_delete_selected_desc))
                     }
                 }
                 if (showAddFab) {
@@ -194,7 +194,7 @@ fun ManualFilterScreen(
                         containerColor = colors.buttonBackground, contentColor = colors.buttonIconTint,
                         modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(bottom = 24.dp, end = 20.dp)
                     ) {
-                        Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.quiver_guard_manual_filter_add_fab_desc))
+                        Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.quiver_guard_manual_filter_add_fab_desc))
                     }
                 }
             }
@@ -216,7 +216,7 @@ private fun ManualFilterToolbar(
         Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
                 Icon(
-                    if (state.isInSelectionMode) Icons.Filled.Close else Icons.AutoMirrored.Filled.ArrowBack,
+                    if (state.isInSelectionMode) Icons.Rounded.Close else Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = stringResource(if (state.isInSelectionMode) R.string.history_cancel_selection_desc else R.string.back),
                     tint = colors.onSurface
                 )
@@ -240,11 +240,11 @@ private fun ManualFilterToolbar(
 
             if (showToolbarIcons) {
                 IconButton(onClick = { state.isSearchMode = true }) {
-                    Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.history_search), tint = colors.iconTint)
+                    Icon(Icons.Rounded.Search, contentDescription = stringResource(R.string.history_search), tint = colors.iconTint)
                 }
                 Box {
                     IconButton(onClick = { state.sortMenuOpen = true }) {
-                        Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = stringResource(R.string.history_sort), tint = colors.primary)
+                        Icon(Icons.AutoMirrored.Rounded.Sort, contentDescription = stringResource(R.string.history_sort), tint = colors.primary)
                     }
                     SortMenu(
                         expanded = state.sortMenuOpen,
@@ -260,7 +260,7 @@ private fun ManualFilterToolbar(
             if (state.isInSelectionMode) {
                 Box {
                     IconButton(onClick = { state.selectionOptionsMenuOpen = true }) {
-                        Icon(Icons.Filled.Checklist, contentDescription = stringResource(R.string.history_more_options), tint = colors.primary)
+                        Icon(Icons.Rounded.Checklist, contentDescription = stringResource(R.string.history_more_options), tint = colors.primary)
                     }
                     SelectionOptionsMenu(
                         expanded = state.selectionOptionsMenuOpen,
@@ -291,7 +291,7 @@ private fun ManualFilterRuleRow(
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 10.dp, vertical = 3.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(18.dp))
             .background(cardColor)
             .alpha(if (masterEnabled) 1f else 0.6f)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
@@ -307,17 +307,17 @@ private fun ManualFilterRuleRow(
             Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
                 if (isSelected) {
                     Icon(
-                        Icons.Filled.Check, contentDescription = null,
+                        Icons.Rounded.Check, contentDescription = null,
                         tint = colors.primary, modifier = Modifier.size(24.dp)
                     )
                 }
             }
         } else {
             IconButton(onClick = onEditClick) {
-                Icon(Icons.Filled.Tune, contentDescription = null, tint = colors.iconTint)
+                Icon(Icons.Rounded.Tune, contentDescription = null, tint = colors.iconTint)
             }
             IconButton(onClick = onDeleteClick) {
-                Icon(Icons.Filled.Delete, contentDescription = null, tint = colors.iconTint)
+                Icon(Icons.Rounded.Delete, contentDescription = null, tint = colors.iconTint)
             }
         }
     }

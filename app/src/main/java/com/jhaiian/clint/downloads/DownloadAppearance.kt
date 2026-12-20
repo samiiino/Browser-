@@ -3,17 +3,17 @@ package com.jhaiian.clint.downloads
 import android.content.SharedPreferences
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BugReport
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.FolderOpen
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.VerticalAlignTop
+import androidx.compose.material.icons.rounded.BugReport
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.VerticalAlignTop
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
@@ -32,19 +32,19 @@ enum class DownloadDensity(val cardPadding: Dp, val gap: Dp, val outer: Dp) {
 enum class DownloadTapAction { OPEN, SHEET, SHARE }
 
 enum class SheetActionId(@StringRes val label: Int, val icon: ImageVector) {
-    FOLDER(R.string.downloads_sheet_folder, Icons.Filled.FolderOpen),
-    RENAME(R.string.downloads_sheet_rename, Icons.Filled.Edit),
-    DOWNLOAD_NEXT(R.string.downloads_sheet_download_next, Icons.Filled.VerticalAlignTop),
-    SETTINGS(R.string.downloads_sheet_settings, Icons.Filled.Tune),
-    UPDATE_LINK(R.string.downloads_sheet_update_link, Icons.Filled.Link),
-    UPDATE_LINK_BROWSER(R.string.downloads_sheet_update_link_browser, Icons.Filled.Language),
-    REDOWNLOAD(R.string.downloads_sheet_redownload, Icons.Filled.Refresh),
-    REDOWNLOAD_CUSTOM(R.string.downloads_sheet_redownload_custom, Icons.Filled.Download),
-    COPY_LINK(R.string.downloads_sheet_copy_link, Icons.Filled.Link),
-    COPY_NAME(R.string.downloads_sheet_copy_name, Icons.Filled.ContentCopy),
-    COPY_PATH(R.string.downloads_sheet_copy_path, Icons.Filled.ContentCopy),
-    PROPERTIES(R.string.download_menu_properties, Icons.Filled.Info),
-    LOG(R.string.download_log_view, Icons.Filled.BugReport)
+    FOLDER(R.string.downloads_sheet_folder, Icons.Rounded.FolderOpen),
+    RENAME(R.string.downloads_sheet_rename, Icons.Rounded.Edit),
+    DOWNLOAD_NEXT(R.string.downloads_sheet_download_next, Icons.Rounded.VerticalAlignTop),
+    SETTINGS(R.string.downloads_sheet_settings, Icons.Rounded.Tune),
+    UPDATE_LINK(R.string.downloads_sheet_update_link, Icons.Rounded.Link),
+    UPDATE_LINK_BROWSER(R.string.downloads_sheet_update_link_browser, Icons.Rounded.Language),
+    REDOWNLOAD(R.string.downloads_sheet_redownload, Icons.Rounded.Refresh),
+    REDOWNLOAD_CUSTOM(R.string.downloads_sheet_redownload_custom, Icons.Rounded.Download),
+    COPY_LINK(R.string.downloads_sheet_copy_link, Icons.Rounded.Link),
+    COPY_NAME(R.string.downloads_sheet_copy_name, Icons.Rounded.ContentCopy),
+    COPY_PATH(R.string.downloads_sheet_copy_path, Icons.Rounded.ContentCopy),
+    PROPERTIES(R.string.download_menu_properties, Icons.Rounded.Info),
+    LOG(R.string.download_log_view, Icons.Rounded.BugReport)
 }
 
 object DownloadAppearanceKeys {

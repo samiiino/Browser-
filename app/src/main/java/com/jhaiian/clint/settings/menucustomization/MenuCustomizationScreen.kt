@@ -35,18 +35,18 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.filled.Apps
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.DragIndicator
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.OpenInFull
-import androidx.compose.material.icons.filled.RestartAlt
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.ToggleOn
-import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.List
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.DragIndicator
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.OpenInFull
+import androidx.compose.material.icons.rounded.RestartAlt
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.ToggleOn
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -213,7 +213,7 @@ fun MenuCustomizationScreen(
                                             scaleY = liftScale
                                         }
                                         .zIndex(10f)
-                                        .shadow(10.dp, RoundedCornerShape(16.dp))
+                                        .shadow(10.dp, RoundedCornerShape(20.dp))
                                 ) {
                                     MenuCustomizeItemRow(
                                         item = draggedRow.item,
@@ -239,7 +239,7 @@ private fun MenuCustomizationToolbar(onBack: () -> Unit, onResetClick: () -> Uni
     Surface(color = colors.background, modifier = Modifier.statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
+                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
             }
             Text(
                 stringResource(R.string.menu_customization_title),
@@ -251,7 +251,7 @@ private fun MenuCustomizationToolbar(onBack: () -> Unit, onResetClick: () -> Uni
                 modifier = Modifier.weight(1f).padding(start = 4.dp)
             )
             IconButton(onClick = onResetClick) {
-                Icon(Icons.Filled.RestartAlt, contentDescription = stringResource(R.string.menu_customization_reset_desc), tint = colors.iconTint)
+                Icon(Icons.Rounded.RestartAlt, contentDescription = stringResource(R.string.menu_customization_reset_desc), tint = colors.iconTint)
             }
         }
     }
@@ -297,7 +297,7 @@ private fun MenuPreviewFrame(state: MenuCustomizationUiState, width: Dp, scrolla
                     Column(
                         scroll
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+                            .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
                             .background(colors.popupBackground)
                             .padding(top = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
@@ -323,7 +323,7 @@ private fun MenuPreviewCard(state: MenuCustomizationUiState, onExpand: () -> Uni
     val colors = LocalClintColors.current
     Surface(
         color = colors.cardBackground,
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(28.dp),
         modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
     ) {
         Row(
@@ -345,7 +345,7 @@ private fun MenuPreviewCard(state: MenuCustomizationUiState, onExpand: () -> Uni
             }
             IconButton(onClick = onExpand) {
                 Icon(
-                    imageVector = Icons.Filled.OpenInFull,
+                    imageVector = Icons.Rounded.OpenInFull,
                     contentDescription = stringResource(R.string.homepage_preview_expand),
                     tint = colors.primary
                 )
@@ -378,7 +378,7 @@ private fun MenuLayoutCard(state: MenuCustomizationUiState, onChanged: () -> Uni
         Column(
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(20.dp))
+                .clip(RoundedCornerShape(24.dp))
                 .background(colors.cardBackground)
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -478,7 +478,7 @@ private fun MenuSwitchRow(title: String, summary: String, checked: Boolean, onTo
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .toggleable(value = checked, role = Role.Switch, onValueChange = { onToggle() })
             .heightIn(min = 48.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -499,7 +499,7 @@ private fun MenuNavSlotsCard(state: MenuCustomizationUiState, onChanged: () -> U
         Column(
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(20.dp))
+                .clip(RoundedCornerShape(24.dp))
                 .background(colors.cardBackground)
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -548,7 +548,7 @@ private fun MenuNavSlotButton(slot: MenuNavSlot, current: List<MenuNavSlot>, mod
             Modifier
                 .fillMaxWidth()
                 .height(68.dp)
-                .clip(RoundedCornerShape(16.dp))
+                .clip(RoundedCornerShape(20.dp))
                 .background(colors.surfaceVariant)
                 .clickable(role = Role.Button, onClickLabel = stringResource(R.string.menu_customization_nav_bar_change)) { open = true }
                 .padding(horizontal = 2.dp),
@@ -602,7 +602,7 @@ private fun <T> MenuOptionsDropdown(
                 },
                 leadingIcon = { Icon(icon, contentDescription = null, tint = colors.primary, modifier = Modifier.size(20.dp)) },
                 trailingIcon = if (isSelected(value)) {
-                    { Icon(Icons.Filled.Check, contentDescription = null, tint = colors.popupCheck, modifier = Modifier.size(18.dp)) }
+                    { Icon(Icons.Rounded.Check, contentDescription = null, tint = colors.popupCheck, modifier = Modifier.size(18.dp)) }
                 } else null,
                 onClick = { onPick(value) }
             )
@@ -643,8 +643,8 @@ private fun MenuSectionHeader(section: MenuSection, count: Int, isEmpty: Boolean
                     .padding(top = 8.dp)
                     .fillMaxWidth()
                     .height(48.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .border(1.dp, colors.divider, RoundedCornerShape(14.dp)),
+                    .clip(RoundedCornerShape(18.dp))
+                    .border(1.dp, colors.divider, RoundedCornerShape(18.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Text(stringResource(R.string.menu_customization_section_empty), color = colors.secondaryText, fontSize = 13.sp)
@@ -669,7 +669,7 @@ private fun MenuCustomizeItemRow(
         modifier
             .fillMaxWidth()
             .padding(vertical = 3.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(18.dp))
             .background(colors.cardBackground)
             .padding(start = 4.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -679,7 +679,7 @@ private fun MenuCustomizeItemRow(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Filled.DragIndicator,
+                imageVector = Icons.Rounded.DragIndicator,
                 contentDescription = stringResource(R.string.menu_customization_drag_handle_desc),
                 tint = colors.secondaryText,
                 modifier = Modifier.size(22.dp)
@@ -688,7 +688,7 @@ private fun MenuCustomizeItemRow(
         Box(
             modifier = Modifier
                 .size(34.dp)
-                .clip(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(14.dp))
                 .background(colors.primary.copy(alpha = if (visible) 0.12f else 0.06f)),
             contentAlignment = Alignment.Center
         ) {
@@ -725,7 +725,7 @@ private fun MenuCustomizeItemRow(
                     fontWeight = FontWeight.Medium,
                     maxLines = 1
                 )
-                Icon(Icons.Filled.ExpandMore, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(18.dp))
+                Icon(Icons.Rounded.ExpandMore, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(18.dp))
             }
             MenuOptionsDropdown(
                 expanded = open,
@@ -740,10 +740,10 @@ private fun MenuCustomizeItemRow(
 }
 
 private fun sectionIcon(section: MenuSection): ImageVector = when (section) {
-    MenuSection.GRID -> Icons.Filled.Apps
-    MenuSection.TOGGLES -> Icons.Filled.ToggleOn
-    MenuSection.LIST -> Icons.AutoMirrored.Filled.List
-    MenuSection.HIDDEN -> Icons.Filled.VisibilityOff
+    MenuSection.GRID -> Icons.Rounded.Apps
+    MenuSection.TOGGLES -> Icons.Rounded.ToggleOn
+    MenuSection.LIST -> Icons.AutoMirrored.Rounded.List
+    MenuSection.HIDDEN -> Icons.Rounded.VisibilityOff
 }
 
 @Composable
@@ -754,15 +754,15 @@ private fun PinnedSettingsNote() {
             .fillMaxWidth()
             .padding(top = 16.dp, start = 4.dp, end = 4.dp)
             .navigationBarsPadding()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(18.dp))
             .background(colors.surfaceVariant)
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Filled.Info, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(18.dp))
+        Icon(Icons.Rounded.Info, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(18.dp))
         Column(Modifier.padding(start = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.Settings, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(14.dp))
+                Icon(Icons.Rounded.Settings, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(14.dp))
                 Text(
                     stringResource(R.string.settings),
                     color = colors.onSurface,

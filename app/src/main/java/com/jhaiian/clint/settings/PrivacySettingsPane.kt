@@ -17,6 +17,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import com.jhaiian.clint.backup.BackupAuthGate
 import com.jhaiian.clint.browser.webview.ClintAutofill
 import com.jhaiian.clint.parental.ParentalControls
+import com.jhaiian.clint.passwords.PasswordsActivity
 import com.jhaiian.clint.parental.ParentalGateHost
 import com.jhaiian.clint.parental.ParentalGateRequest
 import com.jhaiian.clint.privacy.DeleteBrowsingDataActivity
@@ -142,6 +143,7 @@ fun PrivacySettingsPane(activity: SettingsActivity) {
                 Toast.makeText(activity, R.string.autofill_service_open_failed, Toast.LENGTH_LONG).show()
             }
         },
+        onPasswordsClick = { activity.startActivity(Intent(activity, PasswordsActivity::class.java)) },
         onHistoryClick = { activity.startActivity(Intent(activity, HistoryActivity::class.java)) },
         onDeleteBrowsingDataClick = { activity.startActivity(Intent(activity, DeleteBrowsingDataActivity::class.java)) }
     )

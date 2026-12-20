@@ -27,12 +27,12 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.DesktopWindows
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.DesktopWindows
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -368,7 +368,7 @@ private fun CustomTabBar(
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(onClick = onClose) {
-            Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.action_close), tint = colors.iconTint)
+            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.action_close), tint = colors.iconTint)
         }
         Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
             Text(
@@ -388,22 +388,22 @@ private fun CustomTabBar(
         }
         Box {
             IconButton(onClick = { menuOpen = true }) {
-                Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.shortcut_manager_more_options), tint = colors.iconTint)
+                Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.shortcut_manager_more_options), tint = colors.iconTint)
             }
             ClintDropdownMenu(
                 expanded = menuOpen,
                 onDismissRequest = { menuOpen = false }
             ) {
-                ListMenuItem(Icons.Filled.Share, stringResource(R.string.download_menu_share), checked = false) {
+                ListMenuItem(Icons.Rounded.Share, stringResource(R.string.download_menu_share), checked = false) {
                     menuOpen = false; onShare()
                 }
-                ListMenuItem(Icons.Filled.ContentCopy, stringResource(R.string.downloads_sheet_copy_link), checked = false) {
+                ListMenuItem(Icons.Rounded.ContentCopy, stringResource(R.string.downloads_sheet_copy_link), checked = false) {
                     menuOpen = false; onCopy()
                 }
-                ListMenuItem(Icons.Filled.DesktopWindows, stringResource(R.string.desktop_mode), checked = isDesktopMode) {
+                ListMenuItem(Icons.Rounded.DesktopWindows, stringResource(R.string.desktop_mode), checked = isDesktopMode) {
                     menuOpen = false; onDesktopMode()
                 }
-                ListMenuItem(Icons.AutoMirrored.Filled.OpenInNew, stringResource(R.string.custom_tab_open_in_clint), checked = false) {
+                ListMenuItem(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.custom_tab_open_in_clint), checked = false) {
                     menuOpen = false; onOpenInClint()
                 }
             }

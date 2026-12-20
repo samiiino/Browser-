@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -66,7 +66,7 @@ private fun PickerRow(name: String, color: Int, selected: Boolean, onClick: () -
         )
         if (selected) {
             Icon(
-                Icons.Filled.Check,
+                Icons.Rounded.Check,
                 contentDescription = null,
                 tint = colors.primary,
                 modifier = Modifier.padding(start = 8.dp).size(20.dp)

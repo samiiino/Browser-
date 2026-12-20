@@ -1,12 +1,12 @@
 package com.jhaiian.clint.browser
 import com.jhaiian.clint.ui.status.formatCompactCount
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.LockOpen
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Translate
-import androidx.compose.material.icons.filled.VideoLibrary
-import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.LockOpen
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Translate
+import androidx.compose.material.icons.rounded.VideoLibrary
+import androidx.compose.material.icons.rounded.VisibilityOff
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
@@ -96,7 +96,7 @@ private fun AddressBarHomeButton(onClick: () -> Unit, modifier: Modifier = Modif
             .clickable(onClick = onClick)
     ) {
         Icon(
-            imageVector = Icons.Filled.Home,
+            imageVector = Icons.Rounded.Home,
             contentDescription = stringResource(R.string.home),
             tint = colors.iconTint,
             modifier = Modifier.size(22.dp)
@@ -169,7 +169,7 @@ internal fun AddressBarRow(
     ) {
         if (isIncognito) {
             Icon(
-                imageVector = Icons.Filled.VisibilityOff,
+                imageVector = Icons.Rounded.VisibilityOff,
                 contentDescription = stringResource(R.string.incognito),
                 tint = colors.iconTint,
                 modifier = Modifier.padding(end = 8.dp).size(20.dp)
@@ -274,7 +274,7 @@ internal fun AddressBarRow(
                         )
                 ) {
                     Icon(
-                        imageVector = if (!hasSiteInfo) Icons.Filled.Search else if (isSecure) Icons.Filled.Lock else Icons.Filled.LockOpen,
+                        imageVector = if (!hasSiteInfo) Icons.Rounded.Search else if (isSecure) Icons.Rounded.Lock else Icons.Rounded.LockOpen,
                         contentDescription = if (hasSiteInfo) stringResource(R.string.site_info_title) else null,
                         tint = colors.iconTint,
                         modifier = Modifier.size(20.dp)
@@ -323,7 +323,7 @@ internal fun AddressBarRow(
                             )
                         } else {
                             Icon(
-                                imageVector = Icons.Filled.Translate,
+                                imageVector = Icons.Rounded.Translate,
                                 contentDescription = stringResource(R.string.translation_menu_translate),
                                 tint = if (translationState.isTranslated) colors.primary else colors.iconTint,
                                 modifier = Modifier.size(20.dp)
@@ -349,11 +349,11 @@ internal fun AddressBarRow(
                                 contentAlignment = Alignment.Center,
                                 modifier = Modifier
                                     .matchParentSize()
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(RoundedCornerShape(10.dp))
                                     .clickable(onClick = onMediaCaptureClick)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Filled.VideoLibrary,
+                                    imageVector = Icons.Rounded.VideoLibrary,
                                     contentDescription = stringResource(R.string.menu_media_capture),
                                     tint = colors.iconTint,
                                     modifier = Modifier.size(20.dp)
@@ -367,7 +367,7 @@ internal fun AddressBarRow(
                                         .offset(x = 2.dp, y = (-2).dp)
                                         .defaultMinSize(minWidth = 13.dp)
                                         .height(13.dp)
-                                        .clip(RoundedCornerShape(6.5.dp))
+                                        .clip(RoundedCornerShape(8.5.dp))
                                         .background(colors.primary)
                                         .padding(horizontal = 3.dp)
                                 ) {
@@ -393,7 +393,7 @@ internal fun AddressBarRow(
                         modifier = Modifier
                             .padding(start = 10.dp)
                             .size(width = 34.dp, height = 26.dp)
-                            .border(2.dp, colors.primary, RoundedCornerShape(5.dp))
+                            .border(2.dp, colors.primary, RoundedCornerShape(7.dp))
                             .combinedClickable(
                                 onClick = onTabCountClick,
                                 onLongClickLabel = stringResource(if (isIncognito) R.string.new_incognito_tab else R.string.new_tab),
@@ -471,7 +471,7 @@ private fun AddressBarEditMenu(
         Surface(
             color = colors.popupBackground,
             contentColor = colors.popupText,
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(16.dp),
             border = BorderStroke(1.dp, colors.popupStroke),
             shadowElevation = 6.dp
         ) {
@@ -498,7 +498,7 @@ private fun AddressBarEditMenuAction(text: String, onClick: () -> Unit) {
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .defaultMinSize(minHeight = 48.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(10.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp)
     ) {

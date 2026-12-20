@@ -69,7 +69,7 @@ private val MoreApps = listOf(
 private fun AboutCard(label: String, colors: ClintColors, content: @Composable () -> Unit) {
     Surface(
         color = colors.cardBackground,
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
     ) {
         Column(Modifier.padding(16.dp)) {

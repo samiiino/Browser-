@@ -7,7 +7,7 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -39,7 +39,7 @@ internal fun MegaDownloadFab(activity: MainActivity, state: MainUiState, visible
             containerColor = colors.buttonBackground,
             contentColor = colors.buttonIconTint
         ) {
-            Icon(Icons.Filled.Download, contentDescription = stringResource(R.string.mega_fab_download))
+            Icon(Icons.Rounded.Download, contentDescription = stringResource(R.string.mega_fab_download))
         }
     }
 }

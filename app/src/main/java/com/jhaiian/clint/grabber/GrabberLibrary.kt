@@ -23,9 +23,9 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.DownloadDone
-import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.DownloadDone
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -210,7 +210,7 @@ internal fun GrabberLibrary(
                                     modifier = Modifier.align(Alignment.CenterEnd).size(moreSize)
                                 ) {
                                     Icon(
-                                        Icons.Filled.MoreVert,
+                                        Icons.Rounded.MoreVert,
                                         contentDescription = stringResource(R.string.download_more_desc),
                                         tint = colors.iconTint
                                     )
@@ -377,7 +377,7 @@ private fun GrabberArt(
         }
         if (selected) {
             Icon(
-                Icons.Filled.Check,
+                Icons.Rounded.Check,
                 contentDescription = null,
                 tint = colors.onPrimary,
                 modifier = Modifier.size((style.iconSize.value * 0.9f).dp)
@@ -393,14 +393,14 @@ private fun GrabberArt(
                     .align(Alignment.TopEnd)
                     .padding(6.dp)
                     .graphicsLayer { alpha = gridWeight() }
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(10.dp))
                     .background(Color.Black.copy(alpha = 0.55f))
                     .padding(horizontal = 6.dp, vertical = 2.dp)
             )
         }
         if (downloaded) {
             Icon(
-                Icons.Filled.DownloadDone,
+                Icons.Rounded.DownloadDone,
                 contentDescription = stringResource(R.string.grabber_downloaded),
                 tint = colors.onPrimary,
                 modifier = Modifier

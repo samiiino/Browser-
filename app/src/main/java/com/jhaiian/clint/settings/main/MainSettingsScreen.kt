@@ -1,6 +1,6 @@
 package com.jhaiian.clint.settings.main
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -90,7 +90,7 @@ private fun SupportClintCard(onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(bottom = 20.dp)
-            .clip(RoundedCornerShape(24.dp))
+            .clip(RoundedCornerShape(28.dp))
             .background(lerp(colors.cardBackground, colors.primary, 0.16f))
             .settingsSearchHighlight(stringResource(SettingsDestination.SUPPORT_CLINT.title), colors.primary)
             .clickable(onClick = onClick)
@@ -123,7 +123,7 @@ private fun SupportClintCard(onClick: () -> Unit) {
             )
         }
         Icon(
-            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            Icons.AutoMirrored.Rounded.KeyboardArrowRight,
             contentDescription = null,
             tint = colors.primary,
             modifier = Modifier.size(24.dp)
@@ -140,13 +140,13 @@ private fun SettingsSearchPill(onClick: () -> Unit) {
             .fillMaxWidth()
             .padding(bottom = 20.dp)
             .height(56.dp)
-            .clip(RoundedCornerShape(28.dp))
+            .clip(RoundedCornerShape(32.dp))
             .background(colors.cardBackground)
             .clickable(onClick = onClick)
             .padding(horizontal = 20.dp)
     ) {
         Icon(
-            Icons.Filled.Search,
+            Icons.Rounded.Search,
             contentDescription = null,
             tint = colors.iconTint,
             modifier = Modifier.size(22.dp)

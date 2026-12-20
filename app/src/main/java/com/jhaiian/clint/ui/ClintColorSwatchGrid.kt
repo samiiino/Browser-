@@ -11,8 +11,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -80,7 +80,7 @@ fun ClintColorSwatchGrid(
                             contentAlignment = Alignment.Center
                         ) {
                             if (isSelected) {
-                                Icon(Icons.Filled.Check, contentDescription = null, tint = swatchContentColor(cell), modifier = Modifier.size(22.dp))
+                                Icon(Icons.Rounded.Check, contentDescription = null, tint = swatchContentColor(cell), modifier = Modifier.size(22.dp))
                             }
                         }
                     } else {
@@ -97,13 +97,13 @@ fun ClintColorSwatchGrid(
                             contentAlignment = Alignment.Center
                         ) {
                             if (isCustom) {
-                                Icon(Icons.Filled.Check, contentDescription = null, tint = swatchContentColor(selected), modifier = Modifier.size(22.dp))
+                                Icon(Icons.Rounded.Check, contentDescription = null, tint = swatchContentColor(selected), modifier = Modifier.size(22.dp))
                             } else {
                                 Box(
                                     Modifier.size(swatchSize - 14.dp).clip(CircleShape).background(colors.popupBackground),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Icon(Icons.Filled.Palette, contentDescription = null, tint = colors.primary, modifier = Modifier.size(16.dp))
+                                    Icon(Icons.Rounded.Palette, contentDescription = null, tint = colors.primary, modifier = Modifier.size(16.dp))
                                 }
                             }
                         }

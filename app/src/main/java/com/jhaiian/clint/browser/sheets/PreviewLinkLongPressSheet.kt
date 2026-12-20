@@ -1,11 +1,11 @@
 package com.jhaiian.clint.browser.sheets
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Tab
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Tab
+import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.VisibilityOff
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -53,7 +53,7 @@ internal fun PreviewLinkLongPressSheet(request: PreviewLinkLongPressRequest, act
                 Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Filled.Link, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
+                Icon(Icons.Rounded.Link, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
                 Column(Modifier.padding(start = 12.dp)) {
                     if (hasLinkText) {
                         Text(request.linkText, color = colors.onSurface, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1)
@@ -63,35 +63,35 @@ internal fun PreviewLinkLongPressSheet(request: PreviewLinkLongPressRequest, act
             }
 
             ActionSheetDivider()
-            ActionSheetRow(Icons.AutoMirrored.Filled.OpenInNew, stringResource(R.string.link_open_in_new_tab)) {
+            ActionSheetRow(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.link_open_in_new_tab)) {
                 dismissAnd { activity.onPreviewLinkOpenInNewTab(request.url) }
             }
             ActionSheetDivider()
             if (activity.isIncognitoActive()) {
-                ActionSheetRow(Icons.Filled.Visibility, stringResource(R.string.link_open_in_normal_tab)) {
+                ActionSheetRow(Icons.Rounded.Visibility, stringResource(R.string.link_open_in_normal_tab)) {
                     dismissAnd { activity.onPreviewLinkOpenInNormalTab(request.url) }
                 }
             } else {
-                ActionSheetRow(Icons.Filled.VisibilityOff, stringResource(R.string.link_open_incognito)) {
+                ActionSheetRow(Icons.Rounded.VisibilityOff, stringResource(R.string.link_open_incognito)) {
                     dismissAnd { activity.onPreviewLinkOpenIncognito(request.url) }
                 }
             }
             ActionSheetDivider()
-            ActionSheetRow(Icons.Filled.Tab, stringResource(R.string.preview_link_open_in_current_tab)) {
+            ActionSheetRow(Icons.Rounded.Tab, stringResource(R.string.preview_link_open_in_current_tab)) {
                 dismissAnd { activity.onPreviewLinkOpenInCurrentTab(request.url) }
             }
             ActionSheetDivider()
-            ActionSheetRow(Icons.Filled.ContentCopy, stringResource(R.string.link_copy_address)) {
+            ActionSheetRow(Icons.Rounded.ContentCopy, stringResource(R.string.link_copy_address)) {
                 dismissAnd { activity.onPreviewLinkCopyAddress(request.url) }
             }
             if (hasLinkText) {
                 ActionSheetDivider()
-                ActionSheetRow(Icons.Filled.ContentCopy, stringResource(R.string.link_copy_text)) {
+                ActionSheetRow(Icons.Rounded.ContentCopy, stringResource(R.string.link_copy_text)) {
                     dismissAnd { activity.onPreviewLinkCopyText(request.url, request.linkText) }
                 }
             }
             ActionSheetDivider()
-            ActionSheetRow(Icons.Filled.Share, stringResource(R.string.link_share)) {
+            ActionSheetRow(Icons.Rounded.Share, stringResource(R.string.link_share)) {
                 dismissAnd { activity.onPreviewLinkShare(request.url) }
             }
         }

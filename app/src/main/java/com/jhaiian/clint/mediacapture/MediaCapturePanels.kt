@@ -23,16 +23,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.filled.ArrowDownward
-import androidx.compose.material.icons.filled.ArrowUpward
-import androidx.compose.material.icons.filled.Checklist
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.FormatSize
-import androidx.compose.material.icons.filled.HighQuality
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.VideoLibrary
+import androidx.compose.material.icons.automirrored.rounded.Sort
+import androidx.compose.material.icons.rounded.ArrowDownward
+import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.FormatSize
+import androidx.compose.material.icons.rounded.HighQuality
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.VideoLibrary
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -110,7 +110,7 @@ internal fun MediaCaptureHeader(
         if (showActions && count > 0) {
             IconButton(onClick = onToggleSelection, modifier = Modifier.size(40.dp)) {
                 Icon(
-                    Icons.Filled.Checklist,
+                    Icons.Rounded.Checklist,
                     contentDescription = stringResource(R.string.media_capture_select),
                     tint = if (selectionMode) colors.primary else colors.iconTint
                 )
@@ -119,7 +119,7 @@ internal fun MediaCaptureHeader(
         if (showActions) {
             IconButton(onClick = onToggleSettings, modifier = Modifier.size(40.dp)) {
                 Icon(
-                    Icons.Filled.Tune,
+                    Icons.Rounded.Tune,
                     contentDescription = stringResource(R.string.media_capture_settings),
                     tint = if (settingsOpen || filterActive) colors.primary else colors.iconTint
                 )
@@ -129,7 +129,7 @@ internal fun MediaCaptureHeader(
             Box {
                 IconButton(onClick = { sortMenuOpen = true }, modifier = Modifier.size(40.dp)) {
                     Icon(
-                        Icons.AutoMirrored.Filled.Sort,
+                        Icons.AutoMirrored.Rounded.Sort,
                         contentDescription = stringResource(R.string.downloads_sort),
                         tint = colors.iconTint
                     )
@@ -138,19 +138,19 @@ internal fun MediaCaptureHeader(
                     expanded = sortMenuOpen,
                     onDismissRequest = { sortMenuOpen = false }
                 ) {
-                    ListMenuItem(Icons.Filled.HighQuality, stringResource(R.string.media_capture_sort_quality), sortMode == MediaCaptureSort.QUALITY) {
+                    ListMenuItem(Icons.Rounded.HighQuality, stringResource(R.string.media_capture_sort_quality), sortMode == MediaCaptureSort.QUALITY) {
                         sortMenuOpen = false
                         onSortSelected(MediaCaptureSort.QUALITY)
                     }
-                    ListMenuItem(Icons.Filled.FormatSize, stringResource(R.string.downloads_sort_by_size), sortMode == MediaCaptureSort.SIZE) {
+                    ListMenuItem(Icons.Rounded.FormatSize, stringResource(R.string.downloads_sort_by_size), sortMode == MediaCaptureSort.SIZE) {
                         sortMenuOpen = false
                         onSortSelected(MediaCaptureSort.SIZE)
                     }
-                    ListMenuItem(Icons.Filled.ArrowDownward, stringResource(R.string.media_capture_sort_newest), sortMode == MediaCaptureSort.NEWEST) {
+                    ListMenuItem(Icons.Rounded.ArrowDownward, stringResource(R.string.media_capture_sort_newest), sortMode == MediaCaptureSort.NEWEST) {
                         sortMenuOpen = false
                         onSortSelected(MediaCaptureSort.NEWEST)
                     }
-                    ListMenuItem(Icons.Filled.ArrowUpward, stringResource(R.string.media_capture_sort_oldest), sortMode == MediaCaptureSort.OLDEST) {
+                    ListMenuItem(Icons.Rounded.ArrowUpward, stringResource(R.string.media_capture_sort_oldest), sortMode == MediaCaptureSort.OLDEST) {
                         sortMenuOpen = false
                         onSortSelected(MediaCaptureSort.OLDEST)
                     }
@@ -159,7 +159,7 @@ internal fun MediaCaptureHeader(
         }
         IconButton(onClick = onDismiss, modifier = Modifier.size(40.dp)) {
             Icon(
-                Icons.Filled.Close,
+                Icons.Rounded.Close,
                 contentDescription = stringResource(R.string.media_capture_close),
                 tint = colors.iconTint
             )
@@ -205,7 +205,7 @@ internal fun MediaCaptureSettingsPanel(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
                 )
                 Spacer(Modifier.width(8.dp))
-                val toggleShape = RoundedCornerShape(12.dp)
+                val toggleShape = RoundedCornerShape(16.dp)
                 Row(
                     Modifier
                         .height(56.dp)
@@ -241,7 +241,7 @@ internal fun MediaCaptureSettingsPanel(
                         fontSize = 12.sp,
                         fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
                         modifier = Modifier
-                            .clip(RoundedCornerShape(16.dp))
+                            .clip(RoundedCornerShape(20.dp))
                             .background(if (active) colors.primary.copy(alpha = 0.16f) else colors.onSurface.copy(alpha = 0.07f))
                             .clickable {
                                 amountText = amount.toString()
@@ -267,7 +267,7 @@ private fun MediaCaptureToggleRow(title: String, summary: String?, checked: Bool
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(14.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 4.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -302,7 +302,7 @@ internal fun MediaCaptureFilterBanner(filter: MediaCaptureSizeFilter, onShowAll:
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            Icons.Filled.Tune,
+            Icons.Rounded.Tune,
             contentDescription = null,
             tint = colors.primary,
             modifier = Modifier.size(16.dp)
@@ -327,7 +327,7 @@ internal fun MediaCaptureEmptyState() {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Icon(
-            Icons.Filled.VideoLibrary,
+            Icons.Rounded.VideoLibrary,
             contentDescription = null,
             tint = colors.secondaryText.copy(alpha = 0.5f),
             modifier = Modifier.size(40.dp)
@@ -353,7 +353,7 @@ internal fun MediaCaptureAllHiddenState(modifier: Modifier, filter: MediaCapture
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Icon(
-            Icons.Filled.VideoLibrary,
+            Icons.Rounded.VideoLibrary,
             contentDescription = null,
             tint = colors.secondaryText.copy(alpha = 0.5f),
             modifier = Modifier.size(40.dp)
@@ -382,7 +382,7 @@ internal fun MediaCaptureYouTubeState(modifier: Modifier, onGetYtdlnis: () -> Un
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Icon(
-            Icons.Filled.VideoLibrary,
+            Icons.Rounded.VideoLibrary,
             contentDescription = null,
             tint = colors.secondaryText.copy(alpha = 0.5f),
             modifier = Modifier.size(40.dp)
@@ -405,10 +405,10 @@ internal fun MediaCaptureYouTubeState(modifier: Modifier, onGetYtdlnis: () -> Un
         Button(
             onClick = onGetYtdlnis,
             colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary),
-            shape = RoundedCornerShape(24.dp),
+            shape = RoundedCornerShape(28.dp),
             modifier = Modifier.padding(top = 20.dp)
         ) {
-            Icon(Icons.Filled.Download, contentDescription = null, modifier = Modifier.size(18.dp))
+            Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(18.dp))
             Text(
                 stringResource(R.string.media_capture_youtube_get_ytdlnis),
                 fontSize = 14.sp,

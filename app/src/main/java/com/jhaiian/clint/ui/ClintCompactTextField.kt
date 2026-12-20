@@ -37,7 +37,7 @@ fun ClintCompactTextField(
 ) {
     val colors = LocalClintColors.current
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(10.dp)
+    val shape = RoundedCornerShape(14.dp)
     val state = rememberSyncedTextFieldState(value, onValueChange)
     BasicTextField(
         state = state,

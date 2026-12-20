@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -107,7 +107,7 @@ private fun AppLockScreen(title: String?, onUnlock: () -> Unit) {
             Modifier.widthIn(max = 420.dp).verticalScroll(rememberScrollState()).padding(32.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Icon(Icons.Filled.Lock, contentDescription = null, tint = colors.primary, modifier = Modifier.size(64.dp))
+            Icon(Icons.Rounded.Lock, contentDescription = null, tint = colors.primary, modifier = Modifier.size(64.dp))
             Spacer(Modifier.height(24.dp))
             Text(
                 title ?: stringResource(R.string.app_lock_screen_title),

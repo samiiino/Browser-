@@ -441,7 +441,7 @@ private fun TileChip(text: String, style: TileStyle) {
         color = colors.primary,
         maxLines = 1,
         modifier = Modifier
-            .clip(RoundedCornerShape(6.dp))
+            .clip(RoundedCornerShape(8.dp))
             .background(colors.primary.copy(alpha = 0.14f))
             .padding(horizontal = style.chipPaddingH, vertical = style.chipPaddingV)
     )

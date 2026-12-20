@@ -3,20 +3,20 @@ package com.jhaiian.clint.browser.toolbar
 import android.content.SharedPreferences
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.AccountCircle
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.FindInPage
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Tab
-import androidx.compose.material.icons.filled.VideoLibrary
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.AccountCircle
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.BookmarkBorder
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.FindInPage
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Tab
+import androidx.compose.material.icons.rounded.VideoLibrary
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
@@ -39,8 +39,8 @@ fun resolveSearchBarShape(prefs: SharedPreferences): String =
         ?: HOMEPAGE_SHAPE_PILL
 
 fun searchBarShape(shape: String): Shape = when (shape) {
-    HOMEPAGE_SHAPE_ROUNDED -> RoundedCornerShape(16.dp)
-    HOMEPAGE_SHAPE_SQUARE -> RoundedCornerShape(6.dp)
+    HOMEPAGE_SHAPE_ROUNDED -> RoundedCornerShape(20.dp)
+    HOMEPAGE_SHAPE_SQUARE -> RoundedCornerShape(8.dp)
     else -> RoundedCornerShape(50)
 }
 
@@ -56,10 +56,10 @@ enum class ToolbarButton(val id: String, val canHide: Boolean) {
 }
 
 fun ToolbarButton.icon(): ImageVector = when (this) {
-    ToolbarButton.MEDIA_CAPTURE -> Icons.Filled.VideoLibrary
-    ToolbarButton.PROFILE -> Icons.Filled.AccountCircle
-    ToolbarButton.TAB_COUNT -> Icons.Filled.Tab
-    ToolbarButton.MENU -> Icons.Filled.MoreVert
+    ToolbarButton.MEDIA_CAPTURE -> Icons.Rounded.VideoLibrary
+    ToolbarButton.PROFILE -> Icons.Rounded.AccountCircle
+    ToolbarButton.TAB_COUNT -> Icons.Rounded.Tab
+    ToolbarButton.MENU -> Icons.Rounded.MoreVert
 }
 
 fun ToolbarButton.titleRes(): Int = when (this) {
@@ -92,18 +92,18 @@ enum class BottomBarAction(val id: String) {
 }
 
 fun BottomBarAction.icon(): ImageVector = when (this) {
-    BottomBarAction.BACK -> Icons.AutoMirrored.Filled.ArrowBack
-    BottomBarAction.FORWARD -> Icons.AutoMirrored.Filled.ArrowForward
-    BottomBarAction.HOME -> Icons.Filled.Home
-    BottomBarAction.RELOAD -> Icons.Filled.Refresh
-    BottomBarAction.BOOKMARK -> Icons.Filled.BookmarkBorder
-    BottomBarAction.SHARE -> Icons.Filled.Share
-    BottomBarAction.NEW_TAB -> Icons.Filled.Add
-    BottomBarAction.TABS -> Icons.Filled.Tab
-    BottomBarAction.DOWNLOADS -> Icons.Filled.Download
-    BottomBarAction.HISTORY -> Icons.Filled.History
-    BottomBarAction.FIND_IN_PAGE -> Icons.Filled.FindInPage
-    BottomBarAction.MENU -> Icons.Filled.MoreVert
+    BottomBarAction.BACK -> Icons.AutoMirrored.Rounded.ArrowBack
+    BottomBarAction.FORWARD -> Icons.AutoMirrored.Rounded.ArrowForward
+    BottomBarAction.HOME -> Icons.Rounded.Home
+    BottomBarAction.RELOAD -> Icons.Rounded.Refresh
+    BottomBarAction.BOOKMARK -> Icons.Rounded.BookmarkBorder
+    BottomBarAction.SHARE -> Icons.Rounded.Share
+    BottomBarAction.NEW_TAB -> Icons.Rounded.Add
+    BottomBarAction.TABS -> Icons.Rounded.Tab
+    BottomBarAction.DOWNLOADS -> Icons.Rounded.Download
+    BottomBarAction.HISTORY -> Icons.Rounded.History
+    BottomBarAction.FIND_IN_PAGE -> Icons.Rounded.FindInPage
+    BottomBarAction.MENU -> Icons.Rounded.MoreVert
 }
 
 fun BottomBarAction.titleRes(): Int = when (this) {

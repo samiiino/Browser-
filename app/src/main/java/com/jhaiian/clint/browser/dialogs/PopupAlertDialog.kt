@@ -71,7 +71,7 @@ internal fun PopupAlertDialog(request: PopupAlertRequest, onDismiss: () -> Unit)
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(start = 4.dp, top = 16.dp, bottom = 8.dp)
             )
-            Surface(color = colors.cardBackground, shape = RoundedCornerShape(14.dp)) {
+            Surface(color = colors.cardBackground, shape = RoundedCornerShape(18.dp)) {
                 Text(
                     request.newUrl,
                     color = colors.onSurface,

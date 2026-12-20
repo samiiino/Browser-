@@ -148,7 +148,7 @@ fun ClintDialog(
         BoxWithConstraints {
             val maxContentHeight = (maxHeight - ClintDialogChromeHeight)
                 .coerceIn(0.dp, ClintDialogContentMaxHeight)
-            Surface(shape = RoundedCornerShape(if (compact) 20.dp else 24.dp), color = colors.popupBackground) {
+            Surface(shape = RoundedCornerShape(if (compact) 24.dp else 28.dp), color = colors.popupBackground) {
                 Column {
                     Text(
                         title,
@@ -195,7 +195,7 @@ fun ClintTitlelessDialog(
         BoxWithConstraints {
             val maxContentHeight = (maxHeight - ClintDialogChromeHeight)
                 .coerceIn(0.dp, ClintDialogContentMaxHeight)
-            Surface(shape = RoundedCornerShape(24.dp), color = colors.popupBackground) {
+            Surface(shape = RoundedCornerShape(28.dp), color = colors.popupBackground) {
                 Column {
                     Column(
                         Modifier

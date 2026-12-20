@@ -4,24 +4,24 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AddLink
-import androidx.compose.material.icons.filled.Badge
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.BrightnessHigh
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.DataSaverOff
-import androidx.compose.material.icons.filled.DesktopWindows
-import androidx.compose.material.icons.filled.FormatSize
-import androidx.compose.material.icons.filled.Fullscreen
-import androidx.compose.material.icons.filled.Headphones
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.ScreenRotation
-import androidx.compose.material.icons.filled.Screenshot
-import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.rounded.AddLink
+import androidx.compose.material.icons.rounded.Badge
+import androidx.compose.material.icons.rounded.Block
+import androidx.compose.material.icons.rounded.BrightnessHigh
+import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.DataSaverOff
+import androidx.compose.material.icons.rounded.DesktopWindows
+import androidx.compose.material.icons.rounded.FormatSize
+import androidx.compose.material.icons.rounded.Fullscreen
+import androidx.compose.material.icons.rounded.Headphones
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.ScreenRotation
+import androidx.compose.material.icons.rounded.Screenshot
+import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -75,58 +75,58 @@ internal fun ShortcutOverridesSection(state: ShortcutSettingsUiState) {
     )
 
     OverrideGroup(stringResource(R.string.shortcut_overrides_group_display)) {
-        ChoiceRow(Icons.Filled.DesktopWindows, R.string.shortcut_override_desktop_title, desktopLabel(overrides.desktopMode)) { dialog = OverrideDialog.DESKTOP }
+        ChoiceRow(Icons.Rounded.DesktopWindows, R.string.shortcut_override_desktop_title, desktopLabel(overrides.desktopMode)) { dialog = OverrideDialog.DESKTOP }
         ChoiceRow(
-            Icons.Filled.Badge,
+            Icons.Rounded.Badge,
             R.string.shortcut_override_user_agent_title,
             overrides.userAgent ?: stringResource(R.string.shortcut_override_default)
         ) { dialog = OverrideDialog.USER_AGENT }
-        ChoiceRow(Icons.Filled.ScreenRotation, R.string.shortcut_override_orientation_title, orientationLabel(overrides.orientation)) { dialog = OverrideDialog.ORIENTATION }
-        ChoiceRow(Icons.Filled.FormatSize, R.string.shortcut_override_text_size_title, textSizeLabel(overrides.textZoom)) { dialog = OverrideDialog.TEXT_SIZE }
-        ChoiceRow(Icons.Filled.DarkMode, R.string.shortcut_override_theme_title, themeLabel(overrides.darkMode)) { dialog = OverrideDialog.THEME }
-        SwitchRow(Icons.Filled.Fullscreen, R.string.shortcut_override_fullscreen_title, R.string.shortcut_override_fullscreen_summary, overrides.fullscreen) {
+        ChoiceRow(Icons.Rounded.ScreenRotation, R.string.shortcut_override_orientation_title, orientationLabel(overrides.orientation)) { dialog = OverrideDialog.ORIENTATION }
+        ChoiceRow(Icons.Rounded.FormatSize, R.string.shortcut_override_text_size_title, textSizeLabel(overrides.textZoom)) { dialog = OverrideDialog.TEXT_SIZE }
+        ChoiceRow(Icons.Rounded.DarkMode, R.string.shortcut_override_theme_title, themeLabel(overrides.darkMode)) { dialog = OverrideDialog.THEME }
+        SwitchRow(Icons.Rounded.Fullscreen, R.string.shortcut_override_fullscreen_title, R.string.shortcut_override_fullscreen_summary, overrides.fullscreen) {
             update { copy(fullscreen = !fullscreen) }
         }
-        SwitchRow(Icons.Filled.BrightnessHigh, R.string.shortcut_override_screen_on_title, R.string.shortcut_override_screen_on_summary, overrides.keepScreenOn) {
+        SwitchRow(Icons.Rounded.BrightnessHigh, R.string.shortcut_override_screen_on_title, R.string.shortcut_override_screen_on_summary, overrides.keepScreenOn) {
             update { copy(keepScreenOn = !keepScreenOn) }
         }
-        SwitchRow(Icons.Filled.Image, R.string.shortcut_override_splash_title, R.string.shortcut_override_splash_summary, overrides.splash) {
+        SwitchRow(Icons.Rounded.Image, R.string.shortcut_override_splash_title, R.string.shortcut_override_splash_summary, overrides.splash) {
             update { copy(splash = !splash) }
         }
     }
 
     OverrideGroup(stringResource(R.string.shortcut_overrides_group_behavior)) {
-        SwitchRow(Icons.Filled.Home, R.string.shortcut_override_open_at_start_title, R.string.shortcut_override_open_at_start_summary, overrides.openAtStart) {
+        SwitchRow(Icons.Rounded.Home, R.string.shortcut_override_open_at_start_title, R.string.shortcut_override_open_at_start_summary, overrides.openAtStart) {
             update { copy(openAtStart = !openAtStart) }
         }
-        SwitchRow(Icons.Filled.AddLink, R.string.shortcut_override_capture_links_title, R.string.shortcut_override_capture_links_summary, overrides.captureLinks) {
+        SwitchRow(Icons.Rounded.AddLink, R.string.shortcut_override_capture_links_title, R.string.shortcut_override_capture_links_summary, overrides.captureLinks) {
             update { copy(captureLinks = !captureLinks) }
         }
-        SwitchRow(Icons.Filled.Refresh, R.string.shortcut_override_pull_refresh_title, R.string.shortcut_override_pull_refresh_summary, overrides.pullToRefreshOff) {
+        SwitchRow(Icons.Rounded.Refresh, R.string.shortcut_override_pull_refresh_title, R.string.shortcut_override_pull_refresh_summary, overrides.pullToRefreshOff) {
             update { copy(pullToRefreshOff = !pullToRefreshOff) }
         }
-        ChoiceRow(Icons.Filled.Headphones, R.string.shortcut_override_background_playback_title, onOffLabel(overrides.backgroundPlayback)) {
+        ChoiceRow(Icons.Rounded.Headphones, R.string.shortcut_override_background_playback_title, onOffLabel(overrides.backgroundPlayback)) {
             dialog = OverrideDialog.BACKGROUND_PLAYBACK
         }
-        SwitchRow(Icons.Filled.Notifications, R.string.shortcut_override_notifications_title, R.string.shortcut_override_notifications_summary, overrides.notificationChannel) {
+        SwitchRow(Icons.Rounded.Notifications, R.string.shortcut_override_notifications_title, R.string.shortcut_override_notifications_summary, overrides.notificationChannel) {
             update { copy(notificationChannel = !notificationChannel) }
         }
     }
 
     OverrideGroup(stringResource(R.string.shortcut_overrides_group_privacy)) {
-        SwitchRow(Icons.Filled.Lock, R.string.shortcut_override_app_lock_title, R.string.shortcut_override_app_lock_summary, overrides.appLock) {
+        SwitchRow(Icons.Rounded.Lock, R.string.shortcut_override_app_lock_title, R.string.shortcut_override_app_lock_summary, overrides.appLock) {
             update { copy(appLock = !appLock) }
         }
-        SwitchRow(Icons.Filled.Screenshot, R.string.shortcut_override_block_screenshots_title, R.string.shortcut_override_block_screenshots_summary, overrides.blockScreenshots) {
+        SwitchRow(Icons.Rounded.Screenshot, R.string.shortcut_override_block_screenshots_title, R.string.shortcut_override_block_screenshots_summary, overrides.blockScreenshots) {
             update { copy(blockScreenshots = !blockScreenshots) }
         }
-        SwitchRow(Icons.Filled.Block, R.string.shortcut_override_blocker_off_title, R.string.shortcut_override_blocker_off_summary, overrides.websiteBlockerOff) {
+        SwitchRow(Icons.Rounded.Block, R.string.shortcut_override_blocker_off_title, R.string.shortcut_override_blocker_off_summary, overrides.websiteBlockerOff) {
             update { copy(websiteBlockerOff = !websiteBlockerOff) }
         }
-        SwitchRow(Icons.Filled.DataSaverOff, R.string.shortcut_override_data_saver_off_title, R.string.shortcut_override_data_saver_off_summary, overrides.dataSaverOff) {
+        SwitchRow(Icons.Rounded.DataSaverOff, R.string.shortcut_override_data_saver_off_title, R.string.shortcut_override_data_saver_off_summary, overrides.dataSaverOff) {
             update { copy(dataSaverOff = !dataSaverOff) }
         }
-        SwitchRow(Icons.Filled.Security, R.string.shortcut_override_quiver_guard_off_title, R.string.shortcut_override_quiver_guard_off_summary, overrides.quiverGuardOff) {
+        SwitchRow(Icons.Rounded.Security, R.string.shortcut_override_quiver_guard_off_title, R.string.shortcut_override_quiver_guard_off_summary, overrides.quiverGuardOff) {
             update { copy(quiverGuardOff = !quiverGuardOff) }
         }
     }

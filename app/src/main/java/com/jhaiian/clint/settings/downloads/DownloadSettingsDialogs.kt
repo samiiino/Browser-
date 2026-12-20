@@ -3,9 +3,9 @@ import com.jhaiian.clint.ui.ClintDropdownTextItem
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import com.jhaiian.clint.ui.ClintDialogButton
 import com.jhaiian.clint.ui.ClintDialogFooter
-import androidx.compose.material.icons.filled.Apps
-import androidx.compose.material.icons.filled.ArrowDownward
-import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.ArrowDownward
+import androidx.compose.material.icons.rounded.Warning
 import androidx.core.graphics.drawable.toBitmap
 
 import androidx.compose.foundation.BorderStroke
@@ -189,7 +189,7 @@ fun DownloadManagerDialog(
         SettingsSection(colors.dialogSectionBackground, bottomSpacing = 12.dp) {
             Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.Top) {
                 Icon(
-                    Icons.Filled.Warning, contentDescription = null, tint = colors.colorError,
+                    Icons.Rounded.Warning, contentDescription = null, tint = colors.colorError,
                     modifier = Modifier.padding(top = 1.dp).size(20.dp)
                 )
                 Column(Modifier.padding(start = 10.dp)) {
@@ -214,7 +214,7 @@ fun DownloadManagerDialog(
                     .fillMaxWidth()
                     .padding(bottom = OptionBottomSpacing)
                     .alpha(if (!installed) 0.35f else if (selected) 1.0f else 0.6f),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(18.dp),
                 colors = CardDefaults.cardColors(containerColor = colors.surfaceVariant, disabledContainerColor = colors.surfaceVariant),
                 border = if (selected) BorderStroke(3.dp, colors.primary) else null
             ) {
@@ -245,7 +245,7 @@ fun DownloadManagerDialog(
                 .fillMaxWidth()
                 .padding(bottom = OptionBottomSpacing)
                 .alpha(if (customSelected) 1.0f else 0.6f),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(containerColor = colors.surfaceVariant),
             border = if (customSelected) BorderStroke(3.dp, colors.primary) else null
         ) {
@@ -307,11 +307,11 @@ private fun CustomDownloadManagerPickerDialog(
                     if (app.icon != null) {
                         Image(
                             bitmap = app.icon, contentDescription = null,
-                            modifier = Modifier.size(36.dp).clip(RoundedCornerShape(10.dp))
+                            modifier = Modifier.size(36.dp).clip(RoundedCornerShape(14.dp))
                         )
                     } else {
                         Icon(
-                            Icons.Filled.Apps, contentDescription = null, tint = colors.iconTint,
+                            Icons.Rounded.Apps, contentDescription = null, tint = colors.iconTint,
                             modifier = Modifier.size(36.dp)
                         )
                     }
@@ -441,14 +441,14 @@ fun SpeedLimitDialog(
                         val unitLabel = stringResource(if (unit == SPEED_LIMIT_UNIT_MB) R.string.speed_limit_unit_mb else R.string.speed_limit_unit_kb)
                         Row(
                             Modifier
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .clickable { unitMenuExpanded = true }
                                 .padding(horizontal = 12.dp, vertical = 14.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(unitLabel, color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                             Icon(
-                                Icons.Filled.ArrowDownward, contentDescription = null,
+                                Icons.Rounded.ArrowDownward, contentDescription = null,
                                 tint = colors.iconTint, modifier = Modifier.padding(start = 4.dp)
                             )
                         }

@@ -2,10 +2,10 @@ package com.jhaiian.clint.settings.downloads
 import com.jhaiian.clint.ui.ClintDropdownTextItem
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import com.jhaiian.clint.settings.common.SettingsGroup
-import androidx.compose.material.icons.filled.ArrowDownward
-import androidx.compose.material.icons.filled.CreateNewFolder
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.rounded.ArrowDownward
+import androidx.compose.material.icons.rounded.CreateNewFolder
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Folder
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -162,7 +162,7 @@ fun DownloadSettingsScreen(
                             .padding(4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(Icons.Filled.Folder, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Rounded.Folder, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
                         Text(
                             DEFAULT_DOWNLOAD_PATH, color = colors.onSurface, fontSize = 14.sp, fontFamily = FontFamily.Monospace,
                             maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 12.dp)
@@ -433,7 +433,7 @@ private fun SavedLocationsList(
         Row(
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(16.dp))
                 .clickable { onSelect(uri) }
                 .padding(start = 4.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -445,7 +445,7 @@ private fun SavedLocationsList(
             )
             IconButton(onClick = { onRemove(uri) }) {
                 Icon(
-                    Icons.Filled.Delete,
+                    Icons.Rounded.Delete,
                     contentDescription = stringResource(R.string.download_location_remove),
                     tint = colors.iconTint,
                     modifier = Modifier.size(20.dp)
@@ -457,12 +457,12 @@ private fun SavedLocationsList(
         Modifier
             .fillMaxWidth()
             .padding(top = 4.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onAdd)
             .padding(horizontal = 4.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Filled.CreateNewFolder, contentDescription = null, tint = colors.primary, modifier = Modifier.size(20.dp))
+        Icon(Icons.Rounded.CreateNewFolder, contentDescription = null, tint = colors.primary, modifier = Modifier.size(20.dp))
         Text(
             stringResource(R.string.download_location_add_new), color = colors.primary, fontSize = 14.sp,
             fontWeight = FontWeight.Medium, modifier = Modifier.padding(start = 12.dp)
@@ -492,13 +492,13 @@ private fun DownloadLocationDropdown(mode: String, colors: ClintColors, onModeSe
             readOnly = true,
             enabled = false,
             label = { Text(stringResource(R.string.download_location_label)) },
-            trailingIcon = { Icon(Icons.Filled.ArrowDownward, contentDescription = null, tint = colors.iconTint) },
+            trailingIcon = { Icon(Icons.Rounded.ArrowDownward, contentDescription = null, tint = colors.iconTint) },
             modifier = Modifier.fillMaxWidth()
         )
         Box(
             Modifier
                 .matchParentSize()
-                .clip(RoundedCornerShape(4.dp))
+                .clip(RoundedCornerShape(6.dp))
                 .clickable { expanded = true }
         )
         ClintDropdownMenu(

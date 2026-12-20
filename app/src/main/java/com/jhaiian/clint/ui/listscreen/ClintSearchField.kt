@@ -1,5 +1,5 @@
 package com.jhaiian.clint.ui.listscreen
-import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.rounded.Close
 
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
@@ -66,7 +66,7 @@ fun RowScope.ClintSearchField(
     )
     IconButton(onClick = onClose) {
         Icon(
-            Icons.Filled.Close,
+            Icons.Rounded.Close,
             contentDescription = stringResource(R.string.action_close_search),
             tint = colors.iconTint
         )

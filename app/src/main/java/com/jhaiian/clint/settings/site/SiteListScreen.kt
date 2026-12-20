@@ -1,12 +1,12 @@
 package com.jhaiian.clint.settings.site
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Checklist
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Public
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.automirrored.rounded.Sort
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 
 import com.jhaiian.clint.ui.listscreen.ClintSearchField
 import com.jhaiian.clint.ui.listscreen.ListFastScroller
@@ -157,7 +157,7 @@ fun SiteListScreen(
                         contentColor = colors.buttonIconTint,
                         modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(bottom = 24.dp, end = 20.dp)
                     ) {
-                        Icon(Icons.Filled.Delete, contentDescription = null)
+                        Icon(Icons.Rounded.Delete, contentDescription = null)
                     }
                 }
                 if (showAddFab) {
@@ -167,7 +167,7 @@ fun SiteListScreen(
                         contentColor = colors.buttonIconTint,
                         modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(bottom = 24.dp, end = 20.dp)
                     ) {
-                        Icon(Icons.Filled.Add, contentDescription = null)
+                        Icon(Icons.Rounded.Add, contentDescription = null)
                     }
                 }
             }
@@ -193,7 +193,7 @@ private fun SiteListToolbar(
         ) {
             IconButton(onClick = onBack) {
                 Icon(
-                    if (state.isInSelectionMode) Icons.Filled.Close else Icons.AutoMirrored.Filled.ArrowBack,
+                    if (state.isInSelectionMode) Icons.Rounded.Close else Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = null, tint = colors.onSurface
                 )
             }
@@ -218,7 +218,7 @@ private fun SiteListToolbar(
                 if (!state.isInSelectionMode) {
                     Box {
                         IconButton(onClick = { state.sortMenuOpen = true }) {
-                            Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = null, tint = colors.iconTint)
+                            Icon(Icons.AutoMirrored.Rounded.Sort, contentDescription = null, tint = colors.iconTint)
                         }
                         SortMenu(
                             expanded = state.sortMenuOpen,
@@ -235,7 +235,7 @@ private fun SiteListToolbar(
                 if (state.isInSelectionMode) {
                     Box {
                         IconButton(onClick = { state.moreOptionsMenuOpen = true }) {
-                            Icon(Icons.Filled.Checklist, contentDescription = null, tint = colors.iconTint)
+                            Icon(Icons.Rounded.Checklist, contentDescription = null, tint = colors.iconTint)
                         }
                         SelectionOptionsMenu(
                             expanded = state.moreOptionsMenuOpen,
@@ -247,7 +247,7 @@ private fun SiteListToolbar(
                     }
                 }
                 IconButton(onClick = { state.isSearchMode = true }) {
-                    Icon(Icons.Filled.Search, contentDescription = null, tint = colors.iconTint)
+                    Icon(Icons.Rounded.Search, contentDescription = null, tint = colors.iconTint)
                 }
             }
         }
@@ -275,7 +275,7 @@ private fun SiteListRow(
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 10.dp, vertical = 3.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(18.dp))
             .background(cardColor)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .padding(start = 14.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
@@ -285,7 +285,7 @@ private fun SiteListRow(
             if (favicon != null) {
                 Image(bitmap = favicon.asImageBitmap(), contentDescription = null, modifier = Modifier.size(22.dp))
             } else {
-                Icon(Icons.Filled.Public, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(22.dp))
+                Icon(Icons.Rounded.Public, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(22.dp))
             }
         }
         Column(Modifier.weight(1f).padding(start = 12.dp)) {

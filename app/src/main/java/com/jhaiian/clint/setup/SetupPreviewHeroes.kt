@@ -83,7 +83,7 @@ internal fun BrowserPreviewHero(modifier: Modifier = Modifier) {
                     scaleY = 0.9f + 0.1f * v
                     alpha = v.coerceIn(0f, 1f)
                 }
-                .clip(RoundedCornerShape(28.dp))
+                .clip(RoundedCornerShape(32.dp))
                 .background(colors.cardBackground)
                 .padding(14.dp)
         ) {
@@ -105,7 +105,7 @@ internal fun BrowserPreviewHero(modifier: Modifier = Modifier) {
                 Box(
                     Modifier
                         .size(22.dp)
-                        .border(2.dp, colors.secondaryText, RoundedCornerShape(6.dp))
+                        .border(2.dp, colors.secondaryText, RoundedCornerShape(8.dp))
                 )
                 Icon(Icons.Outlined.MoreVert, null, tint = colors.secondaryText, modifier = Modifier.size(22.dp))
             }
@@ -128,7 +128,7 @@ internal fun BrowserPreviewHero(modifier: Modifier = Modifier) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(2.1f)
-                    .clip(RoundedCornerShape(18.dp))
+                    .clip(RoundedCornerShape(22.dp))
                     .background(primary.copy(alpha = 0.16f))
             ) {
                 ClintMarkSmall(Modifier.fillMaxSize(0.62f))
@@ -146,7 +146,7 @@ internal fun BrowserPreviewHero(modifier: Modifier = Modifier) {
                         Modifier
                             .weight(1f)
                             .fillMaxSize()
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(16.dp))
                             .background(if (i == 0) primary.copy(alpha = 0.22f) else colors.surfaceVariant)
                     )
                 }
@@ -402,7 +402,7 @@ internal fun SearchHero(engineName: String, engineUrl: String, modifier: Modifie
                             contentDescription = null,
                             modifier = Modifier
                                 .size(24.dp)
-                                .clip(RoundedCornerShape(6.dp))
+                                .clip(RoundedCornerShape(8.dp))
                         )
                     } else {
                         Text(initial, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.onPrimary)
@@ -413,7 +413,7 @@ internal fun SearchHero(engineName: String, engineUrl: String, modifier: Modifie
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(22.dp))
+                    .clip(RoundedCornerShape(26.dp))
                     .background(colors.cardBackground)
                     .padding(vertical = 8.dp)
             ) {

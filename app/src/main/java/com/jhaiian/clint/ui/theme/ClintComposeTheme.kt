@@ -120,6 +120,6 @@ fun ClintComposeTheme(theme: String = rememberAppTheme(), content: @Composable (
 
     val systemBars = (context as? ClintActivity)?.systemBars ?: remember(context) { SystemBars.read(context) }
     CompositionLocalProvider(LocalClintColors provides clintColors, LocalSystemBars provides systemBars) {
-        MaterialTheme(colorScheme = colorScheme, content = content)
+        MaterialTheme(colorScheme = colorScheme, shapes = ClintShapes, content = content)
     }
 }

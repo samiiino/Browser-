@@ -7,9 +7,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -68,10 +68,10 @@ internal fun CustomEngineOptions(
                 )
             }
             IconButton(onClick = { onEdit(engine) }) {
-                Icon(Icons.Filled.Edit, contentDescription = stringResource(R.string.action_edit), tint = colors.iconTint)
+                Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.action_edit), tint = colors.iconTint)
             }
             IconButton(onClick = { onDelete(engine) }) {
-                Icon(Icons.Filled.DeleteOutline, contentDescription = stringResource(R.string.action_delete), tint = colors.colorError)
+                Icon(Icons.Rounded.DeleteOutline, contentDescription = stringResource(R.string.action_delete), tint = colors.colorError)
             }
         }
     }
@@ -80,7 +80,7 @@ internal fun CustomEngineOptions(
         cardBackground = colors.surfaceVariant, primary = colors.primary,
         contentPadding = SettingsPickerOptionContentPadding, bottomSpacing = SettingsPickerOptionBottomSpacing
     ) {
-        Icon(Icons.Filled.Add, contentDescription = null, tint = colors.primary, modifier = Modifier.size(24.dp))
+        Icon(Icons.Rounded.Add, contentDescription = null, tint = colors.primary, modifier = Modifier.size(24.dp))
         Column(Modifier.weight(1f).padding(start = 12.dp, end = 8.dp)) {
             Text(
                 stringResource(if (forSuggestions) R.string.custom_engine_add_suggestions else R.string.custom_engine_add),

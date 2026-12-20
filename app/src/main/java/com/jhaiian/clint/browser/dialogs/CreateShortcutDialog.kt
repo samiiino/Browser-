@@ -18,8 +18,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -190,7 +190,7 @@ internal fun CreateShortcutDialog(
             Box(
                 modifier = Modifier
                     .size(56.dp)
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(RoundedCornerShape(18.dp))
                     .clickable { iconEditorOpen = true },
                 contentAlignment = Alignment.Center
             ) {
@@ -201,7 +201,7 @@ internal fun CreateShortcutDialog(
                         Modifier.size(56.dp).clip(CircleShape).background(colors.surfaceVariant),
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(Icons.Filled.Public, contentDescription = null, tint = colors.iconTint)
+                        Icon(Icons.Rounded.Public, contentDescription = null, tint = colors.iconTint)
                     }
                 }
                 Box(
@@ -213,7 +213,7 @@ internal fun CreateShortcutDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        Icons.Filled.Edit,
+                        Icons.Rounded.Edit,
                         contentDescription = stringResource(R.string.shortcut_icon_editor_title),
                         tint = colors.onPrimary,
                         modifier = Modifier.size(12.dp)

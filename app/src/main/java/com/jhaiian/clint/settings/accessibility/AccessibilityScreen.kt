@@ -166,7 +166,7 @@ private fun FontSizeBlock(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 12.dp)
-                .clip(RoundedCornerShape(24.dp))
+                .clip(RoundedCornerShape(28.dp))
                 .background(lerp(colors.cardBackground, colors.primary, 0.16f))
                 .alpha(if (enabled) 1f else 0.6f)
                 .padding(horizontal = 20.dp, vertical = 18.dp)

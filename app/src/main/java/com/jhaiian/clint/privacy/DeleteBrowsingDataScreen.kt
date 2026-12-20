@@ -23,15 +23,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Cookie
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.PhotoLibrary
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Tab
-import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.ArrowDropDown
+import androidx.compose.material.icons.rounded.Cookie
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.PhotoLibrary
+import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Tab
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -63,8 +63,8 @@ import com.jhaiian.clint.ui.ClintCheckbox
 import com.jhaiian.clint.ui.listscreen.ListMenuItem
 import com.jhaiian.clint.ui.theme.LocalClintColors
 
-private val TileOuterRadius = 24.dp
-private val TileInnerRadius = 6.dp
+private val TileOuterRadius = 28.dp
+private val TileInnerRadius = 8.dp
 
 @Composable
 fun DeleteBrowsingDataScreen(
@@ -91,7 +91,7 @@ fun DeleteBrowsingDataScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
                     }
                     Text(
                         stringResource(R.string.delete_data_title),
@@ -154,7 +154,7 @@ fun DeleteBrowsingDataScreen(
                 Button(
                     onClick = onDelete,
                     enabled = effectiveSelection.isNotEmpty() && !isDeleting,
-                    shape = RoundedCornerShape(28.dp),
+                    shape = RoundedCornerShape(32.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = colors.primary,
                         contentColor = colors.onPrimary,
@@ -191,7 +191,7 @@ private fun TimeRangeRow(range: BrowsingDataRange, enabled: Boolean, onRangeChan
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = 4.dp)
     ) {
-        Icon(Icons.Filled.Schedule, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(22.dp))
+        Icon(Icons.Rounded.Schedule, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(22.dp))
         Text(
             stringResource(R.string.delete_data_time_range),
             color = colors.onSurface,
@@ -202,7 +202,7 @@ private fun TimeRangeRow(range: BrowsingDataRange, enabled: Boolean, onRangeChan
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(RoundedCornerShape(24.dp))
                     .background(colors.cardBackground)
                     .clickable(enabled = enabled) { menuOpen = true }
                     .padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp)
@@ -213,14 +213,14 @@ private fun TimeRangeRow(range: BrowsingDataRange, enabled: Boolean, onRangeChan
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Medium
                 )
-                Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = colors.primary)
+                Icon(Icons.Rounded.ArrowDropDown, contentDescription = null, tint = colors.primary)
             }
             ClintDropdownMenu(
                 expanded = menuOpen,
                 onDismissRequest = { menuOpen = false }
             ) {
                 BrowsingDataRange.entries.forEach { option ->
-                    ListMenuItem(Icons.Filled.Schedule, stringResource(rangeLabelRes(option)), checked = option == range) {
+                    ListMenuItem(Icons.Rounded.Schedule, stringResource(rangeLabelRes(option)), checked = option == range) {
                         menuOpen = false
                         onRangeChange(option)
                     }
@@ -257,7 +257,7 @@ private fun DataTypeRow(
             .alpha(if (enabled) 1f else 0.45f)
     ) {
         Box(
-            Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(colors.primary.copy(alpha = 0.12f)),
+            Modifier.size(40.dp).clip(RoundedCornerShape(16.dp)).background(colors.primary.copy(alpha = 0.12f)),
             contentAlignment = Alignment.Center
         ) {
             Icon(typeIcon(type), contentDescription = null, tint = colors.primary, modifier = Modifier.size(22.dp))
@@ -280,7 +280,7 @@ private fun DataTypeRow(
 private fun InfoNote(text: String) {
     val colors = LocalClintColors.current
     Row(verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp)) {
-        Icon(Icons.Filled.Info, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.padding(top = 1.dp).size(18.dp))
+        Icon(Icons.Rounded.Info, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.padding(top = 1.dp).size(18.dp))
         Text(
             text,
             color = colors.secondaryText,
@@ -327,11 +327,11 @@ private fun typeSummary(type: BrowsingDataType, summary: BrowsingDataSummary?): 
 }
 
 private fun typeIcon(type: BrowsingDataType): ImageVector = when (type) {
-    BrowsingDataType.HISTORY -> Icons.Filled.History
-    BrowsingDataType.COOKIES -> Icons.Filled.Cookie
-    BrowsingDataType.CACHE -> Icons.Filled.PhotoLibrary
-    BrowsingDataType.TABS -> Icons.Filled.Tab
-    BrowsingDataType.SITE_SETTINGS -> Icons.Filled.Tune
+    BrowsingDataType.HISTORY -> Icons.Rounded.History
+    BrowsingDataType.COOKIES -> Icons.Rounded.Cookie
+    BrowsingDataType.CACHE -> Icons.Rounded.PhotoLibrary
+    BrowsingDataType.TABS -> Icons.Rounded.Tab
+    BrowsingDataType.SITE_SETTINGS -> Icons.Rounded.Tune
 }
 
 private fun typeTitleRes(type: BrowsingDataType): Int = when (type) {

@@ -552,7 +552,7 @@ internal fun FeatureRow(icon: ImageVector, title: String, body: String, modifier
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 5.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(24.dp))
             .background(colors.cardBackground)
             .padding(12.dp)
     ) {
@@ -596,8 +596,8 @@ internal fun SetupToggleCard(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .border(if (checked) 2.dp else 1.dp, stroke, RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(24.dp))
+            .border(if (checked) 2.dp else 1.dp, stroke, RoundedCornerShape(24.dp))
             .background(container)
             .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
             .padding(start = 12.dp, top = 12.dp, bottom = 12.dp, end = 14.dp)
@@ -646,8 +646,8 @@ internal fun ChoiceCard(
                 scaleX = 1f + 0.03f * lift
                 scaleY = 1f + 0.03f * lift
             }
-            .clip(RoundedCornerShape(20.dp))
-            .border(if (selected) 2.dp else 1.dp, stroke, RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(24.dp))
+            .border(if (selected) 2.dp else 1.dp, stroke, RoundedCornerShape(24.dp))
             .background(container)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
     ) {

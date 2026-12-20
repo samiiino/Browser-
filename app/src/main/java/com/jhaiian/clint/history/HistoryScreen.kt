@@ -1,17 +1,17 @@
 package com.jhaiian.clint.history
 import com.jhaiian.clint.ui.ClintDropdownMenu
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Checklist
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.DeleteSweep
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Public
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.SearchOff
-import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.DeleteSweep
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.SearchOff
+import androidx.compose.material.icons.automirrored.rounded.Sort
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 
 import com.jhaiian.clint.R
 
@@ -78,8 +78,8 @@ import java.util.Date
 import java.util.Locale
 import androidx.compose.material.icons.Icons
 
-private val GroupOuterRadius = 20.dp
-private val GroupInnerRadius = 6.dp
+private val GroupOuterRadius = 24.dp
+private val GroupInnerRadius = 8.dp
 
 private enum class HistoryDateBucket { TODAY, YESTERDAY, THIS_WEEK, THIS_MONTH, OLDER }
 
@@ -199,7 +199,7 @@ fun HistoryScreen(
                         contentColor = colors.buttonIconTint,
                         icon = {
                             Icon(
-                                Icons.Filled.Delete,
+                                Icons.Rounded.Delete,
                                 contentDescription = null
                             )
                         },
@@ -232,7 +232,7 @@ private fun HistoryToolbar(
         Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
                 Icon(
-                    if (state.isInSelectionMode) Icons.Filled.Close else Icons.AutoMirrored.Filled.ArrowBack,
+                    if (state.isInSelectionMode) Icons.Rounded.Close else Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = stringResource(if (state.isInSelectionMode) R.string.history_cancel_selection_desc else R.string.back),
                     tint = colors.onSurface
                 )
@@ -256,11 +256,11 @@ private fun HistoryToolbar(
 
             if (showToolbarIcons) {
                 IconButton(onClick = { state.isSearchMode = true }) {
-                    Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.history_search), tint = colors.iconTint)
+                    Icon(Icons.Rounded.Search, contentDescription = stringResource(R.string.history_search), tint = colors.iconTint)
                 }
                 Box {
                     IconButton(onClick = { state.sortMenuOpen = true }) {
-                        Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = stringResource(R.string.history_sort), tint = colors.iconTint)
+                        Icon(Icons.AutoMirrored.Rounded.Sort, contentDescription = stringResource(R.string.history_sort), tint = colors.iconTint)
                     }
                     SortMenu(
                         expanded = state.sortMenuOpen,
@@ -275,7 +275,7 @@ private fun HistoryToolbar(
                 }
                 Box {
                     IconButton(onClick = { state.historyActionsMenuOpen = true }) {
-                        Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.history_actions_desc), tint = colors.iconTint)
+                        Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.history_actions_desc), tint = colors.iconTint)
                     }
                     HistoryActionsMenu(
                         expanded = state.historyActionsMenuOpen,
@@ -288,7 +288,7 @@ private fun HistoryToolbar(
             if (state.isInSelectionMode) {
                 Box {
                     IconButton(onClick = { state.selectionOptionsMenuOpen = true }) {
-                        Icon(Icons.Filled.Checklist, contentDescription = stringResource(R.string.history_more_options), tint = colors.primary)
+                        Icon(Icons.Rounded.Checklist, contentDescription = stringResource(R.string.history_more_options), tint = colors.primary)
                     }
                     SelectionOptionsMenu(
                         expanded = state.selectionOptionsMenuOpen,
@@ -308,10 +308,10 @@ private fun HistoryActionsMenu(expanded: Boolean, onDismiss: () -> Unit, onClear
         expanded = expanded,
         onDismissRequest = onDismiss
     ) {
-        ListMenuItem(Icons.Filled.DeleteSweep, stringResource(R.string.delete_data_title), checked = false) {
+        ListMenuItem(Icons.Rounded.DeleteSweep, stringResource(R.string.delete_data_title), checked = false) {
             onDismiss(); onDeleteBrowsingDataClick()
         }
-        ListMenuItem(Icons.Filled.Delete, stringResource(R.string.history_clear_all), checked = false) {
+        ListMenuItem(Icons.Rounded.Delete, stringResource(R.string.history_clear_all), checked = false) {
             onDismiss(); onClearAllClick()
         }
     }
@@ -387,21 +387,21 @@ private fun HistoryRow(
         Box(
             Modifier
                 .size(40.dp)
-                .clip(if (isSelected) CircleShape else RoundedCornerShape(12.dp))
+                .clip(if (isSelected) CircleShape else RoundedCornerShape(16.dp))
                 .background(if (isSelected) colors.primary else colors.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
             when {
                 isSelected -> Icon(
-                    Icons.Filled.Check,
+                    Icons.Rounded.Check,
                     contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(22.dp)
                 )
                 favicon != null -> Image(
                     bitmap = favicon.asImageBitmap(), contentDescription = null,
-                    modifier = Modifier.size(22.dp).clip(RoundedCornerShape(4.dp))
+                    modifier = Modifier.size(22.dp).clip(RoundedCornerShape(6.dp))
                 )
                 else -> Icon(
-                    if (isUrl) Icons.Filled.Public else Icons.Filled.Search,
+                    if (isUrl) Icons.Rounded.Public else Icons.Rounded.Search,
                     contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp)
                 )
             }
@@ -425,7 +425,7 @@ private fun HistoryRow(
         } else {
             IconButton(onClick = onDelete) {
                 Icon(
-                    Icons.Filled.Close,
+                    Icons.Rounded.Close,
                     contentDescription = stringResource(R.string.history_delete_desc),
                     tint = colors.secondaryText,
                     modifier = Modifier.size(20.dp)
@@ -448,7 +448,7 @@ private fun HistoryEmptyState(query: String, modifier: Modifier = Modifier) {
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                if (isSearching) Icons.Filled.SearchOff else Icons.Filled.History,
+                if (isSearching) Icons.Rounded.SearchOff else Icons.Rounded.History,
                 contentDescription = null,
                 tint = colors.primary,
                 modifier = Modifier.size(40.dp)

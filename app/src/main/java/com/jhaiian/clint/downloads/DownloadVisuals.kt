@@ -26,27 +26,27 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.filled.Apps
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.Description
-import androidx.compose.material.icons.filled.Event
-import androidx.compose.material.icons.filled.FolderZip
-import androidx.compose.material.icons.filled.FontDownload
-import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
-import androidx.compose.material.icons.filled.InstallMobile
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Movie
-import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.PictureAsPdf
-import androidx.compose.material.icons.filled.Slideshow
-import androidx.compose.material.icons.filled.Storage
-import androidx.compose.material.icons.filled.Subtitles
-import androidx.compose.material.icons.filled.TableChart
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.Event
+import androidx.compose.material.icons.rounded.FolderZip
+import androidx.compose.material.icons.rounded.FontDownload
+import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.automirrored.rounded.InsertDriveFile
+import androidx.compose.material.icons.rounded.InstallMobile
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Movie
+import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.PictureAsPdf
+import androidx.compose.material.icons.rounded.Slideshow
+import androidx.compose.material.icons.rounded.Storage
+import androidx.compose.material.icons.rounded.Subtitles
+import androidx.compose.material.icons.rounded.TableChart
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -228,14 +228,14 @@ internal fun DownloadThumb(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .padding(4.dp)
-                    .clip(RoundedCornerShape(5.dp))
+                    .clip(RoundedCornerShape(7.dp))
                     .background(Color.Black.copy(alpha = 0.62f))
                     .padding(horizontal = 5.dp, vertical = 1.dp)
             )
         }
         if (selected) {
             Box(Modifier.fillMaxSize().background(colors.primary.copy(alpha = 0.82f)), contentAlignment = Alignment.Center) {
-                Icon(Icons.Filled.Check, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(iconSize))
+                Icon(Icons.Rounded.Check, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(iconSize))
             }
         }
     }
@@ -250,7 +250,7 @@ internal fun StatChip(text: String, icon: ImageVector? = null, emphasized: Boole
         else -> colors.secondaryText
     }
     Row(
-        Modifier.clip(RoundedCornerShape(10.dp)).background(colors.primary.copy(alpha = 0.08f)).padding(horizontal = 9.dp, vertical = 5.dp),
+        Modifier.clip(RoundedCornerShape(14.dp)).background(colors.primary.copy(alpha = 0.08f)).padding(horizontal = 9.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (icon != null) {
@@ -397,36 +397,36 @@ internal fun sourceHost(item: DownloadItem): String? {
 }
 
 internal fun downloadKindIcon(kind: DownloadFileKind): ImageVector = when (kind) {
-    DownloadFileKind.VIDEO -> Icons.Filled.Movie
-    DownloadFileKind.AUDIO -> Icons.Filled.MusicNote
-    DownloadFileKind.IMAGE -> Icons.Filled.Image
-    DownloadFileKind.DOCUMENT -> Icons.Filled.Description
-    DownloadFileKind.ARCHIVE -> Icons.Filled.FolderZip
-    DownloadFileKind.APP -> Icons.Filled.Apps
-    DownloadFileKind.OTHER -> Icons.AutoMirrored.Filled.InsertDriveFile
+    DownloadFileKind.VIDEO -> Icons.Rounded.Movie
+    DownloadFileKind.AUDIO -> Icons.Rounded.MusicNote
+    DownloadFileKind.IMAGE -> Icons.Rounded.Image
+    DownloadFileKind.DOCUMENT -> Icons.Rounded.Description
+    DownloadFileKind.ARCHIVE -> Icons.Rounded.FolderZip
+    DownloadFileKind.APP -> Icons.Rounded.Apps
+    DownloadFileKind.OTHER -> Icons.AutoMirrored.Rounded.InsertDriveFile
 }
 
 @Composable
 internal fun fileTypePainter(filename: String): Painter {
     val ext = filename.substringAfterLast('.', "").lowercase()
     val vector: ImageVector? = when (ext) {
-        "apk", "apks", "apkm", "xapk", "apkz", "aab" -> Icons.Filled.InstallMobile
-        "pdf" -> Icons.Filled.PictureAsPdf
-        "xls", "xlsx", "xlsm", "ods", "csv", "tsv", "numbers" -> Icons.Filled.TableChart
-        "ppt", "pptx", "pptm", "odp", "key" -> Icons.Filled.Slideshow
-        "epub", "mobi", "azw", "azw3", "azw4", "fb2", "djvu", "cbz", "cbr" -> Icons.AutoMirrored.Filled.MenuBook
-        "srt", "vtt", "ass", "sub", "ssa", "sbv", "smi" -> Icons.Filled.Subtitles
+        "apk", "apks", "apkm", "xapk", "apkz", "aab" -> Icons.Rounded.InstallMobile
+        "pdf" -> Icons.Rounded.PictureAsPdf
+        "xls", "xlsx", "xlsm", "ods", "csv", "tsv", "numbers" -> Icons.Rounded.TableChart
+        "ppt", "pptx", "pptm", "odp", "key" -> Icons.Rounded.Slideshow
+        "epub", "mobi", "azw", "azw3", "azw4", "fb2", "djvu", "cbz", "cbr" -> Icons.AutoMirrored.Rounded.MenuBook
+        "srt", "vtt", "ass", "sub", "ssa", "sbv", "smi" -> Icons.Rounded.Subtitles
         "kt", "kts", "java", "py", "js", "mjs", "jsx", "tsx",
         "c", "cpp", "cc", "h", "hpp", "cs", "go", "rs", "rb",
         "php", "swift", "sh", "ps1", "lua", "sql", "yaml", "yml",
         "toml", "ini", "cfg", "conf", "gradle", "json", "xml",
-        "html", "htm", "css", "scss", "less", "vue", "dart", "tex" -> Icons.Filled.Code
-        "ttf", "otf", "woff", "woff2", "eot" -> Icons.Filled.FontDownload
-        "psd", "ai", "xd", "sketch", "fig", "indd", "eps", "odg" -> Icons.Filled.Palette
-        "db", "sqlite", "sqlite3", "mdb", "accdb", "dbf" -> Icons.Filled.Storage
-        "pem", "crt", "cer", "pfx", "p12", "der", "csr", "gpg", "pgp", "asc" -> Icons.Filled.Lock
-        "ics", "ical", "vcs", "vcf" -> Icons.Filled.Event
-        "torrent" -> Icons.Filled.CloudDownload
+        "html", "htm", "css", "scss", "less", "vue", "dart", "tex" -> Icons.Rounded.Code
+        "ttf", "otf", "woff", "woff2", "eot" -> Icons.Rounded.FontDownload
+        "psd", "ai", "xd", "sketch", "fig", "indd", "eps", "odg" -> Icons.Rounded.Palette
+        "db", "sqlite", "sqlite3", "mdb", "accdb", "dbf" -> Icons.Rounded.Storage
+        "pem", "crt", "cer", "pfx", "p12", "der", "csr", "gpg", "pgp", "asc" -> Icons.Rounded.Lock
+        "ics", "ical", "vcs", "vcf" -> Icons.Rounded.Event
+        "torrent" -> Icons.Rounded.CloudDownload
         else -> when (val kind = downloadFileKind(filename)) {
             DownloadFileKind.OTHER -> null
             else -> downloadKindIcon(kind)

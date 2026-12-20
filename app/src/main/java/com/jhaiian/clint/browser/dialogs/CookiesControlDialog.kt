@@ -15,9 +15,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.FileDownload
-import androidx.compose.material.icons.filled.FileUpload
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.FileDownload
+import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -77,21 +77,21 @@ internal fun CookiesControlDialog(request: CookiesControlRequest, onDismiss: () 
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 8.dp)
             )
             CookiesControlActionRow(
-                icon = Icons.Filled.Delete,
+                icon = Icons.Rounded.Delete,
                 title = stringResource(R.string.cookies_control_delete_cookies),
                 summary = stringResource(R.string.cookies_control_delete_cookies_summary),
                 enabled = hasCookies,
                 onClick = { onDismiss(); request.onDelete() }
             )
             CookiesControlActionRow(
-                icon = Icons.Filled.FileUpload,
+                icon = Icons.Rounded.FileUpload,
                 title = stringResource(R.string.cookies_control_export_cookies),
                 summary = stringResource(R.string.cookies_control_export_cookies_summary),
                 enabled = hasCookies,
                 onClick = { onDismiss(); request.onExport() }
             )
             CookiesControlActionRow(
-                icon = Icons.Filled.FileDownload,
+                icon = Icons.Rounded.FileDownload,
                 title = stringResource(R.string.cookies_control_import_cookies),
                 summary = stringResource(R.string.cookies_control_import_cookies_summary),
                 enabled = true,

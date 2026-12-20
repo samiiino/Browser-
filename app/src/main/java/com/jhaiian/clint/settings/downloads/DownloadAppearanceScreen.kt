@@ -17,11 +17,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.ViewAgenda
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.ViewAgenda
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -110,14 +110,14 @@ private fun NotificationPreview(appearance: DownloadAppearance) {
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp)
-            .clip(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(26.dp))
             .background(colors.surfaceVariant)
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(20.dp).clip(CircleShape).background(colors.primary), contentAlignment = Alignment.Center) {
-                Icon(Icons.Filled.Download, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(12.dp))
+                Icon(Icons.Rounded.Download, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(12.dp))
             }
             Text(
                 stringResource(R.string.app_name),
@@ -153,7 +153,7 @@ private fun DownloadPreviewCard(appearance: DownloadAppearance) {
     val tallScreen = LocalConfiguration.current.screenHeightDp >= 700
     var manualVisible by rememberSaveable { mutableStateOf<Boolean?>(null) }
     val visible = manualVisible ?: tallScreen
-    Surface(color = colors.cardBackground, shape = RoundedCornerShape(24.dp), modifier = Modifier.fillMaxWidth()) {
+    Surface(color = colors.cardBackground, shape = RoundedCornerShape(28.dp), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(vertical = 12.dp)) {
             Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
@@ -168,7 +168,7 @@ private fun DownloadPreviewCard(appearance: DownloadAppearance) {
                 }
                 IconButton(onClick = { manualVisible = !visible }) {
                     Icon(
-                        if (visible) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                        if (visible) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
                         contentDescription = stringResource(R.string.download_appearance_preview_toggle),
                         tint = colors.primary
                     )
@@ -176,8 +176,8 @@ private fun DownloadPreviewCard(appearance: DownloadAppearance) {
             }
             if (visible) {
                 Row(Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChipPill(stringResource(R.string.download_appearance_preview_card), null, Icons.Filled.ViewAgenda, !showNotification) { showNotification = false }
-                    FilterChipPill(stringResource(R.string.download_appearance_preview_notification), null, Icons.Filled.Notifications, showNotification) { showNotification = true }
+                    FilterChipPill(stringResource(R.string.download_appearance_preview_card), null, Icons.Rounded.ViewAgenda, !showNotification) { showNotification = false }
+                    FilterChipPill(stringResource(R.string.download_appearance_preview_notification), null, Icons.Rounded.Notifications, showNotification) { showNotification = true }
                 }
                 CompositionLocalProvider(LocalDownloadAppearance provides appearance) {
                     if (showNotification) {

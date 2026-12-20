@@ -1,7 +1,7 @@
 package com.jhaiian.clint.downloads
 import com.jhaiian.clint.ui.ClintDropdownTextItem
 import com.jhaiian.clint.ui.ClintDropdownMenu
-import androidx.compose.material.icons.filled.ArrowDownward
+import androidx.compose.material.icons.rounded.ArrowDownward
 
 import android.widget.Toast
 
@@ -127,7 +127,7 @@ fun DownloadChangeSettingsDialog(item: DownloadItem, onDismiss: () -> Unit) {
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(unitLabel, color = colors.onSurface, fontSize = 14.sp)
-                                Icon(Icons.Filled.ArrowDownward, contentDescription = null, tint = colors.iconTint, modifier = Modifier.padding(start = 2.dp))
+                                Icon(Icons.Rounded.ArrowDownward, contentDescription = null, tint = colors.iconTint, modifier = Modifier.padding(start = 2.dp))
                             }
                             ClintDropdownMenu(
                                 expanded = unitMenuOpen,

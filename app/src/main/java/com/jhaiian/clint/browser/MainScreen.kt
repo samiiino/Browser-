@@ -8,10 +8,10 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.BookmarkBorder
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Refresh
 
 import com.jhaiian.clint.browser.find.FindBar
 import com.jhaiian.clint.browser.find.onSuggestionFindChosen
@@ -844,7 +844,7 @@ private fun BottomNavButtons(activity: MainActivity, state: MainUiState, navBarP
                         Box(
                             modifier = Modifier
                                 .defaultMinSize(minWidth = 26.dp, minHeight = 24.dp)
-                                .border(2.dp, colors.primary, RoundedCornerShape(5.dp))
+                                .border(2.dp, colors.primary, RoundedCornerShape(7.dp))
                                 .padding(horizontal = 4.dp, vertical = 2.dp),
                             contentAlignment = Alignment.Center
                         ) {
@@ -879,8 +879,8 @@ private fun bottomActionEnabled(action: BottomBarAction, state: MainUiState): Bo
 }
 
 private fun bottomActionIcon(action: BottomBarAction, state: MainUiState): ImageVector = when (action) {
-    BottomBarAction.RELOAD -> if (state.isPageLoading) Icons.Filled.Close else Icons.Filled.Refresh
-    BottomBarAction.BOOKMARK -> if (state.isBookmarked) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder
+    BottomBarAction.RELOAD -> if (state.isPageLoading) Icons.Rounded.Close else Icons.Rounded.Refresh
+    BottomBarAction.BOOKMARK -> if (state.isBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder
     else -> action.icon()
 }
 

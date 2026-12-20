@@ -289,6 +289,6 @@ internal val ACCENT_PALETTES: Map<String, AccentPalette> = mapOf(
         dark = tones(0xFFC97D52, 0x33C97D52, 0xFF2E2017, 0xFF201510, 0xFF3C2A1D, 0xFF1F1811, 0xFF141009, 0xFF261E16, 0xFF261E16, 0xFF130D08),
         darkButton = Color(0xFF8C4C28)
     )
-)
+) + MODERN_ACCENT_PALETTES
 
 fun isBuiltInAccent(accent: String): Boolean = accent == MATERIAL_YOU_ACCENT || accent in ACCENT_PALETTES

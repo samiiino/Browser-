@@ -12,8 +12,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -67,7 +67,7 @@ fun WebsiteBlockedOverlay(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    Icons.Filled.Shield,
+                    Icons.Rounded.Shield,
                     contentDescription = null,
                     tint = colors.colorError,
                     modifier = Modifier.size(48.dp)
@@ -96,7 +96,7 @@ fun WebsiteBlockedOverlay(
                 Modifier
                     .padding(top = 20.dp)
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(16.dp))
                     .background(colors.cardBackground)
                     .padding(horizontal = 16.dp, vertical = 12.dp)
             ) {
@@ -113,11 +113,11 @@ fun WebsiteBlockedOverlay(
             Button(
                 onClick = onReturnToPrevious,
                 colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary),
-                shape = RoundedCornerShape(24.dp),
+                shape = RoundedCornerShape(28.dp),
                 contentPadding = PaddingValues(horizontal = 28.dp, vertical = 14.dp),
                 modifier = Modifier.padding(top = 32.dp)
             ) {
-                Icon(Icons.Filled.RestartAlt, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(Icons.Rounded.RestartAlt, contentDescription = null, modifier = Modifier.size(18.dp))
                 Text(
                     stringResource(R.string.website_blocked_return_button),
                     fontSize = 15.sp,

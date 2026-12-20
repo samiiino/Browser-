@@ -8,8 +8,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
@@ -99,7 +99,7 @@ internal fun HttpAuthDialog(request: HttpAuthRequest, onDismiss: () -> Unit) {
             if (!request.isSecure) {
                 Surface(
                     color = colors.colorError.copy(alpha = 0.12f),
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(18.dp),
                     modifier = Modifier.fillMaxWidth().padding(top = 12.dp)
                 ) {
                     Text(
@@ -129,7 +129,7 @@ internal fun HttpAuthDialog(request: HttpAuthRequest, onDismiss: () -> Unit) {
                 trailingIcon = {
                     IconButton(onClick = { passwordVisible = !passwordVisible }) {
                         Icon(
-                            imageVector = if (passwordVisible) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+                            imageVector = if (passwordVisible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
                             contentDescription = stringResource(if (passwordVisible) R.string.http_auth_hide_password else R.string.http_auth_show_password),
                             tint = colors.iconTint
                         )

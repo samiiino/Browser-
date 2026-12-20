@@ -121,7 +121,7 @@ fun SettingsIconTile(icon: ImageVector, colors: ClintColors, modifier: Modifier 
     Box(
         modifier
             .size(40.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .background(colors.primary.copy(alpha = 0.12f)),
         contentAlignment = Alignment.Center
     ) {
@@ -133,7 +133,7 @@ fun SettingsIconTile(icon: ImageVector, colors: ClintColors, modifier: Modifier 
 fun SettingsSection(background: Color, modifier: Modifier = Modifier, elevation: Dp = 0.dp, bottomSpacing: Dp = 20.dp, content: @Composable ColumnScope.() -> Unit) {
     Card(
         modifier.fillMaxWidth().padding(bottom = bottomSpacing),
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.cardColors(containerColor = background),
         elevation = CardDefaults.cardElevation(defaultElevation = elevation)
     ) {

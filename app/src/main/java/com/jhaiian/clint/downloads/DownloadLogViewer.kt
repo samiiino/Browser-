@@ -18,9 +18,9 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.DeleteSweep
-import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.DeleteSweep
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
@@ -88,7 +88,7 @@ internal fun DownloadLogViewer(
             Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
                 Row(Modifier.fillMaxWidth().height(60.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.action_cancel), tint = colors.onSurface)
+                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.action_cancel), tint = colors.onSurface)
                     }
                     Text(
                         title, color = colors.onSurface, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold,
@@ -107,7 +107,7 @@ internal fun DownloadLogViewer(
                             ignoreErrors { context.startActivity(Intent.createChooser(send, shareTitle).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                         }
                     }) {
-                        Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.download_log_share), tint = colors.iconTint)
+                        Icon(Icons.Rounded.Share, contentDescription = stringResource(R.string.download_log_share), tint = colors.iconTint)
                     }
                     IconButton(onClick = {
                         scope.launch {
@@ -115,7 +115,7 @@ internal fun DownloadLogViewer(
                             reload++
                         }
                     }) {
-                        Icon(Icons.Filled.DeleteSweep, contentDescription = stringResource(R.string.download_log_clear), tint = colors.iconTint)
+                        Icon(Icons.Rounded.DeleteSweep, contentDescription = stringResource(R.string.download_log_clear), tint = colors.iconTint)
                     }
                 }
                 Row(
@@ -131,7 +131,7 @@ internal fun DownloadLogViewer(
                         stringResource(R.string.download_log_disabled_notice),
                         color = colors.secondaryText, fontSize = 13.sp, lineHeight = 18.sp,
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)
-                            .clip(RoundedCornerShape(12.dp)).background(colors.primary.copy(alpha = 0.08f)).padding(12.dp)
+                            .clip(RoundedCornerShape(16.dp)).background(colors.primary.copy(alpha = 0.08f)).padding(12.dp)
                     )
                 }
                 Box(Modifier.weight(1f).fillMaxWidth()) {

@@ -31,27 +31,27 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.AspectRatio
-import androidx.compose.material.icons.filled.Audiotrack
-import androidx.compose.material.icons.filled.ClosedCaption
-import androidx.compose.material.icons.filled.HighQuality
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.FastForward
-import androidx.compose.material.icons.filled.Forward10
-import androidx.compose.material.icons.filled.Forward30
-import androidx.compose.material.icons.filled.Forward5
-import androidx.compose.material.icons.filled.Fullscreen
-import androidx.compose.material.icons.filled.Headphones
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.LockOpen
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PictureInPictureAlt
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Replay10
-import androidx.compose.material.icons.filled.Replay30
-import androidx.compose.material.icons.filled.Replay5
-import androidx.compose.material.icons.filled.ScreenRotation
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.AspectRatio
+import androidx.compose.material.icons.rounded.Audiotrack
+import androidx.compose.material.icons.rounded.ClosedCaption
+import androidx.compose.material.icons.rounded.HighQuality
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.FastForward
+import androidx.compose.material.icons.rounded.Forward10
+import androidx.compose.material.icons.rounded.Forward30
+import androidx.compose.material.icons.rounded.Forward5
+import androidx.compose.material.icons.rounded.Fullscreen
+import androidx.compose.material.icons.rounded.Headphones
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.LockOpen
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PictureInPictureAlt
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Replay10
+import androidx.compose.material.icons.rounded.Replay30
+import androidx.compose.material.icons.rounded.Replay5
+import androidx.compose.material.icons.rounded.ScreenRotation
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
@@ -151,14 +151,14 @@ internal fun VideoFloatingBar(activity: MainActivity, state: MainUiState) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 4.dp)) {
                 if (activity.canEnterVideoPip()) {
                     IconButton(onClick = { activity.enterVideoTakeover(pip = true) }) {
-                        Icon(Icons.Filled.PictureInPictureAlt, stringResource(R.string.video_player_popup), tint = colors.iconTint)
+                        Icon(Icons.Rounded.PictureInPictureAlt, stringResource(R.string.video_player_popup), tint = colors.iconTint)
                     }
                 }
                 IconButton(onClick = { activity.enterVideoTakeover(pip = false) }) {
-                    Icon(Icons.Filled.Fullscreen, stringResource(R.string.video_player_fullscreen), tint = colors.iconTint)
+                    Icon(Icons.Rounded.Fullscreen, stringResource(R.string.video_player_fullscreen), tint = colors.iconTint)
                 }
                 IconButton(onClick = { video.dismissedId = candidate.id }) {
-                    Icon(Icons.Filled.Close, stringResource(R.string.action_close), tint = colors.iconTint)
+                    Icon(Icons.Rounded.Close, stringResource(R.string.action_close), tint = colors.iconTint)
                 }
             }
         }
@@ -192,14 +192,14 @@ private fun VideoPlayerOverlayContent(video: VideoUiState, controller: VideoPlay
     val hideDelayMs = remember { VideoPlayerSettings.hideDelaySeconds(context) * 1000L }
     val hidden = remember { VideoPlayerSettings.hiddenButtons(context) }
     val skipBackIcon = when (skip) {
-        5 -> Icons.Filled.Replay5
-        30 -> Icons.Filled.Replay30
-        else -> Icons.Filled.Replay10
+        5 -> Icons.Rounded.Replay5
+        30 -> Icons.Rounded.Replay30
+        else -> Icons.Rounded.Replay10
     }
     val skipForwardIcon = when (skip) {
-        5 -> Icons.Filled.Forward5
-        30 -> Icons.Filled.Forward30
-        else -> Icons.Filled.Forward10
+        5 -> Icons.Rounded.Forward5
+        30 -> Icons.Rounded.Forward30
+        else -> Icons.Rounded.Forward10
     }
     val canPip = controller.canPip && VideoButton.PIP.key !in hidden
     val canBackground = controller.canBackground && VideoButton.BACKGROUND.key !in hidden
@@ -352,7 +352,7 @@ private fun VideoPlayerOverlayContent(video: VideoUiState, controller: VideoPlay
                         .windowInsetsPadding(WindowInsets.displayCutout)
                         .padding(horizontal = 4.dp, vertical = 8.dp)
                 ) {
-                    PlayerIcon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.video_player_exit)) { controller.exit() }
+                    PlayerIcon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.video_player_exit)) { controller.exit() }
                     Text(
                         title,
                         color = Color.White,
@@ -362,9 +362,9 @@ private fun VideoPlayerOverlayContent(video: VideoUiState, controller: VideoPlay
                         modifier = Modifier.weight(1f).padding(end = 8.dp)
                     )
                     val trackButtons = listOf(
-                        Triple(VideoPanel.SUBTITLES, Icons.Filled.ClosedCaption, R.string.video_player_subtitles) to video.subtitles,
-                        Triple(VideoPanel.AUDIO, Icons.Filled.Audiotrack, R.string.video_player_audio) to video.audioTracks,
-                        Triple(VideoPanel.QUALITY, Icons.Filled.HighQuality, R.string.video_player_quality) to video.qualities
+                        Triple(VideoPanel.SUBTITLES, Icons.Rounded.ClosedCaption, R.string.video_player_subtitles) to video.subtitles,
+                        Triple(VideoPanel.AUDIO, Icons.Rounded.Audiotrack, R.string.video_player_audio) to video.audioTracks,
+                        Triple(VideoPanel.QUALITY, Icons.Rounded.HighQuality, R.string.video_player_quality) to video.qualities
                     )
                     trackButtons.forEach { (button, options) ->
                         if (options.size > 1) {
@@ -397,7 +397,7 @@ private fun VideoPlayerOverlayContent(video: VideoUiState, controller: VideoPlay
                         modifier = Modifier.size(64.dp).clip(CircleShape).background(colors.primary)
                     ) {
                         Icon(
-                            if (video.paused) Icons.Filled.PlayArrow else Icons.Filled.Pause,
+                            if (video.paused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
                             stringResource(if (video.paused) R.string.video_player_play else R.string.video_player_pause),
                             tint = colors.onPrimary,
                             modifier = Modifier.size(36.dp)
@@ -479,7 +479,7 @@ private fun VideoPlayerOverlayContent(video: VideoUiState, controller: VideoPlay
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(4.dp))
+                                    .clip(RoundedCornerShape(6.dp))
                                     .background(colors.primary)
                                     .padding(horizontal = 8.dp, vertical = 2.dp)
                             )
@@ -505,7 +505,7 @@ private fun VideoPlayerOverlayContent(video: VideoUiState, controller: VideoPlay
                                 .padding(horizontal = 12.dp, vertical = 12.dp)
                         )
                         if (VideoButton.FIT.key !in hidden) PlayerIcon(
-                            Icons.Filled.AspectRatio,
+                            Icons.Rounded.AspectRatio,
                             stringResource(R.string.video_player_fit),
                             tint = if (panel == VideoPanel.FIT) activeColor else iconColor
                         ) {
@@ -513,12 +513,12 @@ private fun VideoPlayerOverlayContent(video: VideoUiState, controller: VideoPlay
                             panel = if (panel == VideoPanel.FIT) null else VideoPanel.FIT
                         }
                         if (canPip) {
-                            PlayerIcon(Icons.Filled.PictureInPictureAlt, stringResource(R.string.video_player_popup)) { controller.enterPip() }
+                            PlayerIcon(Icons.Rounded.PictureInPictureAlt, stringResource(R.string.video_player_popup)) { controller.enterPip() }
                         }
                         if (canBackground) {
-                            PlayerIcon(Icons.Filled.Headphones, stringResource(R.string.video_player_background)) { controller.playInBackground() }
+                            PlayerIcon(Icons.Rounded.Headphones, stringResource(R.string.video_player_background)) { controller.playInBackground() }
                         }
-                        if (canRotate) PlayerIcon(Icons.Filled.ScreenRotation, stringResource(R.string.video_player_rotate)) {
+                        if (canRotate) PlayerIcon(Icons.Rounded.ScreenRotation, stringResource(R.string.video_player_rotate)) {
                             touchStamp++
                             controller.toggleRotation()
                         }
@@ -545,7 +545,7 @@ private fun VideoPlayerOverlayContent(video: VideoUiState, controller: VideoPlay
                 modifier = Modifier.size(48.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.45f))
             ) {
                 Icon(
-                    if (locked) Icons.Filled.Lock else Icons.Filled.LockOpen,
+                    if (locked) Icons.Rounded.Lock else Icons.Rounded.LockOpen,
                     stringResource(if (locked) R.string.video_player_unlock else R.string.video_player_lock),
                     tint = if (locked) activeColor else iconColor
                 )
@@ -555,7 +555,7 @@ private fun VideoPlayerOverlayContent(video: VideoUiState, controller: VideoPlay
         if (boosting) {
             OverlayChip(
                 text = stringResource(R.string.video_player_speed_value, formatRate(2f)),
-                icon = Icons.Filled.FastForward,
+                icon = Icons.Rounded.FastForward,
                 modifier = Modifier.align(Alignment.TopCenter).padding(top = 56.dp)
             )
         }

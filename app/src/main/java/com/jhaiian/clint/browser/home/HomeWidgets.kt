@@ -11,8 +11,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.History
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Surface
@@ -56,7 +56,7 @@ internal fun HomeWidgets(
                 HOMEPAGE_WIDGET_CLOCK -> HomeClockWidget(dateText)
                 HOMEPAGE_WIDGET_CONTINUE -> if (continueTitle != null) {
                     HomeInfoWidget(
-                        icon = Icons.Filled.History,
+                        icon = Icons.Rounded.History,
                         label = stringResource(R.string.homepage_widget_continue),
                         title = continueTitle,
                         subtitle = continueHost.orEmpty(),
@@ -111,7 +111,7 @@ private fun HomeInfoWidget(icon: ImageVector, label: String, title: String, subt
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)
         ) {
             Box(
-                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(colors.surfaceVariant),
+                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(16.dp)).background(colors.surfaceVariant),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(imageVector = icon, contentDescription = null, tint = colors.primary, modifier = Modifier.size(22.dp))
@@ -157,10 +157,10 @@ private fun HomeDownloadsWidget(onClick: () -> Unit) {
         Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
-                    modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(colors.surfaceVariant),
+                    modifier = Modifier.size(40.dp).clip(RoundedCornerShape(16.dp)).background(colors.surfaceVariant),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(imageVector = Icons.Filled.Download, contentDescription = null, tint = colors.primary, modifier = Modifier.size(22.dp))
+                    Icon(imageVector = Icons.Rounded.Download, contentDescription = null, tint = colors.primary, modifier = Modifier.size(22.dp))
                 }
                 Column(modifier = Modifier.weight(1f).padding(start = 14.dp)) {
                     Text(

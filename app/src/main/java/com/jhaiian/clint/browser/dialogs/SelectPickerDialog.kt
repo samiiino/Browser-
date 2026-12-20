@@ -131,7 +131,7 @@ private fun SelectPickerOptionRow(option: SelectPickerOption, selected: Boolean,
     Row(
         modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .then(if (!option.disabled) Modifier.clickable(onClick = onToggle) else Modifier)
             .background(if (selected) colors.primary.copy(alpha = 0.10f) else Color.Transparent)
             .padding(horizontal = 12.dp, vertical = 12.dp)

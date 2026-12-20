@@ -1,6 +1,6 @@
 package com.jhaiian.clint.settings
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 
 import android.content.Intent
 import android.os.Bundle
@@ -395,7 +395,7 @@ private fun SettingsToolbar(title: String, onBack: () -> Unit, actions: @Composa
     Surface(color = colors.background, modifier = Modifier.statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
+                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
             }
             Text(
                 title,
@@ -422,7 +422,7 @@ private fun SettingsEmptyDetailPane() {
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        Icons.Filled.Tune,
+                        Icons.Rounded.Tune,
                         contentDescription = null,
                         tint = colors.primary,
                         modifier = Modifier.size(40.dp)

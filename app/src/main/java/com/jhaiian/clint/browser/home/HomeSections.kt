@@ -22,10 +22,10 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -61,7 +61,7 @@ internal fun HomeHero(isIncognito: Boolean, showGlow: Boolean, compact: Boolean,
     val colors = LocalClintColors.current
     val glowSize = if (compact) 72.dp else 96.dp
     val cardSize = if (compact) 52.dp else 68.dp
-    val shape = RoundedCornerShape(22.dp)
+    val shape = RoundedCornerShape(26.dp)
     val showLogo = style != HOMEPAGE_HERO_TEXT
     val showText = style != HOMEPAGE_HERO_LOGO
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -86,7 +86,7 @@ internal fun HomeHero(isIncognito: Boolean, showGlow: Boolean, compact: Boolean,
             ) {
                 if (isIncognito) {
                     Icon(
-                        imageVector = Icons.Filled.VisibilityOff,
+                        imageVector = Icons.Rounded.VisibilityOff,
                         contentDescription = null,
                         tint = colors.primary,
                         modifier = Modifier.size(if (compact) 28.dp else 36.dp)
@@ -161,7 +161,7 @@ internal fun HomeSearchPill(
             modifier = Modifier.padding(start = 18.dp, end = if (showVoice) 6.dp else 18.dp)
         ) {
             Icon(
-                imageVector = Icons.Filled.Search,
+                imageVector = Icons.Rounded.Search,
                 contentDescription = null,
                 tint = colors.primary,
                 modifier = Modifier.size(22.dp)
@@ -177,7 +177,7 @@ internal fun HomeSearchPill(
             if (showVoice) {
                 IconButton(onClick = onVoice) {
                     Icon(
-                        imageVector = Icons.Filled.Mic,
+                        imageVector = Icons.Rounded.Mic,
                         contentDescription = stringResource(R.string.voice_search),
                         tint = colors.iconTint
                     )
@@ -198,7 +198,7 @@ internal fun HomeQuickActions(actions: List<HomeAction>) {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(16.dp))
+                            .clip(RoundedCornerShape(20.dp))
                             .clickable(onClick = action.onClick)
                             .padding(vertical = 8.dp)
                     ) {
@@ -260,7 +260,7 @@ internal fun HomeEmptyFavorites(onAdd: () -> Unit) {
             modifier = Modifier.padding(horizontal = 18.dp, vertical = 20.dp)
         ) {
             Icon(
-                imageVector = Icons.Filled.Add,
+                imageVector = Icons.Rounded.Add,
                 contentDescription = null,
                 tint = colors.primary,
                 modifier = Modifier.size(24.dp)
@@ -345,7 +345,7 @@ private fun SiteIcon(site: HomeSite, boxSize: Dp, iconSize: Dp, corner: Dp, back
             Image(
                 bitmap = bitmap.asImageBitmap(),
                 contentDescription = null,
-                modifier = Modifier.size(iconSize).clip(RoundedCornerShape(6.dp))
+                modifier = Modifier.size(iconSize).clip(RoundedCornerShape(8.dp))
             )
         } else {
             Text(
@@ -398,7 +398,7 @@ internal fun HomeRecentSection(recent: List<HomeSite>, onOpen: (HomeSite) -> Uni
 internal fun HomeDesktopHero(isIncognito: Boolean, showGlow: Boolean, compact: Boolean, greeting: String, date: String, style: String, title: String) {
     val colors = LocalClintColors.current
     val cardSize = if (compact) 56.dp else 76.dp
-    val shape = RoundedCornerShape(22.dp)
+    val shape = RoundedCornerShape(26.dp)
     val showLogo = style != HOMEPAGE_HERO_TEXT
     val showText = style != HOMEPAGE_HERO_LOGO
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -422,7 +422,7 @@ internal fun HomeDesktopHero(isIncognito: Boolean, showGlow: Boolean, compact: B
                 ) {
                     if (isIncognito) {
                         Icon(
-                            imageVector = Icons.Filled.VisibilityOff,
+                            imageVector = Icons.Rounded.VisibilityOff,
                             contentDescription = null,
                             tint = colors.primary,
                             modifier = Modifier.size(if (compact) 28.dp else 38.dp)

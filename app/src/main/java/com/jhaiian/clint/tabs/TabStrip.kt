@@ -27,13 +27,13 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.CreateNewFolder
-import androidx.compose.material.icons.filled.DeleteSweep
-import androidx.compose.material.icons.filled.LinkOff
-import androidx.compose.material.icons.filled.Public
-import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.CreateNewFolder
+import androidx.compose.material.icons.rounded.DeleteSweep
+import androidx.compose.material.icons.rounded.LinkOff
+import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -179,7 +179,7 @@ internal fun TabStrip(
             }
             IconButton(onClick = onNewTab, modifier = Modifier.size(40.dp)) {
                 Icon(
-                    Icons.Filled.Add,
+                    Icons.Rounded.Add,
                     contentDescription = stringResource(if (state.isIncognito) R.string.new_incognito_tab else R.string.new_tab),
                     tint = colors.iconTint
                 )
@@ -199,7 +199,7 @@ private fun TabStripGroupChip(group: TabGroup, count: Int, onToggle: () -> Unit,
             .widthIn(max = 150.dp)
             .padding(horizontal = 4.dp)
             .height(26.dp)
-            .clip(RoundedCornerShape(13.dp))
+            .clip(RoundedCornerShape(17.dp))
             .background(base)
             .combinedClickable(onClick = onToggle, onLongClick = onOpen)
             .semantics { contentDescription = "$name, $toggleLabel" }
@@ -248,7 +248,7 @@ private fun TabStripTab(
     val colors = LocalClintColors.current
     val favicon = rememberTabFavicon(preview)
     var menuExpanded by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(10.dp)
+    val shape = RoundedCornerShape(14.dp)
     val title = preview.title.ifBlank { stringResource(R.string.new_tab) }
     Box(Modifier.width(if (preview.isPinned) 48.dp else width).fillMaxHeight().padding(vertical = 3.dp)) {
         if (showDivider) {
@@ -273,7 +273,7 @@ private fun TabStripTab(
                     Image(favicon.asImageBitmap(), contentDescription = null, modifier = Modifier.size(16.dp).align(Alignment.TopStart))
                 } else {
                     Icon(
-                        if (preview.isIncognito) Icons.Filled.VisibilityOff else Icons.Filled.Public,
+                        if (preview.isIncognito) Icons.Rounded.VisibilityOff else Icons.Rounded.Public,
                         contentDescription = null,
                         tint = colors.secondaryText,
                         modifier = Modifier.size(16.dp).align(Alignment.TopStart)
@@ -306,7 +306,7 @@ private fun TabStripTab(
             } else if (active || width >= 128.dp) {
                 IconButton(onClick = onClose, modifier = Modifier.size(28.dp)) {
                     Icon(
-                        Icons.Filled.Close,
+                        Icons.Rounded.Close,
                         contentDescription = stringResource(R.string.close_tab),
                         tint = colors.secondaryText,
                         modifier = Modifier.size(14.dp)
@@ -338,23 +338,23 @@ private fun TabStripTab(
             ) {
                 menuExpanded = false; onTogglePin()
             }
-            ListMenuItem(Icons.Filled.Close, stringResource(R.string.close_tab), checked = false) {
+            ListMenuItem(Icons.Rounded.Close, stringResource(R.string.close_tab), checked = false) {
                 menuExpanded = false; onClose()
             }
             if (canCloseOthers) {
-                ListMenuItem(Icons.Filled.DeleteSweep, stringResource(R.string.tab_strip_close_others), checked = false) {
+                ListMenuItem(Icons.Rounded.DeleteSweep, stringResource(R.string.tab_strip_close_others), checked = false) {
                     menuExpanded = false; onCloseOthers()
                 }
             }
             if (group != null) {
-                ListMenuItem(Icons.Filled.Add, stringResource(R.string.tab_group_new_tab_in_group), checked = false) {
+                ListMenuItem(Icons.Rounded.Add, stringResource(R.string.tab_group_new_tab_in_group), checked = false) {
                     menuExpanded = false; onNewTabInGroup()
                 }
-                ListMenuItem(Icons.Filled.LinkOff, stringResource(R.string.tab_strip_remove_from_group), checked = false) {
+                ListMenuItem(Icons.Rounded.LinkOff, stringResource(R.string.tab_strip_remove_from_group), checked = false) {
                     menuExpanded = false; onRemoveFromGroup()
                 }
             } else if (canGroup && !preview.isPinned) {
-                ListMenuItem(Icons.Filled.CreateNewFolder, stringResource(R.string.tab_strip_add_to_new_group), checked = false) {
+                ListMenuItem(Icons.Rounded.CreateNewFolder, stringResource(R.string.tab_strip_add_to_new_group), checked = false) {
                     menuExpanded = false; onAddToNewGroup()
                 }
             }

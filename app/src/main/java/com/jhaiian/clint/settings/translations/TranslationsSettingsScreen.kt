@@ -14,10 +14,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.PrivacyTip
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -202,7 +202,7 @@ fun TranslationsSettingsPane(activity: SettingsActivity) {
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth().padding(16.dp)
             ) {
-                SettingsIconTile(Icons.Filled.PrivacyTip, colors)
+                SettingsIconTile(Icons.Rounded.PrivacyTip, colors)
                 Text(
                     stringResource(R.string.translation_settings_privacy),
                     color = colors.secondaryText,
@@ -377,7 +377,7 @@ private fun TranslationModelRow(model: TranslationModel, busy: Boolean, onClick:
             } else {
                 IconButton(onClick = onClick) {
                     Icon(
-                        imageVector = if (model.isDownloaded) Icons.Filled.Delete else Icons.Filled.Download,
+                        imageVector = if (model.isDownloaded) Icons.Rounded.Delete else Icons.Rounded.Download,
                         contentDescription = stringResource(
                             if (model.isDownloaded) R.string.translation_model_delete else R.string.translation_model_download,
                             name
@@ -523,7 +523,7 @@ private fun NeverTranslateSitesDialog(
                 )
                 IconButton(onClick = { onRemove(site) }) {
                     Icon(
-                        Icons.Filled.Close,
+                        Icons.Rounded.Close,
                         contentDescription = stringResource(R.string.translation_remove_site, label),
                         tint = colors.iconTint
                     )

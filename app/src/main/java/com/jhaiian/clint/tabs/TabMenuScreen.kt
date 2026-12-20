@@ -37,8 +37,8 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -99,7 +99,7 @@ private val ListCellMinWidth = 340.dp
 private const val PREF_TAB_MENU_LIST_VIEW = "tab_menu_list_view"
 private const val PREF_TAB_MENU_BUTTONS_AT_BOTTOM = "tab_menu_buttons_at_bottom"
 private const val PREF_TAB_MENU_TABS_AT_BOTTOM = "tab_menu_tabs_at_bottom"
-private val GroupCorner = 18.dp
+private val GroupCorner = 22.dp
 
 private sealed class TabGroupEditorRequest {
     data class CreateWithNewTab(val isIncognito: Boolean) : TabGroupEditorRequest()
@@ -590,13 +590,13 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
             ) {
                 NewTabButton(
                     text = stringResource(R.string.new_tab),
-                    iconRes = Icons.Filled.Add,
+                    iconRes = Icons.Rounded.Add,
                     modifier = Modifier.weight(1f).padding(end = 6.dp),
                     onClick = { activity.onNewTab(); onDismiss() }
                 )
                 NewTabButton(
                     text = stringResource(R.string.new_incognito_tab),
-                    iconRes = Icons.Filled.VisibilityOff,
+                    iconRes = Icons.Rounded.VisibilityOff,
                     modifier = Modifier.weight(1f).padding(start = 6.dp),
                     onClick = { activity.onNewIncognitoTab(); onDismiss() }
                 )
@@ -867,7 +867,7 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
                                 .padding(CellPadding)
                                 .graphicsLayer { scaleX = liftScale; scaleY = liftScale }
                                 .zIndex(10f)
-                                .shadow(12.dp, RoundedCornerShape(if (listView) 14.dp else 16.dp))
+                                .shadow(12.dp, RoundedCornerShape(if (listView) 18.dp else 20.dp))
                         ) {
                             if (listView) {
                                 TabMenuListRow(
@@ -915,7 +915,7 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
                                 .padding(vertical = 6.dp)
                                 .graphicsLayer { scaleX = liftScale; scaleY = liftScale }
                                 .zIndex(10f)
-                                .shadow(12.dp, RoundedCornerShape(18.dp))
+                                .shadow(12.dp, RoundedCornerShape(22.dp))
                         ) {
                             TabGroupHeader(
                                 group = draggedGroup.copy(collapsed = true),

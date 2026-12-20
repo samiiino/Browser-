@@ -27,15 +27,15 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Translate
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.ArrowDropDown
+import androidx.compose.material.icons.rounded.Block
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -246,7 +246,7 @@ private fun TranslateBarContent(
     }
 
     Surface(
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(22.dp),
         color = colors.popupBackground,
         border = BorderStroke(1.dp, colors.popupStroke),
         shadowElevation = 8.dp,
@@ -277,7 +277,7 @@ private fun TranslateBarContent(
                     Modifier.size(34.dp).clip(CircleShape).background(colors.primary.copy(alpha = 0.14f)),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Filled.Translate, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Rounded.Translate, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp))
                 }
                 Column(Modifier.weight(1f).padding(start = 12.dp, end = 4.dp)) {
                     Text(
@@ -303,7 +303,7 @@ private fun TranslateBarContent(
                 Box {
                     IconButton(onClick = { overflowOpen = true }, enabled = engineSupported && !loading) {
                         Icon(
-                            Icons.Filled.MoreVert,
+                            Icons.Rounded.MoreVert,
                             contentDescription = stringResource(R.string.translation_more_options),
                             tint = colors.iconTint
                         )
@@ -315,7 +315,7 @@ private fun TranslateBarContent(
                         val currentSetting = languageSetting
                         if (from != null && currentSetting != null) {
                             ListMenuItem(
-                                Icons.Filled.Translate,
+                                Icons.Rounded.Translate,
                                 stringResource(R.string.translation_always_language, sentenceName),
                                 currentSetting == TranslationLanguageSetting.ALWAYS
                             ) {
@@ -324,7 +324,7 @@ private fun TranslateBarContent(
                                 if (ClintTranslations.setLanguageSetting(context, from, next)) languageSetting = next
                             }
                             ListMenuItem(
-                                Icons.Filled.Block,
+                                Icons.Rounded.Block,
                                 stringResource(R.string.translation_never_language, sentenceName),
                                 currentSetting == TranslationLanguageSetting.NEVER
                             ) {
@@ -339,7 +339,7 @@ private fun TranslateBarContent(
                         val siteValue = neverSite
                         if (request.allowSiteSetting && siteValue != null) {
                             ListMenuItem(
-                                Icons.Filled.Language,
+                                Icons.Rounded.Language,
                                 stringResource(R.string.translation_never_site),
                                 siteValue
                             ) {
@@ -352,7 +352,7 @@ private fun TranslateBarContent(
                             }
                         }
                         HorizontalDivider(color = colors.popupStroke, modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp))
-                        ListMenuItem(Icons.Filled.Settings, stringResource(R.string.translation_open_settings), false) {
+                        ListMenuItem(Icons.Rounded.Settings, stringResource(R.string.translation_open_settings), false) {
                             overflowOpen = false
                             onDismiss()
                             onOpenSettings()
@@ -360,7 +360,7 @@ private fun TranslateBarContent(
                     }
                 }
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.action_close), tint = colors.iconTint)
+                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.action_close), tint = colors.iconTint)
                 }
             }
             if (engineSupported && (loading || loadedSupport != null)) {
@@ -387,7 +387,7 @@ private fun TranslateBarContent(
                             modifier = Modifier.weight(1f, fill = false)
                         )
                         Icon(
-                            Icons.AutoMirrored.Filled.ArrowForward,
+                            Icons.AutoMirrored.Rounded.ArrowForward,
                             contentDescription = null,
                             tint = colors.secondaryText,
                             modifier = Modifier.padding(horizontal = 6.dp).size(16.dp)
@@ -456,7 +456,7 @@ private fun TranslateLanguageChip(
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
-                .clip(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(14.dp))
                 .background(colors.surfaceVariant)
                 .clickable(enabled = enabled, onClickLabel = label) { onExpandedChange(true) }
                 .heightIn(min = 36.dp)
@@ -471,7 +471,7 @@ private fun TranslateLanguageChip(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false)
             )
-            Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
+            Icon(Icons.Rounded.ArrowDropDown, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
         }
         ClintDropdownMenu(
             expanded = expanded,
@@ -483,7 +483,7 @@ private fun TranslateLanguageChip(
                 DropdownMenuItem(
                     text = { Text(language.name, color = colors.popupText, fontSize = 14.sp) },
                     trailingIcon = if (isSelected) {
-                        { Icon(Icons.Filled.Check, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp)) }
+                        { Icon(Icons.Rounded.Check, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp)) }
                     } else null,
                     onClick = {
                         onExpandedChange(false)

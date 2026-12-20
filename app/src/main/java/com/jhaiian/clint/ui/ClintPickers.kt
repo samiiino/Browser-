@@ -88,7 +88,7 @@ fun ClintDatePickerDialog(
         ClintDialogStatusBarEffect()
         BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 24.dp), contentAlignment = Alignment.Center) {
             Surface(
-                shape = RoundedCornerShape(28.dp),
+                shape = RoundedCornerShape(32.dp),
                 color = colors.popupBackground,
                 modifier = Modifier.widthIn(max = 412.dp).fillMaxWidth()
             ) {
@@ -164,7 +164,7 @@ fun ClintTimePickerDialog(
         BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 24.dp), contentAlignment = Alignment.Center) {
             val horizontal = maxHeight < 560.dp && maxWidth > maxHeight
             Surface(
-                shape = RoundedCornerShape(28.dp),
+                shape = RoundedCornerShape(32.dp),
                 color = colors.popupBackground,
                 modifier = Modifier.widthIn(max = if (horizontal) 600.dp else 380.dp).fillMaxWidth()
             ) {

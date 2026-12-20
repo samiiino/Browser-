@@ -1,0 +1,17 @@
+package com.jhaiian.clint.ui.theme
+
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Shapes
+import androidx.compose.ui.unit.dp
+
+/**
+ * Corner scale shared by every Material 3 component (cards, buttons, text fields, chips, FABs).
+ * Hand-drawn surfaces in the app use the same ladder (8 / 12 / 16 / 20 / 28) so nested shapes line up.
+ */
+val ClintShapes = Shapes(
+    extraSmall = RoundedCornerShape(8.dp),
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(28.dp)
+)

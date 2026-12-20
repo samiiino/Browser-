@@ -34,14 +34,14 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -88,7 +88,7 @@ internal fun GrabberSourceCard(
     modifier: Modifier = Modifier
 ) {
     val colors = LocalClintColors.current
-    Surface(modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp), color = colors.cardBackground) {
+    Surface(modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = colors.cardBackground) {
         if (stacked) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 SourceIdentity(url, title, isIncognito, onEditUrl, Modifier.fillMaxWidth())
@@ -136,20 +136,20 @@ private fun SourceIdentity(
     val host = remember(url) { url.toHttpUrlOrNull()?.host.orEmpty() }
     Row(
         modifier
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(18.dp))
             .clickable(onClickLabel = stringResource(R.string.grabber_edit_address_desc), role = Role.Button, onClick = onEdit)
             .heightIn(min = 48.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Box(
-            Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(colors.surfaceVariant),
+            Modifier.size(40.dp).clip(RoundedCornerShape(16.dp)).background(colors.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
             if (favicon != null) {
                 Image(bitmap = favicon.asImageBitmap(), contentDescription = null, modifier = Modifier.size(24.dp))
             } else {
-                Icon(Icons.Filled.Language, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(22.dp))
+                Icon(Icons.Rounded.Language, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(22.dp))
             }
         }
         Column(Modifier.weight(1f)) {
@@ -169,7 +169,7 @@ private fun SourceIdentity(
                 overflow = TextOverflow.MiddleEllipsis
             )
         }
-        Icon(Icons.Filled.Edit, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(16.dp))
+        Icon(Icons.Rounded.Edit, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(16.dp))
     }
 }
 
@@ -178,7 +178,7 @@ private fun DepthSelector(depth: Int, onChange: (Int) -> Unit, modifier: Modifie
     val colors = LocalClintColors.current
     Row(
         modifier
-            .clip(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(26.dp))
             .background(colors.surfaceVariant)
             .padding(3.dp)
             .selectableGroup(),
@@ -190,7 +190,7 @@ private fun DepthSelector(depth: Int, onChange: (Int) -> Unit, modifier: Modifie
             Box(
                 Modifier
                     .size(width = 40.dp, height = 38.dp)
-                    .clip(RoundedCornerShape(19.dp))
+                    .clip(RoundedCornerShape(23.dp))
                     .background(if (selected) colors.primary else Color.Transparent)
                     .selectable(selected = selected, role = Role.RadioButton, onClick = { onChange(level) })
                     .semantics { contentDescription = description },
@@ -241,7 +241,7 @@ internal fun GrabberTypeChips(
 @Composable
 private fun TypeChip(type: GrabberFileType, selected: Boolean, count: Int, onClick: () -> Unit) {
     val colors = LocalClintColors.current
-    val shape = RoundedCornerShape(20.dp)
+    val shape = RoundedCornerShape(24.dp)
     val content = if (selected) colors.primary else colors.onSurface
     val interaction = if (type == GrabberFileType.CUSTOM) {
         Modifier.clickable(role = Role.Button, onClick = onClick)
@@ -302,7 +302,7 @@ internal fun GrabberGroupHeader(
         Text(count.toString(), color = colors.secondaryText, fontSize = 13.sp)
         Spacer(Modifier.width(4.dp))
         Icon(
-            if (collapsed) Icons.Filled.ExpandMore else Icons.Filled.ExpandLess,
+            if (collapsed) Icons.Rounded.ExpandMore else Icons.Rounded.ExpandLess,
             contentDescription = null,
             tint = colors.secondaryText,
             modifier = Modifier.size(20.dp)
@@ -334,7 +334,7 @@ internal fun GrabberSelectionBar(
     ) {
         Surface(
             modifier = Modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp).widthIn(max = 560.dp).fillMaxWidth(),
-            shape = RoundedCornerShape(28.dp),
+            shape = RoundedCornerShape(32.dp),
             color = colors.cardBackground,
             shadowElevation = 8.dp
         ) {
@@ -373,7 +373,7 @@ private fun DownloadSplitButton(onDownload: () -> Unit, onAddPaused: () -> Unit)
     val colors = LocalClintColors.current
     var menuOpen by remember { mutableStateOf(false) }
     Row(
-        Modifier.clip(RoundedCornerShape(24.dp)).background(colors.primary).height(48.dp),
+        Modifier.clip(RoundedCornerShape(28.dp)).background(colors.primary).height(48.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Row(
@@ -381,7 +381,7 @@ private fun DownloadSplitButton(onDownload: () -> Unit, onAddPaused: () -> Unit)
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Icon(Icons.Filled.Download, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(18.dp))
+            Icon(Icons.Rounded.Download, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(18.dp))
             Text(
                 stringResource(R.string.action_download),
                 color = colors.onPrimary,
@@ -400,14 +400,14 @@ private fun DownloadSplitButton(onDownload: () -> Unit, onAddPaused: () -> Unit)
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    Icons.Filled.KeyboardArrowDown,
+                    Icons.Rounded.KeyboardArrowDown,
                     contentDescription = stringResource(R.string.grabber_more_download_options),
                     tint = colors.onPrimary,
                     modifier = Modifier.size(22.dp)
                 )
             }
             ClintDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                ListMenuItem(Icons.Filled.Pause, stringResource(R.string.grabber_add_paused), false) {
+                ListMenuItem(Icons.Rounded.Pause, stringResource(R.string.grabber_add_paused), false) {
                     menuOpen = false
                     onAddPaused()
                 }

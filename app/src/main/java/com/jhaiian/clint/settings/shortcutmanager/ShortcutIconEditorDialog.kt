@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -128,7 +128,7 @@ fun ShortcutIconEditorDialog(
                 icon?.let { ShortcutIconImage(it, 96.dp) }
             }
             TextButton(onClick = onPickIcon, modifier = Modifier.padding(top = 4.dp)) {
-                Icon(Icons.Filled.Image, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp))
+                Icon(Icons.Rounded.Image, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp))
                 Text(
                     stringResource(R.string.shortcut_icon_choose_image),
                     color = colors.primary,
@@ -229,8 +229,8 @@ private fun ShapeOption(shape: ShortcutIconShape, selected: Boolean, modifier: M
     val colors = LocalClintColors.current
     val preview: Shape = when (shape) {
         ShortcutIconShape.CIRCLE -> CircleShape
-        ShortcutIconShape.SQUARE -> RoundedCornerShape(7.dp)
-        ShortcutIconShape.AUTO -> RoundedCornerShape(12.dp)
+        ShortcutIconShape.SQUARE -> RoundedCornerShape(9.dp)
+        ShortcutIconShape.AUTO -> RoundedCornerShape(16.dp)
     }
     val label = stringResource(
         when (shape) {
@@ -240,11 +240,11 @@ private fun ShapeOption(shape: ShortcutIconShape, selected: Boolean, modifier: M
         }
     )
     Surface(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(20.dp),
         color = if (selected) colors.primary.copy(alpha = 0.12f) else colors.dialogSectionBackground,
         border = if (selected) BorderStroke(1.5.dp, colors.primary) else null,
         modifier = modifier
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(20.dp))
             .semantics { this.selected = selected }
             .clickable(role = Role.RadioButton, onClick = onClick)
     ) {

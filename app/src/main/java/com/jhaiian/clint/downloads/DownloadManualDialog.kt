@@ -1,7 +1,7 @@
 package com.jhaiian.clint.downloads
 import com.jhaiian.clint.ui.ClintDropdownTextItem
 import com.jhaiian.clint.ui.ClintDropdownMenu
-import androidx.compose.material.icons.filled.ArrowDownward
+import androidx.compose.material.icons.rounded.ArrowDownward
 
 import com.jhaiian.clint.R
 
@@ -608,7 +608,7 @@ fun DownloadManualDialog(
                                     color = colors.onSurface, fontSize = 14.sp, modifier = Modifier.padding(top = 2.dp)
                                 )
                             }
-                            Icon(Icons.Filled.ArrowDownward, contentDescription = null, tint = colors.iconTint)
+                            Icon(Icons.Rounded.ArrowDownward, contentDescription = null, tint = colors.iconTint)
                         }
                         ClintDropdownMenu(
                             expanded = locationMenuOpen,
@@ -750,7 +750,7 @@ fun DownloadManualDialog(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(speedUnitLabel, color = colors.onSurface, fontSize = 14.sp)
-                                Icon(Icons.Filled.ArrowDownward, contentDescription = null, tint = colors.iconTint, modifier = Modifier.padding(start = 2.dp))
+                                Icon(Icons.Rounded.ArrowDownward, contentDescription = null, tint = colors.iconTint, modifier = Modifier.padding(start = 2.dp))
                             }
                             ClintDropdownMenu(
                                 expanded = speedUnitMenuOpen,

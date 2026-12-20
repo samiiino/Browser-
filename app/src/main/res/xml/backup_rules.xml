@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- The password vault is encrypted with a device-bound Keystore key and is useless on another device. -->
+    <exclude domain="database" path="clint_passwords.db" />
+    <exclude domain="database" path="clint_passwords.db-journal" />
+</full-backup-content>

@@ -18,12 +18,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -83,7 +83,7 @@ fun UserScriptEditorScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.iconTint)
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.iconTint)
                 }
                 Row(Modifier.weight(1f).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(
@@ -107,13 +107,13 @@ fun UserScriptEditorScreen(
                 }
                 IconButton(onClick = { findBarVisible = !findBarVisible }) {
                     Icon(
-                        Icons.Filled.Search,
+                        Icons.Rounded.Search,
                         contentDescription = stringResource(R.string.user_scripts_editor_search_desc),
                         tint = if (findBarVisible) colors.primary else colors.iconTint
                     )
                 }
                 IconButton(onClick = { infoSheetVisible = true }) {
-                    Icon(Icons.Filled.Info, contentDescription = stringResource(R.string.user_scripts_editor_info_desc), tint = colors.iconTint)
+                    Icon(Icons.Rounded.Info, contentDescription = stringResource(R.string.user_scripts_editor_info_desc), tint = colors.iconTint)
                 }
                 if (state.isSaving) {
                     Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
@@ -121,19 +121,19 @@ fun UserScriptEditorScreen(
                     }
                 } else {
                     IconButton(onClick = onSave) {
-                        Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.user_scripts_save_desc), tint = colors.primary)
+                        Icon(Icons.Rounded.Check, contentDescription = stringResource(R.string.user_scripts_save_desc), tint = colors.primary)
                     }
                 }
                 Box {
                     IconButton(onClick = { overflowExpanded = true }) {
-                        Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.user_scripts_editor_more_desc), tint = colors.iconTint)
+                        Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.user_scripts_editor_more_desc), tint = colors.iconTint)
                     }
                     ClintDropdownMenu(
                         expanded = overflowExpanded,
                         onDismissRequest = { overflowExpanded = false }
                     ) {
                         if (!state.isNew) {
-                            ListMenuItem(Icons.Filled.Delete, stringResource(R.string.action_delete), checked = false) {
+                            ListMenuItem(Icons.Rounded.Delete, stringResource(R.string.action_delete), checked = false) {
                                 overflowExpanded = false
                                 onDeleteClick()
                             }

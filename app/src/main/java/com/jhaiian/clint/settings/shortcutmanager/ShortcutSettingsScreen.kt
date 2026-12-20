@@ -24,12 +24,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Layers
+import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -92,7 +92,7 @@ fun ShortcutSettingsScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(onClick = onExit) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, tint = colors.onSurface)
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, tint = colors.onSurface)
                     }
                     Text(
                         text = stringResource(R.string.shortcut_manager_settings_title),
@@ -131,7 +131,7 @@ fun ShortcutSettingsScreen(
                                 Box(
                                     modifier = Modifier
                                         .size(64.dp)
-                                        .clip(RoundedCornerShape(16.dp))
+                                        .clip(RoundedCornerShape(20.dp))
                                         .clickable { iconEditorOpen = true },
                                     contentAlignment = Alignment.Center
                                 ) {
@@ -142,7 +142,7 @@ fun ShortcutSettingsScreen(
                                             Modifier.size(64.dp).clip(CircleShape).background(colors.surfaceVariant),
                                             contentAlignment = Alignment.Center
                                         ) {
-                                            Icon(Icons.Filled.Public, contentDescription = null, tint = colors.iconTint)
+                                            Icon(Icons.Rounded.Public, contentDescription = null, tint = colors.iconTint)
                                         }
                                     }
                                     Box(
@@ -154,7 +154,7 @@ fun ShortcutSettingsScreen(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Icon(
-                                            Icons.Filled.Edit,
+                                            Icons.Rounded.Edit,
                                             contentDescription = stringResource(R.string.shortcut_icon_editor_title),
                                             tint = colors.onPrimary,
                                             modifier = Modifier.size(13.dp)
@@ -185,7 +185,7 @@ fun ShortcutSettingsScreen(
                         }
                         SettingsSection(colors.cardBackground, bottomSpacing = 12.dp) {
                             SettingsRow(
-                                icon = Icons.AutoMirrored.Filled.OpenInNew,
+                                icon = Icons.AutoMirrored.Rounded.OpenInNew,
                                 title = stringResource(R.string.frameless_shortcut_title),
                                 summary = stringResource(R.string.frameless_shortcut_summary),
                                 colors = colors,
@@ -195,7 +195,7 @@ fun ShortcutSettingsScreen(
                             AnimatedVisibility(visible = state.frameless) {
                                 Column {
                                     SettingsRow(
-                                        icon = Icons.Filled.Layers,
+                                        icon = Icons.Rounded.Layers,
                                         title = stringResource(R.string.shortcut_separate_app_title),
                                         summary = stringResource(R.string.shortcut_separate_app_summary),
                                         colors = colors,
@@ -203,7 +203,7 @@ fun ShortcutSettingsScreen(
                                         trailing = { ClintSwitch(checked = state.separateApp) }
                                     )
                                     SettingsRow(
-                                        icon = Icons.Filled.Link,
+                                        icon = Icons.Rounded.Link,
                                         title = stringResource(R.string.shortcut_link_scope_title),
                                         summary = stringResource(R.string.shortcut_link_scope_summary),
                                         colors = colors,

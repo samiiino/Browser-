@@ -1,9 +1,9 @@
 package com.jhaiian.clint.downloads
 import com.jhaiian.clint.ui.ClintDropdownTextItem
 import com.jhaiian.clint.ui.ClintDropdownMenu
-import androidx.compose.material.icons.filled.ArrowDownward
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.rounded.ArrowDownward
+import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.PlayArrow
 
 import com.jhaiian.clint.R
 
@@ -357,7 +357,7 @@ fun DownloadRequestDialog(
                     SettingsSection(colors.dialogSectionBackground, bottomSpacing = 8.dp) {
                         Row(Modifier.fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(
-                                Icons.Filled.Link,
+                                Icons.Rounded.Link,
                                 contentDescription = stringResource(R.string.download_dialog_link_clip_label),
                                 tint = colors.iconTint,
                                 modifier = Modifier.size(18.dp).clickable { onCopyLink() }.padding(2.dp)
@@ -411,7 +411,7 @@ fun DownloadRequestDialog(
                                         color = colors.onSurface, fontSize = 14.sp, modifier = Modifier.padding(top = 2.dp)
                                     )
                                 }
-                                Icon(Icons.Filled.ArrowDownward, contentDescription = null, tint = colors.iconTint)
+                                Icon(Icons.Rounded.ArrowDownward, contentDescription = null, tint = colors.iconTint)
                             }
                             ClintDropdownMenu(
                                 expanded = locationMenuOpen,
@@ -548,7 +548,7 @@ fun DownloadRequestDialog(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Text(speedUnitLabel, color = colors.onSurface, fontSize = 14.sp)
-                                        Icon(Icons.Filled.ArrowDownward, contentDescription = null, tint = colors.iconTint, modifier = Modifier.padding(start = 2.dp))
+                                        Icon(Icons.Rounded.ArrowDownward, contentDescription = null, tint = colors.iconTint, modifier = Modifier.padding(start = 2.dp))
                                     }
                                     ClintDropdownMenu(
                                         expanded = speedUnitMenuOpen,
@@ -598,7 +598,7 @@ internal fun DownloadPlayButton(compact: Boolean, onClick: () -> Unit) {
         contentPadding = PaddingValues(horizontal = if (compact) 8.dp else 12.dp, vertical = 0.dp)
     ) {
         Icon(
-            Icons.Filled.PlayArrow,
+            Icons.Rounded.PlayArrow,
             contentDescription = null,
             tint = colors.primary,
             modifier = Modifier.size(if (compact) 16.dp else 20.dp)

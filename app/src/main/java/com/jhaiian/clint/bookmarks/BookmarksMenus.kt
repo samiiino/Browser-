@@ -1,17 +1,17 @@
 package com.jhaiian.clint.bookmarks
 import com.jhaiian.clint.ui.ClintDropdownMenu
-import androidx.compose.material.icons.filled.Abc
-import androidx.compose.material.icons.filled.ArrowDownward
-import androidx.compose.material.icons.filled.ArrowUpward
-import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.automirrored.filled.DriveFileMove
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.FileDownload
-import androidx.compose.material.icons.filled.FileUpload
-import androidx.compose.material.icons.filled.SwapVert
+import androidx.compose.material.icons.rounded.Abc
+import androidx.compose.material.icons.rounded.ArrowDownward
+import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.material.icons.rounded.BookmarkBorder
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.DateRange
+import androidx.compose.material.icons.automirrored.rounded.DriveFileMove
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.FileDownload
+import androidx.compose.material.icons.rounded.FileUpload
+import androidx.compose.material.icons.rounded.SwapVert
 
 import com.jhaiian.clint.R
 
@@ -40,20 +40,20 @@ fun BookmarksSortMenu(
         expanded = expanded,
         onDismissRequest = onDismiss
     ) {
-        ListMenuItem(Icons.Filled.Abc, stringResource(R.string.history_sort_by_title), sortKey == BookmarksSortKey.TITLE) {
+        ListMenuItem(Icons.Rounded.Abc, stringResource(R.string.history_sort_by_title), sortKey == BookmarksSortKey.TITLE) {
             onDismiss(); onSortByTitle()
         }
-        ListMenuItem(Icons.Filled.DateRange, stringResource(R.string.history_sort_by_last_visit), sortKey == BookmarksSortKey.LAST_VISIT) {
+        ListMenuItem(Icons.Rounded.DateRange, stringResource(R.string.history_sort_by_last_visit), sortKey == BookmarksSortKey.LAST_VISIT) {
             onDismiss(); onSortByLastVisit()
         }
-        ListMenuItem(Icons.Filled.BookmarkBorder, stringResource(R.string.bookmarks_sort_by_date_added), sortKey == BookmarksSortKey.DATE_ADDED) {
+        ListMenuItem(Icons.Rounded.BookmarkBorder, stringResource(R.string.bookmarks_sort_by_date_added), sortKey == BookmarksSortKey.DATE_ADDED) {
             onDismiss(); onSortByDateAdded()
         }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Filled.ArrowUpward, stringResource(R.string.history_sort_ascending), sortOrder == ListSortOrder.ASCENDING) {
+        ListMenuItem(Icons.Rounded.ArrowUpward, stringResource(R.string.history_sort_ascending), sortOrder == ListSortOrder.ASCENDING) {
             onDismiss(); onSortAscending()
         }
-        ListMenuItem(Icons.Filled.ArrowDownward, stringResource(R.string.history_sort_descending), sortOrder == ListSortOrder.DESCENDING) {
+        ListMenuItem(Icons.Rounded.ArrowDownward, stringResource(R.string.history_sort_descending), sortOrder == ListSortOrder.DESCENDING) {
             onDismiss(); onSortDescending()
         }
     }
@@ -71,11 +71,11 @@ fun BookmarksMoreMenu(
         expanded = expanded,
         onDismissRequest = onDismiss
     ) {
-        ListMenuItem(Icons.Filled.FileUpload, stringResource(R.string.bookmarks_import), checked = false) {
+        ListMenuItem(Icons.Rounded.FileUpload, stringResource(R.string.bookmarks_import), checked = false) {
             onDismiss(); onImportClick()
         }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Filled.FileDownload, stringResource(R.string.bookmarks_export), checked = false) {
+        ListMenuItem(Icons.Rounded.FileDownload, stringResource(R.string.bookmarks_export), checked = false) {
             onDismiss(); onExportClick()
         }
     }
@@ -94,15 +94,15 @@ fun BookmarksSelectionOptionsMenu(
         expanded = expanded,
         onDismissRequest = onDismiss
     ) {
-        ListMenuItem(Icons.Filled.Check, stringResource(R.string.history_select_all), checked = false) {
+        ListMenuItem(Icons.Rounded.Check, stringResource(R.string.history_select_all), checked = false) {
             onDismiss(); onSelectAll()
         }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Filled.SwapVert, stringResource(R.string.history_invert_selection), checked = false) {
+        ListMenuItem(Icons.Rounded.SwapVert, stringResource(R.string.history_invert_selection), checked = false) {
             onDismiss(); onInvertSelection()
         }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Filled.Close, stringResource(R.string.history_deselect_all), checked = false) {
+        ListMenuItem(Icons.Rounded.Close, stringResource(R.string.history_deselect_all), checked = false) {
             onDismiss(); onDeselectAll()
         }
     }
@@ -121,12 +121,12 @@ fun BookmarksSelectionItemOptionsMenu(
         expanded = expanded,
         onDismissRequest = onDismiss
     ) {
-        ListMenuItem(Icons.AutoMirrored.Filled.DriveFileMove, stringResource(R.string.bookmarks_move_to), checked = false) {
+        ListMenuItem(Icons.AutoMirrored.Rounded.DriveFileMove, stringResource(R.string.bookmarks_move_to), checked = false) {
             onDismiss(); onMoveTo()
         }
         if (showRename) {
             HorizontalDivider(color = colors.divider)
-            ListMenuItem(Icons.Filled.Edit, stringResource(R.string.bookmarks_rename_folder), checked = false) {
+            ListMenuItem(Icons.Rounded.Edit, stringResource(R.string.bookmarks_rename_folder), checked = false) {
                 onDismiss(); onRename()
             }
         }

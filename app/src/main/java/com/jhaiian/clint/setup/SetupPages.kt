@@ -138,8 +138,8 @@ fun rememberIntensitySwatchColors(theme: String, accent: String): IntensitySwatc
 }
 
 internal val SetupCuratedAccents = listOf(
-    "material_you", "purple", "indigo", "blue", "cyan", "teal", "emerald", "lime",
-    "gold", "orange", "coral", "red", "pink", "lavender", "charcoal"
+    "material_you", "aurora", "nord", "catppuccin", "purple", "indigo", "blue", "cyan", "teal", "emerald", "matcha",
+    "gold", "orange", "sunset_glow", "coral", "red", "sakura", "pink", "lavender", "charcoal"
 )
 
 internal fun engineHomeUrl(state: SetupUiState): String =
@@ -207,7 +207,7 @@ private fun LanguageCard(language: String, modifier: Modifier = Modifier, onClic
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(24.dp))
             .background(colors.cardBackground)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(12.dp)
@@ -269,8 +269,8 @@ private fun ConsentCard(activity: SetupActivity, state: SetupUiState, modifier: 
                 translationX = sin(v * PI.toFloat() * 6f) * (1f - v) * 14.dp.toPx()
             }
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .border(if (state.consentChecked) 2.dp else 1.dp, stroke, RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(24.dp))
+            .border(if (state.consentChecked) 2.dp else 1.dp, stroke, RoundedCornerShape(24.dp))
             .background(container)
             .padding(vertical = 8.dp)
     ) {
@@ -635,8 +635,8 @@ private fun EngineCard(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 5.dp)
-            .clip(RoundedCornerShape(20.dp))
-            .border(if (selected) 2.dp else 1.dp, stroke, RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(24.dp))
+            .border(if (selected) 2.dp else 1.dp, stroke, RoundedCornerShape(24.dp))
             .background(container)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
             .padding(start = 12.dp, top = 12.dp, bottom = 12.dp, end = if (onEdit != null) 4.dp else 14.dp)
@@ -658,7 +658,7 @@ private fun EngineCard(
                     contentDescription = null,
                     modifier = Modifier
                         .size(26.dp)
-                        .clip(RoundedCornerShape(6.dp))
+                        .clip(RoundedCornerShape(8.dp))
                 )
             } else {
                 Text(
@@ -732,7 +732,7 @@ private fun StatusBanner(text: String) {
         horizontalArrangement = Arrangement.Center,
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(24.dp))
             .background(colors.primary.copy(alpha = 0.16f))
             .padding(16.dp)
     ) {

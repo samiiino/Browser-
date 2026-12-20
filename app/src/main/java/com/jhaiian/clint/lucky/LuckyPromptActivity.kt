@@ -15,11 +15,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.HdrOn
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.Movie
-import androidx.compose.material.icons.filled.SystemUpdate
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.HdrOn
+import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.Movie
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -115,7 +115,7 @@ private fun LuckyPromptDialog(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    if (update) Icons.Filled.SystemUpdate else luckyIcon(),
+                    if (update) Icons.Rounded.SystemUpdate else luckyIcon(),
                     contentDescription = null,
                     tint = colors.primary,
                     modifier = Modifier.size(28.dp)
@@ -129,10 +129,10 @@ private fun LuckyPromptDialog(
                 modifier = Modifier.weight(1f).padding(start = 14.dp)
             )
         }
-        LuckyFeatureRow(Icons.Filled.Movie, R.string.lucky_feature_formats_title, R.string.lucky_feature_formats_summary)
-        LuckyFeatureRow(Icons.Filled.HdrOn, R.string.lucky_feature_picture_title, R.string.lucky_feature_picture_summary)
-        LuckyFeatureRow(Icons.Filled.Link, R.string.lucky_feature_handoff_title, R.string.lucky_feature_handoff_summary)
-        LuckyFeatureRow(Icons.Filled.Favorite, R.string.lucky_feature_free_title, R.string.lucky_feature_free_summary)
+        LuckyFeatureRow(Icons.Rounded.Movie, R.string.lucky_feature_formats_title, R.string.lucky_feature_formats_summary)
+        LuckyFeatureRow(Icons.Rounded.HdrOn, R.string.lucky_feature_picture_title, R.string.lucky_feature_picture_summary)
+        LuckyFeatureRow(Icons.Rounded.Link, R.string.lucky_feature_handoff_title, R.string.lucky_feature_handoff_summary)
+        LuckyFeatureRow(Icons.Rounded.Favorite, R.string.lucky_feature_free_title, R.string.lucky_feature_free_summary)
     }
 }
 

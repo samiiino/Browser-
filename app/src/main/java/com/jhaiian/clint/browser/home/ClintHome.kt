@@ -25,15 +25,15 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.DriveFileMove
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.FolderOpen
-import androidx.compose.material.icons.filled.Tab
-import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.automirrored.rounded.DriveFileMove
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.Tab
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
@@ -285,21 +285,21 @@ internal fun ClintHomeScreen(activity: MainActivity, state: MainUiState, modifie
     }
 
     fun siteMenu(site: HomeSiteTile): List<HomeMenuEntry> = buildList {
-        add(HomeMenuEntry(Icons.AutoMirrored.Filled.OpenInNew, openNewTabLabel) { activity.openNewTab(false, site.url) })
-        add(HomeMenuEntry(Icons.Filled.Edit, editLabel) { editRequest = HomeEditRequest(site) })
+        add(HomeMenuEntry(Icons.AutoMirrored.Rounded.OpenInNew, openNewTabLabel) { activity.openNewTab(false, site.url) })
+        add(HomeMenuEntry(Icons.Rounded.Edit, editLabel) { editRequest = HomeEditRequest(site) })
         if (tiles.folderOf(site.id) != null) {
-            add(HomeMenuEntry(Icons.AutoMirrored.Filled.DriveFileMove, moveOutLabel) { commitTiles(tiles.moveSiteOutOfFolder(site.id)) })
+            add(HomeMenuEntry(Icons.AutoMirrored.Rounded.DriveFileMove, moveOutLabel) { commitTiles(tiles.moveSiteOutOfFolder(site.id)) })
         } else {
-            add(HomeMenuEntry(Icons.Filled.Folder, moveToFolderLabel) { moveSiteId = site.id })
+            add(HomeMenuEntry(Icons.Rounded.Folder, moveToFolderLabel) { moveSiteId = site.id })
         }
-        add(HomeMenuEntry(Icons.Filled.Delete, removeLabel) { commitTiles(tiles.removeSite(site.id)) })
+        add(HomeMenuEntry(Icons.Rounded.Delete, removeLabel) { commitTiles(tiles.removeSite(site.id)) })
     }
 
     fun tileMenu(tile: HomeTile): List<HomeMenuEntry> = when (tile) {
         is HomeSiteTile -> siteMenu(tile)
         is HomeFolderTile -> listOf(
-            HomeMenuEntry(Icons.Filled.Edit, renameLabel) { renameFolderId = tile.id },
-            HomeMenuEntry(Icons.Filled.FolderOpen, ungroupLabel) { commitTiles(tiles.ungroup(tile.id)) }
+            HomeMenuEntry(Icons.Rounded.Edit, renameLabel) { renameFolderId = tile.id },
+            HomeMenuEntry(Icons.Rounded.FolderOpen, ungroupLabel) { commitTiles(tiles.ungroup(tile.id)) }
         )
     }
 
@@ -316,8 +316,8 @@ internal fun ClintHomeScreen(activity: MainActivity, state: MainUiState, modifie
     val pinRecent: (HomeSite) -> Unit = { site -> commitTiles(tiles + HomeSiteTile(newHomeTileId(), site.url, site.title)) }
     val recentMenu: (HomeSite) -> List<HomeMenuEntry> = { site ->
         listOf(
-            HomeMenuEntry(Icons.Filled.Add, addToFavoritesLabel) { pinRecent(site) },
-            HomeMenuEntry(Icons.AutoMirrored.Filled.OpenInNew, openNewTabLabel) { activity.openNewTab(false, site.url) }
+            HomeMenuEntry(Icons.Rounded.Add, addToFavoritesLabel) { pinRecent(site) },
+            HomeMenuEntry(Icons.AutoMirrored.Rounded.OpenInNew, openNewTabLabel) { activity.openNewTab(false, site.url) }
         )
     }
 
@@ -417,9 +417,9 @@ internal fun ClintHomeScreen(activity: MainActivity, state: MainUiState, modifie
                 HOMEPAGE_ACTION_SETTINGS -> HomeAction(homepageActionIcon(key), homepageActionLabel(key)) { activity.onMenuSettings() }
                 HOMEPAGE_ACTION_PROFILES -> HomeAction(homepageActionIcon(key), homepageActionLabel(key)) { activity.onMenuOpenProfiles() }
                 else -> if (isIncognito) {
-                    HomeAction(Icons.Filled.Tab, R.string.home_normal_mode) { activity.switchToTabMode(false) }
+                    HomeAction(Icons.Rounded.Tab, R.string.home_normal_mode) { activity.switchToTabMode(false) }
                 } else {
-                    HomeAction(Icons.Filled.VisibilityOff, R.string.incognito) { activity.switchToTabMode(true) }
+                    HomeAction(Icons.Rounded.VisibilityOff, R.string.incognito) { activity.switchToTabMode(true) }
                 }
             }
         }

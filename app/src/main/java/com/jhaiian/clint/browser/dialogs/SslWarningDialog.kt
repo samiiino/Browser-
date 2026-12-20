@@ -88,7 +88,7 @@ internal fun SslWarningDialog(request: SslWarningRequest, onDismiss: () -> Unit)
                 modifier = Modifier.fillMaxWidth()
             )
             Spacer(Modifier.height(12.dp))
-            Surface(color = colors.cardBackground, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
+            Surface(color = colors.cardBackground, shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
                 Text(
                     stringResource(reasonRes),
                     color = colors.onSurface,

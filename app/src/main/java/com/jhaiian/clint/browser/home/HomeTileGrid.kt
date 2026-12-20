@@ -27,8 +27,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -305,7 +305,7 @@ internal fun HomeTileCell(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(20.dp))
+                .clip(RoundedCornerShape(24.dp))
                 .background(colors.cardBackground.copy(alpha = cardAlpha))
                 .combinedClickable(onClick = onClick, onLongClick = onLongClick)
                 .padding(horizontal = 8.dp, vertical = 16.dp)
@@ -333,7 +333,7 @@ internal fun HomeTileCell(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
+                .clip(RoundedCornerShape(20.dp))
                 .combinedClickable(onClick = onClick, onLongClick = onLongClick)
                 .padding(vertical = 8.dp)
         ) {
@@ -385,7 +385,7 @@ internal fun HomeTileVisual(
             is HomeSiteTile -> HomeSiteIcon(tile, size, iconVersion)
             is HomeFolderTile -> if (LocalHomeTileStyle.current.folderPlain) {
                 Icon(
-                    imageVector = Icons.Filled.Folder,
+                    imageVector = Icons.Rounded.Folder,
                     contentDescription = null,
                     tint = colors.primary,
                     modifier = Modifier.size(size * 0.55f)
@@ -399,7 +399,7 @@ internal fun HomeTileVisual(
                                 Box(
                                     modifier = Modifier
                                         .size(inner)
-                                        .clip(RoundedCornerShape(6.dp))
+                                        .clip(RoundedCornerShape(8.dp))
                                         .background(colors.surfaceVariant),
                                     contentAlignment = Alignment.Center
                                 ) {
@@ -453,7 +453,7 @@ private fun HomeAddCell(desktop: Boolean, onClick: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(if (desktop) 20.dp else 16.dp))
+            .clip(RoundedCornerShape(if (desktop) 24.dp else 20.dp))
             .clickable(onClick = onClick)
             .padding(vertical = if (desktop) 16.dp else 8.dp, horizontal = if (desktop) 8.dp else 0.dp)
     ) {
@@ -466,7 +466,7 @@ private fun HomeAddCell(desktop: Boolean, onClick: () -> Unit) {
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Filled.Add,
+                imageVector = Icons.Rounded.Add,
                 contentDescription = null,
                 tint = colors.primary,
                 modifier = Modifier.size(26.dp)

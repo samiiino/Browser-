@@ -29,6 +29,7 @@ fun PrivacySettingsScreen(
     onClipboardClearConfirmed: (Int) -> Unit,
     onAutofillClick: () -> Unit,
     onAutofillServiceClick: () -> Unit,
+    onPasswordsClick: () -> Unit,
     onHistoryClick: () -> Unit,
     onDeleteBrowsingDataClick: () -> Unit
 ) {
@@ -138,6 +139,10 @@ fun PrivacySettingsScreen(
                     ).joinToString(", ").ifEmpty { nothingLabel }
                 )
             }
+        }
+
+        SettingsGroup(PrivacySettings.PASSWORDS_SECTION) {
+            SettingsRow(PrivacySettings.PASSWORDS, onClick = onPasswordsClick)
         }
 
         if (state.autofillSupported) {

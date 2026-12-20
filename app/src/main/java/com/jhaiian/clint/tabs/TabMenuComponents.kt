@@ -36,12 +36,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.VolumeOff
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.DragIndicator
-import androidx.compose.material.icons.filled.Public
-import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.automirrored.rounded.VolumeOff
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.DragIndicator
+import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.PushPin
@@ -140,7 +140,7 @@ internal fun TabMenuCard(
             .fillMaxWidth()
             .aspectRatio(0.76f)
             .graphicsLayer { scaleX = pressScale; scaleY = pressScale }
-            .border(borderWidth, accentColor, RoundedCornerShape(16.dp))
+            .border(borderWidth, accentColor, RoundedCornerShape(20.dp))
             .combinedClickable(
                 interactionSource = interactionSource,
                 indication = null,
@@ -149,7 +149,7 @@ internal fun TabMenuCard(
             )
             .then(longPressDragModifier ?: Modifier),
         colors = CardDefaults.cardColors(containerColor = cardBg),
-        shape = RoundedCornerShape(16.dp)
+        shape = RoundedCornerShape(20.dp)
     ) {
         Column(Modifier.fillMaxSize()) {
             Row(
@@ -175,7 +175,7 @@ internal fun TabMenuCard(
                         Image(favicon.asImageBitmap(), contentDescription = null, modifier = Modifier.size(16.dp))
                     } else {
                         Icon(
-                            if (preview.isIncognito) Icons.Filled.VisibilityOff else Icons.Filled.Public,
+                            if (preview.isIncognito) Icons.Rounded.VisibilityOff else Icons.Rounded.Public,
                             contentDescription = null,
                             tint = if (preview.isIncognito) IncognitoAccent else onCardSecondary,
                             modifier = Modifier.size(16.dp)
@@ -205,7 +205,7 @@ internal fun TabMenuCard(
                         if (audio != null && (audio.audible || audio.muted)) {
                             IconButton(onClick = onToggleMute, modifier = Modifier.size(26.dp)) {
                                 Icon(
-                                    if (audio.muted) Icons.AutoMirrored.Filled.VolumeOff else Icons.AutoMirrored.Filled.VolumeUp,
+                                    if (audio.muted) Icons.AutoMirrored.Rounded.VolumeOff else Icons.AutoMirrored.Rounded.VolumeUp,
                                     contentDescription = stringResource(if (audio.muted) R.string.tab_unmute_desc else R.string.tab_mute_desc),
                                     tint = if (audio.muted) onCardSecondary else accentColor,
                                     modifier = Modifier.size(16.dp)
@@ -214,7 +214,7 @@ internal fun TabMenuCard(
                         }
                         if (showDragHandle) {
                             Icon(
-                                Icons.Filled.DragIndicator,
+                                Icons.Rounded.DragIndicator,
                                 contentDescription = stringResource(R.string.tab_menu_drag_handle_desc),
                                 tint = onCardSecondary,
                                 modifier = dragHandleModifier.size(22.dp).padding(2.dp)
@@ -223,7 +223,7 @@ internal fun TabMenuCard(
                         TabPinMenuButton(preview.isPinned, onTogglePin, onCardSecondary, 26.dp, 16.dp)
                         IconButton(onClick = onClose, modifier = Modifier.size(26.dp)) {
                             Icon(
-                                Icons.Filled.Close,
+                                Icons.Rounded.Close,
                                 contentDescription = stringResource(R.string.close_tab),
                                 tint = onCardSecondary,
                                 modifier = Modifier.size(15.dp)
@@ -236,7 +236,7 @@ internal fun TabMenuCard(
                 Modifier
                     .fillMaxWidth()
                     .weight(1f)
-                    .clip(RoundedCornerShape(bottomStart = 14.dp, bottomEnd = 14.dp))
+                    .clip(RoundedCornerShape(bottomStart = 18.dp, bottomEnd = 18.dp))
                     .background(if (preview.isIncognito) Color(0xFF1C1C21) else colors.surfaceVariant)
             ) {
                 if (thumbnail != null) {
@@ -249,7 +249,7 @@ internal fun TabMenuCard(
                     )
                 } else {
                     Icon(
-                        if (preview.isIncognito) Icons.Filled.VisibilityOff else Icons.Filled.Public,
+                        if (preview.isIncognito) Icons.Rounded.VisibilityOff else Icons.Rounded.Public,
                         contentDescription = null,
                         tint = onCardSecondary,
                         modifier = Modifier.size(36.dp).align(Alignment.Center)
@@ -261,7 +261,7 @@ internal fun TabMenuCard(
                         Modifier
                             .align(Alignment.BottomStart)
                             .padding(6.dp)
-                            .clip(RoundedCornerShape(11.dp))
+                            .clip(RoundedCornerShape(15.dp))
                             .background(Color.Black.copy(alpha = 0.6f))
                             .padding(horizontal = 7.dp, vertical = 3.dp),
                         verticalAlignment = Alignment.CenterVertically
@@ -289,7 +289,7 @@ internal fun TabMenuCard(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            Icons.Filled.VisibilityOff,
+                            Icons.Rounded.VisibilityOff,
                             contentDescription = null,
                             tint = Color.White,
                             modifier = Modifier.size(13.dp)
@@ -347,7 +347,7 @@ internal fun TabMenuListRow(
             preview.url.takeUnless { isClintHomeUrl(it) }.orEmpty()
         }
     }
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(18.dp)
 
     Row(
         modifier
@@ -380,7 +380,7 @@ internal fun TabMenuListRow(
         Box(
             Modifier
                 .size(36.dp)
-                .clip(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(14.dp))
                 .background(if (preview.isIncognito) Color(0xFF1C1C21) else colors.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
@@ -388,7 +388,7 @@ internal fun TabMenuListRow(
                 Image(favicon.asImageBitmap(), contentDescription = null, modifier = Modifier.size(20.dp))
             } else {
                 Icon(
-                    if (preview.isIncognito) Icons.Filled.VisibilityOff else Icons.Filled.Public,
+                    if (preview.isIncognito) Icons.Rounded.VisibilityOff else Icons.Rounded.Public,
                     contentDescription = null,
                     tint = if (preview.isIncognito) IncognitoAccent else onRowSecondary,
                     modifier = Modifier.size(18.dp)
@@ -436,7 +436,7 @@ internal fun TabMenuListRow(
                 if (audio != null && (audio.audible || audio.muted)) {
                     IconButton(onClick = onToggleMute, modifier = Modifier.size(36.dp)) {
                         Icon(
-                            if (audio.muted) Icons.AutoMirrored.Filled.VolumeOff else Icons.AutoMirrored.Filled.VolumeUp,
+                            if (audio.muted) Icons.AutoMirrored.Rounded.VolumeOff else Icons.AutoMirrored.Rounded.VolumeUp,
                             contentDescription = stringResource(if (audio.muted) R.string.tab_unmute_desc else R.string.tab_mute_desc),
                             tint = if (audio.muted) onRowSecondary else accentColor,
                             modifier = Modifier.size(18.dp)
@@ -445,7 +445,7 @@ internal fun TabMenuListRow(
                 }
                 if (showDragHandle) {
                     Icon(
-                        Icons.Filled.DragIndicator,
+                        Icons.Rounded.DragIndicator,
                         contentDescription = stringResource(R.string.tab_menu_drag_handle_desc),
                         tint = onRowSecondary,
                         modifier = dragHandleModifier.size(36.dp).padding(8.dp)
@@ -454,7 +454,7 @@ internal fun TabMenuListRow(
                 TabPinMenuButton(preview.isPinned, onTogglePin, onRowSecondary, 36.dp, 18.dp)
                 IconButton(onClick = onClose, modifier = Modifier.size(36.dp)) {
                     Icon(
-                        Icons.Filled.Close,
+                        Icons.Rounded.Close,
                         contentDescription = stringResource(R.string.close_tab),
                         tint = onRowSecondary,
                         modifier = Modifier.size(18.dp)
@@ -610,7 +610,7 @@ internal fun TabMenuSectionHeader(isIncognitoSection: Boolean, modifier: Modifie
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            if (isIncognitoSection) Icons.Filled.VisibilityOff else Icons.Filled.Public,
+            if (isIncognitoSection) Icons.Rounded.VisibilityOff else Icons.Rounded.Public,
             contentDescription = null,
             tint = if (isIncognitoSection) IncognitoAccent else colors.secondaryText,
             modifier = Modifier.size(14.dp)
@@ -631,7 +631,7 @@ internal fun NewTabButton(text: String, iconRes: ImageVector, modifier: Modifier
     Button(
         onClick = onClick,
         modifier = modifier.height(44.dp),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(26.dp),
         colors = ButtonDefaults.buttonColors(containerColor = colors.buttonBackground, contentColor = colors.buttonTextColor),
         contentPadding = PaddingValues(horizontal = 12.dp)
     ) {
