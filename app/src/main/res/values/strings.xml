@@ -1937,6 +1937,8 @@
     <string name="passwords_import_failed">Couldn\'t read that file</string>
     <string name="passwords_import_unsupported">This CSV has no password column, so nothing was imported</string>
     <string name="passwords_import_empty">No passwords found in that file</string>
+    <string name="autofill_service_label">Clint Passwords</string>
+    <string name="autofill_service_unlock">Clint · unlock to fill %1$s</string>
     <string name="passwords_importing_title">Importing passwords</string>
     <string name="passwords_import_reading">Reading file</string>
     <string name="passwords_import_decrypting">Decrypting</string>

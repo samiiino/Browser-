@@ -54,6 +54,10 @@ internal fun MainActivity.offerPasswordAutofill(webView: WebView, url: String, a
     val tab = tabManager.activeTab ?: return
     if (tab.isIncognito || !url.startsWith("https://", ignoreCase = true)) return
     if (!prefs.getBoolean(ClintAutofill.PREF_AUTOFILL_ENABLED, ClintAutofill.DEFAULT_AUTOFILL_ENABLED)) return
+    val activeService = runCatching {
+        android.provider.Settings.Secure.getString(contentResolver, "autofill_service")
+    }.getOrNull()
+    if (activeService?.startsWith("$packageName/") == true) return
     val pageHost = pageHostOf(url)
     if (pageHost.isEmpty()) return
     webView.evaluateJavascript(PASSWORD_FIELD_PROBE) { result ->
