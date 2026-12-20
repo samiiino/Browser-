@@ -140,7 +140,7 @@ internal fun TabMenuCard(
             .fillMaxWidth()
             .aspectRatio(0.76f)
             .graphicsLayer { scaleX = pressScale; scaleY = pressScale }
-            .border(borderWidth, accentColor, RoundedCornerShape(20.dp))
+            .border(borderWidth, accentColor, RoundedCornerShape(24.dp))
             .combinedClickable(
                 interactionSource = interactionSource,
                 indication = null,
@@ -149,11 +149,11 @@ internal fun TabMenuCard(
             )
             .then(longPressDragModifier ?: Modifier),
         colors = CardDefaults.cardColors(containerColor = cardBg),
-        shape = RoundedCornerShape(20.dp)
+        shape = RoundedCornerShape(24.dp)
     ) {
         Column(Modifier.fillMaxSize()) {
             Row(
-                Modifier.fillMaxWidth().padding(start = 8.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+                Modifier.fillMaxWidth().padding(start = 8.dp, end = 4.dp, top = 8.dp, bottom = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 AnimatedVisibility(
@@ -171,15 +171,20 @@ internal fun TabMenuCard(
                     enter = fadeIn(tween(150)) + scaleIn(initialScale = 0.6f),
                     exit = fadeOut(tween(120)) + scaleOut(targetScale = 0.6f)
                 ) {
-                    if (favicon != null && !preview.isIncognito) {
-                        Image(favicon.asImageBitmap(), contentDescription = null, modifier = Modifier.size(16.dp))
-                    } else {
-                        Icon(
-                            if (preview.isIncognito) Icons.Rounded.VisibilityOff else Icons.Rounded.Public,
-                            contentDescription = null,
-                            tint = if (preview.isIncognito) IncognitoAccent else onCardSecondary,
-                            modifier = Modifier.size(16.dp)
-                        )
+                    Box(
+                        Modifier.size(26.dp).clip(RoundedCornerShape(9.dp)).background(onCard.copy(alpha = 0.08f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        if (favicon != null && !preview.isIncognito) {
+                            Image(favicon.asImageBitmap(), contentDescription = null, modifier = Modifier.size(16.dp))
+                        } else {
+                            Icon(
+                                if (preview.isIncognito) Icons.Rounded.VisibilityOff else Icons.Rounded.Public,
+                                contentDescription = null,
+                                tint = if (preview.isIncognito) IncognitoAccent else onCardSecondary,
+                                modifier = Modifier.size(15.dp)
+                            )
+                        }
                     }
                 }
                 if (preview.isPinned) {
@@ -193,11 +198,11 @@ internal fun TabMenuCard(
                 Text(
                     preview.title.ifBlank { stringResource(R.string.new_tab) },
                     color = onCard,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Medium,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f).padding(start = 6.dp)
+                    modifier = Modifier.weight(1f).padding(start = 8.dp)
                 )
                 AnimatedVisibility(visible = !selectionMode, enter = fadeIn(tween(150)), exit = fadeOut(tween(120))) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -236,7 +241,8 @@ internal fun TabMenuCard(
                 Modifier
                     .fillMaxWidth()
                     .weight(1f)
-                    .clip(RoundedCornerShape(bottomStart = 18.dp, bottomEnd = 18.dp))
+                    .padding(start = 6.dp, end = 6.dp, bottom = 6.dp)
+                    .clip(RoundedCornerShape(16.dp))
                     .background(if (preview.isIncognito) Color(0xFF1C1C21) else colors.surfaceVariant)
             ) {
                 if (thumbnail != null) {
@@ -626,17 +632,21 @@ internal fun TabMenuSectionHeader(isIncognitoSection: Boolean, modifier: Modifie
 }
 
 @Composable
-internal fun NewTabButton(text: String, iconRes: ImageVector, modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun NewTabButton(text: String, iconRes: ImageVector, modifier: Modifier = Modifier, tonal: Boolean = false, onClick: () -> Unit) {
     val colors = LocalClintColors.current
+    val container = if (tonal) colors.onSurface.copy(alpha = 0.08f) else colors.buttonBackground
+    val content = if (tonal) colors.onSurface else colors.buttonTextColor
+    val iconTint = if (tonal) colors.onSurface else colors.buttonIconTint
     Button(
         onClick = onClick,
-        modifier = modifier.height(44.dp),
-        shape = RoundedCornerShape(26.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = colors.buttonBackground, contentColor = colors.buttonTextColor),
-        contentPadding = PaddingValues(horizontal = 12.dp)
+        modifier = modifier.height(50.dp),
+        shape = RoundedCornerShape(25.dp),
+        colors = ButtonDefaults.buttonColors(containerColor = container, contentColor = content),
+        elevation = null,
+        contentPadding = PaddingValues(horizontal = 14.dp)
     ) {
-        Icon(iconRes, contentDescription = null, tint = colors.buttonIconTint, modifier = Modifier.size(18.dp))
-        Text(text, fontSize = 13.sp, color = colors.buttonTextColor, modifier = Modifier.padding(start = 8.dp))
+        Icon(iconRes, contentDescription = null, tint = iconTint, modifier = Modifier.size(20.dp))
+        Text(text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = content, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 8.dp))
     }
 }
 

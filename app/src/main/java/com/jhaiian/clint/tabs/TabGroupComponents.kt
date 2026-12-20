@@ -272,7 +272,7 @@ internal fun TabGroupChipsRow(
                 Modifier
                     .onGloballyPositioned { onChipBounds(group.id, it.boundsInRoot()) }
                     .widthIn(max = 200.dp)
-                    .height(36.dp)
+                    .height(40.dp)
                     .graphicsLayer { scaleX = scale; scaleY = scale }
                     .clip(RoundedCornerShape(22.dp))
                     .background(tabGroupTint(group.color, colors.isLight, strong = hovered))
@@ -295,14 +295,19 @@ internal fun TabGroupChipsRow(
                     (counts[group.id] ?: 0).toString(),
                     color = colors.secondaryText,
                     fontSize = 12.sp,
-                    modifier = Modifier.padding(start = 7.dp)
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier
+                        .padding(start = 8.dp)
+                        .clip(RoundedCornerShape(9.dp))
+                        .background(colors.onSurface.copy(alpha = 0.10f))
+                        .padding(horizontal = 7.dp, vertical = 2.dp)
                 )
             }
         }
         item(key = "chip:new") {
             Row(
                 Modifier
-                    .height(36.dp)
+                    .height(40.dp)
                     .clip(RoundedCornerShape(22.dp))
                     .border(1.dp, colors.divider, RoundedCornerShape(22.dp))
                     .clickable(onClick = onNewGroup)
@@ -343,7 +348,7 @@ internal fun TabGroupHeader(
 ) {
     val colors = LocalClintColors.current
     val dragHandle = dragHandleModifier?.takeIf { !selectionMode }
-    val shape: Shape = if (group.collapsed) RoundedCornerShape(22.dp) else RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)
+    val shape: Shape = if (group.collapsed) RoundedCornerShape(24.dp) else RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
     val chevronRotation by animateFloatAsState(if (group.collapsed) 0f else 180f, tween(200), label = "groupChevron")
     var menuExpanded by remember { mutableStateOf(false) }
     Row(
@@ -372,7 +377,12 @@ internal fun TabGroupHeader(
         if (selectionMode) {
             ClintCheckbox(checked = allSelected, onCheckedChange = { onToggleSelection() }, modifier = Modifier.size(20.dp))
         } else {
-            TabGroupDot(group.color, 14.dp)
+            Box(
+                Modifier.size(36.dp).clip(RoundedCornerShape(12.dp)).background(Color(group.color).copy(alpha = if (colors.isLight) 0.30f else 0.40f)),
+                contentAlignment = Alignment.Center
+            ) {
+                TabGroupDot(group.color, 14.dp)
+            }
         }
         Column(Modifier.weight(1f).padding(start = 12.dp)) {
             Text(
@@ -390,14 +400,18 @@ internal fun TabGroupHeader(
                     fontSize = 12.sp
                 )
                 if (containsActive) {
-                    Box(Modifier.padding(horizontal = 6.dp).size(3.dp).clip(CircleShape).background(colors.secondaryText))
                     Text(
                         stringResource(R.string.tab_group_current),
-                        color = Color(group.color),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
+                        color = colors.onSurface,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier
+                            .padding(start = 8.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(Color(group.color).copy(alpha = if (colors.isLight) 0.30f else 0.45f))
+                            .padding(horizontal = 7.dp, vertical = 1.dp)
                     )
                 }
             }
@@ -406,8 +420,16 @@ internal fun TabGroupHeader(
             TabGroupFaviconStack(tabs.take(4), modifier = Modifier.padding(start = 8.dp))
         }
         if (!selectionMode) {
-            IconButton(onClick = onNewTab, modifier = Modifier.size(36.dp)) {
-                Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.tab_group_new_tab_in_group), tint = colors.iconTint, modifier = Modifier.size(20.dp))
+            Box(
+                Modifier
+                    .padding(horizontal = 2.dp)
+                    .size(36.dp)
+                    .clip(CircleShape)
+                    .background(colors.onSurface.copy(alpha = 0.08f))
+                    .clickable(onClickLabel = stringResource(R.string.tab_group_new_tab_in_group), onClick = onNewTab),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.tab_group_new_tab_in_group), tint = colors.onSurface, modifier = Modifier.size(20.dp))
             }
         }
         Icon(

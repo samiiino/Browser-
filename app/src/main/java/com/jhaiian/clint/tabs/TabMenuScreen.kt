@@ -598,6 +598,7 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
                     text = stringResource(R.string.new_incognito_tab),
                     iconRes = Icons.Rounded.VisibilityOff,
                     modifier = Modifier.weight(1f).padding(start = 6.dp),
+                    tonal = true,
                     onClick = { activity.onNewIncognitoTab(); onDismiss() }
                 )
             }
@@ -750,7 +751,7 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
                                         Modifier
                                             .fillMaxWidth()
                                             .padding(bottom = 6.dp)
-                                            .height(10.dp)
+                                            .height(14.dp)
                                             .background(
                                                 tabGroupTint(item.group.color, colors.isLight),
                                                 RoundedCornerShape(bottomStart = GroupCorner, bottomEnd = GroupCorner)
