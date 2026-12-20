@@ -1,5 +1,6 @@
 package com.jhaiian.clint.tabs
 
+import androidx.compose.foundation.layout.defaultMinSize
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -130,57 +131,74 @@ internal fun TabGroupBar(
     }
     val groupName = tabGroupDisplayName(state.group)
     val openDescription = stringResource(R.string.tab_group_bar_open_desc, groupName)
-    Row(
-        modifier.fillMaxWidth().height(44.dp).padding(horizontal = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
+    val groupColor = Color(state.group.color)
+    Box(modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp)) {
         Row(
             Modifier
-                .widthIn(max = 150.dp)
-                .clip(RoundedCornerShape(20.dp))
+                .fillMaxWidth()
+                .height(58.dp)
+                .clip(RoundedCornerShape(29.dp))
                 .background(tabGroupTint(state.group.color, colors.isLight))
-                .clickable(onClick = onOpenGroup)
-                .semantics { contentDescription = openDescription }
-                .padding(horizontal = 10.dp, vertical = 6.dp),
+                .padding(horizontal = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            TabGroupDot(state.group.color, 10.dp)
-            Text(
-                groupName,
-                color = colors.onSurface,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(start = 6.dp).weight(1f, fill = false)
-            )
-            Text(
-                state.tabs.size.toString(),
-                color = colors.secondaryText,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
-                modifier = Modifier.padding(start = 6.dp)
-            )
-        }
-        LazyRow(
-            state = listState,
-            modifier = Modifier.weight(1f).padding(start = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            contentPadding = PaddingValues(horizontal = 2.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            items(state.tabs, key = { it.id }) { tab ->
-                TabGroupBarItem(
-                    tab = tab,
-                    active = tab.id == state.activeTabId,
-                    groupColor = state.group.color,
-                    onClick = { onSelectTab(tab.id) },
-                    onClose = onCloseTab?.let { close -> { close(tab.id) } }
-                )
+            Box(
+                Modifier
+                    .size(44.dp)
+                    .clip(CircleShape)
+                    .background(groupColor.copy(alpha = if (colors.isLight) 0.28f else 0.38f))
+                    .clickable(onClick = onOpenGroup)
+                    .semantics { contentDescription = openDescription },
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(Icons.Rounded.ExpandLess, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(26.dp))
+                Box(
+                    Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(top = 3.dp, end = 3.dp)
+                        .defaultMinSize(minWidth = 15.dp)
+                        .height(15.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(groupColor)
+                        .padding(horizontal = 3.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        state.tabs.size.toString(),
+                        color = Color.White,
+                        fontSize = 9.sp,
+                        lineHeight = 9.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
-        }
-        IconButton(onClick = onNewTab, modifier = Modifier.size(38.dp)) {
-            Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.tab_group_new_tab_in_group), tint = colors.iconTint)
+            LazyRow(
+                state = listState,
+                modifier = Modifier.weight(1f).padding(start = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                contentPadding = PaddingValues(horizontal = 2.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                items(state.tabs, key = { it.id }) { tab ->
+                    TabGroupBarItem(
+                        tab = tab,
+                        active = tab.id == state.activeTabId,
+                        groupColor = state.group.color,
+                        onClick = { onSelectTab(tab.id) },
+                        onClose = onCloseTab?.let { close -> { close(tab.id) } }
+                    )
+                }
+            }
+            Box(
+                Modifier
+                    .size(44.dp)
+                    .clip(CircleShape)
+                    .background(colors.onSurface.copy(alpha = 0.08f))
+                    .clickable(onClickLabel = stringResource(R.string.tab_group_new_tab_in_group), onClick = onNewTab),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.tab_group_new_tab_in_group), tint = colors.onSurface, modifier = Modifier.size(24.dp))
+            }
         }
     }
 }

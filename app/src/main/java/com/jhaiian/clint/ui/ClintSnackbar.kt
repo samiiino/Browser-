@@ -1,5 +1,8 @@
 package com.jhaiian.clint.ui
 
+import androidx.compose.ui.draw.shadow
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.border
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -187,13 +190,19 @@ private fun SwipeToDismissSnackbar(onDismiss: () -> Unit, content: @Composable (
 }
 
 @Composable
-fun ClintSnackbarHost(hostState: SnackbarHostState) {
+fun ClintSnackbarHost(hostState: SnackbarHostState, bottomOffsetPx: Int = 0) {
     val colors = LocalClintColors.current
+    val toastShape = RoundedCornerShape(22.dp)
+    val toastModifier = Modifier
+        .widthIn(max = 560.dp)
+        .shadow(12.dp, toastShape)
+        .border(1.dp, colors.popupStroke, toastShape)
+    val lift = with(LocalDensity.current) { bottomOffsetPx.toDp() }
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .windowInsetsPadding(WindowInsets.navigationBars)
-            .padding(16.dp),
+            .then(if (bottomOffsetPx > 0) Modifier else Modifier.windowInsetsPadding(WindowInsets.navigationBars))
+            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = if (bottomOffsetPx > 0) lift + 12.dp else 16.dp),
         contentAlignment = Alignment.BottomCenter
     ) {
         SnackbarHost(hostState) { data ->
@@ -206,7 +215,8 @@ fun ClintSnackbarHost(hostState: SnackbarHostState) {
                                 Text(visuals.actionLabel, color = colors.primary, fontWeight = FontWeight.Medium)
                             }
                         },
-                        shape = RoundedCornerShape(16.dp),
+                        modifier = toastModifier,
+                        shape = toastShape,
                         containerColor = colors.popupBackground,
                         contentColor = colors.popupText
                     ) {
@@ -235,7 +245,8 @@ fun ClintSnackbarHost(hostState: SnackbarHostState) {
                                 }
                             }
                         },
-                        shape = RoundedCornerShape(16.dp),
+                        modifier = toastModifier,
+                        shape = toastShape,
                         containerColor = colors.popupBackground,
                         contentColor = colors.popupText
                     ) {
@@ -244,7 +255,8 @@ fun ClintSnackbarHost(hostState: SnackbarHostState) {
                 } else {
                     Snackbar(
                         snackbarData = data,
-                        shape = RoundedCornerShape(16.dp),
+                        modifier = toastModifier,
+                        shape = toastShape,
                         containerColor = colors.popupBackground,
                         contentColor = colors.popupText,
                         actionColor = colors.primary

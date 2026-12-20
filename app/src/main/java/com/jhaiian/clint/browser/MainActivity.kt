@@ -329,7 +329,10 @@ open class MainActivity : ClintActivity(), OverlayHostActivity, SnackbarHostActi
             ClintComposeTheme {
                 MainScreen(activity = this, state = uiState)
                 overlayContent?.invoke()
-                ClintSnackbarHost(hostState = snackbarHostState)
+                ClintSnackbarHost(
+                    hostState = snackbarHostState,
+                    bottomOffsetPx = (uiState.bottomBarFullHeightPx * (1f - uiState.bottomBarFraction)).toInt().coerceAtLeast(0)
+                )
             }
         }
 
