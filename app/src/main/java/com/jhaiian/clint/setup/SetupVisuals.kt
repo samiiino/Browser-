@@ -8,6 +8,9 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -99,4 +102,48 @@ internal fun SkeletonLine(widthFraction: Float, color: Color, shimmer: Float, he
                 )
             }
     )
+}
+
+/** Quiet hero used on every setup page: one outlined icon on layered rounded squares. */
+@Composable
+internal fun SetupHeroCard(icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier = Modifier) {
+    val colors = com.jhaiian.clint.ui.theme.LocalClintColors.current
+    androidx.compose.foundation.layout.Box(
+        modifier
+            .padding(horizontal = 24.dp, vertical = 12.dp)
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(36.dp))
+            .background(colors.cardBackground),
+        contentAlignment = Alignment.Center
+    ) {
+        androidx.compose.foundation.layout.Box(
+            Modifier
+                .size(176.dp)
+                .clip(androidx.compose.foundation.shape.RoundedCornerShape(52.dp))
+                .background(colors.onSurface.copy(alpha = 0.04f)),
+            contentAlignment = Alignment.Center
+        ) {
+            androidx.compose.foundation.layout.Box(
+                Modifier
+                    .size(124.dp)
+                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(38.dp))
+                    .background(colors.onSurface.copy(alpha = 0.07f))
+                    .border(1.dp, colors.onSurface.copy(alpha = 0.12f), androidx.compose.foundation.shape.RoundedCornerShape(38.dp)),
+                contentAlignment = Alignment.Center
+            ) {
+                androidx.compose.material3.Icon(icon, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(52.dp))
+            }
+        }
+    }
+}
+
+/** Frames a live preview (theme, layout) in the same rounded card. */
+@Composable
+internal fun SetupPreviewFrame(modifier: Modifier = Modifier, content: @Composable (Modifier) -> Unit) {
+    val colors = com.jhaiian.clint.ui.theme.LocalClintColors.current
+    androidx.compose.foundation.layout.Box(
+        modifier
+            .padding(horizontal = 24.dp, vertical = 12.dp)
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(36.dp))
+            .background(colors.cardBackground)
+    ) { content(Modifier.fillMaxSize()) }
 }

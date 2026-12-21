@@ -226,7 +226,7 @@ internal fun SetupRestorePage(
         )
     }
 
-    SetupPage(metrics, scrollState, hero = { FloatingIconsHero(ClintIcons.Restore, RestoreSatellites, it) }) {
+    SetupPage(metrics, scrollState, hero = { SetupHeroCard(ClintIcons.Restore, it) }) {
         PageHeader(stringResource(R.string.setup_restore_title), stringResource(R.string.setup_restore_subtitle), metrics)
         Spacer(Modifier.height(24.dp))
         SetupActionButton(

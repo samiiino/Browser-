@@ -15,7 +15,7 @@ import com.jhaiian.clint.R
 @Composable
 internal fun SetupPrivacyPage(state: SetupUiState, metrics: PageMetrics, scrollState: ScrollState) {
     val haptics = rememberSetupHaptics()
-    SetupPage(metrics, scrollState, hero = { PrivacyHero(it) }) {
+    SetupPage(metrics, scrollState, hero = { SetupHeroCard(ClintIcons.Shield, it) }) {
         PageHeader(stringResource(R.string.setup_privacy_title), stringResource(R.string.setup_privacy_body), metrics)
         Spacer(Modifier.height(24.dp))
         SetupToggleCard(
@@ -73,7 +73,7 @@ internal fun SetupPrivacyPage(state: SetupUiState, metrics: PageMetrics, scrollS
 @Composable
 internal fun SetupSecurityPage(state: SetupUiState, metrics: PageMetrics, scrollState: ScrollState) {
     val haptics = rememberSetupHaptics()
-    SetupPage(metrics, scrollState, hero = { SecurityHero(it) }) {
+    SetupPage(metrics, scrollState, hero = { SetupHeroCard(ClintIcons.Lock, it) }) {
         PageHeader(stringResource(R.string.setup_security_title), stringResource(R.string.setup_security_body), metrics)
         Spacer(Modifier.height(24.dp))
         SetupToggleCard(

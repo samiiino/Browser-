@@ -145,7 +145,7 @@ internal fun SetupWelcomePage(activity: SetupActivity, state: SetupUiState, metr
             onDismiss = { showLanguageDialog = false }
         )
     }
-    SetupPage(metrics, scrollState, hero = { ClintMarkHero(it) }) {
+    SetupPage(metrics, scrollState, hero = { SetupHeroCard(ClintIcons.Public, it) }) {
         Text(
             text = stringResource(R.string.setup_welcome_eyebrow),
             style = MaterialTheme.typography.titleMedium,
@@ -310,7 +310,7 @@ internal fun SetupLookPage(activity: SetupActivity, state: SetupUiState, metrics
     val context = LocalContext.current
     val colors = LocalClintColors.current
     val haptics = rememberSetupHaptics()
-    SetupPage(metrics, scrollState, hero = { BrowserPreviewHero(it) }) {
+    SetupPage(metrics, scrollState, hero = { SetupPreviewFrame(it) { m -> BrowserPreviewHero(m) } }) {
         PageHeader(stringResource(R.string.setup_theme_title), stringResource(R.string.setup_theme_subtitle), metrics)
         Spacer(Modifier.height(24.dp))
         SectionTitle(stringResource(R.string.setup_section_theme), metrics, Modifier.rise(2))
@@ -469,7 +469,7 @@ internal fun SetupSearchPage(state: SetupUiState, metrics: PageMetrics, scrollSt
             state.engine = key
         }
     }
-    SetupPage(metrics, scrollState, hero = { SearchHero(engineDisplayName(state), engineHomeUrl(state), it) }) {
+    SetupPage(metrics, scrollState, hero = { SetupHeroCard(ClintIcons.Search, it) }) {
         PageHeader(stringResource(R.string.setup_search_title), stringResource(R.string.setup_search_body), metrics)
         Spacer(Modifier.height(20.dp))
         BuiltInSearchEngine.entries.forEachIndexed { i, engine ->
@@ -649,7 +649,7 @@ private fun StatusBanner(text: String) {
 
 @Composable
 internal fun SetupNotificationsPage(state: SetupUiState, metrics: PageMetrics, scrollState: ScrollState, onAllow: () -> Unit) {
-    SetupPage(metrics, scrollState, hero = { NotificationHero(it) }) {
+    SetupPage(metrics, scrollState, hero = { SetupHeroCard(ClintIcons.Notifications, it) }) {
         PageHeader(stringResource(R.string.setup_notifications_title), stringResource(R.string.setup_notifications_body), metrics)
         Spacer(Modifier.height(24.dp))
         AnimatedContent(
@@ -682,7 +682,7 @@ internal fun SetupNotificationsPage(state: SetupUiState, metrics: PageMetrics, s
 @Composable
 internal fun SetupDefaultBrowserPage(state: SetupUiState, metrics: PageMetrics, scrollState: ScrollState, onSetDefault: () -> Unit) {
     val appName = stringResource(R.string.app_name)
-    SetupPage(metrics, scrollState, hero = { DefaultBrowserHero(it) }) {
+    SetupPage(metrics, scrollState, hero = { SetupHeroCard(ClintIcons.Explore, it) }) {
         PageHeader(stringResource(R.string.setup_default_browser_title), stringResource(R.string.setup_default_browser_description), metrics)
         Spacer(Modifier.height(24.dp))
         AnimatedContent(
@@ -740,7 +740,7 @@ internal fun SetupDonePage(state: SetupUiState, metrics: PageMetrics, scrollStat
         if (state.httpsOnly) add(ClintIcons.Security to stringResource(R.string.https_only))
         addAll(extraChips)
     }
-    SetupPage(metrics, scrollState, hero = { CelebrationHero(it) }) {
+    SetupPage(metrics, scrollState, hero = { SetupHeroCard(ClintIcons.CheckCircle, it) }) {
         PageHeader(stringResource(R.string.setup_done_title), stringResource(R.string.setup_done_body, appName), metrics)
         Spacer(Modifier.height(22.dp))
         FlowRow(

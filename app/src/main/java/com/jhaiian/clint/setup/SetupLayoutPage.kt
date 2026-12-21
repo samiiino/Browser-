@@ -53,7 +53,7 @@ internal fun SetupLayoutPage(state: SetupUiState, metrics: PageMetrics, scrollSt
     SetupPage(
         metrics,
         scrollState,
-        hero = { LayoutPreviewHero(state.addressBarPosition, state.menuStyle, hideOnScroll, it) }
+        hero = { SetupPreviewFrame(it) { m -> LayoutPreviewHero(state.addressBarPosition, state.menuStyle, hideOnScroll, m) } }
     ) {
         PageHeader(stringResource(R.string.setup_layout_title), stringResource(R.string.setup_layout_subtitle), metrics)
         Spacer(Modifier.height(24.dp))
