@@ -430,8 +430,8 @@ internal fun AddressBarRow(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
                             .padding(horizontal = 4.dp)
-                            .size(width = 30.dp, height = 28.dp)
-                            .border(2.dp, colors.onSurface.copy(alpha = 0.85f), RoundedCornerShape(9.dp))
+                            .size(width = 25.dp, height = 23.dp)
+                            .border(1.5.dp, colors.onSurface.copy(alpha = 0.85f), RoundedCornerShape(7.dp))
                             .combinedClickable(
                                 onClick = onTabCountClick,
                                 onLongClickLabel = stringResource(if (isIncognito) R.string.new_incognito_tab else R.string.new_tab),
@@ -444,7 +444,7 @@ internal fun AddressBarRow(
                         Text(
                             text = tabCountText,
                             color = colors.onSurface,
-                            fontSize = 12.sp,
+                            fontSize = 11.sp,
                             fontWeight = FontWeight.Medium,
                             textAlign = TextAlign.Center
                         )

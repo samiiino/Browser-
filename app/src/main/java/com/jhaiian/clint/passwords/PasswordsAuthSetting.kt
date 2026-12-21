@@ -15,3 +15,16 @@ object PasswordsAuthSetting {
             .edit().putBoolean(PREF_REQUIRE_AUTH, required).apply()
     }
 }
+
+/** Whether Clint offers to save logins after sign-in. */
+object PasswordsSavePolicy {
+    const val PREF_SAVE_ASK = "passwords_save_ask"
+
+    fun asks(context: Context): Boolean =
+        PreferenceManager.getDefaultSharedPreferences(context.applicationContext).getBoolean(PREF_SAVE_ASK, true)
+
+    fun setAsks(context: Context, ask: Boolean) {
+        PreferenceManager.getDefaultSharedPreferences(context.applicationContext)
+            .edit().putBoolean(PREF_SAVE_ASK, ask).apply()
+    }
+}

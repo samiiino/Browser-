@@ -30,6 +30,26 @@ object ClintAutofill {
         return !configured.isNullOrBlank() || autofillManager.isEnabled
     }
 
+    fun isClintService(context: Context): Boolean {
+        val configured = runCatching {
+            Settings.Secure.getString(context.contentResolver, "autofill_service")
+        }.getOrNull().orEmpty()
+        return configured.startsWith(context.packageName + "/")
+    }
+
+    fun requestClintService(context: Context): Boolean {
+        val intent = Intent(Settings.ACTION_REQUEST_SET_AUTOFILL_SERVICE, Uri.parse("package:" + context.packageName))
+        if (context !is Activity) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        return try {
+            context.startActivity(intent)
+            true
+        } catch (_: ActivityNotFoundException) {
+            openServicePicker(context)
+        } catch (_: SecurityException) {
+            openServicePicker(context)
+        }
+    }
+
     fun apply(webView: WebView, isIncognito: Boolean, enabled: Boolean) {
         (webView as? ClintWebView)?.autofillAllowed = enabled && !isIncognito
         webView.importantForAutofill = if (enabled && !isIncognito) {

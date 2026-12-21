@@ -74,6 +74,7 @@ internal class PasswordCaptureBridge(private val activity: MainActivity, private
 private fun MainActivity.handleCapturedCredentials(webView: WebView, username: String, password: String) {
     val tab = tabManager.activeTab ?: return
     if (tab.isIncognito || tab.webView !== webView) return
+    if (!com.jhaiian.clint.passwords.PasswordsSavePolicy.asks(this)) return
     val url = webView.url.orEmpty()
     if (!url.startsWith("https://", ignoreCase = true)) return
     val host = runCatching { Uri.parse(url).host }.getOrNull().orEmpty().lowercase().removePrefix("www.")

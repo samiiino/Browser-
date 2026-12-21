@@ -548,6 +548,12 @@
         </service>
 
         <activity
+            android:name=".settings.autofill.AutofillServicesActivity"
+            android:exported="false"
+            android:configChanges="uiMode|screenSize|smallestScreenSize|screenLayout|orientation"
+            android:parentActivityName=".browser.MainActivity" />
+
+        <activity
             android:name=".passwords.PasswordsActivity"
             android:exported="false"
             android:configChanges="uiMode|screenSize|smallestScreenSize|screenLayout|orientation"

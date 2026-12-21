@@ -17,6 +17,7 @@ class PasswordsUiState {
     var editor by mutableStateOf<PasswordEntry?>(null)
     var deleteTarget by mutableStateOf<PasswordEntry?>(null)
     var confirmDeleteAll by mutableStateOf(false)
+    var showSettings by mutableStateOf(false)
     var requireAuth by mutableStateOf(true)
     var confirmDisableAuth by mutableStateOf(false)
 
@@ -39,6 +40,7 @@ class PasswordsUiState {
         deleteTarget = null
         confirmDeleteAll = false
         confirmDisableAuth = false
+        showSettings = false
         exportChooser = false
         exportPasswordPrompt = false
         csvWarning = false

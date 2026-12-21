@@ -139,9 +139,7 @@ fun PrivacySettingsPane(activity: SettingsActivity) {
         },
         onAutofillClick = { toggle(ClintAutofill.PREF_AUTOFILL_ENABLED, uiState.autofillEnabled) { uiState.autofillEnabled = it } },
         onAutofillServiceClick = {
-            if (!ClintAutofill.openServicePicker(activity)) {
-                Toast.makeText(activity, R.string.autofill_service_open_failed, Toast.LENGTH_LONG).show()
-            }
+            activity.startActivity(Intent(activity, com.jhaiian.clint.settings.autofill.AutofillServicesActivity::class.java))
         },
         onPasswordsClick = { activity.startActivity(Intent(activity, PasswordsActivity::class.java)) },
         onHistoryClick = { activity.startActivity(Intent(activity, HistoryActivity::class.java)) },

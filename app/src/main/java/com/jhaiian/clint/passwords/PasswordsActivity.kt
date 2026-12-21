@@ -63,7 +63,9 @@ class PasswordsActivity : ClintActivity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
 
         onBackPressedDispatcher.addCallback(this) {
-            if (uiState.searchActive && uiState.unlocked) {
+            if (uiState.showSettings && uiState.unlocked) {
+                uiState.showSettings = false
+            } else if (uiState.searchActive && uiState.unlocked) {
                 uiState.searchActive = false
                 uiState.query = ""
             } else {

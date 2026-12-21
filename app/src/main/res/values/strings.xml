@@ -3296,4 +3296,20 @@
     <string name="tray_filter_incognito">Incognito</string>
     <string name="tray_filter_groups">Groups</string>
     <string name="tray_group_back">Back</string>
+    <string name="autofill_services_title">Autofill Services</string>
+    <string name="autofill_opt_disable">Disable Autofill</string>
+    <string name="autofill_opt_disable_desc">Turn off all autofill services</string>
+    <string name="autofill_opt_clint">Autofill with Clint</string>
+    <string name="autofill_opt_clint_desc">Use passwords saved in Clint to fill sign-in forms</string>
+    <string name="autofill_opt_other">Autofill using another service</string>
+    <string name="autofill_opt_other_desc">To use another autofill service in Clint, choose your autofill provider in Android settings.</string>
+    <string name="autofill_opt_other_link">Android Settings</string>
+    <string name="passwords_settings_title">Password Settings</string>
+    <string name="passwords_settings_switch_heading">Switch password manager</string>
+    <string name="passwords_settings_transfer_heading">Transfer passwords</string>
+    <string name="passwords_use_clint_manager">Use Clint Password Manager</string>
+    <string name="passwords_save_passwords">Save passwords</string>
+    <string name="passwords_save_always_ask">Always ask</string>
+    <string name="passwords_save_never">Never</string>
+    <string name="passwords_require_device_lock">Require device lock</string>
 </resources>
