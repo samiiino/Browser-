@@ -430,20 +430,29 @@ private fun SheetMenuLayout(
         modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(if (compact) 12.dp else 16.dp)
     ) {
-        if (layout.showHeader && snapshot.isWebPage) {
-            MenuPageHeader(snapshot, preview, actions.onSiteInfo)
-        }
-        if (snapshot.showNavRow && snapshot.layout.showNavBar) {
-            MenuNavRow(snapshot, actions, height = if (compact) 48.dp else 56.dp, corner = 20.dp)
-        }
-        if (grid.isNotEmpty()) {
-            MenuGrid(
-                grid,
-                columns = layout.gridColumns,
-                iconBox = if (compact) 44.dp else 52.dp,
-                labels = layout.gridLabels,
-                rowGap = if (compact) 4.dp else 8.dp
-            )
+        val hasHeader = layout.showHeader && snapshot.isWebPage
+        val hasNav = snapshot.showNavRow && snapshot.layout.showNavBar
+        if (hasHeader || hasNav || grid.isNotEmpty()) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(28.dp))
+                    .background(LocalClintColors.current.onSurface.copy(alpha = 0.06f))
+                    .padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp)
+            ) {
+                if (hasHeader) MenuPageHeader(snapshot, preview, actions.onSiteInfo)
+                if (hasNav) MenuNavRow(snapshot, actions, height = if (compact) 48.dp else 56.dp, corner = 20.dp)
+                if (grid.isNotEmpty()) {
+                    MenuGrid(
+                        grid,
+                        columns = layout.gridColumns,
+                        iconBox = if (compact) 44.dp else 52.dp,
+                        labels = layout.gridLabels,
+                        rowGap = if (compact) 4.dp else 8.dp
+                    )
+                }
+            }
         }
         MenuCategorySections(grouped, switchItems, rowHeight = if (compact) 46.dp else 52.dp, cardCorner = 24.dp, spacing = if (compact) 12.dp else 16.dp)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

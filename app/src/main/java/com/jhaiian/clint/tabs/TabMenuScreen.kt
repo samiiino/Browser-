@@ -123,6 +123,7 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
     var showMovePicker by remember { mutableStateOf(false) }
     var showRecentlyClosed by remember { mutableStateOf(false) }
     var scrollToGroupId by remember { mutableStateOf<String?>(null) }
+    var openGroupId by remember { mutableStateOf<String?>(null) }
     var trayFilter by remember {
         mutableStateOf(if (tabManager.activeTab?.isIncognito == true) TrayFilter.INCOGNITO else TrayFilter.NORMAL)
     }
@@ -203,6 +204,7 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
         when {
             uiState.selectionMode -> uiState.exitSelectionMode()
             searchActive -> closeSearch()
+            openGroupId != null -> openGroupId = null
             else -> onDismiss()
         }
     }
@@ -372,13 +374,14 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
         val renderList by remember(columns, tabsAtBottom) {
             derivedStateOf {
                 val query = searchQuery.trim()
-                val inFilter = tabs.filter { it.matchesTrayFilter(trayFilter) }
+                val inFilter = openGroupId?.let { gid -> tabs.filter { it.groupId == gid } }
+                    ?: tabs.filter { it.matchesTrayFilter(trayFilter) }
                 buildRenderList(
                     if (query.isEmpty()) inFilter else inFilter.filter { it.matchesQuery(query) },
                     groups,
                     columns,
                     forceCollapsed = dragState.draggingGroupId != null,
-                    forceExpanded = query.isNotEmpty(),
+                    forceExpanded = query.isNotEmpty() || openGroupId != null,
                     reversed = tabsAtBottom
                 )
             }
@@ -584,28 +587,19 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
         }
 
         val newTabButtons: @Composable () -> Unit = {
-            Row(
-                Modifier.fillMaxWidth().padding(
-                    start = 16.dp,
-                    end = 16.dp,
-                    top = if (buttonsAtBottom) 4.dp else 0.dp,
-                    bottom = if (buttonsAtBottom) 4.dp else 10.dp
-                )
-            ) {
-                NewTabButton(
-                    text = stringResource(R.string.new_tab),
-                    iconRes = Icons.Outlined.Add,
-                    modifier = Modifier.weight(1f).padding(end = 6.dp),
-                    onClick = { activity.onNewTab(); onDismiss() }
-                )
-                NewTabButton(
-                    text = stringResource(R.string.new_incognito_tab),
-                    iconRes = Icons.Outlined.VisibilityOff,
-                    modifier = Modifier.weight(1f).padding(start = 6.dp),
-                    tonal = true,
-                    onClick = { activity.onNewIncognitoTab(); onDismiss() }
-                )
-            }
+            TabTrayActionBar(
+                incognito = trayFilter == TrayFilter.INCOGNITO,
+                showNewGroup = groupsEnabled,
+                onNewTab = {
+                    if (trayFilter == TrayFilter.INCOGNITO) activity.onNewIncognitoTab() else activity.onNewTab()
+                    onDismiss()
+                },
+                onToggleMode = {
+                    trayFilter = if (trayFilter == TrayFilter.INCOGNITO) TrayFilter.NORMAL else TrayFilter.INCOGNITO
+                },
+                onNewGroup = { editorRequest = TabGroupEditorRequest.CreateWithNewTab(trayFilter == TrayFilter.INCOGNITO) },
+                modifier = Modifier.padding(top = if (buttonsAtBottom) 4.dp else 0.dp, bottom = if (buttonsAtBottom) 6.dp else 10.dp)
+            )
         }
 
         val groupChips: @Composable () -> Unit = {
@@ -614,7 +608,7 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
                 counts = groupCounts,
                 activeGroupId = activeGroupId,
                 hoverTarget = dragState.hoverTarget,
-                onChipClick = { revealGroup(it.id) },
+                onChipClick = { openGroupId = it.id },
                 onNewGroup = { editorRequest = TabGroupEditorRequest.CreateWithNewTab(false) },
                 onChipBounds = { id, bounds -> if (bounds == null) dragState.chipBounds.remove(id) else dragState.chipBounds[id] = bounds },
                 modifier = Modifier.padding(top = if (buttonsAtBottom) 6.dp else 0.dp, bottom = 6.dp)
@@ -650,7 +644,16 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
         }
 
         Column(Modifier.fillMaxSize()) {
-            if (!buttonsAtBottom) {
+            val openGroup = openGroupId?.let { gid -> groups.firstOrNull { it.id == gid } }
+            if (openGroupId != null && openGroup == null) openGroupId = null
+            if (openGroup != null) {
+                TabGroupViewBar(
+                    group = openGroup,
+                    count = tabs.count { it.groupId == openGroup.id },
+                    onBack = { openGroupId = null },
+                    onEdit = { editorRequest = TabGroupEditorRequest.Edit(openGroup) }
+                )
+            } else if (!buttonsAtBottom) {
                 topBar()
                 quickActions()
             }
@@ -977,7 +980,13 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
                 )
             }
 
-            if (buttonsAtBottom) {
+            val inGroupView = openGroupId != null
+            if (inGroupView && !uiState.selectionMode) {
+                val gid = openGroupId!!
+                Box(Modifier.fillMaxWidth().padding(bottom = 10.dp), contentAlignment = Alignment.Center) {
+                    TabTrayNewTabFab { activity.openNewTabInGroup(gid); onDismiss() }
+                }
+            } else if (buttonsAtBottom && !inGroupView) {
                 quickActions()
                 topBar()
             }

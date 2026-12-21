@@ -3295,4 +3295,5 @@
     <string name="tray_filter_tabs">Tabs</string>
     <string name="tray_filter_incognito">Incognito</string>
     <string name="tray_filter_groups">Groups</string>
+    <string name="tray_group_back">Back</string>
 </resources>
