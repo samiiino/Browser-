@@ -31,7 +31,7 @@ fun ClintSwitch(checked: Boolean, modifier: Modifier = Modifier) {
             }
         } else null,
         colors = SwitchDefaults.colors(
-            checkedThumbColor = colors.onSurface,
+            checkedThumbColor = colors.onPrimary,
             checkedTrackColor = colors.primary,
             checkedBorderColor = Color.Transparent,
             checkedIconColor = colors.primary,
@@ -39,7 +39,7 @@ fun ClintSwitch(checked: Boolean, modifier: Modifier = Modifier) {
             uncheckedTrackColor = colors.surfaceVariant,
             uncheckedBorderColor = colors.divider,
             uncheckedIconColor = colors.surfaceVariant,
-            disabledCheckedThumbColor = colors.onSurface.copy(alpha = 0.38f),
+            disabledCheckedThumbColor = colors.onPrimary.copy(alpha = 0.6f),
             disabledCheckedTrackColor = colors.primary.copy(alpha = 0.38f),
             disabledCheckedBorderColor = Color.Transparent,
             disabledCheckedIconColor = colors.primary.copy(alpha = 0.38f),

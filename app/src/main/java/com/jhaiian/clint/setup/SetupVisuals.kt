@@ -104,35 +104,22 @@ internal fun SkeletonLine(widthFraction: Float, color: Color, shimmer: Float, he
     )
 }
 
-/** Quiet hero used on every setup page: one outlined icon on layered rounded squares. */
+/** Page icon: a compact tile above the title on phones, a large panel beside the content on wide screens. */
 @Composable
-internal fun SetupHeroCard(icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier = Modifier) {
+internal fun SetupHeroCard(icon: androidx.compose.ui.graphics.vector.ImageVector, @Suppress("UNUSED_PARAMETER") modifier: Modifier = Modifier) {
     val colors = com.jhaiian.clint.ui.theme.LocalClintColors.current
+    val wide = LocalSetupWide.current
+    val tile = if (wide) 140.dp else 64.dp
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(if (wide) 44.dp else 20.dp)
     androidx.compose.foundation.layout.Box(
-        modifier
-            .padding(horizontal = 24.dp, vertical = 12.dp)
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(36.dp))
-            .background(colors.cardBackground),
+        (if (wide) Modifier else Modifier.padding(start = 24.dp, top = 28.dp, bottom = 16.dp))
+            .size(tile)
+            .clip(shape)
+            .background(colors.onSurface.copy(alpha = 0.08f))
+            .border(1.dp, colors.onSurface.copy(alpha = 0.14f), shape),
         contentAlignment = Alignment.Center
     ) {
-        androidx.compose.foundation.layout.Box(
-            Modifier
-                .size(176.dp)
-                .clip(androidx.compose.foundation.shape.RoundedCornerShape(52.dp))
-                .background(colors.onSurface.copy(alpha = 0.04f)),
-            contentAlignment = Alignment.Center
-        ) {
-            androidx.compose.foundation.layout.Box(
-                Modifier
-                    .size(124.dp)
-                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(38.dp))
-                    .background(colors.onSurface.copy(alpha = 0.07f))
-                    .border(1.dp, colors.onSurface.copy(alpha = 0.12f), androidx.compose.foundation.shape.RoundedCornerShape(38.dp)),
-                contentAlignment = Alignment.Center
-            ) {
-                androidx.compose.material3.Icon(icon, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(52.dp))
-            }
-        }
+        androidx.compose.material3.Icon(icon, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(tile * 0.45f))
     }
 }
 

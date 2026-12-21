@@ -104,6 +104,7 @@ internal data class PageMetrics(val wide: Boolean, val heroHeight: Dp) {
 }
 
 internal val LocalSetupEntrance = staticCompositionLocalOf { true }
+internal val LocalSetupWide = staticCompositionLocalOf { false }
 
 internal class SetupHaptics(private val feedback: HapticFeedback) {
     fun tick() = feedback.performHapticFeedback(HapticFeedbackType.SegmentTick)
@@ -328,6 +329,7 @@ internal fun SetupPage(
     hero: @Composable (Modifier) -> Unit,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    CompositionLocalProvider(LocalSetupWide provides metrics.wide) {
     if (metrics.wide) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -383,6 +385,7 @@ internal fun SetupPage(
                 content = content
             )
         }
+    }
     }
 }
 
@@ -530,8 +533,8 @@ private fun RevealGlyph(glyph: String, order: Int, style: TextStyle) {
 @Composable
 internal fun IconTile(icon: ImageVector, selected: Boolean = false, size: Dp = 42.dp) {
     val colors = LocalClintColors.current
-    val container by animateColorAsState(if (selected) colors.primary else colors.primary.copy(alpha = 0.16f), label = "icon_tile_bg")
-    val tint by animateColorAsState(if (selected) colors.onPrimary else colors.primary, label = "icon_tile_tint")
+    val container by animateColorAsState(if (selected) colors.primary else colors.onSurface.copy(alpha = 0.08f), label = "icon_tile_bg")
+    val tint by animateColorAsState(if (selected) colors.onPrimary else colors.onSurface, label = "icon_tile_tint")
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
@@ -550,13 +553,10 @@ internal fun FeatureRow(icon: ImageVector, title: String, body: String, modifier
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = 5.dp)
-            .clip(RoundedCornerShape(24.dp))
-            .background(colors.cardBackground)
-            .padding(12.dp)
+            .padding(vertical = 8.dp)
     ) {
-        IconTile(icon)
-        Spacer(Modifier.width(14.dp))
+        Icon(icon, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(26.dp))
+        Spacer(Modifier.width(18.dp))
         Column(Modifier.weight(1f)) {
             Text(
                 text = title,
@@ -583,26 +583,17 @@ internal fun SetupToggleCard(
     modifier: Modifier = Modifier
 ) {
     val colors = LocalClintColors.current
-    val container by animateColorAsState(
-        if (checked) colors.primary.copy(alpha = 0.14f) else colors.cardBackground,
-        label = "toggle_card_bg"
-    )
-    val stroke by animateColorAsState(
-        if (checked) colors.primary else colors.divider,
-        label = "toggle_card_stroke"
-    )
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
-            .border(if (checked) 2.dp else 1.dp, stroke, RoundedCornerShape(24.dp))
-            .background(container)
+            .clip(RoundedCornerShape(20.dp))
+            .background(colors.cardBackground)
             .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
-            .padding(start = 12.dp, top = 12.dp, bottom = 12.dp, end = 14.dp)
+            .padding(start = 18.dp, top = 14.dp, bottom = 14.dp, end = 16.dp)
     ) {
-        IconTile(icon, selected = checked)
-        Spacer(Modifier.width(14.dp))
+        Icon(icon, contentDescription = null, tint = colors.onSurface.copy(alpha = 0.9f), modifier = Modifier.size(24.dp))
+        Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
             Text(
                 text = title,
@@ -631,12 +622,8 @@ internal fun ChoiceCard(
 ) {
     val colors = LocalClintColors.current
     val container by animateColorAsState(
-        if (selected) colors.primary.copy(alpha = 0.14f) else colors.cardBackground,
+        if (selected) colors.onSurface.copy(alpha = 0.14f) else colors.cardBackground,
         label = "choice_card_bg"
-    )
-    val stroke by animateColorAsState(
-        if (selected) colors.primary else colors.divider,
-        label = "choice_card_stroke"
     )
     val lift by animateFloatAsState(if (selected) 1f else 0f, spring(dampingRatio = 0.5f, stiffness = 300f), label = "choice_card_lift")
     Box(
@@ -645,8 +632,7 @@ internal fun ChoiceCard(
                 scaleX = 1f + 0.03f * lift
                 scaleY = 1f + 0.03f * lift
             }
-            .clip(RoundedCornerShape(24.dp))
-            .border(if (selected) 2.dp else 1.dp, stroke, RoundedCornerShape(24.dp))
+            .clip(RoundedCornerShape(20.dp))
             .background(container)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
     ) {
