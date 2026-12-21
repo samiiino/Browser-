@@ -1,14 +1,10 @@
 package com.jhaiian.clint.browser
-import androidx.compose.material.icons.outlined.Translate
-import androidx.compose.material.icons.outlined.VisibilityOff
+
+import com.jhaiian.clint.ui.icons.ClintIcons
 import com.jhaiian.clint.ui.status.formatCompactCount
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.outlined.SmartDisplay
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.GppMaybe
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -190,7 +186,7 @@ internal fun AddressBarRow(
     ) {
         if (isIncognito) {
             Icon(
-                imageVector = Icons.Outlined.VisibilityOff,
+                imageVector = ClintIcons.VisibilityOff,
                 contentDescription = stringResource(R.string.incognito),
                 tint = colors.onSurface.copy(alpha = 0.8f),
                 modifier = Modifier.padding(end = 8.dp).size(20.dp)
@@ -228,7 +224,7 @@ internal fun AddressBarRow(
                         )
                 ) {
                     Icon(
-                        imageVector = if (!hasSiteInfo) Icons.Outlined.Search else if (isSecure) Icons.Outlined.Lock else Icons.Outlined.WarningAmber,
+                        imageVector = if (!hasSiteInfo) ClintIcons.Search else if (isSecure) ClintIcons.Lock else ClintIcons.WarningAmber,
                         contentDescription = if (hasSiteInfo) stringResource(R.string.site_info_title) else null,
                         tint = if (hasSiteInfo && !isSecure) colors.colorError else colors.onSurface.copy(alpha = 0.8f),
                         modifier = Modifier.size(20.dp)
@@ -364,7 +360,7 @@ internal fun AddressBarRow(
                             )
                         } else {
                             Icon(
-                                imageVector = Icons.Outlined.Translate,
+                                imageVector = ClintIcons.Translate,
                                 contentDescription = stringResource(R.string.translation_menu_translate),
                                 tint = if (translationState.isTranslated) colors.primary else colors.onSurface.copy(alpha = 0.8f),
                                 modifier = Modifier.size(20.dp)
@@ -391,7 +387,7 @@ internal fun AddressBarRow(
                                     .clickable(onClick = onMediaCaptureClick)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.SmartDisplay,
+                                    imageVector = ClintIcons.SmartDisplay,
                                     contentDescription = stringResource(R.string.menu_media_capture),
                                     tint = if (mediaCaptureCount > 0) colors.primary else colors.onSurface.copy(alpha = 0.8f),
                                     modifier = Modifier.size(22.dp)

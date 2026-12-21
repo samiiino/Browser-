@@ -1,27 +1,6 @@
 package com.jhaiian.clint.downloads
-import androidx.compose.material.icons.outlined.Abc
-import androidx.compose.material.icons.outlined.ArrowDownward
-import androidx.compose.material.icons.outlined.ArrowUpward
-import androidx.compose.material.icons.outlined.BugReport
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.DateRange
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.FormatSize
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.Pause
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.SwapVert
-import androidx.compose.material.icons.outlined.TravelExplore
-import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+
+import com.jhaiian.clint.ui.icons.ClintIcons
 import com.jhaiian.clint.ui.ClintDropdownMenu
 
 import com.jhaiian.clint.R
@@ -52,23 +31,23 @@ fun DownloadsSortMenu(
         expanded = expanded,
         onDismissRequest = onDismiss
     ) {
-        ListMenuItem(Icons.Outlined.Abc, stringResource(R.string.downloads_sort_by_name), sortKey == DownloadSortKey.NAME) {
+        ListMenuItem(ClintIcons.Abc, stringResource(R.string.downloads_sort_by_name), sortKey == DownloadSortKey.NAME) {
             onDismiss(); onSortByName()
         }
-        ListMenuItem(Icons.Outlined.DateRange, stringResource(R.string.downloads_sort_by_date), sortKey == DownloadSortKey.DATE) {
+        ListMenuItem(ClintIcons.DateRange, stringResource(R.string.downloads_sort_by_date), sortKey == DownloadSortKey.DATE) {
             onDismiss(); onSortByDate()
         }
-        ListMenuItem(Icons.Outlined.FormatSize, stringResource(R.string.downloads_sort_by_size), sortKey == DownloadSortKey.SIZE) {
+        ListMenuItem(ClintIcons.FormatSize, stringResource(R.string.downloads_sort_by_size), sortKey == DownloadSortKey.SIZE) {
             onDismiss(); onSortBySize()
         }
-        ListMenuItem(Icons.Outlined.SwapVert, stringResource(R.string.downloads_sort_by_status), sortKey == DownloadSortKey.STATUS) {
+        ListMenuItem(ClintIcons.SwapVert, stringResource(R.string.downloads_sort_by_status), sortKey == DownloadSortKey.STATUS) {
             onDismiss(); onSortByStatus()
         }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Outlined.ArrowUpward, stringResource(R.string.history_sort_ascending), sortOrder == ListSortOrder.ASCENDING) {
+        ListMenuItem(ClintIcons.ArrowUpward, stringResource(R.string.history_sort_ascending), sortOrder == ListSortOrder.ASCENDING) {
             onDismiss(); onSortAscending()
         }
-        ListMenuItem(Icons.Outlined.ArrowDownward, stringResource(R.string.history_sort_descending), sortOrder == ListSortOrder.DESCENDING) {
+        ListMenuItem(ClintIcons.ArrowDownward, stringResource(R.string.history_sort_descending), sortOrder == ListSortOrder.DESCENDING) {
             onDismiss(); onSortDescending()
         }
     }
@@ -89,14 +68,14 @@ fun DownloadsOverflowMenu(
         expanded = expanded,
         onDismissRequest = onDismiss
     ) {
-        ListMenuItem(Icons.Outlined.PlayArrow, stringResource(R.string.downloads_resume_all), false) { onDismiss(); onResumeAll() }
-        ListMenuItem(Icons.Outlined.Pause, stringResource(R.string.downloads_pause_all), false) { onDismiss(); onPauseAll() }
+        ListMenuItem(ClintIcons.PlayArrow, stringResource(R.string.downloads_resume_all), false) { onDismiss(); onResumeAll() }
+        ListMenuItem(ClintIcons.Pause, stringResource(R.string.downloads_pause_all), false) { onDismiss(); onPauseAll() }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Outlined.TravelExplore, stringResource(R.string.menu_grabber), false) { onDismiss(); onGrabber() }
+        ListMenuItem(ClintIcons.TravelExplore, stringResource(R.string.menu_grabber), false) { onDismiss(); onGrabber() }
         if (onDownloadLog != null) {
-            ListMenuItem(Icons.Outlined.BugReport, stringResource(R.string.download_log_title), false) { onDismiss(); onDownloadLog() }
+            ListMenuItem(ClintIcons.BugReport, stringResource(R.string.download_log_title), false) { onDismiss(); onDownloadLog() }
         }
-        ListMenuItem(Icons.Outlined.Settings, stringResource(R.string.download_settings_title), false) { onDismiss(); onSettings() }
+        ListMenuItem(ClintIcons.Settings, stringResource(R.string.download_settings_title), false) { onDismiss(); onSettings() }
     }
 }
 
@@ -142,26 +121,26 @@ fun DownloadItemOptionsMenu(
         expanded = expanded,
         onDismissRequest = onDismiss
     ) {
-        ListMenuItem(Icons.AutoMirrored.Outlined.OpenInNew, stringResource(R.string.action_open), false) { onDismiss(); onOpen() }
-        ListMenuItem(Icons.Outlined.Share, stringResource(R.string.download_menu_share), false) { onDismiss(); onShare() }
-        ListMenuItem(Icons.Outlined.Folder, stringResource(R.string.download_menu_open_folder), false) { onDismiss(); onOpenFolder() }
+        ListMenuItem(ClintIcons.OpenInNew, stringResource(R.string.action_open), false) { onDismiss(); onOpen() }
+        ListMenuItem(ClintIcons.Share, stringResource(R.string.download_menu_share), false) { onDismiss(); onShare() }
+        ListMenuItem(ClintIcons.Folder, stringResource(R.string.download_menu_open_folder), false) { onDismiss(); onOpenFolder() }
         if (item.status == DownloadStatus.COMPLETE) {
-            ListMenuItem(Icons.Outlined.Edit, stringResource(R.string.download_menu_rename), false) { onDismiss(); onRename() }
+            ListMenuItem(ClintIcons.Edit, stringResource(R.string.download_menu_rename), false) { onDismiss(); onRename() }
         }
-        ListMenuItem(Icons.Outlined.Refresh, stringResource(R.string.download_menu_redownload), false) { onDismiss(); onRedownload() }
-        ListMenuItem(Icons.Outlined.Download, stringResource(R.string.download_menu_redownload_options), false) { onDismiss(); onRedownloadOptions() }
+        ListMenuItem(ClintIcons.Refresh, stringResource(R.string.download_menu_redownload), false) { onDismiss(); onRedownload() }
+        ListMenuItem(ClintIcons.Download, stringResource(R.string.download_menu_redownload_options), false) { onDismiss(); onRedownloadOptions() }
         if (item.status in DownloadStatus.NOT_FINISHED) {
-            ListMenuItem(Icons.Outlined.Tune, stringResource(R.string.download_menu_change_settings), false) { onDismiss(); onChangeSettings() }
+            ListMenuItem(ClintIcons.Tune, stringResource(R.string.download_menu_change_settings), false) { onDismiss(); onChangeSettings() }
         }
         if (item.status != DownloadStatus.COMPLETE && item.mega == null) {
-            ListMenuItem(Icons.Outlined.Link, stringResource(R.string.download_menu_update_link), false) { onDismiss(); onUpdateLink() }
-            ListMenuItem(Icons.Outlined.Language, stringResource(R.string.download_menu_update_link_in_browser), false) { onDismiss(); onUpdateLinkInBrowser() }
+            ListMenuItem(ClintIcons.Link, stringResource(R.string.download_menu_update_link), false) { onDismiss(); onUpdateLink() }
+            ListMenuItem(ClintIcons.Language, stringResource(R.string.download_menu_update_link_in_browser), false) { onDismiss(); onUpdateLinkInBrowser() }
         }
-        ListMenuItem(Icons.Outlined.Delete, stringResource(R.string.download_menu_remove), false) { onDismiss(); onRemove() }
-        ListMenuItem(Icons.Outlined.ContentCopy, stringResource(R.string.download_menu_copy_link), false) { onDismiss(); onCopyLink() }
-        ListMenuItem(Icons.Outlined.ContentCopy, stringResource(R.string.download_menu_copy_filename), false) { onDismiss(); onCopyFilename() }
-        ListMenuItem(Icons.Outlined.ContentCopy, stringResource(R.string.download_menu_copy_path), false) { onDismiss(); onCopyPath() }
-        ListMenuItem(Icons.Outlined.Info, stringResource(R.string.download_menu_properties), false) { onDismiss(); onProperties() }
+        ListMenuItem(ClintIcons.Delete, stringResource(R.string.download_menu_remove), false) { onDismiss(); onRemove() }
+        ListMenuItem(ClintIcons.ContentCopy, stringResource(R.string.download_menu_copy_link), false) { onDismiss(); onCopyLink() }
+        ListMenuItem(ClintIcons.ContentCopy, stringResource(R.string.download_menu_copy_filename), false) { onDismiss(); onCopyFilename() }
+        ListMenuItem(ClintIcons.ContentCopy, stringResource(R.string.download_menu_copy_path), false) { onDismiss(); onCopyPath() }
+        ListMenuItem(ClintIcons.Info, stringResource(R.string.download_menu_properties), false) { onDismiss(); onProperties() }
     }
 }
 
@@ -179,10 +158,10 @@ fun DownloadsMultiItemOptionsMenu(
         expanded = expanded,
         onDismissRequest = onDismiss
     ) {
-        ListMenuItem(Icons.Outlined.Refresh, stringResource(R.string.download_menu_redownload), false) { onDismiss(); onRedownload() }
-        ListMenuItem(Icons.Outlined.Delete, stringResource(R.string.download_menu_remove), false) { onDismiss(); onRemove() }
-        ListMenuItem(Icons.Outlined.ContentCopy, stringResource(R.string.download_menu_copy_link), false) { onDismiss(); onCopyLink() }
-        ListMenuItem(Icons.Outlined.ContentCopy, stringResource(R.string.download_menu_copy_filename), false) { onDismiss(); onCopyFilename() }
-        ListMenuItem(Icons.Outlined.ContentCopy, stringResource(R.string.download_menu_copy_path), false) { onDismiss(); onCopyPath() }
+        ListMenuItem(ClintIcons.Refresh, stringResource(R.string.download_menu_redownload), false) { onDismiss(); onRedownload() }
+        ListMenuItem(ClintIcons.Delete, stringResource(R.string.download_menu_remove), false) { onDismiss(); onRemove() }
+        ListMenuItem(ClintIcons.ContentCopy, stringResource(R.string.download_menu_copy_link), false) { onDismiss(); onCopyLink() }
+        ListMenuItem(ClintIcons.ContentCopy, stringResource(R.string.download_menu_copy_filename), false) { onDismiss(); onCopyFilename() }
+        ListMenuItem(ClintIcons.ContentCopy, stringResource(R.string.download_menu_copy_path), false) { onDismiss(); onCopyPath() }
     }
 }

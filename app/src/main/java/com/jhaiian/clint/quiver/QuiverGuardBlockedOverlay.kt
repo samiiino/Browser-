@@ -1,7 +1,7 @@
 package com.jhaiian.clint.quiver
 
-import androidx.compose.material.icons.outlined.GppBad
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -85,7 +85,7 @@ fun QuiverGuardBlockedOverlay(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        Icons.Outlined.GppBad,
+                        ClintIcons.GppBad,
                         contentDescription = null,
                         tint = colors.colorError,
                         modifier = Modifier.size(48.dp)
@@ -137,7 +137,7 @@ fun QuiverGuardBlockedOverlay(
                     contentPadding = PaddingValues(horizontal = 28.dp, vertical = 14.dp),
                     modifier = Modifier.padding(top = 32.dp)
                 ) {
-                    Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(ClintIcons.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
                     Text(
                         stringResource(R.string.quiver_guard_blocked_page_go_back),
                         fontSize = 15.sp,

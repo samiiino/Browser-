@@ -1,5 +1,7 @@
 package com.jhaiian.clint.setup
 
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -22,14 +24,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.automirrored.outlined.ArrowForward
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.Tab
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -97,7 +91,7 @@ internal fun BrowserPreviewHero(modifier: Modifier = Modifier) {
                         .background(colors.surfaceVariant)
                         .padding(horizontal = 10.dp)
                 ) {
-                    Icon(Icons.Outlined.Lock, null, tint = primary, modifier = Modifier.size(15.dp))
+                    Icon(ClintIcons.Lock, null, tint = primary, modifier = Modifier.size(15.dp))
                     Spacer(Modifier.width(8.dp))
                     SkeletonLine(0.7f, line, shimmer.value)
                 }
@@ -107,7 +101,7 @@ internal fun BrowserPreviewHero(modifier: Modifier = Modifier) {
                         .size(22.dp)
                         .border(2.dp, colors.secondaryText, RoundedCornerShape(8.dp))
                 )
-                Icon(Icons.Outlined.MoreVert, null, tint = colors.secondaryText, modifier = Modifier.size(22.dp))
+                Icon(ClintIcons.MoreVert, null, tint = colors.secondaryText, modifier = Modifier.size(22.dp))
             }
             Spacer(Modifier.height(6.dp))
             Box(
@@ -157,8 +151,8 @@ internal fun BrowserPreviewHero(modifier: Modifier = Modifier) {
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Icon(Icons.AutoMirrored.Outlined.ArrowBack, null, tint = colors.secondaryText, modifier = Modifier.size(20.dp))
-                Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, tint = colors.secondaryText.copy(alpha = 0.5f), modifier = Modifier.size(20.dp))
+                Icon(ClintIcons.ArrowBack, null, tint = colors.secondaryText, modifier = Modifier.size(20.dp))
+                Icon(ClintIcons.ArrowForward, null, tint = colors.secondaryText.copy(alpha = 0.5f), modifier = Modifier.size(20.dp))
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
@@ -166,10 +160,10 @@ internal fun BrowserPreviewHero(modifier: Modifier = Modifier) {
                         .clip(CircleShape)
                         .background(primary)
                 ) {
-                    Icon(Icons.Outlined.Home, null, tint = colors.onPrimary, modifier = Modifier.size(20.dp))
+                    Icon(ClintIcons.Home, null, tint = colors.onPrimary, modifier = Modifier.size(20.dp))
                 }
-                Icon(Icons.Outlined.Tab, null, tint = colors.secondaryText, modifier = Modifier.size(20.dp))
-                Icon(Icons.Outlined.Settings, null, tint = colors.secondaryText, modifier = Modifier.size(20.dp))
+                Icon(ClintIcons.Tab, null, tint = colors.secondaryText, modifier = Modifier.size(20.dp))
+                Icon(ClintIcons.Settings, null, tint = colors.secondaryText, modifier = Modifier.size(20.dp))
             }
         }
     }
@@ -370,7 +364,7 @@ internal fun SearchHero(engineName: String, engineUrl: String, modifier: Modifie
                     .border(2.dp, primary, CircleShape)
                     .padding(start = 16.dp, end = 8.dp)
             ) {
-                Icon(Icons.Outlined.Search, null, tint = primary, modifier = Modifier.size(22.dp))
+                Icon(ClintIcons.Search, null, tint = primary, modifier = Modifier.size(22.dp))
                 Spacer(Modifier.width(10.dp))
                 Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
                     Text(
@@ -431,7 +425,7 @@ internal fun SearchHero(engineName: String, engineUrl: String, modifier: Modifie
                                 translationX = (1f - v) * 24.dp.toPx()
                             }
                     ) {
-                        Icon(Icons.Outlined.Search, null, tint = colors.secondaryText, modifier = Modifier.size(18.dp))
+                        Icon(ClintIcons.Search, null, tint = colors.secondaryText, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(12.dp))
                         Box(
                             Modifier

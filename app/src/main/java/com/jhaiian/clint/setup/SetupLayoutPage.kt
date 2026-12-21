@@ -1,5 +1,7 @@
 package com.jhaiian.clint.setup
 
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.browser.toolbar.ToolbarPrefs
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.ScrollState
@@ -9,7 +11,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.UnfoldLess
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -114,7 +115,7 @@ internal fun SetupLayoutPage(state: SetupUiState, metrics: PageMetrics, scrollSt
         }
         Spacer(Modifier.height(22.dp))
         SetupToggleCard(
-            icon = Icons.Outlined.UnfoldLess,
+            icon = ClintIcons.UnfoldLess,
             title = stringResource(R.string.setup_layout_hide_on_scroll_title),
             body = stringResource(R.string.setup_layout_hide_on_scroll),
             checked = hideOnScroll,

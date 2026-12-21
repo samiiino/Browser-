@@ -1,7 +1,7 @@
 package com.jhaiian.clint.tabs
 
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Search
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -116,7 +116,7 @@ internal fun TabMenuTopBar(
             }
             if (!selectionMode) {
                 IconButton(onClick = onOpenSearch) {
-                    Icon(Icons.Outlined.Search, contentDescription = stringResource(R.string.tab_menu_search_hint), tint = colors.primary)
+                    Icon(ClintIcons.Search, contentDescription = stringResource(R.string.tab_menu_search_hint), tint = colors.primary)
                 }
             }
             AnimatedContent(
@@ -126,7 +126,7 @@ internal fun TabMenuTopBar(
             ) { inSelectionMode ->
                 Box {
                     IconButton(onClick = { overflowMenuExpanded = true }) {
-                        Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.tab_menu_overflow_desc), tint = colors.primary)
+                        Icon(ClintIcons.MoreVert, contentDescription = stringResource(R.string.tab_menu_overflow_desc), tint = colors.primary)
                     }
                     if (inSelectionMode) {
                         TabSelectionOverflowMenu(

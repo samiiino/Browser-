@@ -1,10 +1,7 @@
 package com.jhaiian.clint.grabber
 
-import androidx.compose.material.icons.outlined.BrokenImage
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.RadioButtonUnchecked
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import android.graphics.BitmapFactory
 import android.util.LruCache
 import androidx.activity.compose.BackHandler
@@ -197,7 +194,7 @@ private fun ViewerBar(
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(onClick = onClose) {
-            Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.action_close), tint = Color.White)
+            Icon(ClintIcons.Close, contentDescription = stringResource(R.string.action_close), tint = Color.White)
         }
         Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
             Text(
@@ -212,13 +209,13 @@ private fun ViewerBar(
         }
         IconButton(onClick = onToggleSelect) {
             Icon(
-                if (selected) Icons.Outlined.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
+                if (selected) ClintIcons.CheckCircle else ClintIcons.RadioButtonUnchecked,
                 contentDescription = stringResource(if (selected) R.string.grabber_item_deselect else R.string.grabber_item_select),
                 tint = Color.White
             )
         }
         IconButton(onClick = onDownload) {
-            Icon(Icons.Outlined.Download, contentDescription = stringResource(R.string.action_download), tint = Color.White)
+            Icon(ClintIcons.Download, contentDescription = stringResource(R.string.action_download), tint = Color.White)
         }
     }
 }
@@ -302,7 +299,7 @@ private fun ViewerPage(link: GrabberLink, session: GrabberSession, referer: Stri
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.padding(32.dp)
             ) {
-                Icon(Icons.Outlined.BrokenImage, contentDescription = null, tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(48.dp))
+                Icon(ClintIcons.BrokenImage, contentDescription = null, tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(48.dp))
                 Text(
                     stringResource(R.string.grabber_preview_error),
                     color = Color.White.copy(alpha = 0.8f),

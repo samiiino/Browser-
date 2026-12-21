@@ -1,8 +1,7 @@
 package com.jhaiian.clint.settings.browser
 
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.Edit
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.ClintDialogButton
 import com.jhaiian.clint.ui.ClintDialogFooter
 import androidx.compose.foundation.layout.Column
@@ -68,10 +67,10 @@ internal fun CustomEngineOptions(
                 )
             }
             IconButton(onClick = { onEdit(engine) }) {
-                Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.action_edit), tint = colors.iconTint)
+                Icon(ClintIcons.Edit, contentDescription = stringResource(R.string.action_edit), tint = colors.iconTint)
             }
             IconButton(onClick = { onDelete(engine) }) {
-                Icon(Icons.Outlined.DeleteOutline, contentDescription = stringResource(R.string.action_delete), tint = colors.colorError)
+                Icon(ClintIcons.DeleteOutline, contentDescription = stringResource(R.string.action_delete), tint = colors.colorError)
             }
         }
     }
@@ -80,7 +79,7 @@ internal fun CustomEngineOptions(
         cardBackground = colors.surfaceVariant, primary = colors.primary,
         contentPadding = SettingsPickerOptionContentPadding, bottomSpacing = SettingsPickerOptionBottomSpacing
     ) {
-        Icon(Icons.Outlined.Add, contentDescription = null, tint = colors.primary, modifier = Modifier.size(24.dp))
+        Icon(ClintIcons.Add, contentDescription = null, tint = colors.primary, modifier = Modifier.size(24.dp))
         Column(Modifier.weight(1f).padding(start = 12.dp, end = 8.dp)) {
             Text(
                 stringResource(if (forSuggestions) R.string.custom_engine_add_suggestions else R.string.custom_engine_add),

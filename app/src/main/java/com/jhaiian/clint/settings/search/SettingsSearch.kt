@@ -1,7 +1,7 @@
 package com.jhaiian.clint.settings.search
 
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
@@ -196,7 +196,7 @@ fun SettingsSearchToolbar(
     Surface(color = colors.background, modifier = Modifier.statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onClose) {
-                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
+                Icon(ClintIcons.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
             }
             ClintSearchField(
                 query = query,
@@ -254,7 +254,7 @@ private fun SearchMessage(text: String, showIcon: Boolean) {
     Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             if (showIcon) {
-                Icon(Icons.Outlined.Search, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(48.dp))
+                Icon(ClintIcons.Search, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(48.dp))
             }
             Text(
                 text,

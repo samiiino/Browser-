@@ -1,8 +1,7 @@
 package com.jhaiian.clint.userscripts
 
-import androidx.compose.material.icons.outlined.ArrowDownward
-import androidx.compose.material.icons.outlined.ArrowUpward
-import androidx.compose.material.icons.outlined.Close
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import android.content.Context
 import android.graphics.Color as AndroidColor
 import android.graphics.Typeface
@@ -408,7 +407,7 @@ private fun FindReplaceBar(
         Column(Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
             Row(Modifier.fillMaxWidth().height(44.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = { codeView?.clearMatches(); onClose() }) {
-                    Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.action_close_search), tint = colors.iconTint)
+                    Icon(ClintIcons.Close, contentDescription = stringResource(R.string.action_close_search), tint = colors.iconTint)
                 }
                 val queryState = rememberSyncedTextFieldState(query) { runSearch(it) }
                 BasicTextField(
@@ -439,7 +438,7 @@ private fun FindReplaceBar(
                         matchIndex = if (matchIndex <= 1) matchCount else matchIndex - 1
                     }
                 }) {
-                    Icon(Icons.Outlined.ArrowUpward, contentDescription = stringResource(R.string.user_scripts_editor_find_prev_desc), tint = colors.iconTint)
+                    Icon(ClintIcons.ArrowUpward, contentDescription = stringResource(R.string.user_scripts_editor_find_prev_desc), tint = colors.iconTint)
                 }
                 IconButton(onClick = {
                     if (matchCount > 0) {
@@ -447,7 +446,7 @@ private fun FindReplaceBar(
                         matchIndex = if (matchIndex >= matchCount) 1 else matchIndex + 1
                     }
                 }) {
-                    Icon(Icons.Outlined.ArrowDownward, contentDescription = stringResource(R.string.user_scripts_editor_find_next_desc), tint = colors.iconTint)
+                    Icon(ClintIcons.ArrowDownward, contentDescription = stringResource(R.string.user_scripts_editor_find_next_desc), tint = colors.iconTint)
                 }
             }
             Row(Modifier.fillMaxWidth().height(44.dp), verticalAlignment = Alignment.CenterVertically) {

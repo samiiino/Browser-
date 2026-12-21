@@ -1,11 +1,7 @@
 package com.jhaiian.clint.grabber
 
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Deselect
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.Visibility
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -102,16 +98,16 @@ internal fun GrabberItemSheet(
                     }
                 }
                 if (canPreview) {
-                    SheetRow(Icons.Outlined.Visibility, stringResource(R.string.grabber_item_preview), dismissThen(onPreview))
+                    SheetRow(ClintIcons.Visibility, stringResource(R.string.grabber_item_preview), dismissThen(onPreview))
                 }
                 SheetRow(
-                    if (selected) Icons.Outlined.Deselect else Icons.Outlined.Check,
+                    if (selected) ClintIcons.Deselect else ClintIcons.Check,
                     stringResource(if (selected) R.string.grabber_item_deselect else R.string.grabber_item_select),
                     dismissThen(onToggleSelect)
                 )
-                SheetRow(Icons.Outlined.ContentCopy, stringResource(R.string.downloads_sheet_copy_link), dismissThen(onCopyLink))
-                SheetRow(Icons.Outlined.Share, stringResource(R.string.download_menu_share), dismissThen(onShareLink))
-                SheetRow(Icons.Outlined.Language, stringResource(R.string.link_open_in_new_tab), dismissThen(onOpenInBrowser))
+                SheetRow(ClintIcons.ContentCopy, stringResource(R.string.downloads_sheet_copy_link), dismissThen(onCopyLink))
+                SheetRow(ClintIcons.Share, stringResource(R.string.download_menu_share), dismissThen(onShareLink))
+                SheetRow(ClintIcons.Language, stringResource(R.string.link_open_in_new_tab), dismissThen(onOpenInBrowser))
             }
         }
     }

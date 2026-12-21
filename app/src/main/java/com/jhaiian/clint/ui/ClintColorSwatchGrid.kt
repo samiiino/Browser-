@@ -1,7 +1,7 @@
 package com.jhaiian.clint.ui
 
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Palette
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -80,7 +80,7 @@ fun ClintColorSwatchGrid(
                             contentAlignment = Alignment.Center
                         ) {
                             if (isSelected) {
-                                Icon(Icons.Outlined.Check, contentDescription = null, tint = swatchContentColor(cell), modifier = Modifier.size(22.dp))
+                                Icon(ClintIcons.Check, contentDescription = null, tint = swatchContentColor(cell), modifier = Modifier.size(22.dp))
                             }
                         }
                     } else {
@@ -97,13 +97,13 @@ fun ClintColorSwatchGrid(
                             contentAlignment = Alignment.Center
                         ) {
                             if (isCustom) {
-                                Icon(Icons.Outlined.Check, contentDescription = null, tint = swatchContentColor(selected), modifier = Modifier.size(22.dp))
+                                Icon(ClintIcons.Check, contentDescription = null, tint = swatchContentColor(selected), modifier = Modifier.size(22.dp))
                             } else {
                                 Box(
                                     Modifier.size(swatchSize - 14.dp).clip(CircleShape).background(colors.popupBackground),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Icon(Icons.Outlined.Palette, contentDescription = null, tint = colors.primary, modifier = Modifier.size(16.dp))
+                                    Icon(ClintIcons.Palette, contentDescription = null, tint = colors.primary, modifier = Modifier.size(16.dp))
                                 }
                             }
                         }

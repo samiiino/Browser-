@@ -1,8 +1,6 @@
 package com.jhaiian.clint.browser.sheets
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.automirrored.outlined.ChromeReaderMode
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+
+import com.jhaiian.clint.ui.icons.ClintIcons
 import com.jhaiian.clint.ui.rememberClintSheetState
 import com.jhaiian.clint.ui.theme.SystemDarkState
 
@@ -146,7 +144,7 @@ internal fun ContentPreviewSheet(request: ContentPreviewRequest, activity: MainA
                         Image(favicon!!.asImageBitmap(), contentDescription = null, modifier = Modifier.size(20.dp))
                     } else {
                         Icon(
-                            if (request.isReaderMode) Icons.AutoMirrored.Outlined.ChromeReaderMode else Icons.Outlined.Public,
+                            if (request.isReaderMode) ClintIcons.ChromeReaderMode else ClintIcons.Public,
                             contentDescription = null,
                             tint = colors.iconTint,
                             modifier = Modifier.size(20.dp)
@@ -161,10 +159,10 @@ internal fun ContentPreviewSheet(request: ContentPreviewRequest, activity: MainA
                         onDismiss()
                         activity.onPreviewOpenInNewTab(currentUrl)
                     }, modifier = Modifier.size(44.dp)) {
-                        Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = stringResource(R.string.link_open_in_new_tab), tint = colors.iconTint)
+                        Icon(ClintIcons.OpenInNew, contentDescription = stringResource(R.string.link_open_in_new_tab), tint = colors.iconTint)
                     }
                     IconButton(onClick = onDismiss, modifier = Modifier.size(44.dp)) {
-                        Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.close_tab), tint = Color.White)
+                        Icon(ClintIcons.Close, contentDescription = stringResource(R.string.close_tab), tint = Color.White)
                     }
                 }
             }

@@ -1,15 +1,7 @@
 package com.jhaiian.clint.blocker.additional
 
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Checklist
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.SearchOff
-import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.ClintDialogButton
 import com.jhaiian.clint.ui.ClintDialogFooter
 
@@ -154,7 +146,7 @@ fun AdditionalWebsitesScreen(
                         containerColor = colors.buttonBackground, contentColor = colors.buttonIconTint,
                         modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(bottom = 24.dp, end = 20.dp)
                     ) {
-                        Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.action_delete))
+                        Icon(ClintIcons.Delete, contentDescription = stringResource(R.string.action_delete))
                     }
                 }
                 if (showAddFab) {
@@ -163,7 +155,7 @@ fun AdditionalWebsitesScreen(
                         containerColor = colors.buttonBackground, contentColor = colors.buttonIconTint,
                         modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(bottom = 24.dp, end = 20.dp)
                     ) {
-                        Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.additional_websites_add_fab_desc))
+                        Icon(ClintIcons.Add, contentDescription = stringResource(R.string.additional_websites_add_fab_desc))
                     }
                 }
             }
@@ -192,7 +184,7 @@ private fun AdditionalWebsitesToolbar(
         Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
                 Icon(
-                    if (state.isInSelectionMode) Icons.Outlined.Close else Icons.AutoMirrored.Outlined.ArrowBack,
+                    if (state.isInSelectionMode) ClintIcons.Close else ClintIcons.ArrowBack,
                     contentDescription = stringResource(if (state.isInSelectionMode) R.string.history_cancel_selection_desc else R.string.back),
                     tint = colors.onSurface
                 )
@@ -216,12 +208,12 @@ private fun AdditionalWebsitesToolbar(
 
             if (showToolbarIcons) {
                 IconButton(onClick = { state.isSearchMode = true }) {
-                    Icon(Icons.Outlined.Search, contentDescription = stringResource(R.string.history_search), tint = colors.iconTint)
+                    Icon(ClintIcons.Search, contentDescription = stringResource(R.string.history_search), tint = colors.iconTint)
                 }
             }
             if (state.isInSelectionMode) {
                 IconButton(onClick = { state.selectAll(displayed.map { it.id }) }) {
-                    Icon(Icons.Outlined.Checklist, contentDescription = stringResource(R.string.history_more_options), tint = colors.primary)
+                    Icon(ClintIcons.Checklist, contentDescription = stringResource(R.string.history_more_options), tint = colors.primary)
                 }
             }
         }
@@ -247,7 +239,7 @@ private fun AdditionalWebsitesSwitchCard(enabled: Boolean, count: Int, onToggle:
                 .background(if (enabled) colors.primary.copy(alpha = 0.18f) else colors.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.Outlined.Shield, contentDescription = null, tint = if (enabled) colors.primary else colors.iconTint, modifier = Modifier.size(22.dp))
+            Icon(ClintIcons.Shield, contentDescription = null, tint = if (enabled) colors.primary else colors.iconTint, modifier = Modifier.size(22.dp))
         }
         Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
             Text(stringResource(R.string.additional_websites_master_switch_title), color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
@@ -276,7 +268,7 @@ private fun AdditionalWebsitesEmptyState(isFiltered: Boolean, onAdd: () -> Unit,
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                if (isFiltered) Icons.Outlined.SearchOff else Icons.Outlined.Language,
+                if (isFiltered) ClintIcons.SearchOff else ClintIcons.Language,
                 contentDescription = null,
                 tint = colors.iconTint,
                 modifier = Modifier.size(32.dp)
@@ -308,7 +300,7 @@ private fun AdditionalWebsitesEmptyState(isFiltered: Boolean, onAdd: () -> Unit,
                     .padding(start = 16.dp, end = 20.dp, top = 10.dp, bottom = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Outlined.Add, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(20.dp))
+                Icon(ClintIcons.Add, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(20.dp))
                 Text(
                     stringResource(R.string.additional_websites_add_fab_desc),
                     color = colors.onPrimary,
@@ -348,7 +340,7 @@ private fun AdditionalWebsiteRuleRow(
             Modifier.size(40.dp).clip(RoundedCornerShape(16.dp)).background(colors.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.Outlined.Language, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
+            Icon(ClintIcons.Language, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
         }
         Column(Modifier.weight(1f).padding(start = 14.dp)) {
             Text(rule.host, color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -363,14 +355,14 @@ private fun AdditionalWebsiteRuleRow(
             Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
                 if (isSelected) {
                     Icon(
-                        Icons.Outlined.CheckCircle, contentDescription = null,
+                        ClintIcons.CheckCircle, contentDescription = null,
                         tint = colors.primary, modifier = Modifier.size(24.dp)
                     )
                 }
             }
         } else {
             IconButton(onClick = onDeleteClick) {
-                Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.action_delete), tint = colors.iconTint)
+                Icon(ClintIcons.Delete, contentDescription = stringResource(R.string.action_delete), tint = colors.iconTint)
             }
         }
     }

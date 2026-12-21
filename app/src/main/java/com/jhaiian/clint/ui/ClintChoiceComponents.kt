@@ -1,6 +1,7 @@
 package com.jhaiian.clint.ui
 
-import androidx.compose.material.icons.outlined.Check
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -83,7 +84,7 @@ fun RowScope.CheckSlot(visible: Boolean, tint: Color) {
     Box(Modifier.size(22.dp), contentAlignment = Alignment.Center) {
         if (visible) {
             Icon(
-                imageVector = Icons.Outlined.Check,
+                imageVector = ClintIcons.Check,
                 contentDescription = null,
                 tint = tint
             )

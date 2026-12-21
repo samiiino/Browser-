@@ -1,14 +1,7 @@
 package com.jhaiian.clint.browser.home
 
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.FolderOpen
-import androidx.compose.material.icons.outlined.Tab
-import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material.icons.automirrored.outlined.DriveFileMove
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
@@ -285,21 +278,21 @@ internal fun ClintHomeScreen(activity: MainActivity, state: MainUiState, modifie
     }
 
     fun siteMenu(site: HomeSiteTile): List<HomeMenuEntry> = buildList {
-        add(HomeMenuEntry(Icons.AutoMirrored.Outlined.OpenInNew, openNewTabLabel) { activity.openNewTab(false, site.url) })
-        add(HomeMenuEntry(Icons.Outlined.Edit, editLabel) { editRequest = HomeEditRequest(site) })
+        add(HomeMenuEntry(ClintIcons.OpenInNew, openNewTabLabel) { activity.openNewTab(false, site.url) })
+        add(HomeMenuEntry(ClintIcons.Edit, editLabel) { editRequest = HomeEditRequest(site) })
         if (tiles.folderOf(site.id) != null) {
-            add(HomeMenuEntry(Icons.AutoMirrored.Outlined.DriveFileMove, moveOutLabel) { commitTiles(tiles.moveSiteOutOfFolder(site.id)) })
+            add(HomeMenuEntry(ClintIcons.DriveFileMove, moveOutLabel) { commitTiles(tiles.moveSiteOutOfFolder(site.id)) })
         } else {
-            add(HomeMenuEntry(Icons.Outlined.Folder, moveToFolderLabel) { moveSiteId = site.id })
+            add(HomeMenuEntry(ClintIcons.Folder, moveToFolderLabel) { moveSiteId = site.id })
         }
-        add(HomeMenuEntry(Icons.Outlined.Delete, removeLabel) { commitTiles(tiles.removeSite(site.id)) })
+        add(HomeMenuEntry(ClintIcons.Delete, removeLabel) { commitTiles(tiles.removeSite(site.id)) })
     }
 
     fun tileMenu(tile: HomeTile): List<HomeMenuEntry> = when (tile) {
         is HomeSiteTile -> siteMenu(tile)
         is HomeFolderTile -> listOf(
-            HomeMenuEntry(Icons.Outlined.Edit, renameLabel) { renameFolderId = tile.id },
-            HomeMenuEntry(Icons.Outlined.FolderOpen, ungroupLabel) { commitTiles(tiles.ungroup(tile.id)) }
+            HomeMenuEntry(ClintIcons.Edit, renameLabel) { renameFolderId = tile.id },
+            HomeMenuEntry(ClintIcons.FolderOpen, ungroupLabel) { commitTiles(tiles.ungroup(tile.id)) }
         )
     }
 
@@ -316,8 +309,8 @@ internal fun ClintHomeScreen(activity: MainActivity, state: MainUiState, modifie
     val pinRecent: (HomeSite) -> Unit = { site -> commitTiles(tiles + HomeSiteTile(newHomeTileId(), site.url, site.title)) }
     val recentMenu: (HomeSite) -> List<HomeMenuEntry> = { site ->
         listOf(
-            HomeMenuEntry(Icons.Outlined.Add, addToFavoritesLabel) { pinRecent(site) },
-            HomeMenuEntry(Icons.AutoMirrored.Outlined.OpenInNew, openNewTabLabel) { activity.openNewTab(false, site.url) }
+            HomeMenuEntry(ClintIcons.Add, addToFavoritesLabel) { pinRecent(site) },
+            HomeMenuEntry(ClintIcons.OpenInNew, openNewTabLabel) { activity.openNewTab(false, site.url) }
         )
     }
 
@@ -417,9 +410,9 @@ internal fun ClintHomeScreen(activity: MainActivity, state: MainUiState, modifie
                 HOMEPAGE_ACTION_SETTINGS -> HomeAction(homepageActionIcon(key), homepageActionLabel(key)) { activity.onMenuSettings() }
                 HOMEPAGE_ACTION_PROFILES -> HomeAction(homepageActionIcon(key), homepageActionLabel(key)) { activity.onMenuOpenProfiles() }
                 else -> if (isIncognito) {
-                    HomeAction(Icons.Outlined.Tab, R.string.home_normal_mode) { activity.switchToTabMode(false) }
+                    HomeAction(ClintIcons.Tab, R.string.home_normal_mode) { activity.switchToTabMode(false) }
                 } else {
-                    HomeAction(Icons.Outlined.VisibilityOff, R.string.incognito) { activity.switchToTabMode(true) }
+                    HomeAction(ClintIcons.VisibilityOff, R.string.incognito) { activity.switchToTabMode(true) }
                 }
             }
         }

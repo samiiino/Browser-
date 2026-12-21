@@ -1,20 +1,7 @@
 package com.jhaiian.clint.settings.backuprestore
 
-import androidx.compose.material.icons.outlined.AppShortcut
-import androidx.compose.material.icons.outlined.Bookmark
-import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.Cookie
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.PrivacyTip
-import androidx.compose.material.icons.outlined.Security
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material.icons.outlined.SwitchAccount
-import androidx.compose.material.icons.outlined.SystemUpdate
-import androidx.compose.material.icons.outlined.Tab
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.ClintDialogButton
 import com.jhaiian.clint.ui.ClintDialogFooter
 import com.jhaiian.clint.settings.common.SettingsGroup
@@ -109,19 +96,19 @@ private fun categoryDescRes(category: BackupCategory): Int = when (category) {
 }
 
 private fun categoryIcon(category: BackupCategory): ImageVector = when (category) {
-    BackupCategory.SETTINGS -> Icons.Outlined.Settings
-    BackupCategory.TABS -> Icons.Outlined.Tab
-    BackupCategory.DOWNLOADS -> Icons.Outlined.Download
-    BackupCategory.USER_SCRIPTS -> Icons.Outlined.Code
-    BackupCategory.WEBSITE_BLOCKER -> Icons.Outlined.Shield
-    BackupCategory.QUIVER_GUARD -> Icons.Outlined.Security
-    BackupCategory.COOKIES -> Icons.Outlined.Cookie
-    BackupCategory.PROFILES -> Icons.Outlined.SwitchAccount
-    BackupCategory.BOOKMARKS -> Icons.Outlined.Bookmark
-    BackupCategory.SEARCH_HISTORY -> Icons.Outlined.History
-    BackupCategory.SITE_PERMISSIONS -> Icons.Outlined.PrivacyTip
-    BackupCategory.SHORTCUTS -> Icons.Outlined.AppShortcut
-    BackupCategory.UPDATE_SETTINGS -> Icons.Outlined.SystemUpdate
+    BackupCategory.SETTINGS -> ClintIcons.Settings
+    BackupCategory.TABS -> ClintIcons.Tab
+    BackupCategory.DOWNLOADS -> ClintIcons.Download
+    BackupCategory.USER_SCRIPTS -> ClintIcons.Code
+    BackupCategory.WEBSITE_BLOCKER -> ClintIcons.Shield
+    BackupCategory.QUIVER_GUARD -> ClintIcons.Security
+    BackupCategory.COOKIES -> ClintIcons.Cookie
+    BackupCategory.PROFILES -> ClintIcons.SwitchAccount
+    BackupCategory.BOOKMARKS -> ClintIcons.Bookmark
+    BackupCategory.SEARCH_HISTORY -> ClintIcons.History
+    BackupCategory.SITE_PERMISSIONS -> ClintIcons.PrivacyTip
+    BackupCategory.SHORTCUTS -> ClintIcons.AppShortcut
+    BackupCategory.UPDATE_SETTINGS -> ClintIcons.SystemUpdate
 }
 
 private fun categoryNames(context: Context, categories: Collection<BackupCategory>): String =
@@ -132,7 +119,7 @@ internal fun PasswordVisibilityToggle(visible: Boolean, onToggle: () -> Unit) {
     val colors = LocalClintColors.current
     IconButton(onClick = onToggle) {
         Icon(
-            imageVector = if (visible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+            imageVector = if (visible) ClintIcons.VisibilityOff else ClintIcons.Visibility,
             contentDescription = stringResource(if (visible) R.string.backup_password_hide else R.string.backup_password_show),
             tint = colors.iconTint
         )

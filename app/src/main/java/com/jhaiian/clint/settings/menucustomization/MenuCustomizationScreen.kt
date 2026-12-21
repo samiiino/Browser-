@@ -1,17 +1,7 @@
 package com.jhaiian.clint.settings.menucustomization
 
-import androidx.compose.material.icons.outlined.Apps
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.DragIndicator
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.OpenInFull
-import androidx.compose.material.icons.outlined.RestartAlt
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.ToggleOn
-import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.automirrored.outlined.List
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
@@ -239,7 +229,7 @@ private fun MenuCustomizationToolbar(onBack: () -> Unit, onResetClick: () -> Uni
     Surface(color = colors.background, modifier = Modifier.statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
+                Icon(ClintIcons.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
             }
             Text(
                 stringResource(R.string.menu_customization_title),
@@ -251,7 +241,7 @@ private fun MenuCustomizationToolbar(onBack: () -> Unit, onResetClick: () -> Uni
                 modifier = Modifier.weight(1f).padding(start = 4.dp)
             )
             IconButton(onClick = onResetClick) {
-                Icon(Icons.Outlined.RestartAlt, contentDescription = stringResource(R.string.menu_customization_reset_desc), tint = colors.iconTint)
+                Icon(ClintIcons.RestartAlt, contentDescription = stringResource(R.string.menu_customization_reset_desc), tint = colors.iconTint)
             }
         }
     }
@@ -345,7 +335,7 @@ private fun MenuPreviewCard(state: MenuCustomizationUiState, onExpand: () -> Uni
             }
             IconButton(onClick = onExpand) {
                 Icon(
-                    imageVector = Icons.Outlined.OpenInFull,
+                    imageVector = ClintIcons.OpenInFull,
                     contentDescription = stringResource(R.string.homepage_preview_expand),
                     tint = colors.primary
                 )
@@ -602,7 +592,7 @@ private fun <T> MenuOptionsDropdown(
                 },
                 leadingIcon = { Icon(icon, contentDescription = null, tint = colors.primary, modifier = Modifier.size(20.dp)) },
                 trailingIcon = if (isSelected(value)) {
-                    { Icon(Icons.Outlined.Check, contentDescription = null, tint = colors.popupCheck, modifier = Modifier.size(18.dp)) }
+                    { Icon(ClintIcons.Check, contentDescription = null, tint = colors.popupCheck, modifier = Modifier.size(18.dp)) }
                 } else null,
                 onClick = { onPick(value) }
             )
@@ -679,7 +669,7 @@ private fun MenuCustomizeItemRow(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Outlined.DragIndicator,
+                imageVector = ClintIcons.DragIndicator,
                 contentDescription = stringResource(R.string.menu_customization_drag_handle_desc),
                 tint = colors.secondaryText,
                 modifier = Modifier.size(22.dp)
@@ -725,7 +715,7 @@ private fun MenuCustomizeItemRow(
                     fontWeight = FontWeight.Medium,
                     maxLines = 1
                 )
-                Icon(Icons.Outlined.ExpandMore, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(18.dp))
+                Icon(ClintIcons.ExpandMore, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(18.dp))
             }
             MenuOptionsDropdown(
                 expanded = open,
@@ -740,10 +730,10 @@ private fun MenuCustomizeItemRow(
 }
 
 private fun sectionIcon(section: MenuSection): ImageVector = when (section) {
-    MenuSection.GRID -> Icons.Outlined.Apps
-    MenuSection.TOGGLES -> Icons.Outlined.ToggleOn
-    MenuSection.LIST -> Icons.AutoMirrored.Outlined.List
-    MenuSection.HIDDEN -> Icons.Outlined.VisibilityOff
+    MenuSection.GRID -> ClintIcons.Apps
+    MenuSection.TOGGLES -> ClintIcons.ToggleOn
+    MenuSection.LIST -> ClintIcons.List
+    MenuSection.HIDDEN -> ClintIcons.VisibilityOff
 }
 
 @Composable
@@ -759,10 +749,10 @@ private fun PinnedSettingsNote() {
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Outlined.Info, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(18.dp))
+        Icon(ClintIcons.Info, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(18.dp))
         Column(Modifier.padding(start = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.Settings, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(14.dp))
+                Icon(ClintIcons.Settings, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(14.dp))
                 Text(
                     stringResource(R.string.settings),
                     color = colors.onSurface,

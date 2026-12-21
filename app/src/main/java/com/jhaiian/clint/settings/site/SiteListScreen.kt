@@ -1,13 +1,7 @@
 package com.jhaiian.clint.settings.site
 
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Checklist
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.automirrored.outlined.Sort
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.listscreen.ClintSearchField
 import com.jhaiian.clint.ui.listscreen.ListFastScroller
 import com.jhaiian.clint.ui.listscreen.ListSortKey
@@ -157,7 +151,7 @@ fun SiteListScreen(
                         contentColor = colors.buttonIconTint,
                         modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(bottom = 24.dp, end = 20.dp)
                     ) {
-                        Icon(Icons.Outlined.Delete, contentDescription = null)
+                        Icon(ClintIcons.Delete, contentDescription = null)
                     }
                 }
                 if (showAddFab) {
@@ -167,7 +161,7 @@ fun SiteListScreen(
                         contentColor = colors.buttonIconTint,
                         modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(bottom = 24.dp, end = 20.dp)
                     ) {
-                        Icon(Icons.Outlined.Add, contentDescription = null)
+                        Icon(ClintIcons.Add, contentDescription = null)
                     }
                 }
             }
@@ -193,7 +187,7 @@ private fun SiteListToolbar(
         ) {
             IconButton(onClick = onBack) {
                 Icon(
-                    if (state.isInSelectionMode) Icons.Outlined.Close else Icons.AutoMirrored.Outlined.ArrowBack,
+                    if (state.isInSelectionMode) ClintIcons.Close else ClintIcons.ArrowBack,
                     contentDescription = null, tint = colors.onSurface
                 )
             }
@@ -218,7 +212,7 @@ private fun SiteListToolbar(
                 if (!state.isInSelectionMode) {
                     Box {
                         IconButton(onClick = { state.sortMenuOpen = true }) {
-                            Icon(Icons.AutoMirrored.Outlined.Sort, contentDescription = null, tint = colors.iconTint)
+                            Icon(ClintIcons.Sort, contentDescription = null, tint = colors.iconTint)
                         }
                         SortMenu(
                             expanded = state.sortMenuOpen,
@@ -235,7 +229,7 @@ private fun SiteListToolbar(
                 if (state.isInSelectionMode) {
                     Box {
                         IconButton(onClick = { state.moreOptionsMenuOpen = true }) {
-                            Icon(Icons.Outlined.Checklist, contentDescription = null, tint = colors.iconTint)
+                            Icon(ClintIcons.Checklist, contentDescription = null, tint = colors.iconTint)
                         }
                         SelectionOptionsMenu(
                             expanded = state.moreOptionsMenuOpen,
@@ -247,7 +241,7 @@ private fun SiteListToolbar(
                     }
                 }
                 IconButton(onClick = { state.isSearchMode = true }) {
-                    Icon(Icons.Outlined.Search, contentDescription = null, tint = colors.iconTint)
+                    Icon(ClintIcons.Search, contentDescription = null, tint = colors.iconTint)
                 }
             }
         }
@@ -285,7 +279,7 @@ private fun SiteListRow(
             if (favicon != null) {
                 Image(bitmap = favicon.asImageBitmap(), contentDescription = null, modifier = Modifier.size(22.dp))
             } else {
-                Icon(Icons.Outlined.Public, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(22.dp))
+                Icon(ClintIcons.Public, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(22.dp))
             }
         }
         Column(Modifier.weight(1f).padding(start = 12.dp)) {

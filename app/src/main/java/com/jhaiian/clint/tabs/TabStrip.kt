@@ -1,16 +1,10 @@
 package com.jhaiian.clint.tabs
 
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.CreateNewFolder
-import androidx.compose.material.icons.outlined.DeleteSweep
-import androidx.compose.material.icons.outlined.LinkOff
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.VisibilityOff
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import android.content.Context
 import android.content.SharedPreferences
-import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -178,7 +172,7 @@ internal fun TabStrip(
             }
             IconButton(onClick = onNewTab, modifier = Modifier.size(40.dp)) {
                 Icon(
-                    Icons.Outlined.Add,
+                    ClintIcons.Add,
                     contentDescription = stringResource(if (state.isIncognito) R.string.new_incognito_tab else R.string.new_tab),
                     tint = colors.iconTint
                 )
@@ -272,7 +266,7 @@ private fun TabStripTab(
                     Image(favicon.asImageBitmap(), contentDescription = null, modifier = Modifier.size(16.dp).align(Alignment.TopStart))
                 } else {
                     Icon(
-                        if (preview.isIncognito) Icons.Outlined.VisibilityOff else Icons.Outlined.Public,
+                        if (preview.isIncognito) ClintIcons.VisibilityOff else ClintIcons.Public,
                         contentDescription = null,
                         tint = colors.secondaryText,
                         modifier = Modifier.size(16.dp).align(Alignment.TopStart)
@@ -305,7 +299,7 @@ private fun TabStripTab(
             } else if (active || width >= 128.dp) {
                 IconButton(onClick = onClose, modifier = Modifier.size(28.dp)) {
                     Icon(
-                        Icons.Outlined.Close,
+                        ClintIcons.Close,
                         contentDescription = stringResource(R.string.close_tab),
                         tint = colors.secondaryText,
                         modifier = Modifier.size(14.dp)
@@ -331,29 +325,29 @@ private fun TabStripTab(
             onDismissRequest = { menuExpanded = false }
         ) {
             ListMenuItem(
-                if (preview.isPinned) Icons.Outlined.PushPin else Icons.Outlined.PushPin,
+                if (preview.isPinned) ClintIcons.PushPin else ClintIcons.PushPin,
                 stringResource(if (preview.isPinned) R.string.tab_menu_unpin_tab else R.string.tab_menu_pin_tab),
                 checked = false
             ) {
                 menuExpanded = false; onTogglePin()
             }
-            ListMenuItem(Icons.Outlined.Close, stringResource(R.string.close_tab), checked = false) {
+            ListMenuItem(ClintIcons.Close, stringResource(R.string.close_tab), checked = false) {
                 menuExpanded = false; onClose()
             }
             if (canCloseOthers) {
-                ListMenuItem(Icons.Outlined.DeleteSweep, stringResource(R.string.tab_strip_close_others), checked = false) {
+                ListMenuItem(ClintIcons.DeleteSweep, stringResource(R.string.tab_strip_close_others), checked = false) {
                     menuExpanded = false; onCloseOthers()
                 }
             }
             if (group != null) {
-                ListMenuItem(Icons.Outlined.Add, stringResource(R.string.tab_group_new_tab_in_group), checked = false) {
+                ListMenuItem(ClintIcons.Add, stringResource(R.string.tab_group_new_tab_in_group), checked = false) {
                     menuExpanded = false; onNewTabInGroup()
                 }
-                ListMenuItem(Icons.Outlined.LinkOff, stringResource(R.string.tab_strip_remove_from_group), checked = false) {
+                ListMenuItem(ClintIcons.LinkOff, stringResource(R.string.tab_strip_remove_from_group), checked = false) {
                     menuExpanded = false; onRemoveFromGroup()
                 }
             } else if (canGroup && !preview.isPinned) {
-                ListMenuItem(Icons.Outlined.CreateNewFolder, stringResource(R.string.tab_strip_add_to_new_group), checked = false) {
+                ListMenuItem(ClintIcons.CreateNewFolder, stringResource(R.string.tab_strip_add_to_new_group), checked = false) {
                     menuExpanded = false; onAddToNewGroup()
                 }
             }

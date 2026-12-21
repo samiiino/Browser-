@@ -1,9 +1,7 @@
 package com.jhaiian.clint.browser.home
 
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Mic
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.VisibilityOff
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -86,7 +84,7 @@ internal fun HomeHero(isIncognito: Boolean, showGlow: Boolean, compact: Boolean,
             ) {
                 if (isIncognito) {
                     Icon(
-                        imageVector = Icons.Outlined.VisibilityOff,
+                        imageVector = ClintIcons.VisibilityOff,
                         contentDescription = null,
                         tint = colors.primary,
                         modifier = Modifier.size(if (compact) 28.dp else 36.dp)
@@ -161,7 +159,7 @@ internal fun HomeSearchPill(
             modifier = Modifier.padding(start = 18.dp, end = if (showVoice) 6.dp else 18.dp)
         ) {
             Icon(
-                imageVector = Icons.Outlined.Search,
+                imageVector = ClintIcons.Search,
                 contentDescription = null,
                 tint = colors.primary,
                 modifier = Modifier.size(22.dp)
@@ -177,7 +175,7 @@ internal fun HomeSearchPill(
             if (showVoice) {
                 IconButton(onClick = onVoice) {
                     Icon(
-                        imageVector = Icons.Outlined.Mic,
+                        imageVector = ClintIcons.Mic,
                         contentDescription = stringResource(R.string.voice_search),
                         tint = colors.iconTint
                     )
@@ -260,7 +258,7 @@ internal fun HomeEmptyFavorites(onAdd: () -> Unit) {
             modifier = Modifier.padding(horizontal = 18.dp, vertical = 20.dp)
         ) {
             Icon(
-                imageVector = Icons.Outlined.Add,
+                imageVector = ClintIcons.Add,
                 contentDescription = null,
                 tint = colors.primary,
                 modifier = Modifier.size(24.dp)
@@ -422,7 +420,7 @@ internal fun HomeDesktopHero(isIncognito: Boolean, showGlow: Boolean, compact: B
                 ) {
                     if (isIncognito) {
                         Icon(
-                            imageVector = Icons.Outlined.VisibilityOff,
+                            imageVector = ClintIcons.VisibilityOff,
                             contentDescription = null,
                             tint = colors.primary,
                             modifier = Modifier.size(if (compact) 28.dp else 38.dp)

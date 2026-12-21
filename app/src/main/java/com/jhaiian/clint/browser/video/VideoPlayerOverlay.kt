@@ -1,26 +1,7 @@
 package com.jhaiian.clint.browser.video
 
-import androidx.compose.material.icons.outlined.AspectRatio
-import androidx.compose.material.icons.outlined.Audiotrack
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.ClosedCaption
-import androidx.compose.material.icons.outlined.FastForward
-import androidx.compose.material.icons.outlined.Forward10
-import androidx.compose.material.icons.outlined.Forward30
-import androidx.compose.material.icons.outlined.Forward5
-import androidx.compose.material.icons.outlined.Fullscreen
-import androidx.compose.material.icons.outlined.Headphones
-import androidx.compose.material.icons.outlined.HighQuality
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.LockOpen
-import androidx.compose.material.icons.outlined.Pause
-import androidx.compose.material.icons.outlined.PictureInPictureAlt
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Replay10
-import androidx.compose.material.icons.outlined.Replay30
-import androidx.compose.material.icons.outlined.Replay5
-import androidx.compose.material.icons.outlined.ScreenRotation
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import android.content.Context
 import android.media.AudioManager
 import android.os.Build
@@ -151,14 +132,14 @@ internal fun VideoFloatingBar(activity: MainActivity, state: MainUiState) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 4.dp)) {
                 if (activity.canEnterVideoPip()) {
                     IconButton(onClick = { activity.enterVideoTakeover(pip = true) }) {
-                        Icon(Icons.Outlined.PictureInPictureAlt, stringResource(R.string.video_player_popup), tint = colors.iconTint)
+                        Icon(ClintIcons.PictureInPictureAlt, stringResource(R.string.video_player_popup), tint = colors.iconTint)
                     }
                 }
                 IconButton(onClick = { activity.enterVideoTakeover(pip = false) }) {
-                    Icon(Icons.Outlined.Fullscreen, stringResource(R.string.video_player_fullscreen), tint = colors.iconTint)
+                    Icon(ClintIcons.Fullscreen, stringResource(R.string.video_player_fullscreen), tint = colors.iconTint)
                 }
                 IconButton(onClick = { video.dismissedId = candidate.id }) {
-                    Icon(Icons.Outlined.Close, stringResource(R.string.action_close), tint = colors.iconTint)
+                    Icon(ClintIcons.Close, stringResource(R.string.action_close), tint = colors.iconTint)
                 }
             }
         }
@@ -192,14 +173,14 @@ private fun VideoPlayerOverlayContent(video: VideoUiState, controller: VideoPlay
     val hideDelayMs = remember { VideoPlayerSettings.hideDelaySeconds(context) * 1000L }
     val hidden = remember { VideoPlayerSettings.hiddenButtons(context) }
     val skipBackIcon = when (skip) {
-        5 -> Icons.Outlined.Replay5
-        30 -> Icons.Outlined.Replay30
-        else -> Icons.Outlined.Replay10
+        5 -> ClintIcons.Replay5
+        30 -> ClintIcons.Replay30
+        else -> ClintIcons.Replay10
     }
     val skipForwardIcon = when (skip) {
-        5 -> Icons.Outlined.Forward5
-        30 -> Icons.Outlined.Forward30
-        else -> Icons.Outlined.Forward10
+        5 -> ClintIcons.Forward5
+        30 -> ClintIcons.Forward30
+        else -> ClintIcons.Forward10
     }
     val canPip = controller.canPip && VideoButton.PIP.key !in hidden
     val canBackground = controller.canBackground && VideoButton.BACKGROUND.key !in hidden
@@ -352,7 +333,7 @@ private fun VideoPlayerOverlayContent(video: VideoUiState, controller: VideoPlay
                         .windowInsetsPadding(WindowInsets.displayCutout)
                         .padding(horizontal = 4.dp, vertical = 8.dp)
                 ) {
-                    PlayerIcon(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.video_player_exit)) { controller.exit() }
+                    PlayerIcon(ClintIcons.ArrowBack, stringResource(R.string.video_player_exit)) { controller.exit() }
                     Text(
                         title,
                         color = Color.White,
@@ -362,9 +343,9 @@ private fun VideoPlayerOverlayContent(video: VideoUiState, controller: VideoPlay
                         modifier = Modifier.weight(1f).padding(end = 8.dp)
                     )
                     val trackButtons = listOf(
-                        Triple(VideoPanel.SUBTITLES, Icons.Outlined.ClosedCaption, R.string.video_player_subtitles) to video.subtitles,
-                        Triple(VideoPanel.AUDIO, Icons.Outlined.Audiotrack, R.string.video_player_audio) to video.audioTracks,
-                        Triple(VideoPanel.QUALITY, Icons.Outlined.HighQuality, R.string.video_player_quality) to video.qualities
+                        Triple(VideoPanel.SUBTITLES, ClintIcons.ClosedCaption, R.string.video_player_subtitles) to video.subtitles,
+                        Triple(VideoPanel.AUDIO, ClintIcons.Audiotrack, R.string.video_player_audio) to video.audioTracks,
+                        Triple(VideoPanel.QUALITY, ClintIcons.HighQuality, R.string.video_player_quality) to video.qualities
                     )
                     trackButtons.forEach { (button, options) ->
                         if (options.size > 1) {
@@ -397,7 +378,7 @@ private fun VideoPlayerOverlayContent(video: VideoUiState, controller: VideoPlay
                         modifier = Modifier.size(64.dp).clip(CircleShape).background(colors.primary)
                     ) {
                         Icon(
-                            if (video.paused) Icons.Outlined.PlayArrow else Icons.Outlined.Pause,
+                            if (video.paused) ClintIcons.PlayArrow else ClintIcons.Pause,
                             stringResource(if (video.paused) R.string.video_player_play else R.string.video_player_pause),
                             tint = colors.onPrimary,
                             modifier = Modifier.size(36.dp)
@@ -505,7 +486,7 @@ private fun VideoPlayerOverlayContent(video: VideoUiState, controller: VideoPlay
                                 .padding(horizontal = 12.dp, vertical = 12.dp)
                         )
                         if (VideoButton.FIT.key !in hidden) PlayerIcon(
-                            Icons.Outlined.AspectRatio,
+                            ClintIcons.AspectRatio,
                             stringResource(R.string.video_player_fit),
                             tint = if (panel == VideoPanel.FIT) activeColor else iconColor
                         ) {
@@ -513,12 +494,12 @@ private fun VideoPlayerOverlayContent(video: VideoUiState, controller: VideoPlay
                             panel = if (panel == VideoPanel.FIT) null else VideoPanel.FIT
                         }
                         if (canPip) {
-                            PlayerIcon(Icons.Outlined.PictureInPictureAlt, stringResource(R.string.video_player_popup)) { controller.enterPip() }
+                            PlayerIcon(ClintIcons.PictureInPictureAlt, stringResource(R.string.video_player_popup)) { controller.enterPip() }
                         }
                         if (canBackground) {
-                            PlayerIcon(Icons.Outlined.Headphones, stringResource(R.string.video_player_background)) { controller.playInBackground() }
+                            PlayerIcon(ClintIcons.Headphones, stringResource(R.string.video_player_background)) { controller.playInBackground() }
                         }
-                        if (canRotate) PlayerIcon(Icons.Outlined.ScreenRotation, stringResource(R.string.video_player_rotate)) {
+                        if (canRotate) PlayerIcon(ClintIcons.ScreenRotation, stringResource(R.string.video_player_rotate)) {
                             touchStamp++
                             controller.toggleRotation()
                         }
@@ -545,7 +526,7 @@ private fun VideoPlayerOverlayContent(video: VideoUiState, controller: VideoPlay
                 modifier = Modifier.size(48.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.45f))
             ) {
                 Icon(
-                    if (locked) Icons.Outlined.Lock else Icons.Outlined.LockOpen,
+                    if (locked) ClintIcons.Lock else ClintIcons.LockOpen,
                     stringResource(if (locked) R.string.video_player_unlock else R.string.video_player_lock),
                     tint = if (locked) activeColor else iconColor
                 )
@@ -555,7 +536,7 @@ private fun VideoPlayerOverlayContent(video: VideoUiState, controller: VideoPlay
         if (boosting) {
             OverlayChip(
                 text = stringResource(R.string.video_player_speed_value, formatRate(2f)),
-                icon = Icons.Outlined.FastForward,
+                icon = ClintIcons.FastForward,
                 modifier = Modifier.align(Alignment.TopCenter).padding(top = 56.dp)
             )
         }

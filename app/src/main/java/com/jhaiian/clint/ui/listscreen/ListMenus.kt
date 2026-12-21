@@ -1,11 +1,6 @@
 package com.jhaiian.clint.ui.listscreen
-import androidx.compose.material.icons.outlined.Abc
-import androidx.compose.material.icons.outlined.ArrowDownward
-import androidx.compose.material.icons.outlined.ArrowUpward
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.DateRange
-import androidx.compose.material.icons.outlined.SwapVert
+
+import com.jhaiian.clint.ui.icons.ClintIcons
 import com.jhaiian.clint.ui.ClintDropdownMenu
 
 import androidx.compose.foundation.layout.size
@@ -45,17 +40,17 @@ fun SortMenu(
         expanded = expanded,
         onDismissRequest = onDismiss
     ) {
-        ListMenuItem(Icons.Outlined.Abc, stringResource(R.string.history_sort_by_title), sortKey == ListSortKey.TITLE) {
+        ListMenuItem(ClintIcons.Abc, stringResource(R.string.history_sort_by_title), sortKey == ListSortKey.TITLE) {
             onDismiss(); onSortByTitle()
         }
-        ListMenuItem(Icons.Outlined.DateRange, secondarySortLabel, sortKey == ListSortKey.DATE_ADDED) {
+        ListMenuItem(ClintIcons.DateRange, secondarySortLabel, sortKey == ListSortKey.DATE_ADDED) {
             onDismiss(); onSortByDateAdded()
         }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Outlined.ArrowUpward, stringResource(R.string.history_sort_ascending), sortOrder == ListSortOrder.ASCENDING) {
+        ListMenuItem(ClintIcons.ArrowUpward, stringResource(R.string.history_sort_ascending), sortOrder == ListSortOrder.ASCENDING) {
             onDismiss(); onSortAscending()
         }
-        ListMenuItem(Icons.Outlined.ArrowDownward, stringResource(R.string.history_sort_descending), sortOrder == ListSortOrder.DESCENDING) {
+        ListMenuItem(ClintIcons.ArrowDownward, stringResource(R.string.history_sort_descending), sortOrder == ListSortOrder.DESCENDING) {
             onDismiss(); onSortDescending()
         }
     }
@@ -74,15 +69,15 @@ fun SelectionOptionsMenu(
         expanded = expanded,
         onDismissRequest = onDismiss
     ) {
-        ListMenuItem(Icons.Outlined.Check, stringResource(R.string.history_select_all), checked = false) {
+        ListMenuItem(ClintIcons.Check, stringResource(R.string.history_select_all), checked = false) {
             onDismiss(); onSelectAll()
         }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Outlined.SwapVert, stringResource(R.string.history_invert_selection), checked = false) {
+        ListMenuItem(ClintIcons.SwapVert, stringResource(R.string.history_invert_selection), checked = false) {
             onDismiss(); onInvertSelection()
         }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Outlined.Close, stringResource(R.string.history_deselect_all), checked = false) {
+        ListMenuItem(ClintIcons.Close, stringResource(R.string.history_deselect_all), checked = false) {
             onDismiss(); onDeselectAll()
         }
     }
@@ -102,7 +97,7 @@ fun ListMenuItem(icon: ImageVector, label: String, checked: Boolean, onClick: ()
         trailingIcon = if (checked) {
             {
                 Icon(
-                    Icons.Outlined.Check, contentDescription = null,
+                    ClintIcons.Check, contentDescription = null,
                     tint = colors.primary, modifier = Modifier.size(18.dp)
                 )
             }

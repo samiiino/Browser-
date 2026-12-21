@@ -1,6 +1,7 @@
 package com.jhaiian.clint.settings.browser
 
-import androidx.compose.material.icons.outlined.OpenInFull
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.settings.common.SettingsGroup
 import com.jhaiian.clint.settings.common.SettingSpec
 import android.content.SharedPreferences
@@ -194,7 +195,7 @@ private fun HomepagePreviewCard(layout: HomepageLayout, profileId: String?, enab
             }
             IconButton(onClick = onExpand) {
                 Icon(
-                    imageVector = Icons.Outlined.OpenInFull,
+                    imageVector = ClintIcons.OpenInFull,
                     contentDescription = stringResource(R.string.homepage_preview_expand),
                     tint = colors.primary
                 )

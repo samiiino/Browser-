@@ -1,7 +1,7 @@
 package com.jhaiian.clint.blocker.blockedpage
 
-import androidx.compose.material.icons.outlined.RestartAlt
-import androidx.compose.material.icons.outlined.Shield
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -67,7 +67,7 @@ fun WebsiteBlockedOverlay(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    Icons.Outlined.Shield,
+                    ClintIcons.Shield,
                     contentDescription = null,
                     tint = colors.colorError,
                     modifier = Modifier.size(48.dp)
@@ -117,7 +117,7 @@ fun WebsiteBlockedOverlay(
                 contentPadding = PaddingValues(horizontal = 28.dp, vertical = 14.dp),
                 modifier = Modifier.padding(top = 32.dp)
             ) {
-                Icon(Icons.Outlined.RestartAlt, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(ClintIcons.RestartAlt, contentDescription = null, modifier = Modifier.size(18.dp))
                 Text(
                     stringResource(R.string.website_blocked_return_button),
                     fontSize = 15.sp,

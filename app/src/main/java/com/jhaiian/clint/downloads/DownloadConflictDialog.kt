@@ -1,9 +1,7 @@
 package com.jhaiian.clint.downloads
 
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.FormatSize
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.Save
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
@@ -54,10 +52,10 @@ internal fun DownloadConflictDialog(request: DownloadConflictDialogRequest, onDi
         footer = { ClintDialogCancelFooter(onDismiss) }
     ) {
         request.onUpdateLink?.let { onUpdateLink ->
-            ActionSheetRow(Icons.Outlined.Link, stringResource(R.string.download_conflict_update_link)) { onDismiss(); onUpdateLink() }
+            ActionSheetRow(ClintIcons.Link, stringResource(R.string.download_conflict_update_link)) { onDismiss(); onUpdateLink() }
         }
-        ActionSheetRow(Icons.Outlined.Download, stringResource(R.string.download_conflict_add_duplicate)) { onDismiss(); request.onAddDuplicate() }
-        ActionSheetRow(Icons.Outlined.Save, stringResource(R.string.download_conflict_override)) { onDismiss(); request.onOverride() }
-        ActionSheetRow(Icons.Outlined.FormatSize, stringResource(R.string.download_conflict_rename)) { onDismiss(); request.onRename() }
+        ActionSheetRow(ClintIcons.Download, stringResource(R.string.download_conflict_add_duplicate)) { onDismiss(); request.onAddDuplicate() }
+        ActionSheetRow(ClintIcons.Save, stringResource(R.string.download_conflict_override)) { onDismiss(); request.onOverride() }
+        ActionSheetRow(ClintIcons.FormatSize, stringResource(R.string.download_conflict_rename)) { onDismiss(); request.onRename() }
     }
 }

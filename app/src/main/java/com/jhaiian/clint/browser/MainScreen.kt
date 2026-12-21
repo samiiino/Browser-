@@ -1,8 +1,6 @@
 package com.jhaiian.clint.browser
-import androidx.compose.material.icons.outlined.Bookmark
-import androidx.compose.material.icons.outlined.BookmarkBorder
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Refresh
+
+import com.jhaiian.clint.ui.icons.ClintIcons
 import com.jhaiian.clint.browser.delegates.closeTabFromStrip
 import com.jhaiian.clint.browser.delegates.performLeadingAction
 import com.jhaiian.clint.browser.home.ClintHomeScreen
@@ -884,8 +882,8 @@ private fun bottomActionEnabled(action: BottomBarAction, state: MainUiState): Bo
 }
 
 private fun bottomActionIcon(action: BottomBarAction, state: MainUiState): ImageVector = when (action) {
-    BottomBarAction.RELOAD -> if (state.isPageLoading) Icons.Outlined.Close else Icons.Outlined.Refresh
-    BottomBarAction.BOOKMARK -> if (state.isBookmarked) Icons.Outlined.Bookmark else Icons.Outlined.BookmarkBorder
+    BottomBarAction.RELOAD -> if (state.isPageLoading) ClintIcons.Close else ClintIcons.Refresh
+    BottomBarAction.BOOKMARK -> if (state.isBookmarked) ClintIcons.Bookmark else ClintIcons.BookmarkBorder
     else -> action.icon()
 }
 

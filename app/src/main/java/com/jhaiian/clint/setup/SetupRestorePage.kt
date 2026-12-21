@@ -1,5 +1,7 @@
 package com.jhaiian.clint.setup
 
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ScrollState
@@ -7,7 +9,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Restore
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -225,12 +226,12 @@ internal fun SetupRestorePage(
         )
     }
 
-    SetupPage(metrics, scrollState, hero = { FloatingIconsHero(Icons.Outlined.Restore, RestoreSatellites, it) }) {
+    SetupPage(metrics, scrollState, hero = { FloatingIconsHero(ClintIcons.Restore, RestoreSatellites, it) }) {
         PageHeader(stringResource(R.string.setup_restore_title), stringResource(R.string.setup_restore_subtitle), metrics)
         Spacer(Modifier.height(24.dp))
         SetupActionButton(
             label = stringResource(R.string.setup_restore_button),
-            icon = Icons.Outlined.Restore,
+            icon = ClintIcons.Restore,
             minHeight = 52.dp,
             onClick = {
                 haptics.click()

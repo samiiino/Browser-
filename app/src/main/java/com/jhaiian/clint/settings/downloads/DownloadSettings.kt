@@ -1,31 +1,7 @@
 package com.jhaiian.clint.settings.downloads
 
-import androidx.compose.material.icons.outlined.Apps
-import androidx.compose.material.icons.outlined.BatterySaver
-import androidx.compose.material.icons.outlined.BugReport
-import androidx.compose.material.icons.outlined.Category
-import androidx.compose.material.icons.outlined.CloudDownload
-import androidx.compose.material.icons.outlined.DateRange
-import androidx.compose.material.icons.outlined.FileCopy
-import androidx.compose.material.icons.outlined.FlashOn
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.FormatSize
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.HourglassBottom
-import androidx.compose.material.icons.outlined.HourglassEmpty
-import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.KeyboardDoubleArrowDown
-import androidx.compose.material.icons.outlined.Numbers
-import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.RestartAlt
-import androidx.compose.material.icons.outlined.Speed
-import androidx.compose.material.icons.outlined.Splitscreen
-import androidx.compose.material.icons.outlined.Storage
-import androidx.compose.material.icons.outlined.VideoSettings
-import androidx.compose.material.icons.outlined.ViewCompact
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material.icons.outlined.Wifi
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import android.os.Build
 import androidx.compose.material.icons.Icons
 import com.jhaiian.clint.BuildConfig
@@ -34,39 +10,39 @@ import com.jhaiian.clint.settings.common.SettingSpec
 import com.jhaiian.clint.settings.common.SettingsGroupSpec
 
 object DownloadSettings {
-    val APPEARANCE = SettingSpec(R.string.download_appearance_title, Icons.Outlined.Palette, R.string.download_appearance_summary)
-    val SAVED_LOCATIONS = SettingSpec(R.string.download_saved_locations_title, Icons.Outlined.Folder, R.string.download_saved_locations_summary)
-    val CATEGORIZE = SettingSpec(R.string.download_categorize_title, Icons.Outlined.Category, R.string.download_categorize_summary)
-    val DUPLICATE_HANDLING = SettingSpec(R.string.download_duplicate_handling_title, Icons.Outlined.FileCopy)
-    val QUICK_DOWNLOAD = SettingSpec(R.string.download_quick_download_title, Icons.Outlined.FlashOn, R.string.download_quick_download_summary)
-    val QUICK_DOWNLOAD_IMAGES = SettingSpec(R.string.download_quick_download_images_title, Icons.Outlined.Image, R.string.download_quick_download_images_summary)
-    val DETECT_MEGA = SettingSpec(R.string.download_detect_mega_title, Icons.Outlined.CloudDownload, R.string.download_detect_mega_summary)
-    val KEEP_SCREEN_ON = SettingSpec(R.string.download_keep_screen_on_title, Icons.Outlined.Visibility, R.string.download_keep_screen_on_summary)
-    val LOG = SettingSpec(R.string.download_log_title, Icons.Outlined.BugReport, R.string.download_log_summary)
-    val DIALOG_UI = SettingSpec(R.string.download_dialog_ui_title, Icons.Outlined.ViewCompact)
-    val HISTORY_NORMAL = SettingSpec(R.string.download_history_normal_title, Icons.Outlined.History, R.string.download_history_normal_summary)
-    val HISTORY_INCOGNITO = SettingSpec(R.string.download_history_incognito_title, Icons.Outlined.VisibilityOff, R.string.download_history_incognito_summary)
-    val UNMETERED_ONLY = SettingSpec(R.string.download_unmetered_only_title, Icons.Outlined.Wifi, R.string.download_unmetered_only_summary)
-    val SCHEDULE_ENABLED = SettingSpec(R.string.download_schedule_enabled_title, Icons.Outlined.DateRange)
-    val SCHEDULE_START = SettingSpec(R.string.download_schedule_start_title, Icons.Outlined.HourglassEmpty)
-    val SCHEDULE_END = SettingSpec(R.string.download_schedule_end_title, Icons.Outlined.HourglassEmpty)
-    val CONCURRENT = SettingSpec(R.string.download_concurrent_title, Icons.Outlined.HourglassBottom, R.string.download_concurrent_desc)
-    val SPLIT_PARTS = SettingSpec(R.string.download_split_parts_title, Icons.Outlined.Splitscreen, R.string.download_split_parts_desc)
-    val MULTITHREADING = SettingSpec(R.string.download_multithreading_title, Icons.Outlined.KeyboardDoubleArrowDown, R.string.download_multithreading_desc)
-    val CONCURRENT_SEGMENTS = SettingSpec(R.string.download_concurrent_segments_title, Icons.Outlined.VideoSettings, R.string.download_concurrent_segments_desc)
-    val SPEED_LIMIT = SettingSpec(R.string.download_speed_limit_title, Icons.Outlined.Speed)
-    val TOTAL_SPEED_LIMIT = SettingSpec(R.string.download_total_speed_limit_title, Icons.Outlined.Speed)
-    val RETRY_ENABLED = SettingSpec(R.string.download_retry_enabled_title, Icons.Outlined.RestartAlt, R.string.download_retry_enabled_summary)
-    val RETRY_UNRECOVERABLE = SettingSpec(R.string.download_retry_unrecoverable_title, Icons.Outlined.Storage, R.string.download_retry_unrecoverable_summary)
-    val RETRY_COUNT = SettingSpec(R.string.download_retry_count_title, Icons.Outlined.Numbers)
-    val RETRY_INTERVAL = SettingSpec(R.string.download_retry_interval_title, Icons.Outlined.HourglassEmpty)
-    val MEASUREMENT_SYSTEM = SettingSpec(R.string.measurement_system_title, Icons.Outlined.FormatSize)
-    val IGNORE_BATTERY_OPT = SettingSpec(R.string.download_ignore_battery_opt_title, Icons.Outlined.BatterySaver, R.string.download_ignore_battery_opt_summary)
+    val APPEARANCE = SettingSpec(R.string.download_appearance_title, ClintIcons.Palette, R.string.download_appearance_summary)
+    val SAVED_LOCATIONS = SettingSpec(R.string.download_saved_locations_title, ClintIcons.Folder, R.string.download_saved_locations_summary)
+    val CATEGORIZE = SettingSpec(R.string.download_categorize_title, ClintIcons.Category, R.string.download_categorize_summary)
+    val DUPLICATE_HANDLING = SettingSpec(R.string.download_duplicate_handling_title, ClintIcons.FileCopy)
+    val QUICK_DOWNLOAD = SettingSpec(R.string.download_quick_download_title, ClintIcons.FlashOn, R.string.download_quick_download_summary)
+    val QUICK_DOWNLOAD_IMAGES = SettingSpec(R.string.download_quick_download_images_title, ClintIcons.Image, R.string.download_quick_download_images_summary)
+    val DETECT_MEGA = SettingSpec(R.string.download_detect_mega_title, ClintIcons.CloudDownload, R.string.download_detect_mega_summary)
+    val KEEP_SCREEN_ON = SettingSpec(R.string.download_keep_screen_on_title, ClintIcons.Visibility, R.string.download_keep_screen_on_summary)
+    val LOG = SettingSpec(R.string.download_log_title, ClintIcons.BugReport, R.string.download_log_summary)
+    val DIALOG_UI = SettingSpec(R.string.download_dialog_ui_title, ClintIcons.ViewCompact)
+    val HISTORY_NORMAL = SettingSpec(R.string.download_history_normal_title, ClintIcons.History, R.string.download_history_normal_summary)
+    val HISTORY_INCOGNITO = SettingSpec(R.string.download_history_incognito_title, ClintIcons.VisibilityOff, R.string.download_history_incognito_summary)
+    val UNMETERED_ONLY = SettingSpec(R.string.download_unmetered_only_title, ClintIcons.Wifi, R.string.download_unmetered_only_summary)
+    val SCHEDULE_ENABLED = SettingSpec(R.string.download_schedule_enabled_title, ClintIcons.DateRange)
+    val SCHEDULE_START = SettingSpec(R.string.download_schedule_start_title, ClintIcons.HourglassEmpty)
+    val SCHEDULE_END = SettingSpec(R.string.download_schedule_end_title, ClintIcons.HourglassEmpty)
+    val CONCURRENT = SettingSpec(R.string.download_concurrent_title, ClintIcons.HourglassBottom, R.string.download_concurrent_desc)
+    val SPLIT_PARTS = SettingSpec(R.string.download_split_parts_title, ClintIcons.Splitscreen, R.string.download_split_parts_desc)
+    val MULTITHREADING = SettingSpec(R.string.download_multithreading_title, ClintIcons.KeyboardDoubleArrowDown, R.string.download_multithreading_desc)
+    val CONCURRENT_SEGMENTS = SettingSpec(R.string.download_concurrent_segments_title, ClintIcons.VideoSettings, R.string.download_concurrent_segments_desc)
+    val SPEED_LIMIT = SettingSpec(R.string.download_speed_limit_title, ClintIcons.Speed)
+    val TOTAL_SPEED_LIMIT = SettingSpec(R.string.download_total_speed_limit_title, ClintIcons.Speed)
+    val RETRY_ENABLED = SettingSpec(R.string.download_retry_enabled_title, ClintIcons.RestartAlt, R.string.download_retry_enabled_summary)
+    val RETRY_UNRECOVERABLE = SettingSpec(R.string.download_retry_unrecoverable_title, ClintIcons.Storage, R.string.download_retry_unrecoverable_summary)
+    val RETRY_COUNT = SettingSpec(R.string.download_retry_count_title, ClintIcons.Numbers)
+    val RETRY_INTERVAL = SettingSpec(R.string.download_retry_interval_title, ClintIcons.HourglassEmpty)
+    val MEASUREMENT_SYSTEM = SettingSpec(R.string.measurement_system_title, ClintIcons.FormatSize)
+    val IGNORE_BATTERY_OPT = SettingSpec(R.string.download_ignore_battery_opt_title, ClintIcons.BatterySaver, R.string.download_ignore_battery_opt_summary)
     val GRANT_ALL_FILES_ACCESS = SettingSpec(
-        R.string.download_grant_all_files_access_title, Icons.Outlined.Folder, R.string.download_grant_all_files_access_summary,
+        R.string.download_grant_all_files_access_title, ClintIcons.Folder, R.string.download_grant_all_files_access_summary,
         isAvailable = { !BuildConfig.IS_FOSS && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R }
     )
-    val MANAGER = SettingSpec(R.string.download_manager_title, Icons.Outlined.Apps)
+    val MANAGER = SettingSpec(R.string.download_manager_title, ClintIcons.Apps)
 
     val APPEARANCE_SECTION = SettingsGroupSpec(R.string.download_appearance_section, APPEARANCE)
     val LOCATION = SettingsGroupSpec(R.string.download_section_location, SAVED_LOCATIONS, CATEGORIZE)

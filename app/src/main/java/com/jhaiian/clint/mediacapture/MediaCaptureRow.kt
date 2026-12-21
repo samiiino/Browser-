@@ -1,15 +1,7 @@
 package com.jhaiian.clint.mediacapture
 
-import androidx.compose.material.icons.outlined.AudioFile
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.PlayCircle
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.Subtitles
-import androidx.compose.material.icons.outlined.VideoFile
-import androidx.compose.material.icons.automirrored.outlined.VolumeOff
-import androidx.compose.material.icons.automirrored.outlined.VolumeUp
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import android.content.Intent
 import android.net.Uri
@@ -57,9 +49,9 @@ import com.jhaiian.clint.util.get
 import com.jhaiian.clint.util.set
 
 private fun mediaKindIcon(kind: MediaKind): ImageVector = when (kind) {
-    MediaKind.VIDEO -> Icons.Outlined.VideoFile
-    MediaKind.AUDIO -> Icons.Outlined.AudioFile
-    MediaKind.SUBTITLE -> Icons.Outlined.Subtitles
+    MediaKind.VIDEO -> ClintIcons.VideoFile
+    MediaKind.AUDIO -> ClintIcons.AudioFile
+    MediaKind.SUBTITLE -> ClintIcons.Subtitles
 }
 
 private fun formatBitrate(bitsPerSec: Long): String {
@@ -268,14 +260,14 @@ internal fun MediaCaptureRow(
                 ) {
                     if (audio != null) {
                         Icon(
-                            Icons.AutoMirrored.Outlined.VolumeUp,
+                            ClintIcons.VolumeUp,
                             contentDescription = null,
                             tint = colors.primary,
                             modifier = Modifier.size(12.dp)
                         )
                     } else {
                         Icon(
-                            Icons.AutoMirrored.Outlined.VolumeOff,
+                            ClintIcons.VolumeOff,
                             contentDescription = stringResource(R.string.media_capture_no_audio_badge),
                             tint = colors.colorError,
                             modifier = Modifier.size(12.dp)
@@ -334,7 +326,7 @@ internal fun MediaCaptureRow(
         if (!selectionMode) Box {
             IconButton(onClick = { menuExpanded = true }, modifier = Modifier.size(40.dp)) {
                 Icon(
-                    Icons.Outlined.MoreVert,
+                    ClintIcons.MoreVert,
                     contentDescription = stringResource(R.string.media_capture_more_options),
                     tint = colors.iconTint.copy(alpha = 0.7f),
                     modifier = Modifier.size(20.dp)
@@ -345,7 +337,7 @@ internal fun MediaCaptureRow(
                 onDismissRequest = { menuExpanded = false }
             ) {
                 if (onPreview != null) {
-                    ListMenuItem(Icons.Outlined.PlayCircle, stringResource(R.string.media_capture_menu_play), checked = false) {
+                    ListMenuItem(ClintIcons.PlayCircle, stringResource(R.string.media_capture_menu_play), checked = false) {
                         menuExpanded = false
                         onPreview()
                     }
@@ -356,21 +348,21 @@ internal fun MediaCaptureRow(
                         onPlayWithLucky()
                     }
                 }
-                ListMenuItem(Icons.Outlined.Download, stringResource(R.string.media_capture_download), checked = false) {
+                ListMenuItem(ClintIcons.Download, stringResource(R.string.media_capture_download), checked = false) {
                     menuExpanded = false
                     onDownload(optionBytes, estimate?.containerExtension)
                 }
                 if (audio != null) {
-                    ListMenuItem(Icons.Outlined.ContentCopy, stringResource(R.string.media_capture_menu_copy_audio_link), checked = false) {
+                    ListMenuItem(ClintIcons.ContentCopy, stringResource(R.string.media_capture_menu_copy_audio_link), checked = false) {
                         menuExpanded = false
                         onCopyLink(audio.url)
                     }
                 }
-                ListMenuItem(Icons.Outlined.ContentCopy, stringResource(R.string.media_capture_menu_copy_link), checked = false) {
+                ListMenuItem(ClintIcons.ContentCopy, stringResource(R.string.media_capture_menu_copy_link), checked = false) {
                     menuExpanded = false
                     onCopyLink(media.url)
                 }
-                ListMenuItem(Icons.Outlined.Share, stringResource(R.string.media_capture_menu_share_link), checked = false) {
+                ListMenuItem(ClintIcons.Share, stringResource(R.string.media_capture_menu_share_link), checked = false) {
                     menuExpanded = false
                     shareDownloadLink(context, media.url)
                 }

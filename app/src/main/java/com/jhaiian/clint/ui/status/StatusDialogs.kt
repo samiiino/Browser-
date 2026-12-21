@@ -1,10 +1,7 @@
 package com.jhaiian.clint.ui.status
 
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.RestartAlt
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.Update
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import com.jhaiian.clint.ui.ClintDialogButton
 import com.jhaiian.clint.ui.ClintDialogFooter
@@ -124,16 +121,16 @@ fun FilterListItemOptionsMenu(
         onDismissRequest = onDismiss
     ) {
         if (!isLocal) {
-            ListMenuItem(Icons.Outlined.Update, stringResource(R.string.filter_list_menu_check_update), false) { onDismiss(); onCheckUpdate() }
-            ListMenuItem(Icons.Outlined.RestartAlt, stringResource(R.string.filter_list_menu_force_update), false) { onDismiss(); onForceUpdate() }
+            ListMenuItem(ClintIcons.Update, stringResource(R.string.filter_list_menu_check_update), false) { onDismiss(); onCheckUpdate() }
+            ListMenuItem(ClintIcons.RestartAlt, stringResource(R.string.filter_list_menu_force_update), false) { onDismiss(); onForceUpdate() }
             HorizontalDivider(color = colors.divider)
         }
-        ListMenuItem(Icons.Outlined.Delete, stringResource(R.string.filter_list_menu_remove), false) { onDismiss(); onRemove() }
+        ListMenuItem(ClintIcons.Delete, stringResource(R.string.filter_list_menu_remove), false) { onDismiss(); onRemove() }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Outlined.ContentCopy, stringResource(R.string.filter_list_menu_copy_name), false) { onDismiss(); onCopyName() }
+        ListMenuItem(ClintIcons.ContentCopy, stringResource(R.string.filter_list_menu_copy_name), false) { onDismiss(); onCopyName() }
         if (!isLocal) {
-            ListMenuItem(Icons.Outlined.ContentCopy, stringResource(R.string.filter_list_menu_copy_link), false) { onDismiss(); onCopyLink() }
-            ListMenuItem(Icons.Outlined.Share, stringResource(R.string.filter_list_menu_share_link), false) { onDismiss(); onShareLink() }
+            ListMenuItem(ClintIcons.ContentCopy, stringResource(R.string.filter_list_menu_copy_link), false) { onDismiss(); onCopyLink() }
+            ListMenuItem(ClintIcons.Share, stringResource(R.string.filter_list_menu_share_link), false) { onDismiss(); onShareLink() }
         }
     }
 }

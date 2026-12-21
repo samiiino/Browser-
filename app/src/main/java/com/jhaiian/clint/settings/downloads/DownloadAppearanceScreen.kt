@@ -1,10 +1,7 @@
 package com.jhaiian.clint.settings.downloads
 
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.Notifications
-import androidx.compose.material.icons.outlined.ViewAgenda
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.settings.common.SettingsGroup
 import android.content.Context
 import android.content.Intent
@@ -117,7 +114,7 @@ private fun NotificationPreview(appearance: DownloadAppearance) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(20.dp).clip(CircleShape).background(colors.primary), contentAlignment = Alignment.Center) {
-                Icon(Icons.Outlined.Download, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(12.dp))
+                Icon(ClintIcons.Download, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(12.dp))
             }
             Text(
                 stringResource(R.string.app_name),
@@ -168,7 +165,7 @@ private fun DownloadPreviewCard(appearance: DownloadAppearance) {
                 }
                 IconButton(onClick = { manualVisible = !visible }) {
                     Icon(
-                        if (visible) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
+                        if (visible) ClintIcons.ExpandLess else ClintIcons.ExpandMore,
                         contentDescription = stringResource(R.string.download_appearance_preview_toggle),
                         tint = colors.primary
                     )
@@ -176,8 +173,8 @@ private fun DownloadPreviewCard(appearance: DownloadAppearance) {
             }
             if (visible) {
                 Row(Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChipPill(stringResource(R.string.download_appearance_preview_card), null, Icons.Outlined.ViewAgenda, !showNotification) { showNotification = false }
-                    FilterChipPill(stringResource(R.string.download_appearance_preview_notification), null, Icons.Outlined.Notifications, showNotification) { showNotification = true }
+                    FilterChipPill(stringResource(R.string.download_appearance_preview_card), null, ClintIcons.ViewAgenda, !showNotification) { showNotification = false }
+                    FilterChipPill(stringResource(R.string.download_appearance_preview_notification), null, ClintIcons.Notifications, showNotification) { showNotification = true }
                 }
                 CompositionLocalProvider(LocalDownloadAppearance provides appearance) {
                     if (showNotification) {

@@ -1,14 +1,7 @@
 package com.jhaiian.clint.translation
 
-import androidx.compose.material.icons.outlined.ArrowDropDown
-import androidx.compose.material.icons.outlined.Block
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.Translate
-import androidx.compose.material.icons.automirrored.outlined.ArrowForward
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import android.content.Context
 import android.os.Build
@@ -277,7 +270,7 @@ private fun TranslateBarContent(
                     Modifier.size(34.dp).clip(CircleShape).background(colors.primary.copy(alpha = 0.14f)),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Outlined.Translate, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp))
+                    Icon(ClintIcons.Translate, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp))
                 }
                 Column(Modifier.weight(1f).padding(start = 12.dp, end = 4.dp)) {
                     Text(
@@ -303,7 +296,7 @@ private fun TranslateBarContent(
                 Box {
                     IconButton(onClick = { overflowOpen = true }, enabled = engineSupported && !loading) {
                         Icon(
-                            Icons.Outlined.MoreVert,
+                            ClintIcons.MoreVert,
                             contentDescription = stringResource(R.string.translation_more_options),
                             tint = colors.iconTint
                         )
@@ -315,7 +308,7 @@ private fun TranslateBarContent(
                         val currentSetting = languageSetting
                         if (from != null && currentSetting != null) {
                             ListMenuItem(
-                                Icons.Outlined.Translate,
+                                ClintIcons.Translate,
                                 stringResource(R.string.translation_always_language, sentenceName),
                                 currentSetting == TranslationLanguageSetting.ALWAYS
                             ) {
@@ -324,7 +317,7 @@ private fun TranslateBarContent(
                                 if (ClintTranslations.setLanguageSetting(context, from, next)) languageSetting = next
                             }
                             ListMenuItem(
-                                Icons.Outlined.Block,
+                                ClintIcons.Block,
                                 stringResource(R.string.translation_never_language, sentenceName),
                                 currentSetting == TranslationLanguageSetting.NEVER
                             ) {
@@ -339,7 +332,7 @@ private fun TranslateBarContent(
                         val siteValue = neverSite
                         if (request.allowSiteSetting && siteValue != null) {
                             ListMenuItem(
-                                Icons.Outlined.Language,
+                                ClintIcons.Language,
                                 stringResource(R.string.translation_never_site),
                                 siteValue
                             ) {
@@ -352,7 +345,7 @@ private fun TranslateBarContent(
                             }
                         }
                         HorizontalDivider(color = colors.popupStroke, modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp))
-                        ListMenuItem(Icons.Outlined.Settings, stringResource(R.string.translation_open_settings), false) {
+                        ListMenuItem(ClintIcons.Settings, stringResource(R.string.translation_open_settings), false) {
                             overflowOpen = false
                             onDismiss()
                             onOpenSettings()
@@ -360,7 +353,7 @@ private fun TranslateBarContent(
                     }
                 }
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.action_close), tint = colors.iconTint)
+                    Icon(ClintIcons.Close, contentDescription = stringResource(R.string.action_close), tint = colors.iconTint)
                 }
             }
             if (engineSupported && (loading || loadedSupport != null)) {
@@ -387,7 +380,7 @@ private fun TranslateBarContent(
                             modifier = Modifier.weight(1f, fill = false)
                         )
                         Icon(
-                            Icons.AutoMirrored.Outlined.ArrowForward,
+                            ClintIcons.ArrowForward,
                             contentDescription = null,
                             tint = colors.secondaryText,
                             modifier = Modifier.padding(horizontal = 6.dp).size(16.dp)
@@ -471,7 +464,7 @@ private fun TranslateLanguageChip(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false)
             )
-            Icon(Icons.Outlined.ArrowDropDown, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
+            Icon(ClintIcons.ArrowDropDown, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
         }
         ClintDropdownMenu(
             expanded = expanded,
@@ -483,7 +476,7 @@ private fun TranslateLanguageChip(
                 DropdownMenuItem(
                     text = { Text(language.name, color = colors.popupText, fontSize = 14.sp) },
                     trailingIcon = if (isSelected) {
-                        { Icon(Icons.Outlined.Check, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp)) }
+                        { Icon(ClintIcons.Check, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp)) }
                     } else null,
                     onClick = {
                         onExpandedChange(false)

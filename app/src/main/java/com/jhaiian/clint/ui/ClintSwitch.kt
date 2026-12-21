@@ -1,6 +1,7 @@
 package com.jhaiian.clint.ui
 
-import androidx.compose.material.icons.outlined.Check
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
@@ -23,7 +24,7 @@ fun ClintSwitch(checked: Boolean, modifier: Modifier = Modifier) {
         thumbContent = if (checked) {
             {
                 Icon(
-                    imageVector = Icons.Outlined.Check,
+                    imageVector = ClintIcons.Check,
                     contentDescription = null,
                     modifier = Modifier.size(SwitchDefaults.IconSize)
                 )

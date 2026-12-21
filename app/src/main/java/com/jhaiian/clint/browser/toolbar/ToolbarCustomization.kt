@@ -1,19 +1,7 @@
 package com.jhaiian.clint.browser.toolbar
 
-import androidx.compose.material.icons.outlined.AccountCircle
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.BookmarkBorder
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.FindInPage
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.SmartDisplay
-import androidx.compose.material.icons.outlined.Tab
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.automirrored.outlined.ArrowForward
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import android.content.SharedPreferences
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -56,10 +44,10 @@ enum class ToolbarButton(val id: String, val canHide: Boolean) {
 }
 
 fun ToolbarButton.icon(): ImageVector = when (this) {
-    ToolbarButton.MEDIA_CAPTURE -> Icons.Outlined.SmartDisplay
-    ToolbarButton.PROFILE -> Icons.Outlined.AccountCircle
-    ToolbarButton.TAB_COUNT -> Icons.Outlined.Tab
-    ToolbarButton.MENU -> Icons.Outlined.MoreVert
+    ToolbarButton.MEDIA_CAPTURE -> ClintIcons.SmartDisplay
+    ToolbarButton.PROFILE -> ClintIcons.AccountCircle
+    ToolbarButton.TAB_COUNT -> ClintIcons.Tab
+    ToolbarButton.MENU -> ClintIcons.MoreVert
 }
 
 fun ToolbarButton.titleRes(): Int = when (this) {
@@ -92,18 +80,18 @@ enum class BottomBarAction(val id: String) {
 }
 
 fun BottomBarAction.icon(): ImageVector = when (this) {
-    BottomBarAction.BACK -> Icons.AutoMirrored.Outlined.ArrowBack
-    BottomBarAction.FORWARD -> Icons.AutoMirrored.Outlined.ArrowForward
-    BottomBarAction.HOME -> Icons.Outlined.Home
-    BottomBarAction.RELOAD -> Icons.Outlined.Refresh
-    BottomBarAction.BOOKMARK -> Icons.Outlined.BookmarkBorder
-    BottomBarAction.SHARE -> Icons.Outlined.Share
-    BottomBarAction.NEW_TAB -> Icons.Outlined.Add
-    BottomBarAction.TABS -> Icons.Outlined.Tab
-    BottomBarAction.DOWNLOADS -> Icons.Outlined.Download
-    BottomBarAction.HISTORY -> Icons.Outlined.History
-    BottomBarAction.FIND_IN_PAGE -> Icons.Outlined.FindInPage
-    BottomBarAction.MENU -> Icons.Outlined.MoreVert
+    BottomBarAction.BACK -> ClintIcons.ArrowBack
+    BottomBarAction.FORWARD -> ClintIcons.ArrowForward
+    BottomBarAction.HOME -> ClintIcons.Home
+    BottomBarAction.RELOAD -> ClintIcons.Refresh
+    BottomBarAction.BOOKMARK -> ClintIcons.BookmarkBorder
+    BottomBarAction.SHARE -> ClintIcons.Share
+    BottomBarAction.NEW_TAB -> ClintIcons.Add
+    BottomBarAction.TABS -> ClintIcons.Tab
+    BottomBarAction.DOWNLOADS -> ClintIcons.Download
+    BottomBarAction.HISTORY -> ClintIcons.History
+    BottomBarAction.FIND_IN_PAGE -> ClintIcons.FindInPage
+    BottomBarAction.MENU -> ClintIcons.MoreVert
 }
 
 fun BottomBarAction.titleRes(): Int = when (this) {

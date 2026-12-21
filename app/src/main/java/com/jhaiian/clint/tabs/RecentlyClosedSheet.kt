@@ -1,7 +1,7 @@
 package com.jhaiian.clint.tabs
 
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Public
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -168,7 +168,7 @@ private fun RecentlyClosedRow(entry: ClosedTab, onClick: () -> Unit, onRemove: (
         if (favicon != null) {
             Image(favicon.asImageBitmap(), contentDescription = null, modifier = Modifier.size(20.dp).clip(CircleShape))
         } else {
-            Icon(Icons.Outlined.Public, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
+            Icon(ClintIcons.Public, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
         }
         Column(Modifier.weight(1f).padding(start = 14.dp, end = 8.dp, top = 8.dp, bottom = 8.dp)) {
             Text(
@@ -193,7 +193,7 @@ private fun RecentlyClosedRow(entry: ClosedTab, onClick: () -> Unit, onRemove: (
         }
         IconButton(onClick = onRemove) {
             Icon(
-                Icons.Outlined.Close,
+                ClintIcons.Close,
                 contentDescription = stringResource(R.string.recently_closed_remove_desc),
                 tint = colors.iconTint,
                 modifier = Modifier.size(20.dp)

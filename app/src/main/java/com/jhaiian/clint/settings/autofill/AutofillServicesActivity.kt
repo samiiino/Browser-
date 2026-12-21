@@ -1,5 +1,7 @@
 package com.jhaiian.clint.settings.autofill
 
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.compose.setContent
@@ -17,7 +19,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
@@ -123,7 +124,7 @@ private fun AutofillServicesScreen(
             ) {
                 Box(Modifier.fillMaxWidth().statusBarsPadding().height(64.dp)) {
                     IconButton(onClick = onBack, modifier = Modifier.align(Alignment.CenterStart).padding(start = 4.dp)) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
+                        Icon(ClintIcons.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
                     }
                     Text(
                         stringResource(R.string.autofill_services_title),

@@ -1,13 +1,6 @@
 package com.jhaiian.clint.quiver
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Checklist
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.automirrored.outlined.Sort
+
+import com.jhaiian.clint.ui.icons.ClintIcons
 import com.jhaiian.clint.ui.ClintDialogButton
 import com.jhaiian.clint.ui.ClintDialogFooter
 import com.jhaiian.clint.ui.listscreen.SelectionState
@@ -185,7 +178,7 @@ fun ManualFilterScreen(
                         containerColor = colors.buttonBackground, contentColor = colors.buttonIconTint,
                         modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(bottom = 24.dp, end = 20.dp)
                     ) {
-                        Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.history_delete_selected_desc))
+                        Icon(ClintIcons.Delete, contentDescription = stringResource(R.string.history_delete_selected_desc))
                     }
                 }
                 if (showAddFab) {
@@ -194,7 +187,7 @@ fun ManualFilterScreen(
                         containerColor = colors.buttonBackground, contentColor = colors.buttonIconTint,
                         modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(bottom = 24.dp, end = 20.dp)
                     ) {
-                        Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.quiver_guard_manual_filter_add_fab_desc))
+                        Icon(ClintIcons.Add, contentDescription = stringResource(R.string.quiver_guard_manual_filter_add_fab_desc))
                     }
                 }
             }
@@ -216,7 +209,7 @@ private fun ManualFilterToolbar(
         Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
                 Icon(
-                    if (state.isInSelectionMode) Icons.Outlined.Close else Icons.AutoMirrored.Outlined.ArrowBack,
+                    if (state.isInSelectionMode) ClintIcons.Close else ClintIcons.ArrowBack,
                     contentDescription = stringResource(if (state.isInSelectionMode) R.string.history_cancel_selection_desc else R.string.back),
                     tint = colors.onSurface
                 )
@@ -240,11 +233,11 @@ private fun ManualFilterToolbar(
 
             if (showToolbarIcons) {
                 IconButton(onClick = { state.isSearchMode = true }) {
-                    Icon(Icons.Outlined.Search, contentDescription = stringResource(R.string.history_search), tint = colors.iconTint)
+                    Icon(ClintIcons.Search, contentDescription = stringResource(R.string.history_search), tint = colors.iconTint)
                 }
                 Box {
                     IconButton(onClick = { state.sortMenuOpen = true }) {
-                        Icon(Icons.AutoMirrored.Outlined.Sort, contentDescription = stringResource(R.string.history_sort), tint = colors.primary)
+                        Icon(ClintIcons.Sort, contentDescription = stringResource(R.string.history_sort), tint = colors.primary)
                     }
                     SortMenu(
                         expanded = state.sortMenuOpen,
@@ -260,7 +253,7 @@ private fun ManualFilterToolbar(
             if (state.isInSelectionMode) {
                 Box {
                     IconButton(onClick = { state.selectionOptionsMenuOpen = true }) {
-                        Icon(Icons.Outlined.Checklist, contentDescription = stringResource(R.string.history_more_options), tint = colors.primary)
+                        Icon(ClintIcons.Checklist, contentDescription = stringResource(R.string.history_more_options), tint = colors.primary)
                     }
                     SelectionOptionsMenu(
                         expanded = state.selectionOptionsMenuOpen,
@@ -307,17 +300,17 @@ private fun ManualFilterRuleRow(
             Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
                 if (isSelected) {
                     Icon(
-                        Icons.Outlined.Check, contentDescription = null,
+                        ClintIcons.Check, contentDescription = null,
                         tint = colors.primary, modifier = Modifier.size(24.dp)
                     )
                 }
             }
         } else {
             IconButton(onClick = onEditClick) {
-                Icon(Icons.Outlined.Tune, contentDescription = null, tint = colors.iconTint)
+                Icon(ClintIcons.Tune, contentDescription = null, tint = colors.iconTint)
             }
             IconButton(onClick = onDeleteClick) {
-                Icon(Icons.Outlined.Delete, contentDescription = null, tint = colors.iconTint)
+                Icon(ClintIcons.Delete, contentDescription = null, tint = colors.iconTint)
             }
         }
     }

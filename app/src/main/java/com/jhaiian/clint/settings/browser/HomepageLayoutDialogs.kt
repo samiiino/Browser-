@@ -1,7 +1,7 @@
 package com.jhaiian.clint.settings.browser
 
-import androidx.compose.material.icons.outlined.KeyboardArrowDown
-import androidx.compose.material.icons.outlined.KeyboardArrowUp
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.ClintDialogButton
 import com.jhaiian.clint.ui.ClintDialogFooter
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -125,10 +125,10 @@ fun HomepageOrderDialog(
                     modifier = Modifier.weight(1f).padding(start = 12.dp, end = 4.dp)
                 )
                 IconButton(onClick = { move(index, -1) }, enabled = index > 0, modifier = Modifier.size(36.dp)) {
-                    Icon(Icons.Outlined.KeyboardArrowUp, contentDescription = null, tint = colors.iconTint)
+                    Icon(ClintIcons.KeyboardArrowUp, contentDescription = null, tint = colors.iconTint)
                 }
                 IconButton(onClick = { move(index, 1) }, enabled = index < order.lastIndex, modifier = Modifier.size(36.dp)) {
-                    Icon(Icons.Outlined.KeyboardArrowDown, contentDescription = null, tint = colors.iconTint)
+                    Icon(ClintIcons.KeyboardArrowDown, contentDescription = null, tint = colors.iconTint)
                 }
             }
         }

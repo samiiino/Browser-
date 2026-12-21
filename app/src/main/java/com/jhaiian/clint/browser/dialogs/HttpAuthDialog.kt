@@ -1,7 +1,7 @@
 package com.jhaiian.clint.browser.dialogs
 
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -129,7 +129,7 @@ internal fun HttpAuthDialog(request: HttpAuthRequest, onDismiss: () -> Unit) {
                 trailingIcon = {
                     IconButton(onClick = { passwordVisible = !passwordVisible }) {
                         Icon(
-                            imageVector = if (passwordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                            imageVector = if (passwordVisible) ClintIcons.VisibilityOff else ClintIcons.Visibility,
                             contentDescription = stringResource(if (passwordVisible) R.string.http_auth_hide_password else R.string.http_auth_show_password),
                             tint = colors.iconTint
                         )

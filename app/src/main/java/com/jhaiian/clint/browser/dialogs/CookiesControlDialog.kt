@@ -1,8 +1,7 @@
 package com.jhaiian.clint.browser.dialogs
 
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.FileDownload
-import androidx.compose.material.icons.outlined.FileUpload
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.ClintDialogButton
 import com.jhaiian.clint.ui.ClintDialogFooter
 import android.content.ClipData
@@ -77,21 +76,21 @@ internal fun CookiesControlDialog(request: CookiesControlRequest, onDismiss: () 
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 8.dp)
             )
             CookiesControlActionRow(
-                icon = Icons.Outlined.Delete,
+                icon = ClintIcons.Delete,
                 title = stringResource(R.string.cookies_control_delete_cookies),
                 summary = stringResource(R.string.cookies_control_delete_cookies_summary),
                 enabled = hasCookies,
                 onClick = { onDismiss(); request.onDelete() }
             )
             CookiesControlActionRow(
-                icon = Icons.Outlined.FileUpload,
+                icon = ClintIcons.FileUpload,
                 title = stringResource(R.string.cookies_control_export_cookies),
                 summary = stringResource(R.string.cookies_control_export_cookies_summary),
                 enabled = hasCookies,
                 onClick = { onDismiss(); request.onExport() }
             )
             CookiesControlActionRow(
-                icon = Icons.Outlined.FileDownload,
+                icon = ClintIcons.FileDownload,
                 title = stringResource(R.string.cookies_control_import_cookies),
                 summary = stringResource(R.string.cookies_control_import_cookies_summary),
                 enabled = true,

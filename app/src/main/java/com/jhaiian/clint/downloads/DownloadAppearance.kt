@@ -1,16 +1,7 @@
 package com.jhaiian.clint.downloads
 
-import androidx.compose.material.icons.outlined.BugReport
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.FolderOpen
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material.icons.outlined.VerticalAlignTop
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import android.content.SharedPreferences
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
@@ -32,19 +23,19 @@ enum class DownloadDensity(val cardPadding: Dp, val gap: Dp, val outer: Dp) {
 enum class DownloadTapAction { OPEN, SHEET, SHARE }
 
 enum class SheetActionId(@StringRes val label: Int, val icon: ImageVector) {
-    FOLDER(R.string.downloads_sheet_folder, Icons.Outlined.FolderOpen),
-    RENAME(R.string.downloads_sheet_rename, Icons.Outlined.Edit),
-    DOWNLOAD_NEXT(R.string.downloads_sheet_download_next, Icons.Outlined.VerticalAlignTop),
-    SETTINGS(R.string.downloads_sheet_settings, Icons.Outlined.Tune),
-    UPDATE_LINK(R.string.downloads_sheet_update_link, Icons.Outlined.Link),
-    UPDATE_LINK_BROWSER(R.string.downloads_sheet_update_link_browser, Icons.Outlined.Language),
-    REDOWNLOAD(R.string.downloads_sheet_redownload, Icons.Outlined.Refresh),
-    REDOWNLOAD_CUSTOM(R.string.downloads_sheet_redownload_custom, Icons.Outlined.Download),
-    COPY_LINK(R.string.downloads_sheet_copy_link, Icons.Outlined.Link),
-    COPY_NAME(R.string.downloads_sheet_copy_name, Icons.Outlined.ContentCopy),
-    COPY_PATH(R.string.downloads_sheet_copy_path, Icons.Outlined.ContentCopy),
-    PROPERTIES(R.string.download_menu_properties, Icons.Outlined.Info),
-    LOG(R.string.download_log_view, Icons.Outlined.BugReport)
+    FOLDER(R.string.downloads_sheet_folder, ClintIcons.FolderOpen),
+    RENAME(R.string.downloads_sheet_rename, ClintIcons.Edit),
+    DOWNLOAD_NEXT(R.string.downloads_sheet_download_next, ClintIcons.VerticalAlignTop),
+    SETTINGS(R.string.downloads_sheet_settings, ClintIcons.Tune),
+    UPDATE_LINK(R.string.downloads_sheet_update_link, ClintIcons.Link),
+    UPDATE_LINK_BROWSER(R.string.downloads_sheet_update_link_browser, ClintIcons.Language),
+    REDOWNLOAD(R.string.downloads_sheet_redownload, ClintIcons.Refresh),
+    REDOWNLOAD_CUSTOM(R.string.downloads_sheet_redownload_custom, ClintIcons.Download),
+    COPY_LINK(R.string.downloads_sheet_copy_link, ClintIcons.Link),
+    COPY_NAME(R.string.downloads_sheet_copy_name, ClintIcons.ContentCopy),
+    COPY_PATH(R.string.downloads_sheet_copy_path, ClintIcons.ContentCopy),
+    PROPERTIES(R.string.download_menu_properties, ClintIcons.Info),
+    LOG(R.string.download_log_view, ClintIcons.BugReport)
 }
 
 object DownloadAppearanceKeys {

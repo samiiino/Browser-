@@ -1,7 +1,6 @@
 package com.jhaiian.clint.bookmarks
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Storage
+
+import com.jhaiian.clint.ui.icons.ClintIcons
 import com.jhaiian.clint.ui.ClintDialogButton
 import com.jhaiian.clint.ui.ClintDialogFooter
 
@@ -162,13 +161,13 @@ fun BookmarksFormatPickerDialog(
     ) {
         Column(Modifier.fillMaxWidth()) {
             BookmarksFormatRow(
-                icon = Icons.Outlined.Description,
+                icon = ClintIcons.Description,
                 name = stringResource(R.string.bookmarks_format_html),
                 description = stringResource(R.string.bookmarks_format_html_desc),
                 onClick = onSelectHtml
             )
             BookmarksFormatRow(
-                icon = Icons.Outlined.Storage,
+                icon = ClintIcons.Storage,
                 name = stringResource(R.string.bookmarks_format_sqlite),
                 description = stringResource(R.string.bookmarks_format_sqlite_desc),
                 onClick = onSelectSqlite
@@ -200,7 +199,7 @@ private fun MoveToFolderRow(name: String, depth: Int, onClick: () -> Unit) {
             .clickable(onClick = onClick)
             .padding(start = (16 + depth * 20).dp, end = 16.dp, top = 12.dp, bottom = 12.dp),
     ) {
-        Icon(Icons.Outlined.Folder, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
+        Icon(ClintIcons.Folder, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
         Text(
             name, color = colors.onSurface, fontSize = 14.sp,
             modifier = Modifier.padding(start = 12.dp)

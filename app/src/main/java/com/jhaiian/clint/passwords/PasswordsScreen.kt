@@ -1,18 +1,10 @@
 package com.jhaiian.clint.passwords
 
-import androidx.compose.material.icons.outlined.Settings
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Key
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.SearchOff
-import androidx.compose.material.icons.outlined.Warning
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -104,7 +96,7 @@ private fun PasswordsTopBar(state: PasswordsUiState, actions: PasswordsActions) 
             onClick = { if (inSettings) state.showSettings = false else actions.onBack() },
             modifier = Modifier.align(Alignment.CenterStart).padding(start = 4.dp)
         ) {
-            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
+            Icon(ClintIcons.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
         }
         Text(
             stringResource(if (inSettings) R.string.passwords_settings_title else R.string.passwords_title),
@@ -118,10 +110,10 @@ private fun PasswordsTopBar(state: PasswordsUiState, actions: PasswordsActions) 
         if (state.unlocked && !inSettings) {
             Row(Modifier.align(Alignment.CenterEnd).padding(end = 4.dp)) {
                 IconButton(onClick = { state.openEditor(null) }) {
-                    Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.passwords_add), tint = colors.onSurface)
+                    Icon(ClintIcons.Add, contentDescription = stringResource(R.string.passwords_add), tint = colors.onSurface)
                 }
                 IconButton(onClick = { state.showSettings = true }) {
-                    Icon(Icons.Outlined.Settings, contentDescription = stringResource(R.string.settings), tint = colors.onSurface)
+                    Icon(ClintIcons.Settings, contentDescription = stringResource(R.string.settings), tint = colors.onSurface)
                 }
             }
         }
@@ -141,7 +133,7 @@ private fun PasswordSearchPill(state: PasswordsUiState) {
             .padding(horizontal = 18.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Outlined.Search, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(22.dp))
+        Icon(ClintIcons.Search, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(22.dp))
         Box(Modifier.weight(1f).padding(start = 14.dp), contentAlignment = Alignment.CenterStart) {
             if (state.query.isEmpty()) {
                 Text(stringResource(R.string.passwords_search_hint), color = colors.secondaryText, fontSize = 16.sp)
@@ -246,7 +238,7 @@ private fun LockedContent(onUnlock: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        HeroIcon(Icons.Outlined.Lock)
+        HeroIcon(ClintIcons.Lock)
         Text(
             stringResource(R.string.passwords_locked_title),
             color = colors.onSurface,
@@ -391,7 +383,7 @@ private fun EmptyVault(onImport: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        HeroIcon(Icons.Outlined.Key)
+        HeroIcon(ClintIcons.Key)
         Text(
             stringResource(R.string.passwords_empty_title),
             color = colors.onSurface,
@@ -429,7 +421,7 @@ private fun NoResults() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Icon(Icons.Outlined.SearchOff, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(48.dp))
+        Icon(ClintIcons.SearchOff, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(48.dp))
         Spacer(Modifier.height(12.dp))
         Text(stringResource(R.string.passwords_no_results), color = colors.secondaryText, fontSize = 15.sp)
     }
@@ -447,7 +439,7 @@ private fun NoScreenLockBanner() {
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Outlined.Warning, contentDescription = null, tint = colors.colorOnErrorContainer, modifier = Modifier.size(22.dp))
+        Icon(ClintIcons.Warning, contentDescription = null, tint = colors.colorOnErrorContainer, modifier = Modifier.size(22.dp))
         Text(
             stringResource(R.string.passwords_no_screen_lock),
             color = colors.colorOnErrorContainer,

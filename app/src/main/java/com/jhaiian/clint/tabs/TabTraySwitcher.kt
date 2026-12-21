@@ -1,5 +1,7 @@
 package com.jhaiian.clint.tabs
 
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -13,13 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.CreateNewFolder
-import androidx.compose.material.icons.outlined.GridView
-import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material.icons.outlined.Tab
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -70,9 +65,9 @@ internal fun TabTraySwitcher(
             val fill by animateColorAsState(if (active) colors.primary else colors.cardBackground, label = "trayFill")
             val content = if (active) colors.onPrimary else colors.onSurface.copy(alpha = 0.8f)
             val (icon, label) = when (filter) {
-                TrayFilter.NORMAL -> Icons.Outlined.Tab to stringResource(R.string.tray_filter_tabs)
-                TrayFilter.INCOGNITO -> Icons.Outlined.VisibilityOff to stringResource(R.string.tray_filter_incognito)
-                TrayFilter.GROUPS -> Icons.Outlined.GridView to stringResource(R.string.tray_filter_groups)
+                TrayFilter.NORMAL -> ClintIcons.Tab to stringResource(R.string.tray_filter_tabs)
+                TrayFilter.INCOGNITO -> ClintIcons.VisibilityOff to stringResource(R.string.tray_filter_incognito)
+                TrayFilter.GROUPS -> ClintIcons.GridView to stringResource(R.string.tray_filter_groups)
             }
             Row(
                 Modifier
@@ -119,13 +114,13 @@ internal fun TabTrayActionBar(
         verticalAlignment = Alignment.CenterVertically
     ) {
         TrayRoundButton(
-            icon = if (incognito) Icons.Outlined.Tab else Icons.Outlined.VisibilityOff,
+            icon = if (incognito) ClintIcons.Tab else ClintIcons.VisibilityOff,
             description = stringResource(if (incognito) R.string.tray_filter_tabs else R.string.tray_filter_incognito),
             onClick = onToggleMode
         )
         TabTrayNewTabFab(onNewTab)
         if (showNewGroup) {
-            TrayRoundButton(Icons.Outlined.CreateNewFolder, stringResource(R.string.tab_group_new), onNewGroup)
+            TrayRoundButton(ClintIcons.CreateNewFolder, stringResource(R.string.tab_group_new), onNewGroup)
         } else {
             Spacer(Modifier.size(48.dp))
         }
@@ -155,7 +150,7 @@ internal fun TabTrayNewTabFab(onClick: () -> Unit) {
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.new_tab), tint = colors.onPrimary, modifier = Modifier.size(30.dp))
+        Icon(ClintIcons.Add, contentDescription = stringResource(R.string.new_tab), tint = colors.onPrimary, modifier = Modifier.size(30.dp))
     }
 }
 
@@ -171,7 +166,7 @@ internal fun TabGroupViewBar(
         Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        TrayRoundButton(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.tray_group_back), onBack)
+        TrayRoundButton(ClintIcons.ArrowBack, stringResource(R.string.tray_group_back), onBack)
         Box(
             Modifier
                 .padding(start = 12.dp)
@@ -189,6 +184,6 @@ internal fun TabGroupViewBar(
             modifier = Modifier.weight(1f).padding(start = 8.dp)
         )
         Text("$count", color = colors.secondaryText, fontSize = 14.sp, modifier = Modifier.padding(end = 10.dp))
-        TrayRoundButton(Icons.Outlined.Edit, stringResource(R.string.tab_group_edit), onEdit)
+        TrayRoundButton(ClintIcons.Edit, stringResource(R.string.tab_group_edit), onEdit)
     }
 }

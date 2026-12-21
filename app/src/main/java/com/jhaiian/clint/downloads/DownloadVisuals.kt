@@ -1,26 +1,7 @@
 package com.jhaiian.clint.downloads
 
-import androidx.compose.material.icons.outlined.Apps
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.CloudDownload
-import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Event
-import androidx.compose.material.icons.outlined.FolderZip
-import androidx.compose.material.icons.outlined.FontDownload
-import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.InstallMobile
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.Movie
-import androidx.compose.material.icons.outlined.MusicNote
-import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.PictureAsPdf
-import androidx.compose.material.icons.outlined.Slideshow
-import androidx.compose.material.icons.outlined.Storage
-import androidx.compose.material.icons.outlined.Subtitles
-import androidx.compose.material.icons.outlined.TableChart
-import androidx.compose.material.icons.automirrored.outlined.InsertDriveFile
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -235,7 +216,7 @@ internal fun DownloadThumb(
         }
         if (selected) {
             Box(Modifier.fillMaxSize().background(colors.primary.copy(alpha = 0.82f)), contentAlignment = Alignment.Center) {
-                Icon(Icons.Outlined.Check, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(iconSize))
+                Icon(ClintIcons.Check, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(iconSize))
             }
         }
     }
@@ -397,36 +378,36 @@ internal fun sourceHost(item: DownloadItem): String? {
 }
 
 internal fun downloadKindIcon(kind: DownloadFileKind): ImageVector = when (kind) {
-    DownloadFileKind.VIDEO -> Icons.Outlined.Movie
-    DownloadFileKind.AUDIO -> Icons.Outlined.MusicNote
-    DownloadFileKind.IMAGE -> Icons.Outlined.Image
-    DownloadFileKind.DOCUMENT -> Icons.Outlined.Description
-    DownloadFileKind.ARCHIVE -> Icons.Outlined.FolderZip
-    DownloadFileKind.APP -> Icons.Outlined.Apps
-    DownloadFileKind.OTHER -> Icons.AutoMirrored.Outlined.InsertDriveFile
+    DownloadFileKind.VIDEO -> ClintIcons.Movie
+    DownloadFileKind.AUDIO -> ClintIcons.MusicNote
+    DownloadFileKind.IMAGE -> ClintIcons.Image
+    DownloadFileKind.DOCUMENT -> ClintIcons.Description
+    DownloadFileKind.ARCHIVE -> ClintIcons.FolderZip
+    DownloadFileKind.APP -> ClintIcons.Apps
+    DownloadFileKind.OTHER -> ClintIcons.InsertDriveFile
 }
 
 @Composable
 internal fun fileTypePainter(filename: String): Painter {
     val ext = filename.substringAfterLast('.', "").lowercase()
     val vector: ImageVector? = when (ext) {
-        "apk", "apks", "apkm", "xapk", "apkz", "aab" -> Icons.Outlined.InstallMobile
-        "pdf" -> Icons.Outlined.PictureAsPdf
-        "xls", "xlsx", "xlsm", "ods", "csv", "tsv", "numbers" -> Icons.Outlined.TableChart
-        "ppt", "pptx", "pptm", "odp", "key" -> Icons.Outlined.Slideshow
-        "epub", "mobi", "azw", "azw3", "azw4", "fb2", "djvu", "cbz", "cbr" -> Icons.AutoMirrored.Outlined.MenuBook
-        "srt", "vtt", "ass", "sub", "ssa", "sbv", "smi" -> Icons.Outlined.Subtitles
+        "apk", "apks", "apkm", "xapk", "apkz", "aab" -> ClintIcons.InstallMobile
+        "pdf" -> ClintIcons.PictureAsPdf
+        "xls", "xlsx", "xlsm", "ods", "csv", "tsv", "numbers" -> ClintIcons.TableChart
+        "ppt", "pptx", "pptm", "odp", "key" -> ClintIcons.Slideshow
+        "epub", "mobi", "azw", "azw3", "azw4", "fb2", "djvu", "cbz", "cbr" -> ClintIcons.MenuBook
+        "srt", "vtt", "ass", "sub", "ssa", "sbv", "smi" -> ClintIcons.Subtitles
         "kt", "kts", "java", "py", "js", "mjs", "jsx", "tsx",
         "c", "cpp", "cc", "h", "hpp", "cs", "go", "rs", "rb",
         "php", "swift", "sh", "ps1", "lua", "sql", "yaml", "yml",
         "toml", "ini", "cfg", "conf", "gradle", "json", "xml",
-        "html", "htm", "css", "scss", "less", "vue", "dart", "tex" -> Icons.Outlined.Code
-        "ttf", "otf", "woff", "woff2", "eot" -> Icons.Outlined.FontDownload
-        "psd", "ai", "xd", "sketch", "fig", "indd", "eps", "odg" -> Icons.Outlined.Palette
-        "db", "sqlite", "sqlite3", "mdb", "accdb", "dbf" -> Icons.Outlined.Storage
-        "pem", "crt", "cer", "pfx", "p12", "der", "csr", "gpg", "pgp", "asc" -> Icons.Outlined.Lock
-        "ics", "ical", "vcs", "vcf" -> Icons.Outlined.Event
-        "torrent" -> Icons.Outlined.CloudDownload
+        "html", "htm", "css", "scss", "less", "vue", "dart", "tex" -> ClintIcons.Code
+        "ttf", "otf", "woff", "woff2", "eot" -> ClintIcons.FontDownload
+        "psd", "ai", "xd", "sketch", "fig", "indd", "eps", "odg" -> ClintIcons.Palette
+        "db", "sqlite", "sqlite3", "mdb", "accdb", "dbf" -> ClintIcons.Storage
+        "pem", "crt", "cer", "pfx", "p12", "der", "csr", "gpg", "pgp", "asc" -> ClintIcons.Lock
+        "ics", "ical", "vcs", "vcf" -> ClintIcons.Event
+        "torrent" -> ClintIcons.CloudDownload
         else -> when (val kind = downloadFileKind(filename)) {
             DownloadFileKind.OTHER -> null
             else -> downloadKindIcon(kind)

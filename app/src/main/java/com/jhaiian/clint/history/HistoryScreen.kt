@@ -1,16 +1,6 @@
 package com.jhaiian.clint.history
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Checklist
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.DeleteSweep
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.SearchOff
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.automirrored.outlined.Sort
+
+import com.jhaiian.clint.ui.icons.ClintIcons
 import com.jhaiian.clint.ui.ClintDropdownMenu
 
 import com.jhaiian.clint.R
@@ -199,7 +189,7 @@ fun HistoryScreen(
                         contentColor = colors.buttonIconTint,
                         icon = {
                             Icon(
-                                Icons.Outlined.Delete,
+                                ClintIcons.Delete,
                                 contentDescription = null
                             )
                         },
@@ -232,7 +222,7 @@ private fun HistoryToolbar(
         Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
                 Icon(
-                    if (state.isInSelectionMode) Icons.Outlined.Close else Icons.AutoMirrored.Outlined.ArrowBack,
+                    if (state.isInSelectionMode) ClintIcons.Close else ClintIcons.ArrowBack,
                     contentDescription = stringResource(if (state.isInSelectionMode) R.string.history_cancel_selection_desc else R.string.back),
                     tint = colors.onSurface
                 )
@@ -256,11 +246,11 @@ private fun HistoryToolbar(
 
             if (showToolbarIcons) {
                 IconButton(onClick = { state.isSearchMode = true }) {
-                    Icon(Icons.Outlined.Search, contentDescription = stringResource(R.string.history_search), tint = colors.iconTint)
+                    Icon(ClintIcons.Search, contentDescription = stringResource(R.string.history_search), tint = colors.iconTint)
                 }
                 Box {
                     IconButton(onClick = { state.sortMenuOpen = true }) {
-                        Icon(Icons.AutoMirrored.Outlined.Sort, contentDescription = stringResource(R.string.history_sort), tint = colors.iconTint)
+                        Icon(ClintIcons.Sort, contentDescription = stringResource(R.string.history_sort), tint = colors.iconTint)
                     }
                     SortMenu(
                         expanded = state.sortMenuOpen,
@@ -275,7 +265,7 @@ private fun HistoryToolbar(
                 }
                 Box {
                     IconButton(onClick = { state.historyActionsMenuOpen = true }) {
-                        Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.history_actions_desc), tint = colors.iconTint)
+                        Icon(ClintIcons.MoreVert, contentDescription = stringResource(R.string.history_actions_desc), tint = colors.iconTint)
                     }
                     HistoryActionsMenu(
                         expanded = state.historyActionsMenuOpen,
@@ -288,7 +278,7 @@ private fun HistoryToolbar(
             if (state.isInSelectionMode) {
                 Box {
                     IconButton(onClick = { state.selectionOptionsMenuOpen = true }) {
-                        Icon(Icons.Outlined.Checklist, contentDescription = stringResource(R.string.history_more_options), tint = colors.primary)
+                        Icon(ClintIcons.Checklist, contentDescription = stringResource(R.string.history_more_options), tint = colors.primary)
                     }
                     SelectionOptionsMenu(
                         expanded = state.selectionOptionsMenuOpen,
@@ -308,10 +298,10 @@ private fun HistoryActionsMenu(expanded: Boolean, onDismiss: () -> Unit, onClear
         expanded = expanded,
         onDismissRequest = onDismiss
     ) {
-        ListMenuItem(Icons.Outlined.DeleteSweep, stringResource(R.string.delete_data_title), checked = false) {
+        ListMenuItem(ClintIcons.DeleteSweep, stringResource(R.string.delete_data_title), checked = false) {
             onDismiss(); onDeleteBrowsingDataClick()
         }
-        ListMenuItem(Icons.Outlined.Delete, stringResource(R.string.history_clear_all), checked = false) {
+        ListMenuItem(ClintIcons.Delete, stringResource(R.string.history_clear_all), checked = false) {
             onDismiss(); onClearAllClick()
         }
     }
@@ -393,7 +383,7 @@ private fun HistoryRow(
         ) {
             when {
                 isSelected -> Icon(
-                    Icons.Outlined.Check,
+                    ClintIcons.Check,
                     contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(22.dp)
                 )
                 favicon != null -> Image(
@@ -401,7 +391,7 @@ private fun HistoryRow(
                     modifier = Modifier.size(22.dp).clip(RoundedCornerShape(6.dp))
                 )
                 else -> Icon(
-                    if (isUrl) Icons.Outlined.Public else Icons.Outlined.Search,
+                    if (isUrl) ClintIcons.Public else ClintIcons.Search,
                     contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp)
                 )
             }
@@ -425,7 +415,7 @@ private fun HistoryRow(
         } else {
             IconButton(onClick = onDelete) {
                 Icon(
-                    Icons.Outlined.Close,
+                    ClintIcons.Close,
                     contentDescription = stringResource(R.string.history_delete_desc),
                     tint = colors.secondaryText,
                     modifier = Modifier.size(20.dp)
@@ -448,7 +438,7 @@ private fun HistoryEmptyState(query: String, modifier: Modifier = Modifier) {
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                if (isSearching) Icons.Outlined.SearchOff else Icons.Outlined.History,
+                if (isSearching) ClintIcons.SearchOff else ClintIcons.History,
                 contentDescription = null,
                 tint = colors.primary,
                 modifier = Modifier.size(40.dp)

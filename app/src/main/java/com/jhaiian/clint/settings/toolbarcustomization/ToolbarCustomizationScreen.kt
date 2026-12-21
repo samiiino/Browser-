@@ -1,13 +1,7 @@
 package com.jhaiian.clint.settings.toolbarcustomization
 
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Block
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.DragIndicator
-import androidx.compose.material.icons.outlined.RemoveCircleOutline
-import androidx.compose.material.icons.outlined.RestartAlt
-import androidx.compose.material.icons.outlined.TouchApp
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import android.content.SharedPreferences
 import androidx.compose.foundation.background
@@ -158,7 +152,7 @@ fun ToolbarCustomizationScreen(
             Surface(color = colors.background, modifier = Modifier.statusBarsPadding()) {
                 Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = onExit) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
+                        Icon(ClintIcons.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
                     }
                     Text(
                         stringResource(R.string.toolbar_customization_title),
@@ -170,7 +164,7 @@ fun ToolbarCustomizationScreen(
                         modifier = Modifier.weight(1f).padding(start = 4.dp)
                     )
                     IconButton(onClick = onResetClick) {
-                        Icon(Icons.Outlined.RestartAlt, contentDescription = stringResource(R.string.menu_customization_reset_desc), tint = colors.iconTint)
+                        Icon(ClintIcons.RestartAlt, contentDescription = stringResource(R.string.menu_customization_reset_desc), tint = colors.iconTint)
                     }
                 }
             }
@@ -339,7 +333,7 @@ fun ToolbarCustomizationScreen(
                                     }
                                 ) {
                                     Icon(
-                                        Icons.Outlined.RemoveCircleOutline,
+                                        ClintIcons.RemoveCircleOutline,
                                         contentDescription = stringResource(R.string.toolbar_customization_remove_action, label),
                                         tint = colors.iconTint
                                     )
@@ -473,7 +467,7 @@ private fun <T : Any> ReorderableList(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            Icons.Outlined.DragIndicator,
+                            ClintIcons.DragIndicator,
                             contentDescription = stringResource(R.string.menu_customization_drag_handle_desc),
                             tint = colors.secondaryText,
                             modifier = Modifier.size(22.dp)
@@ -509,7 +503,7 @@ private fun LongPressPicker(action: BottomBarAction, state: ToolbarCustomization
     Box {
         IconButton(modifier = Modifier.size(40.dp), onClick = { open = true }) {
             Icon(
-                target?.icon() ?: Icons.Outlined.TouchApp,
+                target?.icon() ?: ClintIcons.TouchApp,
                 contentDescription = stringResource(R.string.toolbar_customization_long_press, stringResource(action.titleRes())),
                 tint = if (target != null) colors.primary else colors.secondaryText
             )
@@ -520,9 +514,9 @@ private fun LongPressPicker(action: BottomBarAction, state: ToolbarCustomization
         ) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.toolbar_customization_long_press_none), color = colors.popupText, fontSize = 14.sp, fontWeight = FontWeight.Medium) },
-                leadingIcon = { Icon(Icons.Outlined.Block, contentDescription = null, tint = colors.primary, modifier = Modifier.size(20.dp)) },
+                leadingIcon = { Icon(ClintIcons.Block, contentDescription = null, tint = colors.primary, modifier = Modifier.size(20.dp)) },
                 trailingIcon = if (target == null) {
-                    { Icon(Icons.Outlined.Check, contentDescription = null, tint = colors.popupCheck, modifier = Modifier.size(18.dp)) }
+                    { Icon(ClintIcons.Check, contentDescription = null, tint = colors.popupCheck, modifier = Modifier.size(18.dp)) }
                 } else null,
                 onClick = {
                     open = false
@@ -535,7 +529,7 @@ private fun LongPressPicker(action: BottomBarAction, state: ToolbarCustomization
                     text = { Text(stringResource(option.titleRes()), color = colors.popupText, fontSize = 14.sp, fontWeight = FontWeight.Medium) },
                     leadingIcon = { Icon(option.icon(), contentDescription = null, tint = colors.primary, modifier = Modifier.size(20.dp)) },
                     trailingIcon = if (target == option) {
-                        { Icon(Icons.Outlined.Check, contentDescription = null, tint = colors.popupCheck, modifier = Modifier.size(18.dp)) }
+                        { Icon(ClintIcons.Check, contentDescription = null, tint = colors.popupCheck, modifier = Modifier.size(18.dp)) }
                     } else null,
                     onClick = {
                         open = false
@@ -565,7 +559,7 @@ private fun AddActionButton(current: List<BottomBarAction>, onPick: (BottomBarAc
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Icon(Icons.Outlined.Add, contentDescription = null, tint = if (enabled) colors.primary else colors.secondaryText, modifier = Modifier.size(20.dp))
+            Icon(ClintIcons.Add, contentDescription = null, tint = if (enabled) colors.primary else colors.secondaryText, modifier = Modifier.size(20.dp))
             Text(
                 stringResource(R.string.toolbar_customization_add_action),
                 color = if (enabled) colors.primary else colors.secondaryText,

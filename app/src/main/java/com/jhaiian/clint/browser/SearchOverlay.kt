@@ -1,19 +1,7 @@
 package com.jhaiian.clint.browser
 
-import androidx.compose.material.icons.outlined.Bookmark
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.ContentPaste
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.FindInPage
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.Mic
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Tab
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -271,7 +259,7 @@ internal fun SearchOverlay(
                         ) {
                             EngineIcon(activeEngine, 24.dp)
                             Icon(
-                                imageVector = Icons.Outlined.ExpandMore,
+                                imageVector = ClintIcons.ExpandMore,
                                 contentDescription = null,
                                 tint = colors.secondaryText,
                                 modifier = Modifier.padding(start = 2.dp).size(18.dp)
@@ -292,7 +280,7 @@ internal fun SearchOverlay(
                                     text = { Text(engine.name, color = colors.popupText, fontSize = 15.sp) },
                                     leadingIcon = { EngineIcon(engine, 24.dp) },
                                     trailingIcon = if (engine.key == activeEngine.key) {
-                                        { Icon(Icons.Outlined.Check, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp)) }
+                                        { Icon(ClintIcons.Check, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp)) }
                                     } else null,
                                     onClick = {
                                         oneTimeEngine = engine.key.takeIf { it != currentEngine }
@@ -329,9 +317,9 @@ internal fun SearchOverlay(
                     }
                 }
                 if (fieldState.text.isNotEmpty()) {
-                    FieldIconButton(Icons.Outlined.Close, stringResource(R.string.action_clear_search)) { fill("") }
+                    FieldIconButton(ClintIcons.Close, stringResource(R.string.action_clear_search)) { fill("") }
                 } else {
-                    FieldIconButton(Icons.Outlined.Mic, stringResource(R.string.voice_search), onVoiceSearch)
+                    FieldIconButton(ClintIcons.Mic, stringResource(R.string.voice_search), onVoiceSearch)
                 }
             }
         }
@@ -450,7 +438,7 @@ private fun EngineIcon(engine: SearchEngineOption, size: Dp) {
             )
         } else {
             Icon(
-                imageVector = Icons.Outlined.Search,
+                imageVector = ClintIcons.Search,
                 contentDescription = null,
                 tint = colors.primary,
                 modifier = Modifier.size(size * 0.8f)
@@ -477,7 +465,7 @@ private fun PasteChip(onClick: () -> Unit, modifier: Modifier = Modifier) {
                 .padding(horizontal = 14.dp, vertical = 10.dp)
         ) {
             Icon(
-                imageVector = Icons.Outlined.ContentPaste,
+                imageVector = ClintIcons.ContentPaste,
                 contentDescription = null,
                 tint = colors.primary,
                 modifier = Modifier.size(18.dp)
@@ -672,7 +660,7 @@ private fun SuggestionRow(
                     .background(colors.colorErrorContainer)
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.DeleteOutline,
+                    imageVector = ClintIcons.DeleteOutline,
                     contentDescription = null,
                     tint = colors.colorOnErrorContainer,
                     modifier = Modifier.padding(horizontal = 20.dp).size(22.dp)
@@ -723,12 +711,12 @@ private fun SuggestionRow(
                     )
                 } else {
                     val fallbackIcon = when {
-                        item.type == SuggestionType.FIND_IN_PAGE -> Icons.Outlined.FindInPage
-                        isTab -> Icons.Outlined.Tab
-                        item.type == SuggestionType.BOOKMARK -> Icons.Outlined.Bookmark
-                        item.type == SuggestionType.HISTORY && !isUrl -> Icons.Outlined.History
-                        isUrl -> Icons.Outlined.Public
-                        else -> Icons.Outlined.Search
+                        item.type == SuggestionType.FIND_IN_PAGE -> ClintIcons.FindInPage
+                        isTab -> ClintIcons.Tab
+                        item.type == SuggestionType.BOOKMARK -> ClintIcons.Bookmark
+                        item.type == SuggestionType.HISTORY && !isUrl -> ClintIcons.History
+                        isUrl -> ClintIcons.Public
+                        else -> ClintIcons.Search
                     }
                     Icon(
                         imageVector = fallbackIcon,
@@ -763,7 +751,7 @@ private fun SuggestionRow(
             if (display.showFill && canFill) {
                 IconButton(onClick = onFill) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                        imageVector = ClintIcons.ArrowBack,
                         contentDescription = fillLabel,
                         tint = if (compact) colors.secondaryText.copy(alpha = 0.7f) else colors.secondaryText,
                         modifier = Modifier.size(if (compact) 18.dp else 20.dp).rotate(if (isBottom) -45f else 45f)
@@ -779,13 +767,13 @@ private fun SuggestionRow(
             onDismissRequest = { menuOpen = false }
         ) {
             if (canFill) {
-                ListMenuItem(Icons.Outlined.Edit, fillLabel, checked = false) {
+                ListMenuItem(ClintIcons.Edit, fillLabel, checked = false) {
                     menuOpen = false
                     onFill()
                 }
             }
             if (canRemove) {
-                ListMenuItem(Icons.Outlined.DeleteOutline, removeLabel, checked = false) {
+                ListMenuItem(ClintIcons.DeleteOutline, removeLabel, checked = false) {
                     menuOpen = false
                     onDelete()
                 }

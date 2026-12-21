@@ -1,10 +1,7 @@
 package com.jhaiian.clint.downloads
 
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.GridView
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.automirrored.outlined.ViewList
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import android.content.SharedPreferences
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -268,8 +265,8 @@ private fun LibraryMorphList(
                             SwipeActionsBox(
                                 enabled = !state.isInSelectionMode,
                                 shape = RectangleShape,
-                                startAction = SwipeAction(stringResource(R.string.download_menu_share), Icons.Outlined.Share, colors.primary, colors.onPrimary) { onShare(item) },
-                                endAction = SwipeAction(stringResource(R.string.action_delete), Icons.Outlined.Delete, colors.colorErrorContainer, colors.colorOnErrorContainer) { onRemove(item) },
+                                startAction = SwipeAction(stringResource(R.string.download_menu_share), ClintIcons.Share, colors.primary, colors.onPrimary) { onShare(item) },
+                                endAction = SwipeAction(stringResource(R.string.action_delete), ClintIcons.Delete, colors.colorErrorContainer, colors.colorOnErrorContainer) { onRemove(item) },
                                 modifier = Modifier.exactSize(geometry.rowWidth, geometry.rowHeight)
                             ) {
                                 Box(Modifier.fillMaxSize()) {
@@ -289,7 +286,7 @@ private fun LibraryMorphList(
                                             onClick = { onShowSheet(item) },
                                             modifier = Modifier.align(Alignment.CenterEnd).size(moreSize)
                                         ) {
-                                            Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.download_more_desc), tint = colors.iconTint)
+                                            Icon(ClintIcons.MoreVert, contentDescription = stringResource(R.string.download_more_desc), tint = colors.iconTint)
                                         }
                                     }
                                 }
@@ -416,7 +413,7 @@ private fun LibraryFilterRow(
         }
         IconButton(onClick = onOpenViewModes, modifier = Modifier.padding(end = 6.dp)) {
             Icon(
-                if (viewMode.isGrid) Icons.Outlined.GridView else Icons.AutoMirrored.Outlined.ViewList,
+                if (viewMode.isGrid) ClintIcons.GridView else ClintIcons.ViewList,
                 contentDescription = stringResource(R.string.downloads_view_mode),
                 tint = colors.iconTint
             )

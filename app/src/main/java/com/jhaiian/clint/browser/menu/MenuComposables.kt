@@ -1,15 +1,7 @@
 package com.jhaiian.clint.browser.menu
 
-import androidx.compose.material.icons.outlined.Bookmark
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.LockOpen
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.automirrored.outlined.VolumeUp
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.rememberClintSheetState
 import com.jhaiian.clint.ui.status.formatCompactCount
 import com.jhaiian.clint.util.get
@@ -125,7 +117,7 @@ internal fun MenuTriggerButton(activity: MainActivity, modifier: Modifier = Modi
             expanded = true
         }) {
             Icon(
-                imageVector = Icons.Outlined.MoreVert,
+                imageVector = ClintIcons.MoreVert,
                 contentDescription = stringResource(R.string.menu),
                 tint = colors.onSurface.copy(alpha = 0.8f)
             )
@@ -372,7 +364,7 @@ private fun menuEntryFor(
         CustomizableMenuItem.MUTE_TAB -> if (snapshot.canToggleTabMute) {
             MenuEntryUi(
                 item,
-                if (snapshot.isTabMuted) Icons.AutoMirrored.Outlined.VolumeUp else item.icon(),
+                if (snapshot.isTabMuted) ClintIcons.VolumeUp else item.icon(),
                 stringResource(if (snapshot.isTabMuted) R.string.menu_unmute_tab else item.titleRes()),
                 onClick = actions.onToggleTabMute
             )
@@ -456,8 +448,8 @@ private fun SheetMenuLayout(
         }
         MenuCategorySections(grouped, switchItems, rowHeight = if (compact) 46.dp else 52.dp, cardCorner = 24.dp, spacing = if (compact) 12.dp else 16.dp)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MenuFooterButton(Icons.Outlined.Settings, stringResource(R.string.settings), filled = true, onClick = actions.onSettings, modifier = Modifier.weight(1f))
-            MenuFooterButton(Icons.Outlined.Edit, stringResource(R.string.menu_customize), filled = false, onClick = actions.onCustomize, modifier = Modifier.weight(1f))
+            MenuFooterButton(ClintIcons.Settings, stringResource(R.string.settings), filled = true, onClick = actions.onSettings, modifier = Modifier.weight(1f))
+            MenuFooterButton(ClintIcons.Edit, stringResource(R.string.menu_customize), filled = false, onClick = actions.onCustomize, modifier = Modifier.weight(1f))
         }
     }
 }
@@ -494,7 +486,7 @@ private fun PopupMenuLayout(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) {
                 MenuItemRow(
-                    MenuEntryUi(null, Icons.Outlined.Settings, stringResource(R.string.settings), onClick = actions.onSettings),
+                    MenuEntryUi(null, ClintIcons.Settings, stringResource(R.string.settings), onClick = actions.onSettings),
                     height = rowHeight
                 )
             }
@@ -502,7 +494,7 @@ private fun PopupMenuLayout(
                 onClick = actions.onCustomize,
                 modifier = Modifier.padding(start = 4.dp).size(42.dp)
             ) {
-                Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.menu_customize), tint = colors.iconTint, modifier = Modifier.size(18.dp))
+                Icon(ClintIcons.Edit, contentDescription = stringResource(R.string.menu_customize), tint = colors.iconTint, modifier = Modifier.size(18.dp))
             }
         }
     }
@@ -542,7 +534,7 @@ private fun MenuPageHeader(snapshot: BrowserMenuSnapshot, preview: Boolean, onSi
             )
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
                 Icon(
-                    if (snapshot.isSecure) Icons.Outlined.Lock else Icons.Outlined.LockOpen,
+                    if (snapshot.isSecure) ClintIcons.Lock else ClintIcons.LockOpen,
                     contentDescription = null,
                     tint = if (snapshot.isSecure) colors.secondaryText else colors.colorError,
                     modifier = Modifier.size(13.dp)
@@ -561,7 +553,7 @@ private fun MenuPageHeader(snapshot: BrowserMenuSnapshot, preview: Boolean, onSi
             onClick = onSiteInfo,
             modifier = Modifier.size(44.dp).clip(CircleShape).background(colors.surfaceVariant)
         ) {
-            Icon(Icons.Outlined.Info, contentDescription = stringResource(R.string.site_info_title), tint = colors.iconTint, modifier = Modifier.size(20.dp))
+            Icon(ClintIcons.Info, contentDescription = stringResource(R.string.site_info_title), tint = colors.iconTint, modifier = Modifier.size(20.dp))
         }
     }
 }
@@ -582,8 +574,8 @@ private fun MenuNavRow(snapshot: BrowserMenuSnapshot, actions: BrowserMenuAction
                 MenuNavSlot.BACK -> MenuNavIcon(slot.icon(), label, snapshot.canGoBack, actions.onGoBack)
                 MenuNavSlot.FORWARD -> MenuNavIcon(slot.icon(), label, snapshot.canGoForward, actions.onGoForward)
                 MenuNavSlot.HOME -> MenuNavIcon(slot.icon(), label, true, actions.onHome)
-                MenuNavSlot.RELOAD -> MenuNavIcon(if (snapshot.isLoading) Icons.Outlined.Close else slot.icon(), label, true, actions.onRefreshOrStop)
-                MenuNavSlot.BOOKMARK -> MenuNavIcon(if (snapshot.page.isBookmarked) Icons.Outlined.Bookmark else slot.icon(), label, true, actions.onToggleBookmark)
+                MenuNavSlot.RELOAD -> MenuNavIcon(if (snapshot.isLoading) ClintIcons.Close else slot.icon(), label, true, actions.onRefreshOrStop)
+                MenuNavSlot.BOOKMARK -> MenuNavIcon(if (snapshot.page.isBookmarked) ClintIcons.Bookmark else slot.icon(), label, true, actions.onToggleBookmark)
                 MenuNavSlot.SHARE -> MenuNavIcon(slot.icon(), label, snapshot.isWebPage, actions.onShare)
                 MenuNavSlot.NEW_TAB -> MenuNavIcon(slot.icon(), label, true, actions.onNewTab)
             }
@@ -799,7 +791,7 @@ private fun MenuItemRow(entry: MenuEntryUi, height: Dp, switchStyle: Boolean = f
                 modifier = Modifier.graphicsLayer { scaleX = 0.8f; scaleY = 0.8f }
             )
             entry.checked == true -> Icon(
-                imageVector = Icons.Outlined.Check,
+                imageVector = ClintIcons.Check,
                 contentDescription = null,
                 tint = colors.popupCheck,
                 modifier = Modifier.size(18.dp)

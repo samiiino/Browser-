@@ -1,16 +1,7 @@
 package com.jhaiian.clint.browser.find
 
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.ContentPaste
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.KeyboardArrowDown
-import androidx.compose.material.icons.outlined.KeyboardArrowUp
-import androidx.compose.material.icons.outlined.Mic
-import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material.icons.automirrored.outlined.List
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
@@ -266,23 +257,23 @@ private fun FindBarContent(activity: MainActivity, state: MainUiState) {
                     }
                     FindCounter(state)
                     if (fieldState.text.isEmpty()) {
-                        FindIconButton(Icons.Outlined.Mic, stringResource(R.string.voice_search), size = 36) { activity.findVoiceInput() }
+                        FindIconButton(ClintIcons.Mic, stringResource(R.string.voice_search), size = 36) { activity.findVoiceInput() }
                     } else {
-                        FindIconButton(Icons.Outlined.Close, stringResource(R.string.action_clear_search), size = 36) { activity.setFindQuery("") }
+                        FindIconButton(ClintIcons.Close, stringResource(R.string.action_clear_search), size = 36) { activity.setFindQuery("") }
                     }
                 }
-                FindIconButton(Icons.Outlined.KeyboardArrowUp, stringResource(R.string.find_previous), enabled = find.total > 0) {
+                FindIconButton(ClintIcons.KeyboardArrowUp, stringResource(R.string.find_previous), enabled = find.total > 0) {
                     activity.findStep(forward = false)
                 }
-                FindIconButton(Icons.Outlined.KeyboardArrowDown, stringResource(R.string.find_next), enabled = find.total > 0) {
+                FindIconButton(ClintIcons.KeyboardArrowDown, stringResource(R.string.find_next), enabled = find.total > 0) {
                     activity.findStep(forward = true)
                 }
                 FindIconButton(
-                    Icons.Outlined.Tune,
+                    ClintIcons.Tune,
                     stringResource(R.string.find_options),
                     tint = if (find.optionsOpen) colors.primary else colors.iconTint
                 ) { find.optionsOpen = !find.optionsOpen }
-                FindIconButton(Icons.Outlined.Close, stringResource(R.string.find_close)) { activity.closeFind() }
+                FindIconButton(ClintIcons.Close, stringResource(R.string.find_close)) { activity.closeFind() }
             }
 
             AnimatedVisibility(
@@ -309,11 +300,11 @@ private fun FindBarContent(activity: MainActivity, state: MainUiState) {
                     FindChip(
                         label = stringResource(R.string.find_results),
                         selected = null,
-                        leading = Icons.AutoMirrored.Outlined.List,
+                        leading = ClintIcons.List,
                         enabled = find.query.isNotEmpty()
                     ) { find.listOpen = !find.listOpen }
                     Spacer(Modifier.width(6.dp))
-                    FindChip(label = stringResource(R.string.find_paste), selected = null, leading = Icons.Outlined.ContentPaste) {
+                    FindChip(label = stringResource(R.string.find_paste), selected = null, leading = ClintIcons.ContentPaste) {
                         activity.findPaste()
                     }
                 }
@@ -329,7 +320,7 @@ private fun FindBarContent(activity: MainActivity, state: MainUiState) {
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp).horizontalScroll(rememberScrollState())
                 ) {
                     Icon(
-                        Icons.Outlined.History,
+                        ClintIcons.History,
                         contentDescription = stringResource(R.string.find_recent_desc),
                         tint = colors.secondaryText,
                         modifier = Modifier.padding(horizontal = 6.dp).size(18.dp)
@@ -339,7 +330,7 @@ private fun FindBarContent(activity: MainActivity, state: MainUiState) {
                         Spacer(Modifier.width(6.dp))
                     }
                     FindIconButton(
-                        Icons.Outlined.DeleteOutline,
+                        ClintIcons.DeleteOutline,
                         stringResource(R.string.find_clear_recent),
                         size = 34
                     ) { activity.clearFindRecent() }
@@ -358,7 +349,7 @@ private fun FindCounter(state: MainUiState) {
     when {
         find.query.isEmpty() -> Unit
         find.invalidPattern -> Icon(
-            Icons.Outlined.ErrorOutline,
+            ClintIcons.ErrorOutline,
             contentDescription = invalid,
             tint = colors.colorError,
             modifier = Modifier.padding(horizontal = 6.dp).size(18.dp)
@@ -436,7 +427,7 @@ private fun FindChip(
             .then(interaction)
             .padding(horizontal = 12.dp)
     ) {
-        val icon = if (active) Icons.Outlined.Check else leading
+        val icon = if (active) ClintIcons.Check else leading
         if (icon != null) {
             Icon(icon, contentDescription = null, tint = foreground, modifier = Modifier.padding(end = 6.dp).size(16.dp))
         }
@@ -465,7 +456,7 @@ private fun FindResultsPanel(activity: MainActivity, state: MainUiState) {
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier.weight(1f)
                 )
-                FindIconButton(Icons.Outlined.Close, stringResource(R.string.action_close), size = 36) { find.listOpen = false }
+                FindIconButton(ClintIcons.Close, stringResource(R.string.action_close), size = 36) { find.listOpen = false }
             }
             HorizontalDivider(color = colors.popupStroke)
             if (find.hits.isEmpty()) {

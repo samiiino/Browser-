@@ -1,5 +1,7 @@
 package com.jhaiian.clint.setup
 
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.spring
@@ -12,12 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Bookmark
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.Password
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.Tab
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -278,10 +274,10 @@ internal fun FloatingIconsHero(icon: ImageVector, satellites: List<ImageVector>,
 }
 
 internal val RestoreSatellites = listOf(
-    Icons.Outlined.Bookmark,
-    Icons.Outlined.History,
-    Icons.Outlined.Tab,
-    Icons.Outlined.Password,
-    Icons.Outlined.Download,
-    Icons.Outlined.Settings
+    ClintIcons.Bookmark,
+    ClintIcons.History,
+    ClintIcons.Tab,
+    ClintIcons.Password,
+    ClintIcons.Download,
+    ClintIcons.Settings
 )

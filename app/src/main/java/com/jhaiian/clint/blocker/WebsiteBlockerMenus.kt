@@ -1,7 +1,6 @@
 package com.jhaiian.clint.blocker
-import androidx.compose.material.icons.outlined.Cached
-import androidx.compose.material.icons.outlined.RestartAlt
-import androidx.compose.material.icons.outlined.Update
+
+import com.jhaiian.clint.ui.icons.ClintIcons
 import com.jhaiian.clint.ui.ClintDropdownMenu
 
 import com.jhaiian.clint.R
@@ -28,12 +27,12 @@ fun WebsiteBlockerActionsMenu(
         expanded = expanded,
         onDismissRequest = onDismiss
     ) {
-        ListMenuItem(Icons.Outlined.Update, stringResource(R.string.filter_list_check_update_active), false) { onDismiss(); onCheckUpdateActive() }
-        ListMenuItem(Icons.Outlined.Update, stringResource(R.string.filter_list_check_update_all), false) { onDismiss(); onCheckUpdateAll() }
+        ListMenuItem(ClintIcons.Update, stringResource(R.string.filter_list_check_update_active), false) { onDismiss(); onCheckUpdateActive() }
+        ListMenuItem(ClintIcons.Update, stringResource(R.string.filter_list_check_update_all), false) { onDismiss(); onCheckUpdateAll() }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Outlined.RestartAlt, stringResource(R.string.filter_list_force_update_active), false) { onDismiss(); onForceUpdateActive() }
-        ListMenuItem(Icons.Outlined.RestartAlt, stringResource(R.string.filter_list_force_update_all), false) { onDismiss(); onForceUpdateAll() }
+        ListMenuItem(ClintIcons.RestartAlt, stringResource(R.string.filter_list_force_update_active), false) { onDismiss(); onForceUpdateActive() }
+        ListMenuItem(ClintIcons.RestartAlt, stringResource(R.string.filter_list_force_update_all), false) { onDismiss(); onForceUpdateAll() }
         HorizontalDivider(color = colors.divider)
-        ListMenuItem(Icons.Outlined.Cached, stringResource(R.string.website_blocker_menu_recompile), false) { onDismiss(); onRecompile() }
+        ListMenuItem(ClintIcons.Cached, stringResource(R.string.website_blocker_menu_recompile), false) { onDismiss(); onRecompile() }
     }
 }

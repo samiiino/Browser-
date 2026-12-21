@@ -1,6 +1,6 @@
 package com.jhaiian.clint.settings.main
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+
+import com.jhaiian.clint.ui.icons.ClintIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -123,7 +123,7 @@ private fun SupportClintCard(onClick: () -> Unit) {
             )
         }
         Icon(
-            Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+            ClintIcons.KeyboardArrowRight,
             contentDescription = null,
             tint = colors.primary,
             modifier = Modifier.size(24.dp)
@@ -146,7 +146,7 @@ private fun SettingsSearchPill(onClick: () -> Unit) {
             .padding(horizontal = 20.dp)
     ) {
         Icon(
-            Icons.Outlined.Search,
+            ClintIcons.Search,
             contentDescription = null,
             tint = colors.iconTint,
             modifier = Modifier.size(22.dp)

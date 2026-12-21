@@ -1,6 +1,7 @@
 package com.jhaiian.clint.mediacapture
 
-import androidx.compose.material.icons.outlined.Download
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import android.content.res.Configuration
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
@@ -296,7 +297,7 @@ fun MediaCaptureDialog(
                             ),
                             shape = RoundedCornerShape(28.dp)
                         ) {
-                            Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(ClintIcons.Download, contentDescription = null, modifier = Modifier.size(18.dp))
                             Text(
                                 stringResource(R.string.media_capture_download_selected, selectedEntries.size),
                                 fontSize = 14.sp,

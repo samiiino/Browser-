@@ -1,6 +1,7 @@
 package com.jhaiian.clint.downloads.mega
 
-import androidx.compose.material.icons.outlined.Download
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -39,7 +40,7 @@ internal fun MegaDownloadFab(activity: MainActivity, state: MainUiState, visible
             containerColor = colors.buttonBackground,
             contentColor = colors.buttonIconTint
         ) {
-            Icon(Icons.Outlined.Download, contentDescription = stringResource(R.string.mega_fab_download))
+            Icon(ClintIcons.Download, contentDescription = stringResource(R.string.mega_fab_download))
         }
     }
 }

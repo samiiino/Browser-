@@ -1,10 +1,7 @@
 package com.jhaiian.clint.lucky
 
-import androidx.compose.material.icons.outlined.Favorite
-import androidx.compose.material.icons.outlined.HdrOn
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.Movie
-import androidx.compose.material.icons.outlined.SystemUpdate
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -115,7 +112,7 @@ private fun LuckyPromptDialog(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    if (update) Icons.Outlined.SystemUpdate else luckyIcon(),
+                    if (update) ClintIcons.SystemUpdate else luckyIcon(),
                     contentDescription = null,
                     tint = colors.primary,
                     modifier = Modifier.size(28.dp)
@@ -129,10 +126,10 @@ private fun LuckyPromptDialog(
                 modifier = Modifier.weight(1f).padding(start = 14.dp)
             )
         }
-        LuckyFeatureRow(Icons.Outlined.Movie, R.string.lucky_feature_formats_title, R.string.lucky_feature_formats_summary)
-        LuckyFeatureRow(Icons.Outlined.HdrOn, R.string.lucky_feature_picture_title, R.string.lucky_feature_picture_summary)
-        LuckyFeatureRow(Icons.Outlined.Link, R.string.lucky_feature_handoff_title, R.string.lucky_feature_handoff_summary)
-        LuckyFeatureRow(Icons.Outlined.Favorite, R.string.lucky_feature_free_title, R.string.lucky_feature_free_summary)
+        LuckyFeatureRow(ClintIcons.Movie, R.string.lucky_feature_formats_title, R.string.lucky_feature_formats_summary)
+        LuckyFeatureRow(ClintIcons.HdrOn, R.string.lucky_feature_picture_title, R.string.lucky_feature_picture_summary)
+        LuckyFeatureRow(ClintIcons.Link, R.string.lucky_feature_handoff_title, R.string.lucky_feature_handoff_summary)
+        LuckyFeatureRow(ClintIcons.Favorite, R.string.lucky_feature_free_title, R.string.lucky_feature_free_summary)
     }
 }
 

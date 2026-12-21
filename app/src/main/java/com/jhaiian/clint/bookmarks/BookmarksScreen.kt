@@ -1,18 +1,7 @@
 package com.jhaiian.clint.bookmarks
 
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.BookmarkAdd
-import androidx.compose.material.icons.outlined.Checklist
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.CreateNewFolder
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.automirrored.outlined.Sort
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.R
 
 import androidx.compose.animation.AnimatedVisibility
@@ -328,7 +317,7 @@ private fun BookmarksBreadcrumb(
         )
         path.forEachIndexed { index, folder ->
             Icon(
-                Icons.Outlined.ChevronRight, contentDescription = null,
+                ClintIcons.ChevronRight, contentDescription = null,
                 tint = colors.secondaryText, modifier = Modifier.size(16.dp).padding(horizontal = 2.dp)
             )
             val isLast = index == path.lastIndex
@@ -362,7 +351,7 @@ private fun BookmarksToolbar(
         Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
                 Icon(
-                    if (state.isInSelectionMode) Icons.Outlined.Close else Icons.AutoMirrored.Outlined.ArrowBack,
+                    if (state.isInSelectionMode) ClintIcons.Close else ClintIcons.ArrowBack,
                     contentDescription = stringResource(if (state.isInSelectionMode) R.string.history_cancel_selection_desc else R.string.back),
                     tint = colors.onSurface
                 )
@@ -386,11 +375,11 @@ private fun BookmarksToolbar(
 
             if (showToolbarIcons) {
                 IconButton(onClick = { state.isSearchMode = true }) {
-                    Icon(Icons.Outlined.Search, contentDescription = stringResource(R.string.bookmarks_search), tint = colors.iconTint)
+                    Icon(ClintIcons.Search, contentDescription = stringResource(R.string.bookmarks_search), tint = colors.iconTint)
                 }
                 Box {
                     IconButton(onClick = { state.sortMenuOpen = true }) {
-                        Icon(Icons.AutoMirrored.Outlined.Sort, contentDescription = stringResource(R.string.history_sort), tint = colors.primary)
+                        Icon(ClintIcons.Sort, contentDescription = stringResource(R.string.history_sort), tint = colors.primary)
                     }
                     BookmarksSortMenu(
                         expanded = state.sortMenuOpen,
@@ -405,7 +394,7 @@ private fun BookmarksToolbar(
                 }
                 Box {
                     IconButton(onClick = { state.moreMenuOpen = true }) {
-                        Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.history_more_options), tint = colors.iconTint)
+                        Icon(ClintIcons.MoreVert, contentDescription = stringResource(R.string.history_more_options), tint = colors.iconTint)
                     }
                     BookmarksMoreMenu(
                         expanded = state.moreMenuOpen,
@@ -418,7 +407,7 @@ private fun BookmarksToolbar(
             if (state.isInSelectionMode) {
                 Box {
                     IconButton(onClick = { state.selectionOptionsMenuOpen = true }) {
-                        Icon(Icons.Outlined.Checklist, contentDescription = stringResource(R.string.history_more_options), tint = colors.primary)
+                        Icon(ClintIcons.Checklist, contentDescription = stringResource(R.string.history_more_options), tint = colors.primary)
                     }
                     BookmarksSelectionOptionsMenu(
                         expanded = state.selectionOptionsMenuOpen,
@@ -429,7 +418,7 @@ private fun BookmarksToolbar(
                 }
                 Box {
                     IconButton(onClick = { state.selectionItemOptionsMenuOpen = true }) {
-                        Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.history_more_options), tint = colors.primary)
+                        Icon(ClintIcons.MoreVert, contentDescription = stringResource(R.string.history_more_options), tint = colors.primary)
                     }
                     BookmarksSelectionItemOptionsMenu(
                         expanded = state.selectionItemOptionsMenuOpen,
@@ -467,7 +456,7 @@ private fun FolderRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(Modifier.size(40.dp).clip(CircleShape).background(colors.surfaceVariant), contentAlignment = Alignment.Center) {
-            Icon(Icons.Outlined.Folder, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
+            Icon(ClintIcons.Folder, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
         }
         Column(Modifier.weight(1f).padding(start = 12.dp)) {
             Text(
@@ -510,7 +499,7 @@ private fun BookmarkRow(
             if (favicon != null) {
                 Image(bitmap = favicon.asImageBitmap(), contentDescription = null, modifier = Modifier.size(22.dp))
             } else {
-                Icon(Icons.Outlined.Public, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
+                Icon(ClintIcons.Public, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
             }
         }
         Column(Modifier.weight(1f).padding(start = 12.dp)) {
@@ -560,7 +549,7 @@ private fun BoxScope.BookmarksFabMenu(
             containerColor = colors.buttonBackground, contentColor = colors.buttonIconTint,
             modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(bottom = 24.dp, end = 20.dp)
         ) {
-            Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.bookmarks_delete_selected_desc))
+            Icon(ClintIcons.Delete, contentDescription = stringResource(R.string.bookmarks_delete_selected_desc))
         }
     }
 
@@ -571,9 +560,9 @@ private fun BoxScope.BookmarksFabMenu(
             enter = fadeIn(), exit = fadeOut()
         ) {
             Column(horizontalAlignment = Alignment.End) {
-                FabMenuPill(text = stringResource(R.string.bookmarks_fab_add_folder), icon = Icons.Outlined.CreateNewFolder, onClick = onAddFolderClick)
+                FabMenuPill(text = stringResource(R.string.bookmarks_fab_add_folder), icon = ClintIcons.CreateNewFolder, onClick = onAddFolderClick)
                 Spacer(Modifier.height(10.dp))
-                FabMenuPill(text = stringResource(R.string.bookmarks_fab_add_bookmark), icon = Icons.Outlined.BookmarkAdd, onClick = onAddBookmarkClick)
+                FabMenuPill(text = stringResource(R.string.bookmarks_fab_add_bookmark), icon = ClintIcons.BookmarkAdd, onClick = onAddBookmarkClick)
             }
         }
 
@@ -583,7 +572,7 @@ private fun BoxScope.BookmarksFabMenu(
             modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(bottom = 24.dp, end = 20.dp)
         ) {
             Icon(
-                Icons.Outlined.Add,
+                ClintIcons.Add,
                 contentDescription = stringResource(R.string.bookmarks_add_fab_desc),
                 modifier = Modifier.rotate(rotation)
             )

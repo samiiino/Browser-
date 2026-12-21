@@ -1,17 +1,11 @@
 package com.jhaiian.clint.setup
 
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Cookie
-import androidx.compose.material.icons.outlined.DeleteSweep
-import androidx.compose.material.icons.outlined.LinkOff
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.PrivacyTip
-import androidx.compose.material.icons.outlined.Router
-import androidx.compose.material.icons.outlined.ScreenLockPortrait
-import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -25,7 +19,7 @@ internal fun SetupPrivacyPage(state: SetupUiState, metrics: PageMetrics, scrollS
         PageHeader(stringResource(R.string.setup_privacy_title), stringResource(R.string.setup_privacy_body), metrics)
         Spacer(Modifier.height(24.dp))
         SetupToggleCard(
-            icon = Icons.Outlined.Cookie,
+            icon = ClintIcons.Cookie,
             title = stringResource(R.string.block_third_party_cookies),
             body = stringResource(R.string.block_third_party_cookies_summary),
             checked = state.blockThirdPartyCookies,
@@ -39,7 +33,7 @@ internal fun SetupPrivacyPage(state: SetupUiState, metrics: PageMetrics, scrollS
         SectionTitle(stringResource(R.string.setup_section_anti_tracking).uppercase(), metrics, Modifier.rise(3))
         Spacer(Modifier.height(10.dp))
         SetupToggleCard(
-            icon = Icons.Outlined.LinkOff,
+            icon = ClintIcons.LinkOff,
             title = stringResource(R.string.strip_tracking_params_title),
             body = stringResource(R.string.strip_tracking_params_summary),
             checked = state.stripTrackingParams,
@@ -51,7 +45,7 @@ internal fun SetupPrivacyPage(state: SetupUiState, metrics: PageMetrics, scrollS
         )
         Spacer(Modifier.height(10.dp))
         SetupToggleCard(
-            icon = Icons.Outlined.PrivacyTip,
+            icon = ClintIcons.PrivacyTip,
             title = stringResource(R.string.global_privacy_control_title),
             body = stringResource(R.string.global_privacy_control_summary),
             checked = state.globalPrivacyControl,
@@ -63,7 +57,7 @@ internal fun SetupPrivacyPage(state: SetupUiState, metrics: PageMetrics, scrollS
         )
         Spacer(Modifier.height(10.dp))
         SetupToggleCard(
-            icon = Icons.Outlined.VisibilityOff,
+            icon = ClintIcons.VisibilityOff,
             title = stringResource(R.string.do_not_track_title),
             body = stringResource(R.string.do_not_track_summary),
             checked = state.doNotTrack,
@@ -83,7 +77,7 @@ internal fun SetupSecurityPage(state: SetupUiState, metrics: PageMetrics, scroll
         PageHeader(stringResource(R.string.setup_security_title), stringResource(R.string.setup_security_body), metrics)
         Spacer(Modifier.height(24.dp))
         SetupToggleCard(
-            icon = Icons.Outlined.Lock,
+            icon = ClintIcons.Lock,
             title = stringResource(R.string.https_only),
             body = stringResource(R.string.https_only_summary),
             checked = state.httpsOnly,
@@ -97,7 +91,7 @@ internal fun SetupSecurityPage(state: SetupUiState, metrics: PageMetrics, scroll
         SectionTitle(stringResource(R.string.setup_section_more_protection).uppercase(), metrics, Modifier.rise(3))
         Spacer(Modifier.height(10.dp))
         SetupToggleCard(
-            icon = Icons.Outlined.Router,
+            icon = ClintIcons.Router,
             title = stringResource(R.string.webrtc_protection_title),
             body = stringResource(R.string.webrtc_protection_summary),
             checked = state.webRtcProtection,
@@ -109,7 +103,7 @@ internal fun SetupSecurityPage(state: SetupUiState, metrics: PageMetrics, scroll
         )
         Spacer(Modifier.height(10.dp))
         SetupToggleCard(
-            icon = Icons.Outlined.DeleteSweep,
+            icon = ClintIcons.DeleteSweep,
             title = stringResource(R.string.clear_on_exit_title),
             body = stringResource(R.string.clear_on_exit_summary),
             checked = state.clearOnExit,
@@ -121,7 +115,7 @@ internal fun SetupSecurityPage(state: SetupUiState, metrics: PageMetrics, scroll
         )
         Spacer(Modifier.height(10.dp))
         SetupToggleCard(
-            icon = Icons.Outlined.ScreenLockPortrait,
+            icon = ClintIcons.ScreenLockPortrait,
             title = stringResource(R.string.screenshot_blocking_title),
             body = stringResource(R.string.screenshot_blocking_summary),
             checked = state.screenshotBlocking,

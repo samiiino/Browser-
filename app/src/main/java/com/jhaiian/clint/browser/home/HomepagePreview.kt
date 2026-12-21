@@ -1,6 +1,7 @@
 package com.jhaiian.clint.browser.home
 
-import androidx.compose.material.icons.outlined.VisibilityOff
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -122,7 +123,7 @@ private fun HomepagePreviewContent(layout: HomepageLayout, profileId: String?) {
     val gradientEnd = layout.gradientEndColor(colors)
     val tileStyle = HomeTileStyle(layout.tileShape, layout.tileScale / 100f, layout.showTileLabels, layout.folderStyle == HOMEPAGE_FOLDER_PLAIN)
     val actions = layout.quickActions.map { key ->
-        if (key == HOMEPAGE_ACTION_MODE) HomeAction(Icons.Outlined.VisibilityOff, R.string.incognito) {}
+        if (key == HOMEPAGE_ACTION_MODE) HomeAction(ClintIcons.VisibilityOff, R.string.incognito) {}
         else HomeAction(homepageActionIcon(key), homepageActionLabel(key)) {}
     }
     val columns = if (layout.columns > 0) layout.columns else PREVIEW_COLUMNS

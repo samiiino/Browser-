@@ -1,12 +1,7 @@
 package com.jhaiian.clint.tabs
 
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.DragIndicator
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material.icons.automirrored.outlined.VolumeOff
-import androidx.compose.material.icons.automirrored.outlined.VolumeUp
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import android.graphics.Bitmap
 import androidx.compose.animation.AnimatedVisibility
@@ -43,7 +38,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.PushPin
 import com.jhaiian.clint.ui.listscreen.ListMenuItem
 import androidx.compose.material3.Card
 import androidx.compose.material3.Button
@@ -195,7 +189,7 @@ internal fun TabMenuCard(
                             Image(favicon.asImageBitmap(), contentDescription = null, modifier = Modifier.size(16.dp))
                         } else {
                             Icon(
-                                if (preview.isIncognito) Icons.Outlined.VisibilityOff else Icons.Outlined.Public,
+                                if (preview.isIncognito) ClintIcons.VisibilityOff else ClintIcons.Public,
                                 contentDescription = null,
                                 tint = if (preview.isIncognito) IncognitoAccent else onCardSecondary,
                                 modifier = Modifier.size(15.dp)
@@ -205,7 +199,7 @@ internal fun TabMenuCard(
                 }
                 if (preview.isPinned) {
                     Icon(
-                        Icons.Outlined.PushPin,
+                        ClintIcons.PushPin,
                         contentDescription = stringResource(R.string.tab_pinned),
                         tint = accentColor,
                         modifier = Modifier.padding(start = 6.dp).size(14.dp)
@@ -226,7 +220,7 @@ internal fun TabMenuCard(
                         if (audio != null && (audio.audible || audio.muted)) {
                             IconButton(onClick = onToggleMute, modifier = Modifier.size(26.dp)) {
                                 Icon(
-                                    if (audio.muted) Icons.AutoMirrored.Outlined.VolumeOff else Icons.AutoMirrored.Outlined.VolumeUp,
+                                    if (audio.muted) ClintIcons.VolumeOff else ClintIcons.VolumeUp,
                                     contentDescription = stringResource(if (audio.muted) R.string.tab_unmute_desc else R.string.tab_mute_desc),
                                     tint = if (audio.muted) onCardSecondary else accentColor,
                                     modifier = Modifier.size(16.dp)
@@ -235,7 +229,7 @@ internal fun TabMenuCard(
                         }
                         if (showDragHandle) {
                             Icon(
-                                Icons.Outlined.DragIndicator,
+                                ClintIcons.DragIndicator,
                                 contentDescription = stringResource(R.string.tab_menu_drag_handle_desc),
                                 tint = onCardSecondary,
                                 modifier = dragHandleModifier.size(22.dp).padding(2.dp)
@@ -244,7 +238,7 @@ internal fun TabMenuCard(
                         TabPinMenuButton(preview.isPinned, onTogglePin, onCardSecondary, 26.dp, 16.dp)
                         IconButton(onClick = onClose, modifier = Modifier.size(26.dp)) {
                             Icon(
-                                Icons.Outlined.Close,
+                                ClintIcons.Close,
                                 contentDescription = stringResource(R.string.close_tab),
                                 tint = onCardSecondary,
                                 modifier = Modifier.size(15.dp)
@@ -271,7 +265,7 @@ internal fun TabMenuCard(
                     )
                 } else {
                     Icon(
-                        if (preview.isIncognito) Icons.Outlined.VisibilityOff else Icons.Outlined.Public,
+                        if (preview.isIncognito) ClintIcons.VisibilityOff else ClintIcons.Public,
                         contentDescription = null,
                         tint = onCardSecondary,
                         modifier = Modifier.size(36.dp).align(Alignment.Center)
@@ -311,7 +305,7 @@ internal fun TabMenuCard(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            Icons.Outlined.VisibilityOff,
+                            ClintIcons.VisibilityOff,
                             contentDescription = null,
                             tint = Color.White,
                             modifier = Modifier.size(13.dp)
@@ -410,7 +404,7 @@ internal fun TabMenuListRow(
                 Image(favicon.asImageBitmap(), contentDescription = null, modifier = Modifier.size(20.dp))
             } else {
                 Icon(
-                    if (preview.isIncognito) Icons.Outlined.VisibilityOff else Icons.Outlined.Public,
+                    if (preview.isIncognito) ClintIcons.VisibilityOff else ClintIcons.Public,
                     contentDescription = null,
                     tint = if (preview.isIncognito) IncognitoAccent else onRowSecondary,
                     modifier = Modifier.size(18.dp)
@@ -421,7 +415,7 @@ internal fun TabMenuListRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (preview.isPinned) {
                     Icon(
-                        Icons.Outlined.PushPin,
+                        ClintIcons.PushPin,
                         contentDescription = stringResource(R.string.tab_pinned),
                         tint = accentColor,
                         modifier = Modifier.padding(end = 4.dp).size(14.dp)
@@ -458,7 +452,7 @@ internal fun TabMenuListRow(
                 if (audio != null && (audio.audible || audio.muted)) {
                     IconButton(onClick = onToggleMute, modifier = Modifier.size(36.dp)) {
                         Icon(
-                            if (audio.muted) Icons.AutoMirrored.Outlined.VolumeOff else Icons.AutoMirrored.Outlined.VolumeUp,
+                            if (audio.muted) ClintIcons.VolumeOff else ClintIcons.VolumeUp,
                             contentDescription = stringResource(if (audio.muted) R.string.tab_unmute_desc else R.string.tab_mute_desc),
                             tint = if (audio.muted) onRowSecondary else accentColor,
                             modifier = Modifier.size(18.dp)
@@ -467,7 +461,7 @@ internal fun TabMenuListRow(
                 }
                 if (showDragHandle) {
                     Icon(
-                        Icons.Outlined.DragIndicator,
+                        ClintIcons.DragIndicator,
                         contentDescription = stringResource(R.string.tab_menu_drag_handle_desc),
                         tint = onRowSecondary,
                         modifier = dragHandleModifier.size(36.dp).padding(8.dp)
@@ -476,7 +470,7 @@ internal fun TabMenuListRow(
                 TabPinMenuButton(preview.isPinned, onTogglePin, onRowSecondary, 36.dp, 18.dp)
                 IconButton(onClick = onClose, modifier = Modifier.size(36.dp)) {
                     Icon(
-                        Icons.Outlined.Close,
+                        ClintIcons.Close,
                         contentDescription = stringResource(R.string.close_tab),
                         tint = onRowSecondary,
                         modifier = Modifier.size(18.dp)
@@ -499,7 +493,7 @@ private fun TabPinMenuButton(
     Box {
         IconButton(onClick = { expanded = true }, modifier = Modifier.size(buttonSize)) {
             Icon(
-                Icons.Outlined.MoreVert,
+                ClintIcons.MoreVert,
                 contentDescription = stringResource(R.string.tab_menu_more_options),
                 tint = tint,
                 modifier = Modifier.size(iconSize)
@@ -510,7 +504,7 @@ private fun TabPinMenuButton(
             onDismissRequest = { expanded = false }
         ) {
             ListMenuItem(
-                if (pinned) Icons.Outlined.PushPin else Icons.Outlined.PushPin,
+                if (pinned) ClintIcons.PushPin else ClintIcons.PushPin,
                 stringResource(if (pinned) R.string.tab_menu_unpin_tab else R.string.tab_menu_pin_tab),
                 checked = false
             ) {
@@ -632,7 +626,7 @@ internal fun TabMenuSectionHeader(isIncognitoSection: Boolean, modifier: Modifie
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            if (isIncognitoSection) Icons.Outlined.VisibilityOff else Icons.Outlined.Public,
+            if (isIncognitoSection) ClintIcons.VisibilityOff else ClintIcons.Public,
             contentDescription = null,
             tint = if (isIncognitoSection) IncognitoAccent else colors.secondaryText,
             modifier = Modifier.size(14.dp)

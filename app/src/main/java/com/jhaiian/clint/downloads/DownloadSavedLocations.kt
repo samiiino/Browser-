@@ -1,9 +1,7 @@
 package com.jhaiian.clint.downloads
 
-import androidx.compose.material.icons.outlined.ArrowDownward
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.CreateNewFolder
-import androidx.compose.material.icons.outlined.Folder
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import android.content.Context
 import android.net.Uri
@@ -128,7 +126,7 @@ internal fun SavedLocationFolderRow(
                 .padding(vertical = if (compact) 4.dp else 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(Icons.Outlined.Folder, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(iconSize))
+            Icon(ClintIcons.Folder, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(iconSize))
             Text(
                 customUri?.let { uriToDisplayPath(it) } ?: stringResource(R.string.download_location_tap_to_choose),
                 color = colors.onSurface, fontSize = if (compact) 12.sp else 13.sp,
@@ -137,7 +135,7 @@ internal fun SavedLocationFolderRow(
             )
             if (saved.isNotEmpty()) {
                 Icon(
-                    Icons.Outlined.ArrowDownward, contentDescription = null, tint = colors.iconTint,
+                    ClintIcons.ArrowDownward, contentDescription = null, tint = colors.iconTint,
                     modifier = Modifier.padding(start = 4.dp).size(iconSize)
                 )
             }
@@ -152,7 +150,7 @@ internal fun SavedLocationFolderRow(
                 DropdownMenuItem(
                     leadingIcon = {
                         Icon(
-                            if (isSelected) Icons.Outlined.Check else Icons.Outlined.Folder,
+                            if (isSelected) ClintIcons.Check else ClintIcons.Folder,
                             contentDescription = null,
                             tint = if (isSelected) colors.primary else colors.iconTint,
                             modifier = Modifier.size(18.dp)
@@ -170,7 +168,7 @@ internal fun SavedLocationFolderRow(
                 )
             }
             DropdownMenuItem(
-                leadingIcon = { Icon(Icons.Outlined.CreateNewFolder, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp)) },
+                leadingIcon = { Icon(ClintIcons.CreateNewFolder, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp)) },
                 text = { Text(stringResource(R.string.download_location_add_new), color = colors.primary, fontSize = 13.sp, fontWeight = FontWeight.Medium) },
                 onClick = { menuOpen = false; onAddNew() }
             )

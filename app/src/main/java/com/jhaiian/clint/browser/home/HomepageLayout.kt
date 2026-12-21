@@ -1,11 +1,7 @@
 package com.jhaiian.clint.browser.home
 
-import androidx.compose.material.icons.outlined.AccountCircle
-import androidx.compose.material.icons.outlined.Bookmark
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.VisibilityOff
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.compose.material.icons.Icons
@@ -261,12 +257,12 @@ internal fun resetHomepageProfile(context: Context, prefs: SharedPreferences, pr
 }
 
 fun homepageActionIcon(key: String): ImageVector = when (key) {
-    HOMEPAGE_ACTION_BOOKMARKS -> Icons.Outlined.Bookmark
-    HOMEPAGE_ACTION_HISTORY -> Icons.Outlined.History
-    HOMEPAGE_ACTION_DOWNLOADS -> Icons.Outlined.Download
-    HOMEPAGE_ACTION_SETTINGS -> Icons.Outlined.Settings
-    HOMEPAGE_ACTION_PROFILES -> Icons.Outlined.AccountCircle
-    else -> Icons.Outlined.VisibilityOff
+    HOMEPAGE_ACTION_BOOKMARKS -> ClintIcons.Bookmark
+    HOMEPAGE_ACTION_HISTORY -> ClintIcons.History
+    HOMEPAGE_ACTION_DOWNLOADS -> ClintIcons.Download
+    HOMEPAGE_ACTION_SETTINGS -> ClintIcons.Settings
+    HOMEPAGE_ACTION_PROFILES -> ClintIcons.AccountCircle
+    else -> ClintIcons.VisibilityOff
 }
 
 fun homepageActionLabel(key: String): Int = when (key) {

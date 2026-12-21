@@ -1,25 +1,7 @@
 package com.jhaiian.clint.downloads
 
-import androidx.compose.material.icons.outlined.Autorenew
-import androidx.compose.material.icons.outlined.Block
-import androidx.compose.material.icons.outlined.Bolt
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.FormatListNumbered
-import androidx.compose.material.icons.outlined.KeyboardArrowDown
-import androidx.compose.material.icons.outlined.KeyboardArrowUp
-import androidx.compose.material.icons.outlined.Layers
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Pause
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.outlined.Speed
-import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material.icons.outlined.Wifi
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import android.os.Environment
 import android.os.StatFs
 import androidx.compose.animation.AnimatedVisibility
@@ -115,9 +97,9 @@ internal fun downloadStatusInfo(
         context.getString(R.string.downloads_bytes_of, formatFileSize(item.bytesDownloaded), formatFileSize(item.totalBytes))
     } else formatFileSize(item.bytesDownloaded)
     val elapsedMs = item.activeElapsedMs + if (item.activeStartedAt > 0L) System.currentTimeMillis() - item.activeStartedAt else 0L
-    val elapsedChip = if (elapsedMs >= 1000L) ChipSpec(formatElapsed(elapsedMs / 1000L), Icons.Outlined.Timer) else null
-    val resumableChip = if (item.resumable) ChipSpec(context.getString(R.string.downloads_chip_resumable), Icons.Outlined.Autorenew)
-    else ChipSpec(context.getString(R.string.downloads_chip_not_resumable), Icons.Outlined.Block)
+    val elapsedChip = if (elapsedMs >= 1000L) ChipSpec(formatElapsed(elapsedMs / 1000L), ClintIcons.Timer) else null
+    val resumableChip = if (item.resumable) ChipSpec(context.getString(R.string.downloads_chip_resumable), ClintIcons.Autorenew)
+    else ChipSpec(context.getString(R.string.downloads_chip_not_resumable), ClintIcons.Block)
     val pause = { onPause(item.id) }
 
     fun info(
@@ -148,46 +130,46 @@ internal fun downloadStatusInfo(
                 headline = context.getString(R.string.download_status_queued),
                 progress = if (started && pct >= 0) DownloadRowProgress.Determinate(pct / 100f) else DownloadRowProgress.None,
                 chips = listOfNotNull(
-                    if (queuePosition > 0) ChipSpec(context.getString(R.string.downloads_queue_position, queuePosition), Icons.Outlined.FormatListNumbered) else null,
-                    if (started) ChipSpec(bytesText, Icons.Outlined.Download) else sizeText?.let { ChipSpec(it, Icons.Outlined.Download) },
+                    if (queuePosition > 0) ChipSpec(context.getString(R.string.downloads_queue_position, queuePosition), ClintIcons.FormatListNumbered) else null,
+                    if (started) ChipSpec(bytesText, ClintIcons.Download) else sizeText?.let { ChipSpec(it, ClintIcons.Download) },
                     elapsedChip,
                     if (started) resumableChip else null
                 ),
                 percent = pct.takeIf { started && it >= 0 },
                 muted = true,
-                actionIcon = Icons.Outlined.Pause, actionLabel = pauseLabel, action = pause
+                actionIcon = ClintIcons.Pause, actionLabel = pauseLabel, action = pause
             )
         }
         DownloadStatus.CONNECTING -> info(
             headline = context.getString(R.string.download_status_connecting),
             progress = DownloadRowProgress.Indeterminate,
-            chips = listOfNotNull(sizeText?.let { ChipSpec(it, Icons.Outlined.Download) }),
-            actionIcon = Icons.Outlined.Pause, actionLabel = pauseLabel, action = pause
+            chips = listOfNotNull(sizeText?.let { ChipSpec(it, ClintIcons.Download) }),
+            actionIcon = ClintIcons.Pause, actionLabel = pauseLabel, action = pause
         )
         DownloadStatus.ALLOCATING -> info(
             headline = context.getString(R.string.download_status_allocating, item.allocationProgress),
             progress = fraction(item.allocationProgress),
-            chips = listOfNotNull(sizeText?.let { ChipSpec(it, Icons.Outlined.Download) })
+            chips = listOfNotNull(sizeText?.let { ChipSpec(it, ClintIcons.Download) })
         )
         DownloadStatus.RETRYING -> info(
             headline = if (item.retryDelaySec > 0) context.getString(R.string.download_status_retrying_in, item.retryDelaySec)
             else context.getString(R.string.download_status_retrying),
             progress = DownloadRowProgress.Indeterminate,
-            chips = listOfNotNull(if (item.bytesDownloaded > 0) ChipSpec(bytesText, Icons.Outlined.Download) else null, elapsedChip),
+            chips = listOfNotNull(if (item.bytesDownloaded > 0) ChipSpec(bytesText, ClintIcons.Download) else null, elapsedChip),
             detail = item.errorMessage?.takeIf { it.isNotBlank() },
             hint = if (item.retryAttempt >= 5 || item.lastErrorWasServerError) context.getString(R.string.download_retry_hint) else null,
             muted = true,
-            actionIcon = Icons.Outlined.Pause, actionLabel = pauseLabel, action = pause
+            actionIcon = ClintIcons.Pause, actionLabel = pauseLabel, action = pause
         )
         DownloadStatus.DOWNLOADING -> {
             val isSegmented = item.segmentsTotal > 0
             val pct = if (isSegmented) item.segmentsCompleted * 100 / item.segmentsTotal else item.progressPercent
             val speed = item.speedBytesPerSec
             val chips = listOfNotNull(
-                if (appearance.showSpeed && speed > 0L) ChipSpec(context.getString(R.string.download_speed_only, formatFileSize(speed)), Icons.Outlined.Bolt, emphasized = true) else null,
+                if (appearance.showSpeed && speed > 0L) ChipSpec(context.getString(R.string.download_speed_only, formatFileSize(speed)), ClintIcons.Bolt, emphasized = true) else null,
                 if (appearance.showEta && etaSeconds != null)
-                    ChipSpec(context.getString(R.string.downloads_eta_left, formatEta(context, etaSeconds)), Icons.Outlined.Schedule, emphasized = true) else null,
-                streamStageLabel(context, item)?.let { ChipSpec(it, Icons.Outlined.Layers) },
+                    ChipSpec(context.getString(R.string.downloads_eta_left, formatEta(context, etaSeconds)), ClintIcons.Schedule, emphasized = true) else null,
+                streamStageLabel(context, item)?.let { ChipSpec(it, ClintIcons.Layers) },
                 elapsedChip,
                 resumableChip
             )
@@ -196,7 +178,7 @@ internal fun downloadStatusInfo(
                 progress = if (pct >= 0) DownloadRowProgress.Determinate(pct / 100f) else DownloadRowProgress.Indeterminate,
                 chips = chips,
                 percent = pct.takeIf { it >= 0 },
-                actionIcon = if (item.resumable) Icons.Outlined.Pause else null, actionLabel = pauseLabel,
+                actionIcon = if (item.resumable) ClintIcons.Pause else null, actionLabel = pauseLabel,
                 action = if (item.resumable) pause else null
             )
         }
@@ -205,23 +187,23 @@ internal fun downloadStatusInfo(
             info(
                 headline = context.getString(R.string.download_status_decrypting),
                 progress = DownloadRowProgress.Determinate(item.segmentsCompleted.toFloat() / total),
-                chips = listOf(ChipSpec(context.getString(R.string.download_status_segment_progress, item.segmentsCompleted, item.segmentsTotal), Icons.Outlined.Layers))
+                chips = listOf(ChipSpec(context.getString(R.string.download_status_segment_progress, item.segmentsCompleted, item.segmentsTotal), ClintIcons.Layers))
             )
         }
         DownloadStatus.MUXING -> info(
             headline = muxStatusLabel(context, item),
             progress = muxProgressFraction(item)?.let { DownloadRowProgress.Determinate(it) } ?: DownloadRowProgress.Indeterminate,
-            chips = listOfNotNull(sizeText?.let { ChipSpec(it, Icons.Outlined.Download) })
+            chips = listOfNotNull(sizeText?.let { ChipSpec(it, ClintIcons.Download) })
         )
         DownloadStatus.CONVERTING -> info(
             headline = context.getString(R.string.download_status_converting, item.muxProgress),
             progress = fraction(item.muxProgress),
-            chips = listOfNotNull(sizeText?.let { ChipSpec(it, Icons.Outlined.Download) })
+            chips = listOfNotNull(sizeText?.let { ChipSpec(it, ClintIcons.Download) })
         )
         DownloadStatus.COPYING_TEMP -> info(
             headline = context.getString(R.string.download_status_copying_temp, item.copyProgress),
             progress = DownloadRowProgress.Determinate(item.copyProgress / 100f),
-            chips = listOfNotNull(sizeText?.let { ChipSpec(it, Icons.Outlined.Download) })
+            chips = listOfNotNull(sizeText?.let { ChipSpec(it, ClintIcons.Download) })
         )
         DownloadStatus.DELETING_TEMP -> info(
             headline = context.getString(R.string.download_status_deleting_temp),
@@ -240,10 +222,10 @@ internal fun downloadStatusInfo(
             info(
                 headline = label,
                 progress = if (pct >= 0) DownloadRowProgress.Determinate(pct / 100f) else DownloadRowProgress.None,
-                chips = listOfNotNull(ChipSpec(bytesText, Icons.Outlined.Download), elapsedChip, resumableChip),
+                chips = listOfNotNull(ChipSpec(bytesText, ClintIcons.Download), elapsedChip, resumableChip),
                 percent = pct.takeIf { it >= 0 },
                 muted = true,
-                actionIcon = if (waiting) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
+                actionIcon = if (waiting) ClintIcons.Pause else ClintIcons.PlayArrow,
                 actionLabel = if (waiting) pauseLabel else resumeLabel,
                 action = if (waiting) pause else { { onResume(item.id) } }
             )
@@ -261,9 +243,9 @@ internal fun downloadStatusInfo(
                 headline = if (item.startedAt > 0L) context.getString(R.string.download_info_with_time, failed, formatRelativeTimestamp(item.startedAt)) else failed,
                 detail = item.errorMessage ?: context.getString(R.string.download_error_unknown),
                 hint = if (item.lastErrorWasServerError) context.getString(R.string.download_retry_hint) else null,
-                chips = listOfNotNull(if (item.bytesDownloaded > 0) ChipSpec(bytesText, Icons.Outlined.Download) else null),
+                chips = listOfNotNull(if (item.bytesDownloaded > 0) ChipSpec(bytesText, ClintIcons.Download) else null),
                 isError = true,
-                actionIcon = Icons.Outlined.Refresh, actionLabel = retryLabel, action = { onRetry(item.id) }
+                actionIcon = ClintIcons.Refresh, actionLabel = retryLabel, action = { onRetry(item.id) }
             )
         }
     }
@@ -497,7 +479,7 @@ private fun PulseCard(
                 if (workingCount + queuedCount > 0) {
                     PillButton(
                         label = stringResource(R.string.downloads_pause_all),
-                        icon = Icons.Outlined.Pause,
+                        icon = ClintIcons.Pause,
                         filled = true,
                         onClick = onPauseAll,
                         modifier = Modifier.weight(1f)
@@ -506,7 +488,7 @@ private fun PulseCard(
                 if (pausedCount > 0) {
                     PillButton(
                         label = stringResource(R.string.downloads_resume_all),
-                        icon = Icons.Outlined.PlayArrow,
+                        icon = ClintIcons.PlayArrow,
                         filled = workingCount + queuedCount == 0,
                         onClick = onResumeAll,
                         modifier = Modifier.weight(1f)
@@ -597,9 +579,9 @@ internal fun DownloadCard(
         enabled = !isInSelectionMode,
         shape = shape,
         startAction = info.action?.let { action ->
-            SwipeAction(info.actionLabel, info.actionIcon ?: Icons.Outlined.PlayArrow, colors.primary, colors.onPrimary, action)
+            SwipeAction(info.actionLabel, info.actionIcon ?: ClintIcons.PlayArrow, colors.primary, colors.onPrimary, action)
         },
-        endAction = SwipeAction(stringResource(R.string.action_delete), Icons.Outlined.Delete, colors.colorErrorContainer, colors.colorOnErrorContainer, onRemove),
+        endAction = SwipeAction(stringResource(R.string.action_delete), ClintIcons.Delete, colors.colorErrorContainer, colors.colorOnErrorContainer, onRemove),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = density.outer)
     ) {
         Column(
@@ -711,7 +693,7 @@ internal fun DownloadCard(
                     color = colors.secondaryText, fontSize = 12.sp, modifier = Modifier.weight(1f)
                 )
                 Icon(
-                    if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
+                    if (expanded) ClintIcons.ExpandLess else ClintIcons.ExpandMore,
                     contentDescription = stringResource(if (expanded) R.string.downloads_collapse else R.string.downloads_expand),
                     tint = colors.secondaryText, modifier = Modifier.size(20.dp)
                 )
@@ -789,11 +771,11 @@ private fun ExpandedDetails(
                 SettingChip(
                     text = if (item.speedLimitBytesPerSec > 0L) context.getString(R.string.download_speed_only, formatFileSize(item.speedLimitBytesPerSec))
                     else stringResource(R.string.downloads_setting_no_limit),
-                    icon = Icons.Outlined.Speed, active = item.speedLimitBytesPerSec > 0L, onClick = onChangeSettings
+                    icon = ClintIcons.Speed, active = item.speedLimitBytesPerSec > 0L, onClick = onChangeSettings
                 )
                 SettingChip(
                     text = stringResource(R.string.downloads_setting_wifi_only),
-                    icon = Icons.Outlined.Wifi, active = item.unmeteredOnly, onClick = onChangeSettings
+                    icon = ClintIcons.Wifi, active = item.unmeteredOnly, onClick = onChangeSettings
                 )
                 if (!item.isStream) {
                     SettingChip(
@@ -806,10 +788,10 @@ private fun ExpandedDetails(
                             )
                             else -> stringResource(R.string.download_setting_auto)
                         },
-                        icon = Icons.Outlined.Layers, active = false, onClick = onChangeSettings
+                        icon = ClintIcons.Layers, active = false, onClick = onChangeSettings
                     )
                 }
-                SettingChip(text = stringResource(R.string.downloads_setting_more), icon = Icons.Outlined.Tune, active = false, onClick = onChangeSettings)
+                SettingChip(text = stringResource(R.string.downloads_setting_more), icon = ClintIcons.Tune, active = false, onClick = onChangeSettings)
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -824,7 +806,7 @@ private fun ExpandedDetails(
                 Modifier.size(46.dp).clip(CircleShape).background(colors.primary.copy(alpha = 0.12f)).clickable(onClick = onMore),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.download_more_desc), tint = colors.onSurface)
+                Icon(ClintIcons.MoreVert, contentDescription = stringResource(R.string.download_more_desc), tint = colors.onSurface)
             }
         }
     }
@@ -904,8 +886,8 @@ private fun UpNextRow(
     SwipeActionsBox(
         enabled = !isInSelectionMode,
         shape = shape,
-        startAction = SwipeAction(stringResource(R.string.downloads_action_pause), Icons.Outlined.Pause, colors.primary, colors.onPrimary, onPause),
-        endAction = SwipeAction(stringResource(R.string.action_delete), Icons.Outlined.Delete, colors.colorErrorContainer, colors.colorOnErrorContainer, onRemove),
+        startAction = SwipeAction(stringResource(R.string.downloads_action_pause), ClintIcons.Pause, colors.primary, colors.onPrimary, onPause),
+        endAction = SwipeAction(stringResource(R.string.action_delete), ClintIcons.Delete, colors.colorErrorContainer, colors.colorOnErrorContainer, onRemove),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 3.dp)
     ) {
         Row(
@@ -937,13 +919,13 @@ private fun UpNextRow(
             }
             if (!isInSelectionMode) {
                 IconButton(onClick = onMoveUp, enabled = !isFirst) {
-                    Icon(Icons.Outlined.KeyboardArrowUp, contentDescription = stringResource(R.string.downloads_move_up), tint = if (isFirst) colors.divider else colors.iconTint)
+                    Icon(ClintIcons.KeyboardArrowUp, contentDescription = stringResource(R.string.downloads_move_up), tint = if (isFirst) colors.divider else colors.iconTint)
                 }
                 IconButton(onClick = onMoveDown, enabled = !isLast) {
-                    Icon(Icons.Outlined.KeyboardArrowDown, contentDescription = stringResource(R.string.downloads_move_down), tint = if (isLast) colors.divider else colors.iconTint)
+                    Icon(ClintIcons.KeyboardArrowDown, contentDescription = stringResource(R.string.downloads_move_down), tint = if (isLast) colors.divider else colors.iconTint)
                 }
                 IconButton(onClick = onMore) {
-                    Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.download_more_desc), tint = colors.iconTint)
+                    Icon(ClintIcons.MoreVert, contentDescription = stringResource(R.string.download_more_desc), tint = colors.iconTint)
                 }
             }
         }
@@ -959,7 +941,7 @@ internal fun DownloadsEmptyState(title: String, hint: String?, actionLabel: Stri
                 Modifier.size(84.dp).clip(RoundedCornerShape(32.dp)).background(colors.primary.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Outlined.Download, contentDescription = null, tint = colors.primary, modifier = Modifier.size(38.dp))
+                Icon(ClintIcons.Download, contentDescription = null, tint = colors.primary, modifier = Modifier.size(38.dp))
             }
             Text(
                 title, color = colors.onSurface, fontSize = 18.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,

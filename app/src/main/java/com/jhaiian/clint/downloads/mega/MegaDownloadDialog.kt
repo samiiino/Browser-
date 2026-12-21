@@ -1,8 +1,7 @@
 package com.jhaiian.clint.downloads.mega
 
-import androidx.compose.material.icons.outlined.ArrowDownward
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Folder
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.ClintDropdownTextItem
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import android.net.Uri
@@ -274,7 +273,7 @@ internal fun MegaDownloadDialog(
                                                             color = colors.onSurface, fontSize = 14.sp, modifier = Modifier.padding(top = 2.dp)
                                                         )
                                                     }
-                                                    Icon(Icons.Outlined.ArrowDownward, contentDescription = null, tint = colors.iconTint)
+                                                    Icon(ClintIcons.ArrowDownward, contentDescription = null, tint = colors.iconTint)
                                                 }
                                                 ClintDropdownMenu(
                                                     expanded = locationMenuOpen,
@@ -361,7 +360,7 @@ internal fun MegaDownloadDialog(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Icon(
-                                            if (row.node.isFolder) Icons.Outlined.Folder else Icons.Outlined.Description,
+                                            if (row.node.isFolder) ClintIcons.Folder else ClintIcons.Description,
                                             contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(22.dp)
                                         )
                                         Column(Modifier.weight(1f).padding(start = 12.dp, top = 6.dp, bottom = 6.dp)) {

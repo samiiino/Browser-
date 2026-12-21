@@ -1,6 +1,7 @@
 package com.jhaiian.clint.privacy
 
-import androidx.compose.material.icons.outlined.Lock
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import android.os.Bundle
 import androidx.activity.addCallback
 import androidx.activity.compose.setContent
@@ -107,7 +108,7 @@ private fun AppLockScreen(title: String?, onUnlock: () -> Unit) {
             Modifier.widthIn(max = 420.dp).verticalScroll(rememberScrollState()).padding(32.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Icon(Icons.Outlined.Lock, contentDescription = null, tint = colors.primary, modifier = Modifier.size(64.dp))
+            Icon(ClintIcons.Lock, contentDescription = null, tint = colors.primary, modifier = Modifier.size(64.dp))
             Spacer(Modifier.height(24.dp))
             Text(
                 title ?: stringResource(R.string.app_lock_screen_title),

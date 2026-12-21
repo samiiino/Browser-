@@ -1,8 +1,7 @@
 package com.jhaiian.clint.grabber
 
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.DownloadDone
-import androidx.compose.material.icons.outlined.MoreVert
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -210,7 +209,7 @@ internal fun GrabberLibrary(
                                     modifier = Modifier.align(Alignment.CenterEnd).size(moreSize)
                                 ) {
                                     Icon(
-                                        Icons.Outlined.MoreVert,
+                                        ClintIcons.MoreVert,
                                         contentDescription = stringResource(R.string.download_more_desc),
                                         tint = colors.iconTint
                                     )
@@ -377,7 +376,7 @@ private fun GrabberArt(
         }
         if (selected) {
             Icon(
-                Icons.Outlined.Check,
+                ClintIcons.Check,
                 contentDescription = null,
                 tint = colors.onPrimary,
                 modifier = Modifier.size((style.iconSize.value * 0.9f).dp)
@@ -400,7 +399,7 @@ private fun GrabberArt(
         }
         if (downloaded) {
             Icon(
-                Icons.Outlined.DownloadDone,
+                ClintIcons.DownloadDone,
                 contentDescription = stringResource(R.string.grabber_downloaded),
                 tint = colors.onPrimary,
                 modifier = Modifier

@@ -1,9 +1,7 @@
 package com.jhaiian.clint.browser.home
 
-import androidx.compose.material.icons.outlined.CreateNewFolder
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Public
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import android.graphics.Bitmap
 import androidx.activity.result.PickVisualMediaRequest
@@ -153,7 +151,7 @@ internal fun HomeSiteEditDialog(
                         background = colors.surfaceVariant,
                         iconVersion = iconVersion
                     )
-                    else -> Icon(Icons.Outlined.Public, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(28.dp))
+                    else -> Icon(ClintIcons.Public, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(28.dp))
                 }
                 Box(
                     modifier = Modifier
@@ -165,7 +163,7 @@ internal fun HomeSiteEditDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        Icons.Outlined.Edit,
+                        ClintIcons.Edit,
                         contentDescription = stringResource(R.string.create_shortcut_change_icon),
                         tint = colors.onPrimary,
                         modifier = Modifier.size(12.dp)
@@ -304,12 +302,12 @@ internal fun HomeMoveToFolderDialog(
         onDismiss = onDismiss
     ) {
         folders.forEach { folder ->
-            HomeFolderRow(Icons.Outlined.Folder, folder.name.ifBlank { stringResource(R.string.home_folder_default_name) }) {
+            HomeFolderRow(ClintIcons.Folder, folder.name.ifBlank { stringResource(R.string.home_folder_default_name) }) {
                 onDismiss()
                 onPick(folder.id)
             }
         }
-        HomeFolderRow(Icons.Outlined.CreateNewFolder, stringResource(R.string.home_folder_new), colors.primary) {
+        HomeFolderRow(ClintIcons.CreateNewFolder, stringResource(R.string.home_folder_new), colors.primary) {
             onDismiss()
             onPick(null)
         }

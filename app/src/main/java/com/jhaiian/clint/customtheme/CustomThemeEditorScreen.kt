@@ -1,7 +1,7 @@
 package com.jhaiian.clint.customtheme
 
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Restore
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -179,7 +179,7 @@ fun CustomThemeEditorScreen(
                         }
                     ) {
                         Icon(
-                            Icons.Outlined.Restore,
+                            ClintIcons.Restore,
                             contentDescription = stringResource(R.string.custom_theme_reset),
                             tint = if (modeDirty) colors.iconTint else colors.iconTint.copy(alpha = 0.38f)
                         )
@@ -365,7 +365,7 @@ private fun SlotRow(slot: ThemeSlot, argb: Int, onClick: () -> Unit) {
             )
         }
         Icon(
-            Icons.Outlined.Edit,
+            ClintIcons.Edit,
             contentDescription = null,
             tint = colors.iconTint,
             modifier = Modifier.size(20.dp)

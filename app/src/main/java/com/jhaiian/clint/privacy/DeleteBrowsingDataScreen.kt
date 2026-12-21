@@ -1,14 +1,7 @@
 package com.jhaiian.clint.privacy
 
-import androidx.compose.material.icons.outlined.ArrowDropDown
-import androidx.compose.material.icons.outlined.Cookie
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.PhotoLibrary
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.outlined.Tab
-import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import android.text.format.Formatter
 import androidx.compose.animation.animateColorAsState
@@ -91,7 +84,7 @@ fun DeleteBrowsingDataScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
+                        Icon(ClintIcons.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
                     }
                     Text(
                         stringResource(R.string.delete_data_title),
@@ -191,7 +184,7 @@ private fun TimeRangeRow(range: BrowsingDataRange, enabled: Boolean, onRangeChan
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = 4.dp)
     ) {
-        Icon(Icons.Outlined.Schedule, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(22.dp))
+        Icon(ClintIcons.Schedule, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(22.dp))
         Text(
             stringResource(R.string.delete_data_time_range),
             color = colors.onSurface,
@@ -213,14 +206,14 @@ private fun TimeRangeRow(range: BrowsingDataRange, enabled: Boolean, onRangeChan
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Medium
                 )
-                Icon(Icons.Outlined.ArrowDropDown, contentDescription = null, tint = colors.primary)
+                Icon(ClintIcons.ArrowDropDown, contentDescription = null, tint = colors.primary)
             }
             ClintDropdownMenu(
                 expanded = menuOpen,
                 onDismissRequest = { menuOpen = false }
             ) {
                 BrowsingDataRange.entries.forEach { option ->
-                    ListMenuItem(Icons.Outlined.Schedule, stringResource(rangeLabelRes(option)), checked = option == range) {
+                    ListMenuItem(ClintIcons.Schedule, stringResource(rangeLabelRes(option)), checked = option == range) {
                         menuOpen = false
                         onRangeChange(option)
                     }
@@ -280,7 +273,7 @@ private fun DataTypeRow(
 private fun InfoNote(text: String) {
     val colors = LocalClintColors.current
     Row(verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp)) {
-        Icon(Icons.Outlined.Info, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.padding(top = 1.dp).size(18.dp))
+        Icon(ClintIcons.Info, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.padding(top = 1.dp).size(18.dp))
         Text(
             text,
             color = colors.secondaryText,
@@ -327,11 +320,11 @@ private fun typeSummary(type: BrowsingDataType, summary: BrowsingDataSummary?): 
 }
 
 private fun typeIcon(type: BrowsingDataType): ImageVector = when (type) {
-    BrowsingDataType.HISTORY -> Icons.Outlined.History
-    BrowsingDataType.COOKIES -> Icons.Outlined.Cookie
-    BrowsingDataType.CACHE -> Icons.Outlined.PhotoLibrary
-    BrowsingDataType.TABS -> Icons.Outlined.Tab
-    BrowsingDataType.SITE_SETTINGS -> Icons.Outlined.Tune
+    BrowsingDataType.HISTORY -> ClintIcons.History
+    BrowsingDataType.COOKIES -> ClintIcons.Cookie
+    BrowsingDataType.CACHE -> ClintIcons.PhotoLibrary
+    BrowsingDataType.TABS -> ClintIcons.Tab
+    BrowsingDataType.SITE_SETTINGS -> ClintIcons.Tune
 }
 
 private fun typeTitleRes(type: BrowsingDataType): Int = when (type) {

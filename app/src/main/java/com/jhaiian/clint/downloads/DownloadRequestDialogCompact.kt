@@ -1,7 +1,7 @@
 package com.jhaiian.clint.downloads
 
-import androidx.compose.material.icons.outlined.ArrowDownward
-import androidx.compose.material.icons.outlined.Link
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import android.net.Uri
 import androidx.compose.foundation.clickable
@@ -107,7 +107,7 @@ internal fun CompactDownloadRequestContent(
         } else {
             Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    Icons.Outlined.Link,
+                    ClintIcons.Link,
                     contentDescription = stringResource(R.string.download_dialog_link_clip_label),
                     tint = colors.iconTint,
                     modifier = Modifier.size(24.dp).clickable { onCopyLink() }.padding(4.dp)
@@ -257,7 +257,7 @@ internal fun CompactLocationRow(mode: String, onModeSelected: (String) -> Unit) 
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f)
             )
             Text(modeLabel, color = colors.primary, fontSize = 13.sp, maxLines = 1, modifier = Modifier.padding(start = 8.dp))
-            Icon(Icons.Outlined.ArrowDownward, contentDescription = null, tint = colors.iconTint, modifier = Modifier.padding(start = 4.dp).size(16.dp))
+            Icon(ClintIcons.ArrowDownward, contentDescription = null, tint = colors.iconTint, modifier = Modifier.padding(start = 4.dp).size(16.dp))
         }
         ClintDropdownMenu(
             expanded = menuOpen,
@@ -304,7 +304,7 @@ internal fun CompactSpeedLimitRow(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(unitLabel, color = colors.onSurface, fontSize = 13.sp, maxLines = 1)
-                Icon(Icons.Outlined.ArrowDownward, contentDescription = null, tint = colors.iconTint, modifier = Modifier.padding(start = 2.dp).size(16.dp))
+                Icon(ClintIcons.ArrowDownward, contentDescription = null, tint = colors.iconTint, modifier = Modifier.padding(start = 2.dp).size(16.dp))
             }
             ClintDropdownMenu(
                 expanded = menuOpen,

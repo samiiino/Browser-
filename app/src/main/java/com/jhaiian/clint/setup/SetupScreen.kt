@@ -1,5 +1,7 @@
 package com.jhaiian.clint.setup
 
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.BackHandler
@@ -55,10 +57,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.automirrored.outlined.ArrowForward
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -683,7 +681,7 @@ internal fun ChoiceCard(
                 .clip(CircleShape)
                 .background(colors.primary)
         ) {
-            Icon(Icons.Outlined.Check, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(14.dp))
+            Icon(ClintIcons.Check, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(14.dp))
         }
     }
 }
@@ -797,7 +795,7 @@ private fun BackIconButton(onClick: () -> Unit) {
             .clickable(role = Role.Button, onClickLabel = label, onClick = onClick)
             .semantics { contentDescription = label }
     ) {
-        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(20.dp))
+        Icon(ClintIcons.ArrowBack, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(20.dp))
     }
 }
 
@@ -812,7 +810,7 @@ private fun SetupBottomBar(
     onNext: () -> Unit
 ) {
     val stacked = step == SetupStep.WELCOME || step == SetupStep.DONE
-    val nextIcon = if (step == SetupStep.DONE) Icons.Outlined.Explore else Icons.AutoMirrored.Outlined.ArrowForward
+    val nextIcon = if (step == SetupStep.DONE) ClintIcons.Explore else ClintIcons.ArrowForward
     AnimatedContent(
         targetState = stacked,
         transitionSpec = { fadeIn(tween(300, delayMillis = 120)) togetherWith fadeOut(tween(160)) },
@@ -855,7 +853,7 @@ private fun SetupBottomBar(
                         } else {
                             SetupActionButton(
                                 label = stringResource(R.string.back),
-                                icon = Icons.AutoMirrored.Outlined.ArrowBack,
+                                icon = ClintIcons.ArrowBack,
                                 primary = false,
                                 onClick = onBack
                             )
@@ -875,7 +873,7 @@ private fun SetupBottomBar(
                         ) { (label, primary) ->
                             SetupActionButton(
                                 label = label,
-                                icon = Icons.AutoMirrored.Outlined.ArrowForward,
+                                icon = ClintIcons.ArrowForward,
                                 iconAtEnd = true,
                                 primary = primary,
                                 onClick = onNext

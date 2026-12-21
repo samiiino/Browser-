@@ -1,7 +1,7 @@
 package com.jhaiian.clint.mediacapture
 
-import androidx.compose.material.icons.outlined.Pause
-import androidx.compose.material.icons.outlined.PlayArrow
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.ClintDialogButton
 import com.jhaiian.clint.ui.ClintDialogFooter
 import androidx.compose.foundation.layout.Arrangement
@@ -155,7 +155,7 @@ fun AudioPreviewDialog(
                     ) {
                         IconButton(onClick = { if (isPlaying) player.pause() else player.play() }) {
                             Icon(
-                                if (isPlaying) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
+                                if (isPlaying) ClintIcons.Pause else ClintIcons.PlayArrow,
                                 contentDescription = stringResource(if (isPlaying) R.string.action_pause else R.string.action_play),
                                 tint = colors.primary
                             )

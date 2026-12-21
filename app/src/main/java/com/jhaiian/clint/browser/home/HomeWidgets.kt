@@ -1,7 +1,7 @@
 package com.jhaiian.clint.browser.home
 
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.History
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -56,7 +56,7 @@ internal fun HomeWidgets(
                 HOMEPAGE_WIDGET_CLOCK -> HomeClockWidget(dateText)
                 HOMEPAGE_WIDGET_CONTINUE -> if (continueTitle != null) {
                     HomeInfoWidget(
-                        icon = Icons.Outlined.History,
+                        icon = ClintIcons.History,
                         label = stringResource(R.string.homepage_widget_continue),
                         title = continueTitle,
                         subtitle = continueHost.orEmpty(),
@@ -160,7 +160,7 @@ private fun HomeDownloadsWidget(onClick: () -> Unit) {
                     modifier = Modifier.size(40.dp).clip(RoundedCornerShape(16.dp)).background(colors.surfaceVariant),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(imageVector = Icons.Outlined.Download, contentDescription = null, tint = colors.primary, modifier = Modifier.size(22.dp))
+                    Icon(imageVector = ClintIcons.Download, contentDescription = null, tint = colors.primary, modifier = Modifier.size(22.dp))
                 }
                 Column(modifier = Modifier.weight(1f).padding(start = 14.dp)) {
                     Text(

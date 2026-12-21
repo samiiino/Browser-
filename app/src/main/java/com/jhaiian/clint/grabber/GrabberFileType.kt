@@ -1,16 +1,7 @@
 package com.jhaiian.clint.grabber
 
-import androidx.compose.material.icons.outlined.Android
-import androidx.compose.material.icons.outlined.Category
-import androidx.compose.material.icons.outlined.CloudDownload
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.FolderZip
-import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.MusicNote
-import androidx.compose.material.icons.outlined.SelectAll
-import androidx.compose.material.icons.outlined.Subtitles
-import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material.icons.outlined.Videocam
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import android.content.SharedPreferences
 import androidx.compose.material.icons.Icons
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -51,17 +42,17 @@ internal enum class GrabberFileType(val id: String, val extensions: Set<String>,
 }
 
 internal fun GrabberFileType.icon(): ImageVector = when (this) {
-    GrabberFileType.VIDEO -> Icons.Outlined.Videocam
-    GrabberFileType.SUBTITLE -> Icons.Outlined.Subtitles
-    GrabberFileType.AUDIO -> Icons.Outlined.MusicNote
-    GrabberFileType.IMAGE -> Icons.Outlined.Image
-    GrabberFileType.DOCUMENT -> Icons.Outlined.Description
-    GrabberFileType.COMPRESSED -> Icons.Outlined.FolderZip
-    GrabberFileType.PROGRAM -> Icons.Outlined.Android
-    GrabberFileType.TORRENT -> Icons.Outlined.CloudDownload
-    GrabberFileType.OTHER -> Icons.Outlined.Category
-    GrabberFileType.ALL -> Icons.Outlined.SelectAll
-    GrabberFileType.CUSTOM -> Icons.Outlined.Tune
+    GrabberFileType.VIDEO -> ClintIcons.Videocam
+    GrabberFileType.SUBTITLE -> ClintIcons.Subtitles
+    GrabberFileType.AUDIO -> ClintIcons.MusicNote
+    GrabberFileType.IMAGE -> ClintIcons.Image
+    GrabberFileType.DOCUMENT -> ClintIcons.Description
+    GrabberFileType.COMPRESSED -> ClintIcons.FolderZip
+    GrabberFileType.PROGRAM -> ClintIcons.Android
+    GrabberFileType.TORRENT -> ClintIcons.CloudDownload
+    GrabberFileType.OTHER -> ClintIcons.Category
+    GrabberFileType.ALL -> ClintIcons.SelectAll
+    GrabberFileType.CUSTOM -> ClintIcons.Tune
 }
 
 internal fun GrabberFileType.labelRes(): Int = when (this) {

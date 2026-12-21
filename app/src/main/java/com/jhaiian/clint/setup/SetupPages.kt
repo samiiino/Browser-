@@ -1,5 +1,7 @@
 package com.jhaiian.clint.setup
 
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import com.jhaiian.clint.ui.theme.SurfaceIntensity
 import com.jhaiian.clint.ui.DefaultChip
 import com.jhaiian.clint.browser.BuiltInSearchEngine
@@ -42,29 +44,6 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.BrightnessAuto
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Contrast
-import androidx.compose.material.icons.outlined.DarkMode
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.Block
-import androidx.compose.material.icons.outlined.Gavel
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.LightMode
-import androidx.compose.material.icons.outlined.NotificationsActive
-import androidx.compose.material.icons.outlined.OndemandVideo
-import androidx.compose.material.icons.outlined.OpenInBrowser
-import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.Policy
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Security
-import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material.icons.outlined.ViewAgenda
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -189,10 +168,10 @@ internal fun SetupWelcomePage(activity: SetupActivity, state: SetupUiState, metr
                 .rise(4)
         )
         Spacer(Modifier.height(22.dp))
-        FeatureRow(Icons.Outlined.Download, stringResource(R.string.setup_feature_downloads_title), stringResource(R.string.setup_feature_downloads), Modifier.rise(5))
-        FeatureRow(Icons.Outlined.OndemandVideo, stringResource(R.string.setup_feature_media_title), stringResource(R.string.setup_feature_media), Modifier.rise(6))
-        FeatureRow(Icons.Outlined.Shield, stringResource(R.string.setup_feature_privacy_title), stringResource(R.string.setup_feature_privacy), Modifier.rise(7))
-        FeatureRow(Icons.Outlined.Block, stringResource(R.string.quiver_guard), stringResource(R.string.setup_feature_adblock), Modifier.rise(8))
+        FeatureRow(ClintIcons.Download, stringResource(R.string.setup_feature_downloads_title), stringResource(R.string.setup_feature_downloads), Modifier.rise(5))
+        FeatureRow(ClintIcons.OndemandVideo, stringResource(R.string.setup_feature_media_title), stringResource(R.string.setup_feature_media), Modifier.rise(6))
+        FeatureRow(ClintIcons.Shield, stringResource(R.string.setup_feature_privacy_title), stringResource(R.string.setup_feature_privacy), Modifier.rise(7))
+        FeatureRow(ClintIcons.Block, stringResource(R.string.quiver_guard), stringResource(R.string.setup_feature_adblock), Modifier.rise(8))
         Spacer(Modifier.height(18.dp))
         LanguageCard(state.language, Modifier.rise(9)) { showLanguageDialog = true }
         Spacer(Modifier.height(10.dp))
@@ -212,7 +191,7 @@ private fun LanguageCard(language: String, modifier: Modifier = Modifier, onClic
             .clickable(role = Role.Button, onClick = onClick)
             .padding(12.dp)
     ) {
-        IconTile(Icons.Outlined.Language)
+        IconTile(ClintIcons.Language)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(
@@ -227,7 +206,7 @@ private fun LanguageCard(language: String, modifier: Modifier = Modifier, onClic
                 color = colors.primary
             )
         }
-        Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = colors.secondaryText)
+        Icon(ClintIcons.KeyboardArrowRight, contentDescription = null, tint = colors.secondaryText)
     }
 }
 
@@ -297,8 +276,8 @@ private fun ConsentCard(activity: SetupActivity, state: SetupUiState, modifier: 
                 .fillMaxWidth()
                 .padding(horizontal = 14.dp, vertical = 6.dp)
         ) {
-            DocumentLink(Icons.Outlined.Policy, stringResource(R.string.document_viewer_privacy_policy_title)) { activity.openPrivacyPolicy() }
-            DocumentLink(Icons.Outlined.Gavel, stringResource(R.string.document_viewer_terms_title)) { activity.openTerms() }
+            DocumentLink(ClintIcons.Policy, stringResource(R.string.document_viewer_privacy_policy_title)) { activity.openPrivacyPolicy() }
+            DocumentLink(ClintIcons.Gavel, stringResource(R.string.document_viewer_terms_title)) { activity.openTerms() }
         }
     }
 }
@@ -350,9 +329,9 @@ internal fun SetupLookPage(activity: SetupActivity, state: SetupUiState, metrics
                 .rise(3)
         ) {
             listOf(
-                Triple("system", R.string.theme_system, Icons.Outlined.BrightnessAuto),
-                Triple("light", R.string.theme_light, Icons.Outlined.LightMode),
-                Triple("dark", R.string.theme_dark, Icons.Outlined.DarkMode)
+                Triple("system", R.string.theme_system, ClintIcons.BrightnessAuto),
+                Triple("light", R.string.theme_light, ClintIcons.LightMode),
+                Triple("dark", R.string.theme_dark, ClintIcons.DarkMode)
             ).forEach { (key, labelRes, icon) ->
                 val selected = state.theme == key
                 ChoiceCard(
@@ -436,7 +415,7 @@ internal fun SetupLookPage(activity: SetupActivity, state: SetupUiState, metrics
         Spacer(Modifier.height(22.dp))
         val pure = state.intensity == SurfaceIntensity.PURE_MODE
         SetupToggleCard(
-            icon = Icons.Outlined.Contrast,
+            icon = ClintIcons.Contrast,
             title = stringResource(R.string.setup_look_pure_title),
             body = stringResource(if (colors.isLight) R.string.surface_intensity_pure_light_desc else R.string.surface_intensity_pure_dark_desc),
             checked = pure,
@@ -472,7 +451,7 @@ private fun ShowAllAccentsButton(expanded: Boolean, metrics: PageMetrics, modifi
             )
             Spacer(Modifier.width(4.dp))
             Icon(
-                Icons.Outlined.ExpandMore,
+                ClintIcons.ExpandMore,
                 contentDescription = null,
                 tint = colors.primary,
                 modifier = Modifier
@@ -523,14 +502,14 @@ private fun AccentChip(
     ) {
         if (wallpaper) {
             Icon(
-                imageVector = Icons.Outlined.AutoAwesome,
+                imageVector = ClintIcons.AutoAwesome,
                 contentDescription = null,
                 tint = onColor.copy(alpha = 0.85f * (1f - ring)),
                 modifier = Modifier.size(18.dp)
             )
         }
         Icon(
-            imageVector = Icons.Outlined.Check,
+            imageVector = ClintIcons.Check,
             contentDescription = null,
             tint = onColor,
             modifier = Modifier
@@ -704,7 +683,7 @@ private fun EngineCard(
                 .drawBehind { drawCircle(colors.primary, size.minDimension / 2f * mark) }
         ) {
             Icon(
-                Icons.Outlined.Check,
+                ClintIcons.Check,
                 contentDescription = null,
                 tint = colors.onPrimary,
                 modifier = Modifier
@@ -718,7 +697,7 @@ private fun EngineCard(
         }
         if (onEdit != null) {
             IconButton(onClick = onEdit) {
-                Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.action_edit), tint = colors.iconTint)
+                Icon(ClintIcons.Edit, contentDescription = stringResource(R.string.action_edit), tint = colors.iconTint)
             }
         }
     }
@@ -736,7 +715,7 @@ private fun StatusBanner(text: String) {
             .background(colors.primary.copy(alpha = 0.16f))
             .padding(16.dp)
     ) {
-        Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = colors.primary, modifier = Modifier.size(22.dp))
+        Icon(ClintIcons.CheckCircle, contentDescription = null, tint = colors.primary, modifier = Modifier.size(22.dp))
         Spacer(Modifier.width(10.dp))
         Text(
             text = text,
@@ -770,7 +749,7 @@ internal fun SetupNotificationsPage(state: SetupUiState, metrics: PageMetrics, s
             } else {
                 SetupActionButton(
                     label = stringResource(R.string.setup_notifications_allow),
-                    icon = Icons.Outlined.NotificationsActive,
+                    icon = ClintIcons.NotificationsActive,
                     minHeight = 52.dp,
                     onClick = onAllow,
                     modifier = Modifier.fillMaxWidth()
@@ -803,7 +782,7 @@ internal fun SetupDefaultBrowserPage(state: SetupUiState, metrics: PageMetrics, 
             } else {
                 SetupActionButton(
                     label = stringResource(R.string.setup_default_browser_set_button),
-                    icon = Icons.Outlined.OpenInBrowser,
+                    icon = ClintIcons.OpenInBrowser,
                     minHeight = 52.dp,
                     onClick = onSetDefault,
                     modifier = Modifier.fillMaxWidth()
@@ -829,16 +808,16 @@ internal fun SetupDonePage(state: SetupUiState, metrics: PageMetrics, scrollStat
         else -> R.string.theme_system
     }
     val themeIcon = when (state.theme) {
-        "light" -> Icons.Outlined.LightMode
-        "dark" -> Icons.Outlined.DarkMode
-        else -> Icons.Outlined.BrightnessAuto
+        "light" -> ClintIcons.LightMode
+        "dark" -> ClintIcons.DarkMode
+        else -> ClintIcons.BrightnessAuto
     }
     val chips = buildList {
-        add(Icons.Outlined.Search to engineDisplayName(state))
+        add(ClintIcons.Search to engineDisplayName(state))
         add(themeIcon to stringResource(themeRes))
-        if (accent != null) add(Icons.Outlined.Palette to stringResource(accent.titleRes))
-        add(Icons.Outlined.ViewAgenda to stringResource(position))
-        if (state.httpsOnly) add(Icons.Outlined.Security to stringResource(R.string.https_only))
+        if (accent != null) add(ClintIcons.Palette to stringResource(accent.titleRes))
+        add(ClintIcons.ViewAgenda to stringResource(position))
+        if (state.httpsOnly) add(ClintIcons.Security to stringResource(R.string.https_only))
         addAll(extraChips)
     }
     SetupPage(metrics, scrollState, hero = { CelebrationHero(it) }) {

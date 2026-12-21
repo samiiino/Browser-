@@ -1,13 +1,7 @@
 package com.jhaiian.clint.downloads
 
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.FolderOpen
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -137,7 +131,7 @@ internal fun DownloadItemSheet(
                         DownloadThumb(item = item, modifier = Modifier.fillMaxSize(), requestPx = requestPx, corner = 22.dp, iconSize = 48.dp, thumbnail = thumbnail)
                         if (kind == DownloadFileKind.VIDEO) {
                             Box(Modifier.size(58.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.5f)), contentAlignment = Alignment.Center) {
-                                Icon(Icons.Outlined.PlayArrow, contentDescription = stringResource(R.string.action_open), tint = Color.White, modifier = Modifier.size(30.dp))
+                                Icon(ClintIcons.PlayArrow, contentDescription = stringResource(R.string.action_open), tint = Color.White, modifier = Modifier.size(30.dp))
                             }
                         }
                     }
@@ -205,14 +199,14 @@ internal fun DownloadItemSheet(
 
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (isComplete) {
-                        PillButton(stringResource(R.string.action_open), Icons.AutoMirrored.Outlined.OpenInNew, filled = true, onClick = dismissThen { itemActions.onOpen(item) }, modifier = Modifier.weight(1f))
-                        PillButton(stringResource(R.string.download_menu_share), Icons.Outlined.Share, filled = false, onClick = dismissThen { itemActions.onShare(item) }, modifier = Modifier.weight(1f))
+                        PillButton(stringResource(R.string.action_open), ClintIcons.OpenInNew, filled = true, onClick = dismissThen { itemActions.onOpen(item) }, modifier = Modifier.weight(1f))
+                        PillButton(stringResource(R.string.download_menu_share), ClintIcons.Share, filled = false, onClick = dismissThen { itemActions.onShare(item) }, modifier = Modifier.weight(1f))
                     } else {
                         val action = info.action
                         if (action != null) {
                             PillButton(info.actionLabel, info.actionIcon, filled = true, onClick = action, modifier = Modifier.weight(1f))
                         }
-                        PillButton(stringResource(R.string.download_menu_open_folder), Icons.Outlined.FolderOpen, filled = false, onClick = dismissThen { itemActions.onOpenFolder(item) }, modifier = Modifier.weight(1f))
+                        PillButton(stringResource(R.string.download_menu_open_folder), ClintIcons.FolderOpen, filled = false, onClick = dismissThen { itemActions.onOpenFolder(item) }, modifier = Modifier.weight(1f))
                     }
                 }
 
@@ -235,7 +229,7 @@ internal fun DownloadItemSheet(
 
                 PillButton(
                     label = stringResource(R.string.downloads_sheet_delete),
-                    icon = Icons.Outlined.Delete,
+                    icon = ClintIcons.Delete,
                     filled = false,
                     danger = true,
                     onClick = dismissThen { itemActions.onRemove(item) },
@@ -261,10 +255,10 @@ internal fun DownloadsSelectionSheet(
     val sheetState = rememberClintSheetState()
     fun dismissThen(action: () -> Unit): () -> Unit = { onDismiss(); action() }
     val actions = listOf(
-        SheetAction(stringResource(R.string.downloads_sheet_redownload), Icons.Outlined.Refresh, dismissThen(onRedownload)),
-        SheetAction(stringResource(R.string.downloads_sheet_copy_link), Icons.Outlined.Link, dismissThen(onCopyLink)),
-        SheetAction(stringResource(R.string.downloads_sheet_copy_name), Icons.Outlined.ContentCopy, dismissThen(onCopyName)),
-        SheetAction(stringResource(R.string.downloads_sheet_copy_path), Icons.Outlined.ContentCopy, dismissThen(onCopyPath))
+        SheetAction(stringResource(R.string.downloads_sheet_redownload), ClintIcons.Refresh, dismissThen(onRedownload)),
+        SheetAction(stringResource(R.string.downloads_sheet_copy_link), ClintIcons.Link, dismissThen(onCopyLink)),
+        SheetAction(stringResource(R.string.downloads_sheet_copy_name), ClintIcons.ContentCopy, dismissThen(onCopyName)),
+        SheetAction(stringResource(R.string.downloads_sheet_copy_path), ClintIcons.ContentCopy, dismissThen(onCopyPath))
     )
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -292,7 +286,7 @@ internal fun DownloadsSelectionSheet(
                 }
                 PillButton(
                     label = stringResource(R.string.action_delete),
-                    icon = Icons.Outlined.Delete,
+                    icon = ClintIcons.Delete,
                     filled = false,
                     danger = true,
                     onClick = dismissThen(onDelete),

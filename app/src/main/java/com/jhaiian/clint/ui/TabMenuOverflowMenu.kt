@@ -1,23 +1,7 @@
 package com.jhaiian.clint.ui
 
-import androidx.compose.material.icons.outlined.AccountCircle
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.CreateNewFolder
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.FilterNone
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.KeyboardDoubleArrowDown
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.SelectAll
-import androidx.compose.material.icons.outlined.SwapHoriz
-import androidx.compose.material.icons.outlined.Tab
-import androidx.compose.material.icons.outlined.VerticalAlignBottom
-import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material.icons.automirrored.outlined.Sort
-import androidx.compose.material.icons.automirrored.outlined.ViewList
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
@@ -57,78 +41,78 @@ fun TabMenuOverflowMenu(
         expanded = expanded,
         onDismissRequest = onDismiss
     ) {
-        ListMenuItem(Icons.Outlined.Add, stringResource(R.string.new_tab), checked = false) {
+        ListMenuItem(ClintIcons.Add, stringResource(R.string.new_tab), checked = false) {
             onDismiss(); onNewTab()
         }
-        ListMenuItem(Icons.Outlined.VisibilityOff, stringResource(R.string.new_incognito_tab), checked = false) {
+        ListMenuItem(ClintIcons.VisibilityOff, stringResource(R.string.new_incognito_tab), checked = false) {
             onDismiss(); onNewIncognitoTab()
         }
         if (showProfileTab) {
-            ListMenuItem(Icons.Outlined.AccountCircle, stringResource(R.string.profiles_switch), checked = false) {
+            ListMenuItem(ClintIcons.AccountCircle, stringResource(R.string.profiles_switch), checked = false) {
                 onDismiss(); onNewProfileTab()
             }
         }
         if (onNewTabGroup != null) {
-            ListMenuItem(Icons.Outlined.CreateNewFolder, stringResource(R.string.tab_group_new), checked = false) {
+            ListMenuItem(ClintIcons.CreateNewFolder, stringResource(R.string.tab_group_new), checked = false) {
                 onDismiss(); onNewTabGroup()
             }
         }
-        ListMenuItem(Icons.Outlined.Close, stringResource(R.string.tab_menu_close_all_tabs), checked = false) {
+        ListMenuItem(ClintIcons.Close, stringResource(R.string.tab_menu_close_all_tabs), checked = false) {
             onDismiss(); onCloseAllTabs()
         }
         onCloseDuplicates?.let { action ->
-            ListMenuItem(Icons.Outlined.FilterNone, stringResource(R.string.tab_menu_close_duplicates), checked = false) {
+            ListMenuItem(ClintIcons.FilterNone, stringResource(R.string.tab_menu_close_duplicates), checked = false) {
                 onDismiss(); action()
             }
         }
         onSortTabs?.let { action ->
-            ListMenuItem(Icons.AutoMirrored.Outlined.Sort, stringResource(R.string.tab_menu_sort_tabs), checked = false) {
+            ListMenuItem(ClintIcons.Sort, stringResource(R.string.tab_menu_sort_tabs), checked = false) {
                 onDismiss(); action()
             }
         }
         onGroupBySite?.let { action ->
-            ListMenuItem(Icons.Outlined.Language, stringResource(R.string.tab_menu_group_by_site), checked = false) {
+            ListMenuItem(ClintIcons.Language, stringResource(R.string.tab_menu_group_by_site), checked = false) {
                 onDismiss(); action()
             }
         }
         onRecentlyClosed?.let { action ->
-            ListMenuItem(Icons.Outlined.History, stringResource(R.string.tab_menu_recently_closed), checked = false) {
+            ListMenuItem(ClintIcons.History, stringResource(R.string.tab_menu_recently_closed), checked = false) {
                 onDismiss(); action()
             }
         }
-        ListMenuItem(Icons.Outlined.SelectAll, stringResource(R.string.tab_menu_select_mode_desc), checked = false) {
+        ListMenuItem(ClintIcons.SelectAll, stringResource(R.string.tab_menu_select_mode_desc), checked = false) {
             onDismiss(); onSelectTabs()
         }
         if (onCollapseAllGroups != null || onExpandAllGroups != null || onToggleGroupBar != null || onToggleListView != null || onToggleButtonsAtBottom != null || onToggleTabsAtBottom != null) {
             HorizontalDivider(color = colors.divider)
         }
         onCollapseAllGroups?.let { action ->
-            ListMenuItem(Icons.Outlined.ExpandLess, stringResource(R.string.tab_group_collapse_all), checked = false) {
+            ListMenuItem(ClintIcons.ExpandLess, stringResource(R.string.tab_group_collapse_all), checked = false) {
                 onDismiss(); action()
             }
         }
         onExpandAllGroups?.let { action ->
-            ListMenuItem(Icons.Outlined.ExpandMore, stringResource(R.string.tab_group_expand_all), checked = false) {
+            ListMenuItem(ClintIcons.ExpandMore, stringResource(R.string.tab_group_expand_all), checked = false) {
                 onDismiss(); action()
             }
         }
         onToggleGroupBar?.let { action ->
-            ListMenuItem(Icons.Outlined.Tab, stringResource(R.string.tab_group_bar_show), checked = showGroupBar) {
+            ListMenuItem(ClintIcons.Tab, stringResource(R.string.tab_group_bar_show), checked = showGroupBar) {
                 onDismiss(); action()
             }
         }
         onToggleListView?.let { action ->
-            ListMenuItem(Icons.AutoMirrored.Outlined.ViewList, stringResource(R.string.tab_menu_list_view), checked = listView) {
+            ListMenuItem(ClintIcons.ViewList, stringResource(R.string.tab_menu_list_view), checked = listView) {
                 onDismiss(); action()
             }
         }
         onToggleButtonsAtBottom?.let { action ->
-            ListMenuItem(Icons.Outlined.VerticalAlignBottom, stringResource(R.string.tab_menu_buttons_at_bottom), checked = buttonsAtBottom) {
+            ListMenuItem(ClintIcons.VerticalAlignBottom, stringResource(R.string.tab_menu_buttons_at_bottom), checked = buttonsAtBottom) {
                 onDismiss(); action()
             }
         }
         onToggleTabsAtBottom?.let { action ->
-            ListMenuItem(Icons.Outlined.KeyboardDoubleArrowDown, stringResource(R.string.tab_menu_tabs_at_bottom), checked = tabsAtBottom) {
+            ListMenuItem(ClintIcons.KeyboardDoubleArrowDown, stringResource(R.string.tab_menu_tabs_at_bottom), checked = tabsAtBottom) {
                 onDismiss(); action()
             }
         }
@@ -147,13 +131,13 @@ fun TabSelectionOverflowMenu(
         expanded = expanded,
         onDismissRequest = onDismiss
     ) {
-        ListMenuItem(Icons.Outlined.SelectAll, stringResource(R.string.tab_menu_select_all), checked = false) {
+        ListMenuItem(ClintIcons.SelectAll, stringResource(R.string.tab_menu_select_all), checked = false) {
             onDismiss(); onSelectAll()
         }
-        ListMenuItem(Icons.Outlined.SwapHoriz, stringResource(R.string.tab_menu_invert_selection), checked = false) {
+        ListMenuItem(ClintIcons.SwapHoriz, stringResource(R.string.tab_menu_invert_selection), checked = false) {
             onDismiss(); onInvertSelection()
         }
-        ListMenuItem(Icons.Outlined.Delete, stringResource(R.string.tab_menu_delete_selected), checked = false) {
+        ListMenuItem(ClintIcons.Delete, stringResource(R.string.tab_menu_delete_selected), checked = false) {
             onDismiss(); onDeleteSelected()
         }
     }

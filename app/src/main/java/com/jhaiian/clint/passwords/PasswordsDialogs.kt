@@ -1,10 +1,7 @@
 package com.jhaiian.clint.passwords
 
-import androidx.compose.material.icons.outlined.Casino
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -274,7 +271,7 @@ private fun VisibilityToggle(visible: Boolean, onToggle: () -> Unit) {
     val colors = LocalClintColors.current
     IconButton(onClick = onToggle) {
         Icon(
-            if (visible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+            if (visible) ClintIcons.VisibilityOff else ClintIcons.Visibility,
             contentDescription = stringResource(if (visible) R.string.passwords_hide else R.string.passwords_show),
             tint = colors.iconTint
         )
@@ -307,7 +304,7 @@ private fun DetailDialog(entry: PasswordEntry, state: PasswordsUiState, actions:
                 DetailField(
                     label = stringResource(R.string.passwords_field_website),
                     value = entry.url,
-                    actionIcon = Icons.AutoMirrored.Outlined.OpenInNew,
+                    actionIcon = ClintIcons.OpenInNew,
                     actionDescription = stringResource(R.string.passwords_open_site),
                     onAction = { actions.onOpenSite(entry) }
                 )
@@ -316,7 +313,7 @@ private fun DetailDialog(entry: PasswordEntry, state: PasswordsUiState, actions:
                 DetailField(
                     label = stringResource(R.string.passwords_field_username),
                     value = entry.username,
-                    actionIcon = Icons.Outlined.ContentCopy,
+                    actionIcon = ClintIcons.ContentCopy,
                     actionDescription = stringResource(R.string.passwords_copy_username),
                     onAction = { actions.onCopyUsername(entry) }
                 )
@@ -325,10 +322,10 @@ private fun DetailDialog(entry: PasswordEntry, state: PasswordsUiState, actions:
                 label = stringResource(R.string.passwords_field_password),
                 value = if (revealed) entry.password else "\u2022".repeat(entry.password.length.coerceIn(8, 20)),
                 monospace = revealed,
-                actionIcon = Icons.Outlined.ContentCopy,
+                actionIcon = ClintIcons.ContentCopy,
                 actionDescription = stringResource(R.string.passwords_copy_password),
                 onAction = { actions.onCopyPassword(entry) },
-                secondaryIcon = if (revealed) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                secondaryIcon = if (revealed) ClintIcons.VisibilityOff else ClintIcons.Visibility,
                 secondaryDescription = stringResource(if (revealed) R.string.passwords_hide else R.string.passwords_show),
                 onSecondary = { revealed = !revealed }
             )
@@ -455,7 +452,7 @@ private fun EditorDialog(initial: PasswordEntry, onDismiss: () -> Unit, onSave: 
                     Row {
                         IconButton(onClick = { showGenerator = !showGenerator }) {
                             Icon(
-                                Icons.Outlined.Casino,
+                                ClintIcons.Casino,
                                 contentDescription = stringResource(R.string.passwords_generate),
                                 tint = if (showGenerator) colors.primary else colors.iconTint
                             )

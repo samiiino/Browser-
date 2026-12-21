@@ -1,12 +1,7 @@
 package com.jhaiian.clint.browser.sheets
 
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.Tab
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -53,7 +48,7 @@ internal fun PreviewLinkLongPressSheet(request: PreviewLinkLongPressRequest, act
                 Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Outlined.Link, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
+                Icon(ClintIcons.Link, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(20.dp))
                 Column(Modifier.padding(start = 12.dp)) {
                     if (hasLinkText) {
                         Text(request.linkText, color = colors.onSurface, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1)
@@ -63,35 +58,35 @@ internal fun PreviewLinkLongPressSheet(request: PreviewLinkLongPressRequest, act
             }
 
             ActionSheetDivider()
-            ActionSheetRow(Icons.AutoMirrored.Outlined.OpenInNew, stringResource(R.string.link_open_in_new_tab)) {
+            ActionSheetRow(ClintIcons.OpenInNew, stringResource(R.string.link_open_in_new_tab)) {
                 dismissAnd { activity.onPreviewLinkOpenInNewTab(request.url) }
             }
             ActionSheetDivider()
             if (activity.isIncognitoActive()) {
-                ActionSheetRow(Icons.Outlined.Visibility, stringResource(R.string.link_open_in_normal_tab)) {
+                ActionSheetRow(ClintIcons.Visibility, stringResource(R.string.link_open_in_normal_tab)) {
                     dismissAnd { activity.onPreviewLinkOpenInNormalTab(request.url) }
                 }
             } else {
-                ActionSheetRow(Icons.Outlined.VisibilityOff, stringResource(R.string.link_open_incognito)) {
+                ActionSheetRow(ClintIcons.VisibilityOff, stringResource(R.string.link_open_incognito)) {
                     dismissAnd { activity.onPreviewLinkOpenIncognito(request.url) }
                 }
             }
             ActionSheetDivider()
-            ActionSheetRow(Icons.Outlined.Tab, stringResource(R.string.preview_link_open_in_current_tab)) {
+            ActionSheetRow(ClintIcons.Tab, stringResource(R.string.preview_link_open_in_current_tab)) {
                 dismissAnd { activity.onPreviewLinkOpenInCurrentTab(request.url) }
             }
             ActionSheetDivider()
-            ActionSheetRow(Icons.Outlined.ContentCopy, stringResource(R.string.link_copy_address)) {
+            ActionSheetRow(ClintIcons.ContentCopy, stringResource(R.string.link_copy_address)) {
                 dismissAnd { activity.onPreviewLinkCopyAddress(request.url) }
             }
             if (hasLinkText) {
                 ActionSheetDivider()
-                ActionSheetRow(Icons.Outlined.ContentCopy, stringResource(R.string.link_copy_text)) {
+                ActionSheetRow(ClintIcons.ContentCopy, stringResource(R.string.link_copy_text)) {
                     dismissAnd { activity.onPreviewLinkCopyText(request.url, request.linkText) }
                 }
             }
             ActionSheetDivider()
-            ActionSheetRow(Icons.Outlined.Share, stringResource(R.string.link_share)) {
+            ActionSheetRow(ClintIcons.Share, stringResource(R.string.link_share)) {
                 dismissAnd { activity.onPreviewLinkShare(request.url) }
             }
         }

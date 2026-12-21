@@ -1,6 +1,7 @@
 package com.jhaiian.clint.profiles
 
-import androidx.compose.material.icons.outlined.Check
+import com.jhaiian.clint.ui.icons.ClintIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -66,7 +67,7 @@ private fun PickerRow(name: String, color: Int, selected: Boolean, onClick: () -
         )
         if (selected) {
             Icon(
-                Icons.Outlined.Check,
+                ClintIcons.Check,
                 contentDescription = null,
                 tint = colors.primary,
                 modifier = Modifier.padding(start = 8.dp).size(20.dp)
