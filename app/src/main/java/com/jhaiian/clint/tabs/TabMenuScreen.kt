@@ -123,6 +123,9 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
     var showMovePicker by remember { mutableStateOf(false) }
     var showRecentlyClosed by remember { mutableStateOf(false) }
     var scrollToGroupId by remember { mutableStateOf<String?>(null) }
+    var trayFilter by remember {
+        mutableStateOf(if (tabManager.activeTab?.isIncognito == true) TrayFilter.INCOGNITO else TrayFilter.NORMAL)
+    }
     var searchActive by remember { mutableStateOf(false) }
     var searchQuery by remember { mutableStateOf("") }
     var listView by remember { mutableStateOf(prefs.getBoolean(PREF_TAB_MENU_LIST_VIEW, false)) }
@@ -353,7 +356,7 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize().background(colors.surface).statusBarsPadding().navigationBarsPadding()) {
         val columns = ((maxWidth - GridEdgePadding * 2) / if (listView) ListCellMinWidth else CellMinWidth).toInt().coerceAtLeast(1)
         val initialIndex = remember {
-            val renderList = buildRenderList(tabs, groups, columns, reversed = tabsAtBottom)
+            val renderList = buildRenderList(tabs.filter { it.matchesTrayFilter(trayFilter) }, groups, columns, reversed = tabsAtBottom)
             val activeGroupId = tabs.firstOrNull { it.id == activeTabId }?.groupId
             val focusIndex = focusGroupId?.let { id -> renderList.indexOfFirst { it.key == groupHeaderKey(id) } } ?: -1
             val activeIndex = renderList.indexOfFirst { it is TabMenuItem.Tab && it.preview.id == activeTabId }
@@ -369,8 +372,9 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
         val renderList by remember(columns, tabsAtBottom) {
             derivedStateOf {
                 val query = searchQuery.trim()
+                val inFilter = tabs.filter { it.matchesTrayFilter(trayFilter) }
                 buildRenderList(
-                    if (query.isEmpty()) tabs.toList() else tabs.filter { it.matchesQuery(query) },
+                    if (query.isEmpty()) inFilter else inFilter.filter { it.matchesQuery(query) },
                     groups,
                     columns,
                     forceCollapsed = dragState.draggingGroupId != null,
@@ -624,6 +628,16 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
                 exit = fadeOut(tween(120)) + shrinkVertically(tween(150))
             ) {
                 Column {
+                    TabTraySwitcher(
+                        selected = trayFilter,
+                        counts = mapOf(
+                            TrayFilter.NORMAL to tabs.count { it.matchesTrayFilter(TrayFilter.NORMAL) },
+                            TrayFilter.INCOGNITO to tabs.count { it.matchesTrayFilter(TrayFilter.INCOGNITO) },
+                            TrayFilter.GROUPS to tabs.count { it.matchesTrayFilter(TrayFilter.GROUPS) }
+                        ),
+                        showGroups = groupsEnabled,
+                        onSelect = { trayFilter = it }
+                    )
                     if (buttonsAtBottom) {
                         if (groupsEnabled) groupChips()
                         newTabButtons()

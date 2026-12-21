@@ -3292,4 +3292,7 @@
     <string name="grabber_min_size_any">Any size</string>
     <string name="grabber_min_size_hint">Files with an unknown size always stay visible.</string>
     <string name="grabber_no_match_filters_hint">Turn on more file types, clear the search or adjust the filters.</string>
+    <string name="tray_filter_tabs">Tabs</string>
+    <string name="tray_filter_incognito">Incognito</string>
+    <string name="tray_filter_groups">Groups</string>
 </resources>
