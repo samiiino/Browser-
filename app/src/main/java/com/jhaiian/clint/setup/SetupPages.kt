@@ -156,7 +156,7 @@ internal fun SetupWelcomePage(activity: SetupActivity, state: SetupUiState, metr
                 .fillMaxWidth()
                 .rise(0)
         )
-        RevealTitle(stringResource(R.string.app_name), centered = !metrics.wide)
+        RevealTitle(stringResource(R.string.app_name), centered = false)
         Spacer(Modifier.height(6.dp))
         Text(
             text = stringResource(R.string.setup_subtitle),
@@ -310,13 +310,6 @@ internal fun SetupLookPage(activity: SetupActivity, state: SetupUiState, metrics
     val context = LocalContext.current
     val colors = LocalClintColors.current
     val haptics = rememberSetupHaptics()
-    val swatchTheme = if (colors.isLight) "light" else "dark"
-    val swatches = remember(swatchTheme) {
-        ACCENT_OPTIONS.associate { option ->
-            option.key to runCatching { Color(ThemeSwatchUtils.resolveSwatchColors(context, swatchTheme, option.key).accent) }.getOrDefault(Color.Gray)
-        }
-    }
-    val visibleAccents = if (state.showAllAccents) ACCENT_OPTIONS else ACCENT_OPTIONS.filter { it.key in SetupCuratedAccents }
     SetupPage(metrics, scrollState, hero = { BrowserPreviewHero(it) }) {
         PageHeader(stringResource(R.string.setup_theme_title), stringResource(R.string.setup_theme_subtitle), metrics)
         Spacer(Modifier.height(24.dp))
@@ -352,79 +345,6 @@ internal fun SetupLookPage(activity: SetupActivity, state: SetupUiState, metrics
                 }
             }
         }
-        Spacer(Modifier.height(24.dp))
-        SectionTitle(stringResource(R.string.setup_accent_section_label), metrics, Modifier.rise(4))
-        Spacer(Modifier.height(12.dp))
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(10.dp, if (metrics.wide) Alignment.Start else Alignment.CenterHorizontally),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .animateContentSize(spring(dampingRatio = 0.8f, stiffness = 220f))
-                .rise(5)
-        ) {
-            visibleAccents.forEach { option ->
-                key(option.key) {
-                    AccentChip(
-                        color = swatches[option.key] ?: Color.Gray,
-                        selected = state.accent == option.key,
-                        wallpaper = option.key == "material_you",
-                        label = stringResource(option.titleRes),
-                        onClick = {
-                            if (state.accent != option.key) {
-                                haptics.tick()
-                                activity.selectAccent(option.key)
-                            }
-                        }
-                    )
-                }
-            }
-        }
-        Spacer(Modifier.height(6.dp))
-        ShowAllAccentsButton(
-            expanded = state.showAllAccents,
-            metrics = metrics,
-            modifier = Modifier.rise(5)
-        ) {
-            haptics.tick()
-            state.showAllAccents = !state.showAllAccents
-        }
-        Crossfade(targetState = state.accent, label = "accent_caption", modifier = Modifier.rise(6)) { key ->
-            ACCENT_OPTIONS.firstOrNull { it.key == key }?.let { option ->
-                Column(Modifier.fillMaxWidth()) {
-                    Text(
-                        text = stringResource(option.titleRes),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.onSurface,
-                        textAlign = metrics.align,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 8.dp)
-                    )
-                    Text(
-                        text = stringResource(option.descRes),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = colors.secondaryText,
-                        textAlign = metrics.align,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-            }
-        }
-        Spacer(Modifier.height(22.dp))
-        val pure = state.intensity == SurfaceIntensity.PURE_MODE
-        SetupToggleCard(
-            icon = ClintIcons.Contrast,
-            title = stringResource(R.string.setup_look_pure_title),
-            body = stringResource(if (colors.isLight) R.string.surface_intensity_pure_light_desc else R.string.surface_intensity_pure_dark_desc),
-            checked = pure,
-            onCheckedChange = { enabled ->
-                haptics.toggle(enabled)
-                activity.selectIntensity(if (enabled) SurfaceIntensity.PURE_MODE else SurfaceIntensity.SOFT_TINT)
-            },
-            modifier = Modifier.rise(7)
-        )
     }
 }
 

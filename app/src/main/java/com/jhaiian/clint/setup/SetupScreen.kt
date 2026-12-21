@@ -100,7 +100,7 @@ import androidx.compose.ui.text.TextStyle
 import com.jhaiian.clint.ui.listscreen.ConfirmDialogConfig
 
 internal data class PageMetrics(val wide: Boolean, val heroHeight: Dp) {
-    val align: TextAlign get() = if (wide) TextAlign.Start else TextAlign.Center
+    val align: TextAlign get() = TextAlign.Start
 }
 
 internal val LocalSetupEntrance = staticCompositionLocalOf { true }
@@ -225,6 +225,7 @@ fun SetupScreen(activity: SetupActivity, state: SetupUiState) {
             val metrics = PageMetrics(wide, heroHeight)
             val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
             Column(Modifier.fillMaxSize()) {
+                SetupProgressBar(state.index, steps.size)
                 AnimatedContent(
                     targetState = state.index,
                     transitionSpec = {
@@ -362,7 +363,7 @@ internal fun SetupPage(
         }
     } else {
         Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
+            horizontalAlignment = Alignment.Start,
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
@@ -373,7 +374,7 @@ internal fun SetupPage(
                     .height(metrics.heroHeight)
             )
             Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
+                horizontalAlignment = Alignment.Start,
                 modifier = Modifier
                     .widthIn(max = 560.dp)
                     .fillMaxWidth()
@@ -390,8 +391,8 @@ internal fun PageHeader(title: String, body: String, metrics: PageMetrics) {
     val colors = LocalClintColors.current
     Text(
         text = title,
-        style = MaterialTheme.typography.headlineMedium,
-        fontWeight = FontWeight.ExtraBold,
+        style = MaterialTheme.typography.headlineLarge,
+        fontWeight = FontWeight.Bold,
         color = colors.onSurface,
         textAlign = metrics.align,
         modifier = Modifier
@@ -419,7 +420,7 @@ internal fun SectionTitle(text: String, metrics: PageMetrics, modifier: Modifier
         style = MaterialTheme.typography.labelLarge,
         fontWeight = FontWeight.Bold,
         letterSpacing = 0.8.sp,
-        color = colors.primary,
+        color = colors.secondaryText,
         textAlign = metrics.align,
         modifier = modifier.fillMaxWidth()
     )
@@ -745,39 +746,24 @@ internal fun SetupActionButton(
 }
 
 @Composable
-private fun StepDots(count: Int, current: Int, modifier: Modifier = Modifier) {
+private fun SetupProgressBar(index: Int, count: Int) {
     val colors = LocalClintColors.current
-    val description = stringResource(R.string.setup_step_counter, current + 1, count)
-    val dense = count > 9
-    val dot = if (dense) 6.dp else 7.dp
-    val active = if (dense) 18.dp else 22.dp
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(if (dense) 4.dp else 5.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier.clearAndSetSemantics { contentDescription = description }
+    val fraction by animateFloatAsState((index + 1f) / count.coerceAtLeast(1), spring(dampingRatio = 0.8f, stiffness = 200f), label = "setup_progress")
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 24.dp, vertical = 14.dp)
+            .height(4.dp)
+            .clip(CircleShape)
+            .background(colors.onSurface.copy(alpha = 0.12f))
     ) {
-        repeat(count) { i ->
-            val width by animateDpAsState(
-                if (i == current) active else dot,
-                spring(dampingRatio = 0.6f, stiffness = 320f),
-                label = "dot_width"
-            )
-            val tint by animateColorAsState(
-                when {
-                    i == current -> colors.primary
-                    i < current -> colors.primary.copy(alpha = 0.45f)
-                    else -> colors.secondaryText.copy(alpha = 0.3f)
-                },
-                label = "dot_color"
-            )
-            Box(
-                Modifier
-                    .height(dot)
-                    .width(width)
-                    .clip(CircleShape)
-                    .background(tint)
-            )
-        }
+        Box(
+            Modifier
+                .fillMaxWidth(fraction)
+                .fillMaxHeight()
+                .clip(CircleShape)
+                .background(colors.primary)
+        )
     }
 }
 
@@ -809,79 +795,27 @@ private fun SetupBottomBar(
     onBack: () -> Unit,
     onNext: () -> Unit
 ) {
-    val stacked = step == SetupStep.WELCOME || step == SetupStep.DONE
     val nextIcon = if (step == SetupStep.DONE) ClintIcons.Explore else ClintIcons.ArrowForward
-    AnimatedContent(
-        targetState = stacked,
-        transitionSpec = { fadeIn(tween(300, delayMillis = 120)) togetherWith fadeOut(tween(160)) },
-        modifier = Modifier.fillMaxWidth(),
-        label = "setup_bar"
-    ) { isStacked ->
-        if (isStacked) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp, vertical = 16.dp)
-            ) {
-                StepDots(count, index)
-                Spacer(Modifier.height(16.dp))
-                SetupActionButton(
-                    label = nextLabel,
-                    icon = nextIcon,
-                    iconAtEnd = step != SetupStep.DONE,
-                    dimmed = !nextPrimary,
-                    minHeight = 56.dp,
-                    onClick = onNext,
-                    modifier = Modifier
-                        .widthIn(max = 440.dp)
-                        .fillMaxWidth()
-                )
-            }
-        } else {
-            BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val compact = maxWidth < 420.dp
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 16.dp)
-                ) {
-                    Box(if (compact) Modifier else Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                        if (compact) {
-                            BackIconButton(onBack)
-                        } else {
-                            SetupActionButton(
-                                label = stringResource(R.string.back),
-                                icon = ClintIcons.ArrowBack,
-                                primary = false,
-                                onClick = onBack
-                            )
-                        }
-                    }
-                    Box(if (compact) Modifier.weight(1f) else Modifier, contentAlignment = Alignment.Center) {
-                        StepDots(count, index, Modifier.padding(horizontal = 10.dp))
-                    }
-                    Box(if (compact) Modifier else Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
-                        AnimatedContent(
-                            targetState = nextLabel to nextPrimary,
-                            transitionSpec = {
-                                (fadeIn(tween(220)) + scaleIn(spring(dampingRatio = 0.6f, stiffness = 320f), initialScale = 0.88f)) togetherWith fadeOut(tween(120))
-                            },
-                            contentAlignment = Alignment.CenterEnd,
-                            label = "setup_next"
-                        ) { (label, primary) ->
-                            SetupActionButton(
-                                label = label,
-                                icon = ClintIcons.ArrowForward,
-                                iconAtEnd = true,
-                                primary = primary,
-                                onClick = onNext
-                            )
-                        }
-                    }
-                }
-            }
+    val firstOrLast = step == SetupStep.WELCOME || step == SetupStep.DONE
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier
+                .widthIn(max = 560.dp)
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp, vertical = 16.dp)
+        ) {
+            if (!firstOrLast) BackIconButton(onBack)
+            SetupActionButton(
+                label = nextLabel,
+                icon = nextIcon,
+                iconAtEnd = step != SetupStep.DONE,
+                primary = nextPrimary,
+                minHeight = 56.dp,
+                onClick = onNext,
+                modifier = Modifier.weight(1f)
+            )
         }
     }
 }
