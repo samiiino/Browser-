@@ -134,18 +134,7 @@ internal fun ImageLongPressSheet(request: ImageLongPressRequest, activity: MainA
         (configuration.screenHeightDp.dp - 96.dp).coerceAtLeast(320.dp)
     }
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        contentWindowInsets = { ClintSheetWindowInsets },
-        containerColor = colors.popupBackground,
-        dragHandle = { BottomSheetDefaults.DragHandle(color = colors.divider) }
-    ) {
-        ClintDialogStatusBarEffect()
-        LazyColumn(Modifier.fillMaxWidth().heightIn(max = maxSheetHeight).nestedScroll(flingBoundaryConnection), state = listState) {
-        item {
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-        Column(Modifier.fillMaxWidth().widthIn(max = LongPressContentMaxWidth).padding(bottom = 8.dp)) {
+    LongPressPopup(onDismiss = onDismiss) {
             ImageThumbnail(request.imageUrl, request.referer)
 
             Text(
@@ -192,10 +181,6 @@ internal fun ImageLongPressSheet(request: ImageLongPressRequest, activity: MainA
             LongPressActionRow(Icons.Outlined.Share, stringResource(R.string.image_share)) {
                 dismissAnd { activity.onImageShare(request.imageUrl) }
             }
-        }
-        }
-        }
-        }
     }
 }
 

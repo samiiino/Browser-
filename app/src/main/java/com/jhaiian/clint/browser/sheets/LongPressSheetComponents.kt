@@ -1,5 +1,16 @@
 package com.jhaiian.clint.browser.sheets
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Surface
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -30,16 +41,35 @@ internal val LongPressContentMaxWidth = 480.dp
 internal fun LongPressActionRow(icon: ImageVector, text: String, onClick: () -> Unit) {
     val colors = LocalClintColors.current
     Row(
-        Modifier.fillMaxWidth().height(56.dp).clickable(onClick = onClick).padding(horizontal = 16.dp),
+        Modifier.fillMaxWidth().height(44.dp).clickable(onClick = onClick).padding(horizontal = 18.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
-            Modifier.size(36.dp).clip(RoundedCornerShape(15.dp)).background(colors.primary.copy(alpha = 0.12f)),
-            contentAlignment = Alignment.Center
+        Icon(icon, contentDescription = null, tint = colors.onSurface.copy(alpha = 0.85f), modifier = Modifier.size(20.dp))
+        Text(text, color = colors.onSurface, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, modifier = Modifier.padding(start = 16.dp))
+    }
+}
+
+@Composable
+internal fun LongPressPopup(onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    val colors = LocalClintColors.current
+    val configuration = LocalConfiguration.current
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Surface(
+            modifier = Modifier
+                .padding(horizontal = 24.dp, vertical = 24.dp)
+                .widthIn(max = 340.dp)
+                .fillMaxWidth()
+                .heightIn(max = (configuration.screenHeightDp.dp * 0.7f).coerceAtLeast(260.dp)),
+            shape = RoundedCornerShape(24.dp),
+            color = colors.popupBackground,
+            border = BorderStroke(1.dp, colors.popupStroke),
+            shadowElevation = 12.dp
         ) {
-            Icon(icon, contentDescription = null, tint = colors.primary, modifier = Modifier.size(19.dp))
+            Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = 8.dp), content = content)
         }
-        Text(text, color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(start = 14.dp))
     }
 }
 

@@ -97,20 +97,9 @@ internal fun LinkLongPressSheet(request: LinkLongPressRequest, activity: MainAct
         (configuration.screenHeightDp.dp - 96.dp).coerceAtLeast(320.dp)
     }
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        contentWindowInsets = { ClintSheetWindowInsets },
-        containerColor = colors.popupBackground,
-        dragHandle = { BottomSheetDefaults.DragHandle(color = colors.divider) }
-    ) {
-        ClintDialogStatusBarEffect()
-        LazyColumn(Modifier.fillMaxWidth().heightIn(max = maxSheetHeight).nestedScroll(flingBoundaryConnection), state = listState) {
-        item {
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-        Column(Modifier.fillMaxWidth().widthIn(max = LongPressContentMaxWidth).padding(bottom = 8.dp)) {
+    LongPressPopup(onDismiss = onDismiss) {
             Row(
-                Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 12.dp),
+                Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 LinkFaviconChip(favicon, colors)
@@ -181,10 +170,6 @@ internal fun LinkLongPressSheet(request: LinkLongPressRequest, activity: MainAct
                     dismissAnd { activity.onImageShare(request.imageUrl) }
                 }
             }
-        }
-        }
-        }
-        }
     }
 }
 
