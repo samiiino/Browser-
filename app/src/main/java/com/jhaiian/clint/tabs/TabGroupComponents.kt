@@ -132,32 +132,32 @@ internal fun TabGroupBar(
     val groupName = tabGroupDisplayName(state.group)
     val openDescription = stringResource(R.string.tab_group_bar_open_desc, groupName)
     val groupColor = Color(state.group.color)
-    Box(modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp)) {
+    Box(modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 3.dp)) {
         Row(
             Modifier
                 .fillMaxWidth()
-                .height(58.dp)
-                .clip(RoundedCornerShape(29.dp))
-                .background(tabGroupTint(state.group.color, colors.isLight))
-                .padding(horizontal = 6.dp),
+                .height(44.dp)
+                .clip(RoundedCornerShape(22.dp))
+                .background(androidx.compose.ui.graphics.lerp(colors.surface, colors.onSurface, if (colors.isLight) 0.07f else 0.10f))
+                .padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
                 Modifier
-                    .size(44.dp)
+                    .size(36.dp)
                     .clip(CircleShape)
                     .background(groupColor.copy(alpha = if (colors.isLight) 0.28f else 0.38f))
                     .clickable(onClick = onOpenGroup)
                     .semantics { contentDescription = openDescription },
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Outlined.ExpandLess, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(26.dp))
+                Icon(Icons.Outlined.ExpandLess, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(22.dp))
                 Box(
                     Modifier
                         .align(Alignment.TopEnd)
-                        .padding(top = 3.dp, end = 3.dp)
-                        .defaultMinSize(minWidth = 15.dp)
-                        .height(15.dp)
+                        .padding(top = 0.dp, end = 0.dp)
+                        .defaultMinSize(minWidth = 14.dp)
+                        .height(14.dp)
                         .clip(RoundedCornerShape(8.dp))
                         .background(groupColor)
                         .padding(horizontal = 3.dp),
@@ -191,13 +191,12 @@ internal fun TabGroupBar(
             }
             Box(
                 Modifier
-                    .size(44.dp)
+                    .size(36.dp)
                     .clip(CircleShape)
-                    .background(colors.onSurface.copy(alpha = 0.08f))
                     .clickable(onClickLabel = stringResource(R.string.tab_group_new_tab_in_group), onClick = onNewTab),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.tab_group_new_tab_in_group), tint = colors.onSurface, modifier = Modifier.size(24.dp))
+                Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.tab_group_new_tab_in_group), tint = colors.onSurface.copy(alpha = 0.85f), modifier = Modifier.size(22.dp))
             }
         }
     }
@@ -208,10 +207,10 @@ private fun TabGroupBarItem(tab: TabPreview, active: Boolean, groupColor: Int, o
     val colors = LocalClintColors.current
     val favicon = rememberTabFavicon(tab)
     val shape = CircleShape
-    Box(Modifier.size(width = 52.dp, height = 50.dp), contentAlignment = Alignment.CenterStart) {
+    Box(Modifier.size(width = 42.dp, height = 40.dp), contentAlignment = Alignment.CenterStart) {
     Box(
         Modifier
-            .size(44.dp)
+            .size(34.dp)
             .clip(shape)
             .background(if (active) tabGroupTint(groupColor, colors.isLight, strong = true) else colors.surfaceVariant)
             .border(if (active) 2.5.dp else 0.dp, if (active) Color(groupColor) else Color.Transparent, shape)
@@ -219,7 +218,7 @@ private fun TabGroupBarItem(tab: TabPreview, active: Boolean, groupColor: Int, o
         contentAlignment = Alignment.Center
     ) {
         if (favicon != null && !tab.isIncognito) {
-            Image(favicon.asImageBitmap(), contentDescription = tab.title, modifier = Modifier.size(22.dp))
+            Image(favicon.asImageBitmap(), contentDescription = tab.title, modifier = Modifier.size(20.dp))
         } else {
             Icon(
                 if (tab.isIncognito) Icons.Outlined.VisibilityOff else Icons.Outlined.Public,
@@ -234,12 +233,12 @@ private fun TabGroupBarItem(tab: TabPreview, active: Boolean, groupColor: Int, o
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .size(20.dp)
+                .size(16.dp)
                 .clip(CircleShape)
                 .background(colors.colorError)
                 .clickable(onClickLabel = stringResource(R.string.close_tab), onClick = onClose)
         ) {
-            Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.close_tab), tint = Color.White, modifier = Modifier.size(12.dp))
+            Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.close_tab), tint = Color.White, modifier = Modifier.size(10.dp))
         }
     }
     }

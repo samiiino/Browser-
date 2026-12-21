@@ -5,7 +5,7 @@ import com.jhaiian.clint.ui.status.formatCompactCount
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.outlined.PlayCircle
+import androidx.compose.material.icons.outlined.SmartDisplay
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.WarningAmber
@@ -203,7 +203,7 @@ internal fun AddressBarRow(
             shape = searchBarShape(activity.uiState.toolbarLayout.searchShape),
             modifier = Modifier
                 .weight(1f)
-                .height(if (compactBar) 44.dp else 54.dp)
+                .height(if (compactBar) 42.dp else 48.dp)
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -380,20 +380,18 @@ internal fun AddressBarRow(
                 ToolbarButton.MEDIA_CAPTURE -> {
                     if (isMediaCaptureEnabled) {
                         Box(
-                            modifier = Modifier
-                                .padding(start = 2.dp)
-                                .size(36.dp)
+                            modifier = Modifier.size(40.dp),
+                            contentAlignment = Alignment.Center
                         ) {
                             Box(
                                 contentAlignment = Alignment.Center,
                                 modifier = Modifier
-                                    .matchParentSize()
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(if (mediaCaptureCount > 0) colors.primary.copy(alpha = 0.16f) else androidx.compose.ui.graphics.Color.Transparent)
+                                    .size(40.dp)
+                                    .clip(CircleShape)
                                     .clickable(onClick = onMediaCaptureClick)
                             ) {
                                 Icon(
-                                    imageVector = if (mediaCaptureCount > 0) Icons.Outlined.PlayCircle else Icons.Outlined.PlayCircle,
+                                    imageVector = Icons.Outlined.SmartDisplay,
                                     contentDescription = stringResource(R.string.menu_media_capture),
                                     tint = if (mediaCaptureCount > 0) colors.primary else colors.onSurface.copy(alpha = 0.8f),
                                     modifier = Modifier.size(22.dp)
@@ -404,7 +402,7 @@ internal fun AddressBarRow(
                                     contentAlignment = Alignment.Center,
                                     modifier = Modifier
                                         .align(Alignment.TopEnd)
-                                        .offset(x = 2.dp, y = (-2).dp)
+                                        .offset(x = (-3).dp, y = 3.dp)
                                         .defaultMinSize(minWidth = 13.dp)
                                         .height(13.dp)
                                         .clip(RoundedCornerShape(8.5.dp))
