@@ -121,25 +121,6 @@ fun LookAndFeelScreen(
             SettingsRow(LookAndFeelSettings.THEME, onClick = { state.openDialog = LookAndFeelDialog.THEME })
             RowDivider(colors.divider)
             SettingsRow(
-                LookAndFeelSettings.ACCENT,
-                onClick = { state.openDialog = LookAndFeelDialog.ACCENT },
-                summary = if (isCustomAccent(state.accent)) {
-                    customAccentLabel(LocalContext.current, state.accent)
-                } else {
-                    stringResource(accentTitleRes(state.accent))
-                }
-            )
-            RowDivider(colors.divider)
-            SettingsRow(LookAndFeelSettings.CUSTOM_THEMES, onClick = onCustomThemesClicked)
-            RowDivider(colors.divider)
-            SettingsRow(
-                LookAndFeelSettings.SURFACE_INTENSITY,
-                onClick = { if (intensityEnabled) state.openDialog = LookAndFeelDialog.SURFACE_INTENSITY },
-                summary = if (intensityEnabled) stringResource(state.intensity.labelRes) else stringResource(R.string.pref_surface_intensity_disabled_summary),
-                enabled = intensityEnabled
-            )
-            RowDivider(colors.divider)
-            SettingsRow(
                 LookAndFeelSettings.WEB_FOLLOW_APP_THEME,
                 onClick = onWebFollowAppThemeRowClicked,
                 trailing = { ClintSwitch(checked = state.webFollowAppTheme) }

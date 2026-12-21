@@ -387,7 +387,7 @@ internal fun AddressBarRow(
                                     .clickable(onClick = onMediaCaptureClick)
                             ) {
                                 Icon(
-                                    imageVector = ClintIcons.SmartDisplay,
+                                    imageVector = ClintIcons.MediaFilm,
                                     contentDescription = stringResource(R.string.menu_media_capture),
                                     tint = if (mediaCaptureCount > 0) colors.primary else colors.onSurface.copy(alpha = 0.8f),
                                     modifier = Modifier.size(22.dp)

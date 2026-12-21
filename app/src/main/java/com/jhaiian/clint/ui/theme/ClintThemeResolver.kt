@@ -191,28 +191,41 @@ private fun ClintResolvedTheme.withPureMaterialYou(context: Context): ClintResol
     return withPureSurfaces(s.surfaceContainerHigh, s.surfaceContainer).copy(popupBackground = s.surfaceContainerHigh)
 }
 
+/** Clint uses one standard monochrome theme: black and white, following light, dark or the system setting. */
 internal fun resolveClintTheme(context: Context, theme: String, accent: String, intensity: SurfaceIntensity): ClintResolvedTheme {
     val isLight = ThemeMode.isLight(theme)
-    val neutral = ACCENT_PALETTES.getValue(DEFAULT_ACCENT).tones(isLight)
-    if (accent == MATERIAL_YOU_ACCENT) {
-        val base = materialYouBase(context, isLight)
-        return when (intensity) {
-            SurfaceIntensity.NO_TINT -> base.withSurfaces(neutral.base)
-            SurfaceIntensity.AMOLED_NO_TINT -> base.withPureSurfaces(null, null)
-            SurfaceIntensity.STRONG_TINT -> base.withStrongMaterialYou(context)
-            SurfaceIntensity.SOFT_TINT -> base.withSoftMaterialYou(context)
-            SurfaceIntensity.PURE_MODE -> base.withPureMaterialYou(context)
-        }
-    }
-    val palette = ACCENT_PALETTES[accent]
-    val tones = palette?.tones(isLight) ?: neutral
-    val base = accentTheme(tones, (palette ?: ACCENT_PALETTES.getValue(DEFAULT_ACCENT)).darkButton, isLight)
-    return when {
-        intensity == SurfaceIntensity.NO_TINT -> base.withSurfaces(neutral.base)
-        intensity == SurfaceIntensity.AMOLED_NO_TINT -> base.withPureSurfaces(null, null)
-        palette == null -> base
-        intensity == SurfaceIntensity.SOFT_TINT -> base.withSurfaces(tones.soft)
-        intensity == SurfaceIntensity.PURE_MODE -> base.withPureSurfaces(tones.pureAddressBar, tones.pureCard)
-        else -> tones.strong?.let { base.withSurfaces(it) } ?: base
-    }
+    val scheme = if (isLight) M3_LIGHT else M3_DARK
+    val background = if (isLight) Color(0xFFFFFFFF) else Color(0xFF000000)
+    val surface = if (isLight) Color(0xFFFFFFFF) else Color(0xFF0B0B0B)
+    val card = if (isLight) Color(0xFFF1F1F1) else Color(0xFF1C1C1C)
+    val bar = if (isLight) Color(0xFFEFEFEF) else Color(0xFF1C1C1C)
+    val onSurface = if (isLight) Color(0xFF111111) else Color(0xFFFFFFFF)
+    val primary = if (isLight) Color(0xFF111111) else Color(0xFFFFFFFF)
+    val onPrimary = if (isLight) Color(0xFFFFFFFF) else Color(0xFF000000)
+    return ClintResolvedTheme(
+        primary = primary,
+        onPrimary = onPrimary,
+        surface = surface,
+        onSurface = onSurface,
+        background = background,
+        statusBar = background,
+        navigationBar = background,
+        addressBar = bar,
+        popupBackground = if (isLight) Color(0xFFFFFFFF) else Color(0xFF141414),
+        popupText = onSurface,
+        popupStroke = if (isLight) Color(0x1F000000) else Color(0x2EFFFFFF),
+        popupCheck = primary,
+        secondaryText = if (isLight) Color(0x99000000) else Color(0x99FFFFFF),
+        divider = if (isLight) Color(0x1A000000) else Color(0x22FFFFFF),
+        surfaceVariant = if (isLight) Color(0x0A000000) else Color(0x1AFFFFFF),
+        buttonBackground = if (isLight) Color(0xFF111111) else Color(0xFF2A2A2A),
+        buttonTextColor = if (isLight) Color(0xFFFFFFFF) else Color(0xFFFFFFFF),
+        buttonIconTint = if (isLight) Color(0xFFFFFFFF) else Color(0xFFFFFFFF),
+        iconTint = onSurface,
+        cardBackground = card,
+        error = scheme.error,
+        errorContainer = scheme.errorContainer,
+        onErrorContainer = scheme.onErrorContainer,
+        isLight = isLight
+    )
 }
