@@ -75,10 +75,8 @@ private fun ClintColors(resolved: ClintResolvedTheme) = ClintColors(
 )
 
 fun resolveClintColors(context: Context, isLight: Boolean, accent: String, intensity: SurfaceIntensity): ClintColors {
-    val palette = resolveCustomPalette(context, accent, isLight)
-    if (palette != null) return palette.toClintColors(isLight)
-    val safeAccent = if (isCustomAccent(accent)) "material_you" else accent
-    return ClintColors(resolveClintTheme(context, if (isLight) "light" else "dark", safeAccent, intensity))
+    // Clint ships a single black-and-white theme; saved accents and custom themes are ignored.
+    return ClintColors(resolveClintTheme(context, if (isLight) "light" else "dark", accent, intensity))
 }
 
 @Composable
