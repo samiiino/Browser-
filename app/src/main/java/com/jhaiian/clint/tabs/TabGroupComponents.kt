@@ -709,7 +709,6 @@ internal fun TabGroupCard(
     Column(
         modifier
             .fillMaxWidth()
-            .then(if (compact) Modifier else Modifier.aspectRatio(0.82f))
             .graphicsLayer { scaleX = dropScale; scaleY = dropScale }
             .clip(RoundedCornerShape(20.dp))
             .background(if (highlighted) androidx.compose.ui.graphics.lerp(TrayAccent, Color.White, 0.22f) else TrayAccent)
@@ -782,12 +781,13 @@ internal fun TabGroupCard(
                 for (i in 0..3) Thumb(shown.getOrNull(i), Modifier.weight(1f).fillMaxHeight())
             }
         } else {
+            val rowCount = if (shown.size > 2) 2 else 1
             Column(
-                Modifier.fillMaxWidth().weight(1f).padding(end = 8.dp),
+                Modifier.fillMaxWidth().padding(end = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                for (rowIndex in 0..1) {
-                    Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                for (rowIndex in 0 until rowCount) {
+                    Row(Modifier.fillMaxWidth().height(112.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         for (colIndex in 0..1) {
                             Thumb(shown.getOrNull(rowIndex * 2 + colIndex), Modifier.weight(1f).fillMaxHeight())
                         }
