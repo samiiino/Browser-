@@ -71,7 +71,8 @@ internal fun TabMenuTopBar(
     buttonsAtBottom: Boolean,
     onToggleButtonsAtBottom: () -> Unit,
     tabsAtBottom: Boolean,
-    onToggleTabsAtBottom: () -> Unit
+    onToggleTabsAtBottom: () -> Unit,
+    pill: (@Composable () -> Unit)? = null
 ) {
     val colors = LocalClintColors.current
     var overflowMenuExpanded by remember { mutableStateOf(false) }
@@ -92,15 +93,24 @@ internal fun TabMenuTopBar(
                 onClose = onCloseSearch
             )
         } else {
+            if (pill != null && !selectionMode) {
+                IconButton(onClick = onOpenSearch) {
+                    Icon(ClintIcons.Search, contentDescription = stringResource(R.string.tab_menu_search_hint), tint = colors.onSurface)
+                }
+                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { pill() }
+            }
             AnimatedContent(
                 targetState = selectionMode,
-                modifier = Modifier.weight(1f),
+                modifier = if (pill != null && !selectionMode) Modifier else Modifier.weight(1f),
                 transitionSpec = {
                     (fadeIn(tween(180)) + slideInVertically(tween(180)) { it / 3 }) togetherWith
                         (fadeOut(tween(120)) + slideOutVertically(tween(120)) { -it / 3 })
                 },
                 label = "tabMenuTitle"
             ) { inSelectionMode ->
+              if (pill != null && !inSelectionMode) {
+                Box(Modifier)
+              } else {
                 Text(
                     if (inSelectionMode) {
                         pluralStringResource(R.plurals.tab_menu_selected_count, selectedCount, selectedCount)
@@ -113,8 +123,9 @@ internal fun TabMenuTopBar(
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Medium
                 )
+              }
             }
-            if (!selectionMode) {
+            if (!selectionMode && pill == null) {
                 IconButton(onClick = onOpenSearch) {
                     Icon(ClintIcons.Search, contentDescription = stringResource(R.string.tab_menu_search_hint), tint = colors.primary)
                 }

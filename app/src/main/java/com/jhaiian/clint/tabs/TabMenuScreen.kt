@@ -358,7 +358,7 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize().background(colors.surface).statusBarsPadding().navigationBarsPadding()) {
         val columns = ((maxWidth - GridEdgePadding * 2) / if (listView) ListCellMinWidth else CellMinWidth).toInt().coerceAtLeast(1)
         val initialIndex = remember {
-            val renderList = buildRenderList(tabs.filter { it.matchesTrayFilter(trayFilter) }, groups, columns, reversed = tabsAtBottom)
+            val renderList = buildRenderList(tabs.filter { it.matchesTrayFilter(trayFilter) }, groups, columns, reversed = tabsAtBottom, cardGroups = groupsEnabled)
             val activeGroupId = tabs.firstOrNull { it.id == activeTabId }?.groupId
             val focusIndex = focusGroupId?.let { id -> renderList.indexOfFirst { it.key == groupHeaderKey(id) } } ?: -1
             val activeIndex = renderList.indexOfFirst { it is TabMenuItem.Tab && it.preview.id == activeTabId }
@@ -374,14 +374,14 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
         val renderList by remember(columns, tabsAtBottom) {
             derivedStateOf {
                 val query = searchQuery.trim()
-                val inFilter = openGroupId?.let { gid -> tabs.filter { it.groupId == gid } }
-                    ?: tabs.filter { it.matchesTrayFilter(trayFilter) }
+                val inFilter = tabs.filter { it.matchesTrayFilter(trayFilter) }
                 buildRenderList(
                     if (query.isEmpty()) inFilter else inFilter.filter { it.matchesQuery(query) },
                     groups,
                     columns,
                     forceCollapsed = dragState.draggingGroupId != null,
-                    forceExpanded = query.isNotEmpty() || openGroupId != null,
+                    forceExpanded = query.isNotEmpty(),
+                    cardGroups = groupsEnabled && query.isEmpty(),
                     reversed = tabsAtBottom
                 )
             }
@@ -582,81 +582,20 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
                 onToggleTabsAtBottom = {
                     tabsAtBottom = !tabsAtBottom
                     prefs.edit().putBoolean(PREF_TAB_MENU_TABS_AT_BOTTOM, tabsAtBottom).apply()
-                }
-            )
-        }
-
-        val newTabButtons: @Composable () -> Unit = {
-            TabTrayActionBar(
-                incognito = trayFilter == TrayFilter.INCOGNITO,
-                showNewGroup = groupsEnabled,
-                onNewTab = {
-                    if (trayFilter == TrayFilter.INCOGNITO) activity.onNewIncognitoTab() else activity.onNewTab()
-                    onDismiss()
                 },
-                onToggleMode = {
-                    trayFilter = if (trayFilter == TrayFilter.INCOGNITO) TrayFilter.NORMAL else TrayFilter.INCOGNITO
-                },
-                onNewGroup = { editorRequest = TabGroupEditorRequest.CreateWithNewTab(trayFilter == TrayFilter.INCOGNITO) },
-                modifier = Modifier.padding(top = if (buttonsAtBottom) 4.dp else 0.dp, bottom = if (buttonsAtBottom) 6.dp else 10.dp)
-            )
-        }
-
-        val groupChips: @Composable () -> Unit = {
-            TabGroupChipsRow(
-                groups = shownGroups,
-                counts = groupCounts,
-                activeGroupId = activeGroupId,
-                hoverTarget = dragState.hoverTarget,
-                onChipClick = { openGroupId = it.id },
-                onNewGroup = { editorRequest = TabGroupEditorRequest.CreateWithNewTab(false) },
-                onChipBounds = { id, bounds -> if (bounds == null) dragState.chipBounds.remove(id) else dragState.chipBounds[id] = bounds },
-                modifier = Modifier.padding(top = if (buttonsAtBottom) 6.dp else 0.dp, bottom = 6.dp)
-            )
-        }
-
-        val quickActions: @Composable ColumnScope.() -> Unit = {
-            AnimatedVisibility(
-                visible = !uiState.selectionMode && !searchActive,
-                enter = fadeIn(tween(180)) + expandVertically(spring(dampingRatio = 0.85f)),
-                exit = fadeOut(tween(120)) + shrinkVertically(tween(150))
-            ) {
-                Column {
-                    TabTraySwitcher(
+                pill = {
+                    TabTrayPill(
                         selected = trayFilter,
-                        counts = mapOf(
-                            TrayFilter.NORMAL to tabs.count { it.matchesTrayFilter(TrayFilter.NORMAL) },
-                            TrayFilter.INCOGNITO to tabs.count { it.matchesTrayFilter(TrayFilter.INCOGNITO) },
-                            TrayFilter.GROUPS to tabs.count { it.matchesTrayFilter(TrayFilter.GROUPS) }
-                        ),
+                        normalCount = tabs.count { it.matchesTrayFilter(TrayFilter.NORMAL) },
                         showGroups = groupsEnabled,
                         onSelect = { trayFilter = it }
                     )
-                    if (buttonsAtBottom) {
-                        if (groupsEnabled) groupChips()
-                        newTabButtons()
-                    } else {
-                        newTabButtons()
-                        if (groupsEnabled) groupChips()
-                    }
                 }
-            }
+            )
         }
 
         Column(Modifier.fillMaxSize()) {
-            val openGroup = openGroupId?.let { gid -> groups.firstOrNull { it.id == gid } }
-            if (openGroupId != null && openGroup == null) openGroupId = null
-            if (openGroup != null) {
-                TabGroupViewBar(
-                    group = openGroup,
-                    count = tabs.count { it.groupId == openGroup.id },
-                    onBack = { openGroupId = null },
-                    onEdit = { editorRequest = TabGroupEditorRequest.Edit(openGroup) }
-                )
-            } else if (!buttonsAtBottom) {
-                topBar()
-                quickActions()
-            }
+            topBar()
 
             Box(
                 Modifier
@@ -753,6 +692,26 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
                                             } else {
                                                 null
                                             }
+                                        )
+                                    }
+                                    is TabMenuItem.GroupCard -> {
+                                        val group = item.group
+                                        val groupTabIds = item.tabs.map { it.id }
+                                        TabGroupCard(
+                                            group = group,
+                                            tabs = item.tabs,
+                                            onOpen = { openGroupId = group.id },
+                                            onNewTab = { activity.openNewTabInGroup(group.id); onDismiss() },
+                                            onEdit = { editorRequest = TabGroupEditorRequest.Edit(group) },
+                                            onSelectTabs = { uiState.setSelected(groupTabIds, true) },
+                                            onUngroup = { commitGroups { ungroup(group.id) } },
+                                            onCloseGroup = {
+                                                closeTabs(
+                                                    groupTabIds,
+                                                    activity.getString(R.string.tab_group_closed_message, group.name.ifBlank { activity.getString(R.string.tab_group_untitled) })
+                                                )
+                                            },
+                                            modifier = Modifier.padding(CellPadding)
                                         )
                                     }
                                     is TabMenuItem.GroupFiller -> Box(
@@ -980,16 +939,52 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
                 )
             }
 
-            val inGroupView = openGroupId != null
-            if (inGroupView && !uiState.selectionMode) {
-                val gid = openGroupId!!
-                Box(Modifier.fillMaxWidth().padding(bottom = 10.dp), contentAlignment = Alignment.Center) {
-                    TabTrayNewTabFab { activity.openNewTabInGroup(gid); onDismiss() }
-                }
-            } else if (buttonsAtBottom && !inGroupView) {
-                quickActions()
-                topBar()
+            if (!uiState.selectionMode && !searchActive) {
+                TabTrayBottomBar(
+                    tabCount = tabs.size,
+                    listView = listView,
+                    onToggleLayout = {
+                        listView = !listView
+                        prefs.edit().putBoolean(PREF_TAB_MENU_LIST_VIEW, listView).apply()
+                    },
+                    onClean = if (hasDuplicates) ({
+                        val ids = duplicateTabIds(tabs, activeTabId)
+                        closeTabs(ids, activity.resources.getQuantityString(R.plurals.tab_menu_closed_duplicates, ids.size, ids.size))
+                    }) else null,
+                    onNewTab = {
+                        if (trayFilter == TrayFilter.INCOGNITO) activity.onNewIncognitoTab() else activity.onNewTab()
+                        onDismiss()
+                    },
+                    onBackToTab = onDismiss,
+                    onCloseAll = { closeTabs(tabs.filter { !it.isPinned }.map { it.id }) }
+                )
             }
+        }
+
+        val sheetGroup = openGroupId?.let { gid -> groups.firstOrNull { it.id == gid } }
+        if (openGroupId != null && sheetGroup == null) openGroupId = null
+        if (sheetGroup != null) {
+            val members = tabs.filter { it.groupId == sheetGroup.id }
+            val memberIds = members.map { it.id }
+            TabGroupSheet(
+                group = sheetGroup,
+                tabs = members,
+                activeTabId = activeTabId,
+                onDismiss = { openGroupId = null },
+                onOpenTab = { id -> openGroupId = null; openTab(id) },
+                onCloseTab = { id -> closeTabs(listOf(id)) },
+                onNewTab = { activity.openNewTabInGroup(sheetGroup.id); onDismiss() },
+                onEdit = { editorRequest = TabGroupEditorRequest.Edit(sheetGroup) },
+                onSelectTabs = { openGroupId = null; uiState.setSelected(memberIds, true) },
+                onUngroup = { openGroupId = null; commitGroups { ungroup(sheetGroup.id) } },
+                onCloseGroup = {
+                    openGroupId = null
+                    closeTabs(
+                        memberIds,
+                        activity.getString(R.string.tab_group_closed_message, sheetGroup.name.ifBlank { activity.getString(R.string.tab_group_untitled) })
+                    )
+                }
+            )
         }
     }
 }

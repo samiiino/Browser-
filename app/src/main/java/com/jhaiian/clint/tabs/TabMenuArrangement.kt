@@ -21,6 +21,10 @@ internal sealed class TabMenuItem {
         override val key: String get() = tabItemKey(preview.id)
     }
 
+    data class GroupCard(val group: TabGroup, val tabs: List<TabPreview>) : TabMenuItem() {
+        override val key: String get() = "groupcard:" + group.id
+    }
+
     data class GroupFiller(val group: TabGroup, val slot: Int) : TabMenuItem() {
         override val key: String get() = groupFillerKey(group.id, slot)
     }
@@ -46,7 +50,8 @@ internal fun buildRenderList(
     columns: Int,
     forceCollapsed: Boolean = false,
     forceExpanded: Boolean = false,
-    reversed: Boolean = false
+    reversed: Boolean = false,
+    cardGroups: Boolean = false
 ): List<TabMenuItem> {
     val hasBothSections = tabs.any { !it.isIncognito } && tabs.any { it.isIncognito }
     val groupsById = groups.associateBy { it.id }
@@ -80,6 +85,10 @@ internal fun buildRenderList(
             } else if (emitted.add(group.id)) {
                 flushLooseRun()
                 val members = membersByGroup[group.id].orEmpty()
+                if (cardGroups) {
+                    result.add(TabMenuItem.GroupCard(group, members))
+                    return@forEach
+                }
                 val collapsed = forceCollapsed || (group.collapsed && !forceExpanded)
                 result.add(TabMenuItem.GroupHeader(if (collapsed != group.collapsed) group.copy(collapsed = collapsed) else group, members))
                 if (!collapsed) {

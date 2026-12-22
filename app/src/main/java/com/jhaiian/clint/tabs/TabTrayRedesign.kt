@@ -1,0 +1,264 @@
+package com.jhaiian.clint.tabs
+
+import android.graphics.Bitmap
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.jhaiian.clint.R
+import com.jhaiian.clint.ui.ClintDropdownMenu
+import com.jhaiian.clint.ui.icons.ClintIcons
+import com.jhaiian.clint.ui.listscreen.ListMenuItem
+import com.jhaiian.clint.ui.theme.LocalClintColors
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+/** Small outlined rounded square holding the tab count, used in the pill and the bottom bar. */
+@Composable
+internal fun TabCountBox(count: Int, tint: androidx.compose.ui.graphics.Color, modifier: Modifier = Modifier) {
+    Box(
+        modifier
+            .size(width = 26.dp, height = 24.dp)
+            .border(1.8.dp, tint, RoundedCornerShape(8.dp)),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            if (count > 99) ":)" else count.toString(),
+            color = tint,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.Center,
+            maxLines = 1
+        )
+    }
+}
+
+/** Icon-only pill: tabs (with count), incognito, groups. */
+@Composable
+internal fun TabTrayPill(
+    selected: TrayFilter,
+    normalCount: Int,
+    showGroups: Boolean,
+    onSelect: (TrayFilter) -> Unit
+) {
+    val colors = LocalClintColors.current
+    val filters = if (showGroups) TrayFilter.values().toList() else listOf(TrayFilter.NORMAL, TrayFilter.INCOGNITO)
+    Row(
+        Modifier
+            .clip(CircleShape)
+            .background(colors.cardBackground)
+            .padding(5.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        filters.forEach { filter ->
+            val active = filter == selected
+            val tint = if (active) colors.onPrimary else colors.onSurface.copy(alpha = 0.85f)
+            Box(
+                Modifier
+                    .size(width = 56.dp, height = 46.dp)
+                    .clip(RoundedCornerShape(23.dp))
+                    .background(if (active) colors.primary else androidx.compose.ui.graphics.Color.Transparent)
+                    .clickable { onSelect(filter) },
+                contentAlignment = Alignment.Center
+            ) {
+                when (filter) {
+                    TrayFilter.NORMAL -> TabCountBox(normalCount, tint)
+                    TrayFilter.INCOGNITO -> Icon(ClintIcons.VisibilityOff, contentDescription = stringResource(R.string.tray_filter_incognito), tint = tint, modifier = Modifier.size(24.dp))
+                    TrayFilter.GROUPS -> Icon(ClintIcons.GridView, contentDescription = stringResource(R.string.tray_filter_groups), tint = tint, modifier = Modifier.size(24.dp))
+                }
+            }
+        }
+    }
+}
+
+/** Bottom bar: layout toggle, clean up, big new-tab button, tab count, close all. */
+@Composable
+internal fun TabTrayBottomBar(
+    tabCount: Int,
+    listView: Boolean,
+    onToggleLayout: () -> Unit,
+    onClean: (() -> Unit)?,
+    onNewTab: () -> Unit,
+    onBackToTab: () -> Unit,
+    onCloseAll: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = LocalClintColors.current
+    val tint = colors.onSurface.copy(alpha = 0.9f)
+    Row(
+        modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.SpaceEvenly,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        IconButton(onClick = onToggleLayout) {
+            Icon(if (listView) ClintIcons.GridView else ClintIcons.ViewAgenda, contentDescription = null, tint = tint, modifier = Modifier.size(26.dp))
+        }
+        IconButton(onClick = { onClean?.invoke() }, enabled = onClean != null) {
+            Icon(
+                ClintIcons.CleaningServices,
+                contentDescription = null,
+                tint = if (onClean != null) tint else tint.copy(alpha = 0.35f),
+                modifier = Modifier.size(26.dp)
+            )
+        }
+        Box(
+            Modifier
+                .size(width = 76.dp, height = 58.dp)
+                .shadow(8.dp, RoundedCornerShape(20.dp))
+                .clip(RoundedCornerShape(20.dp))
+                .background(colors.primary)
+                .clickable(onClick = onNewTab),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(ClintIcons.Add, contentDescription = stringResource(R.string.new_tab), tint = colors.onPrimary, modifier = Modifier.size(32.dp))
+        }
+        IconButton(onClick = onBackToTab) { TabCountBox(tabCount, tint) }
+        IconButton(onClick = onCloseAll) {
+            Icon(ClintIcons.Delete, contentDescription = null, tint = tint, modifier = Modifier.size(26.dp))
+        }
+    }
+}
+
+/** Floating sheet showing one group's tabs in two columns, with a new-tab button underneath. */
+@Composable
+internal fun TabGroupSheet(
+    group: TabGroup,
+    tabs: List<TabPreview>,
+    activeTabId: String?,
+    onDismiss: () -> Unit,
+    onOpenTab: (String) -> Unit,
+    onCloseTab: (String) -> Unit,
+    onNewTab: () -> Unit,
+    onEdit: () -> Unit,
+    onSelectTabs: () -> Unit,
+    onUngroup: () -> Unit,
+    onCloseGroup: () -> Unit
+) {
+    val colors = LocalClintColors.current
+    val context = LocalContext.current
+    var menuOpen by remember { mutableStateOf(false) }
+    BackHandler(onBack = onDismiss)
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.55f))
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onDismiss)
+    ) {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .padding(start = 12.dp, end = 12.dp, top = 44.dp, bottom = 16.dp)
+                .clip(RoundedCornerShape(36.dp))
+                .background(colors.surface)
+                .border(1.dp, colors.divider, RoundedCornerShape(36.dp))
+                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
+        ) {
+            Column(Modifier.fillMaxSize()) {
+                Box(Modifier.fillMaxWidth().height(64.dp)) {
+                    IconButton(onClick = onDismiss, modifier = Modifier.align(Alignment.CenterStart).padding(start = 10.dp)) {
+                        Icon(ClintIcons.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
+                    }
+                    Row(Modifier.align(Alignment.Center), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(24.dp).clip(CircleShape).background(tabGroupTint(group.color, colors.isLight, strong = true)))
+                        Text(
+                            group.name.ifBlank { pluralStringResource(R.plurals.tab_menu_tab_count, tabs.size, tabs.size) },
+                            color = colors.onSurface,
+                            fontSize = 22.sp,
+                            fontWeight = FontWeight.Medium,
+                            maxLines = 1,
+                            modifier = Modifier.padding(start = 12.dp)
+                        )
+                    }
+                    Box(Modifier.align(Alignment.CenterEnd).padding(end = 10.dp)) {
+                        IconButton(onClick = { menuOpen = true }) {
+                            Icon(ClintIcons.MoreVert, contentDescription = null, tint = colors.onSurface)
+                        }
+                        ClintDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                            ListMenuItem(ClintIcons.Edit, stringResource(R.string.tab_group_edit), checked = false) { menuOpen = false; onEdit() }
+                            ListMenuItem(ClintIcons.Checklist, stringResource(R.string.tab_group_select_tabs), checked = false) { menuOpen = false; onSelectTabs() }
+                            ListMenuItem(ClintIcons.LinkOff, stringResource(R.string.tab_group_ungroup), checked = false) { menuOpen = false; onUngroup() }
+                            ListMenuItem(ClintIcons.Close, stringResource(R.string.tab_group_close), checked = false) { menuOpen = false; onCloseGroup() }
+                        }
+                    }
+                }
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(2),
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                    contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 96.dp)
+                ) {
+                    items(tabs, key = { it.id }) { preview ->
+                        val thumbnail by produceState<Bitmap?>(TabThumbnailCache.peek(preview.id), preview.id) {
+                            if (value == null) value = withContext(Dispatchers.IO) { TabThumbnailCache.get(context, preview.id) }
+                        }
+                        Box(Modifier.padding(5.dp)) {
+                            TabMenuCard(
+                                preview = preview,
+                                isActive = preview.id == activeTabId,
+                                thumbnail = thumbnail,
+                                selectionMode = false,
+                                selected = false,
+                                dragHandleModifier = Modifier,
+                                onOpen = { onOpenTab(preview.id) },
+                                onEnterSelection = {},
+                                onToggleSelect = {},
+                                onClose = { onCloseTab(preview.id) },
+                                showDragHandle = false
+                            )
+                        }
+                    }
+                }
+            }
+            Box(
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 20.dp)
+                    .size(64.dp)
+                    .shadow(8.dp, CircleShape)
+                    .clip(CircleShape)
+                    .background(colors.primary)
+                    .clickable(onClick = onNewTab),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(ClintIcons.Add, contentDescription = stringResource(R.string.tab_group_new_tab_in_group), tint = colors.onPrimary, modifier = Modifier.size(30.dp))
+            }
+        }
+    }
+}

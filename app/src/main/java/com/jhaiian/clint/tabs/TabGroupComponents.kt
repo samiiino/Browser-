@@ -12,6 +12,10 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.runtime.produceState
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -688,6 +692,103 @@ internal fun TabGroupPickerDialog(
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(start = 12.dp)
             )
+        }
+    }
+}
+
+/** A whole group shown as one filled card with a 2x2 preview of its tabs; tapping it opens the group sheet. */
+@Composable
+internal fun TabGroupCard(
+    group: TabGroup,
+    tabs: List<TabPreview>,
+    onOpen: () -> Unit,
+    onNewTab: () -> Unit,
+    onEdit: () -> Unit,
+    onSelectTabs: () -> Unit,
+    onUngroup: () -> Unit,
+    onCloseGroup: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = LocalClintColors.current
+    var menuOpen by remember { mutableStateOf(false) }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val dot = tabGroupTint(group.color, colors.isLight, strong = true)
+    Column(
+        modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(24.dp))
+            .background(colors.primary)
+            .clickable(onClick = onOpen)
+            .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 12.dp)
+    ) {
+        Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier
+                    .size(22.dp)
+                    .clip(CircleShape)
+                    .background(dot)
+                    .border(1.5.dp, colors.onPrimary.copy(alpha = 0.35f), CircleShape)
+            )
+            Text(
+                group.name.ifBlank { pluralStringResource(R.plurals.tab_menu_tab_count, tabs.size, tabs.size) },
+                color = colors.onPrimary,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f).padding(start = 12.dp)
+            )
+            Box {
+                IconButton(onClick = { menuOpen = true }) {
+                    Icon(ClintIcons.MoreVert, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(22.dp))
+                }
+                ClintDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                    ListMenuItem(ClintIcons.Add, stringResource(R.string.tab_group_new_tab_in_group), checked = false) { menuOpen = false; onNewTab() }
+                    ListMenuItem(ClintIcons.Edit, stringResource(R.string.tab_group_edit), checked = false) { menuOpen = false; onEdit() }
+                    ListMenuItem(ClintIcons.Checklist, stringResource(R.string.tab_group_select_tabs), checked = false) { menuOpen = false; onSelectTabs() }
+                    ListMenuItem(ClintIcons.LinkOff, stringResource(R.string.tab_group_ungroup), checked = false) { menuOpen = false; onUngroup() }
+                    ListMenuItem(ClintIcons.Close, stringResource(R.string.tab_group_close), checked = false) { menuOpen = false; onCloseGroup() }
+                }
+            }
+        }
+        val shown = tabs.take(4)
+        Column(
+            Modifier.fillMaxWidth().padding(end = 10.dp).aspectRatio(0.74f),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            for (rowIndex in 0..1) {
+                Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    for (colIndex in 0..1) {
+                        val tab = shown.getOrNull(rowIndex * 2 + colIndex)
+                        val bitmap by androidx.compose.runtime.produceState<android.graphics.Bitmap?>(
+                            tab?.let { TabThumbnailCache.peek(it.id) }, tab?.id
+                        ) {
+                            if (tab != null && value == null) {
+                                value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                    TabThumbnailCache.get(context, tab.id)
+                                }
+                            }
+                        }
+                        Box(
+                            Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(colors.onPrimary.copy(alpha = 0.14f))
+                        ) {
+                            bitmap?.let {
+                                Image(
+                                    it.asImageBitmap(),
+                                    contentDescription = null,
+                                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                    alignment = Alignment.TopCenter,
+                                    modifier = Modifier.fillMaxSize()
+                                )
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
