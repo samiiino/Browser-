@@ -713,11 +713,12 @@ internal fun TabGroupCard(
             .clip(RoundedCornerShape(20.dp))
             .background(if (highlighted) androidx.compose.ui.graphics.lerp(TrayAccent, Color.White, 0.22f) else TrayAccent)
             .clickable(onClick = onOpen)
-            .padding(start = 10.dp, end = 2.dp, top = 0.dp, bottom = 8.dp)
+            .padding(start = 4.dp, end = 0.dp, top = 0.dp, bottom = 4.dp)
     ) {
-        Row(Modifier.fillMaxWidth().height(38.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().height(34.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
                 Modifier
+                    .padding(start = 4.dp)
                     .size(18.dp)
                     .clip(CircleShape)
                     .background(dot)
@@ -775,19 +776,18 @@ internal fun TabGroupCard(
         }
         if (compact) {
             Row(
-                Modifier.fillMaxWidth().padding(end = 8.dp).height(84.dp),
+                Modifier.fillMaxWidth().padding(end = 4.dp).height(84.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 for (i in 0..3) Thumb(shown.getOrNull(i), Modifier.weight(1f).fillMaxHeight())
             }
         } else {
-            val rowCount = if (shown.size > 2) 2 else 1
             Column(
-                Modifier.fillMaxWidth().padding(end = 8.dp),
+                Modifier.fillMaxWidth().weight(1f).padding(end = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                for (rowIndex in 0 until rowCount) {
-                    Row(Modifier.fillMaxWidth().height(112.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                for (rowIndex in 0..1) {
+                    Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         for (colIndex in 0..1) {
                             Thumb(shown.getOrNull(rowIndex * 2 + colIndex), Modifier.weight(1f).fillMaxHeight())
                         }
