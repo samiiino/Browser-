@@ -32,6 +32,15 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import kotlin.math.roundToInt
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
@@ -170,15 +179,28 @@ internal fun TabGroupSheet(
     onEdit: () -> Unit,
     onSelectTabs: () -> Unit,
     onUngroup: () -> Unit,
-    onCloseGroup: () -> Unit
+    onCloseGroup: () -> Unit,
+    onRemoveFromGroup: (String) -> Unit = {}
 ) {
     val colors = LocalClintColors.current
     val context = LocalContext.current
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val density = androidx.compose.ui.platform.LocalDensity.current
     var menuOpen by remember { mutableStateOf(false) }
+    var dragId by remember { mutableStateOf<String?>(null) }
+    var dragPointer by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
+    var grab by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
+    var dragSize by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
+    var sheetBounds by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
+    var rootOrigin by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
+    val cardBounds = remember { mutableMapOf<String, androidx.compose.ui.geometry.Rect>() }
+    val outside = dragId != null && !sheetBounds.contains(dragPointer)
+    val sheetAlpha by androidx.compose.animation.core.animateFloatAsState(if (outside) 0.45f else 1f, label = "sheetDragAlpha")
     BackHandler(onBack = onDismiss)
     Box(
         Modifier
             .fillMaxSize()
+            .onGloballyPositioned { rootOrigin = it.positionInRoot() }
             .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.55f))
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onDismiss)
     ) {
@@ -186,9 +208,10 @@ internal fun TabGroupSheet(
             Modifier
                 .fillMaxSize()
                 .padding(start = 12.dp, end = 12.dp, top = 44.dp, bottom = 16.dp)
+                .onGloballyPositioned { sheetBounds = it.boundsInRoot() }
+                .graphicsLayer { alpha = sheetAlpha }
                 .clip(RoundedCornerShape(36.dp))
                 .background(colors.surface)
-                .border(1.dp, colors.divider, RoundedCornerShape(36.dp))
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
         ) {
             Column(Modifier.fillMaxSize()) {
@@ -228,8 +251,33 @@ internal fun TabGroupSheet(
                         val thumbnail by produceState<Bitmap?>(TabThumbnailCache.peek(preview.id), preview.id) {
                             if (value == null) value = withContext(Dispatchers.IO) { TabThumbnailCache.get(context, preview.id) }
                         }
-                        Box(Modifier.padding(5.dp)) {
+                        Box(Modifier.padding(5.dp).alpha(if (dragId == preview.id) 0.25f else 1f)) {
                             TabMenuCard(
+                                longPressDragModifier = Modifier
+                                    .onGloballyPositioned { cardBounds[preview.id] = it.boundsInRoot() }
+                                    .pointerInput(preview.id) {
+                                        detectDragGesturesAfterLongPress(
+                                            onDragStart = { off ->
+                                                val b = cardBounds[preview.id] ?: return@detectDragGesturesAfterLongPress
+                                                haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                                                dragId = preview.id
+                                                dragSize = androidx.compose.ui.unit.IntSize(b.width.toInt(), b.height.toInt())
+                                                grab = off
+                                                dragPointer = b.topLeft + off
+                                            },
+                                            onDrag = { change, amount ->
+                                                change.consume()
+                                                if (dragId == preview.id) dragPointer += amount
+                                            },
+                                            onDragEnd = {
+                                                val id = dragId
+                                                val dropOutside = !sheetBounds.contains(dragPointer)
+                                                dragId = null
+                                                if (id != null && dropOutside) onRemoveFromGroup(id)
+                                            },
+                                            onDragCancel = { dragId = null }
+                                        )
+                                    },
                                 preview = preview,
                                 isActive = preview.id == activeTabId,
                                 thumbnail = thumbnail,
@@ -258,6 +306,52 @@ internal fun TabGroupSheet(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(ClintIcons.Add, contentDescription = stringResource(R.string.tab_group_new_tab_in_group), tint = TrayOnAccent, modifier = Modifier.size(30.dp))
+            }
+        }
+        val draggedId = dragId
+        val draggedPreview = draggedId?.let { id -> tabs.firstOrNull { it.id == id } }
+        if (draggedPreview != null) {
+            val thumb by produceState<Bitmap?>(TabThumbnailCache.peek(draggedPreview.id), draggedPreview.id) {
+                if (value == null) value = withContext(Dispatchers.IO) { TabThumbnailCache.get(context, draggedPreview.id) }
+            }
+            val topLeft = dragPointer - grab - rootOrigin
+            Box(
+                Modifier
+                    .offset { androidx.compose.ui.unit.IntOffset(topLeft.x.roundToInt(), topLeft.y.roundToInt()) }
+                    .size(with(density) { dragSize.width.toDp() }, with(density) { dragSize.height.toDp() })
+                    .graphicsLayer { scaleX = 1.05f; scaleY = 1.05f }
+                    .shadow(14.dp, RoundedCornerShape(24.dp))
+            ) {
+                TabMenuCard(
+                    preview = draggedPreview,
+                    isActive = draggedPreview.id == activeTabId,
+                    thumbnail = thumb,
+                    selectionMode = false,
+                    selected = false,
+                    dragHandleModifier = Modifier,
+                    onOpen = {},
+                    onEnterSelection = {},
+                    onToggleSelect = {},
+                    onClose = {},
+                    showDragHandle = false,
+                    longPressDragModifier = Modifier
+                )
+            }
+            Box(
+                Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(top = 8.dp)
+                    .shadow(6.dp, RoundedCornerShape(50))
+                    .clip(RoundedCornerShape(50))
+                    .background(if (outside) TrayAccent else colors.surface)
+                    .padding(horizontal = 16.dp, vertical = 9.dp)
+            ) {
+                Text(
+                    stringResource(if (outside) R.string.tab_group_release_hint else R.string.tab_group_drag_out_hint),
+                    color = if (outside) TrayOnAccent else colors.onSurface,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Medium
+                )
             }
         }
     }

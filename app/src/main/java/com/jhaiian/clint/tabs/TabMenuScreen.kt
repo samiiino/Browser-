@@ -412,7 +412,9 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
 
         fun onDragMoved() {
             val draggedId = dragState.draggingId ?: return
-            val arranged = arrangeTabDrag(tabs, groups, draggedId, orderedTarget() ?: return, tabsAtBottom) ?: return
+            val target = orderedTarget() ?: return
+            if (target is DropTarget.IntoGroup && !target.viaChip) return
+            val arranged = arrangeTabDrag(tabs, groups, draggedId, target, tabsAtBottom) ?: return
             if (arranged.map { it.id to it.groupId } != tabs.map { it.id to it.groupId }) {
                 tabs.clear()
                 tabs.addAll(arranged)
@@ -712,6 +714,8 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
                                                 )
                                             },
                                             compact = listView,
+                                            highlighted = dragState.draggingId != null &&
+                                                (dragState.hoverTarget as? DropTarget.IntoGroup)?.groupId == group.id,
                                             modifier = Modifier.padding(CellPadding)
                                         )
                                     }
@@ -978,6 +982,7 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
                 onEdit = { editorRequest = TabGroupEditorRequest.Edit(sheetGroup) },
                 onSelectTabs = { openGroupId = null; uiState.setSelected(memberIds, true) },
                 onUngroup = { openGroupId = null; commitGroups { ungroup(sheetGroup.id) } },
+                onRemoveFromGroup = { id -> commitGroups { removeFromGroup(listOf(id)) } },
                 onCloseGroup = {
                     openGroupId = null
                     closeTabs(

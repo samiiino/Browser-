@@ -75,7 +75,8 @@ internal class TabDragState(private val gridState: LazyGridState) {
     }
 
     private fun begin(itemKey: String, handleKey: String, touchOffset: Offset): Boolean {
-        val info = gridState.layoutInfo.visibleItemsInfo.find { it.key == itemKey } ?: return false
+        val altKey = if (handleKey.startsWith("groupCard:")) "groupcard:" + handleKey.removePrefix("groupCard:") else itemKey
+        val info = gridState.layoutInfo.visibleItemsInfo.find { it.key == itemKey || it.key == altKey } ?: return false
         dragOffset = Offset.Zero
         originOffset = Offset(info.offset.x.toFloat(), info.offset.y.toFloat())
         originSize = info.size
@@ -111,6 +112,10 @@ internal class TabDragState(private val gridState: LazyGridState) {
                 val groupId = key.removePrefix("group:")
                 if (groupId == draggingGroupId) null else DropTarget.BesideGroup(groupId, after = yFraction >= 0.5f)
             }
+            key.startsWith("groupcard:") -> {
+                val groupId = key.removePrefix("groupcard:")
+                if (groupId == draggingGroupId) null else DropTarget.BesideGroup(groupId, after = (if (columns > 1) xFraction else yFraction) >= 0.5f)
+            }
             key.startsWith("tab:") -> {
                 val fraction = if (columns > 1) xFraction else yFraction
                 DropTarget.BesideTab(key.removePrefix("tab:"), after = fraction >= 0.5f)
@@ -131,6 +136,7 @@ internal class TabDragState(private val gridState: LazyGridState) {
                     else -> DropTarget.IntoGroup(groupId)
                 }
             }
+            key.startsWith("groupcard:") -> DropTarget.IntoGroup(key.removePrefix("groupcard:"))
             key.startsWith("filler:") -> DropTarget.IntoGroup(key.removePrefix("filler:").substringBefore(':'))
             key.startsWith("footer:") -> DropTarget.BesideGroup(key.removePrefix("footer:"), after = true)
             key.startsWith("tab:") -> {

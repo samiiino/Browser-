@@ -3312,4 +3312,6 @@
     <string name="passwords_save_always_ask">Always ask</string>
     <string name="passwords_save_never">Never</string>
     <string name="passwords_require_device_lock">Require device lock</string>
+    <string name="tab_group_drag_out_hint">Drag outside to remove from group</string>
+    <string name="tab_group_release_hint">Release to remove from group</string>
 </resources>

@@ -5,6 +5,7 @@ import com.jhaiian.clint.ui.icons.ClintIcons
 import androidx.compose.foundation.layout.defaultMinSize
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -135,40 +136,29 @@ internal fun TabGroupBar(
                 .padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(
+            Row(
                 Modifier
-                    .size(36.dp)
-                    .clip(CircleShape)
-                    .background(groupColor.copy(alpha = if (colors.isLight) 0.28f else 0.38f))
+                    .height(36.dp)
+                    .clip(RoundedCornerShape(18.dp))
                     .clickable(onClick = onOpenGroup)
-                    .semantics { contentDescription = openDescription },
-                contentAlignment = Alignment.Center
+                    .semantics { contentDescription = openDescription }
+                    .padding(start = 8.dp, end = 10.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(ClintIcons.ExpandLess, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(22.dp))
-                Box(
-                    Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(top = 0.dp, end = 0.dp)
-                        .defaultMinSize(minWidth = 14.dp)
-                        .height(14.dp)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(groupColor)
-                        .padding(horizontal = 3.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        state.tabs.size.toString(),
-                        color = Color.White,
-                        fontSize = 9.sp,
-                        lineHeight = 9.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
+                Text(
+                    state.tabs.size.toString(),
+                    color = colors.onSurface.copy(alpha = 0.75f),
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    modifier = Modifier.padding(start = 3.dp)
+                )
             }
             LazyRow(
                 state = listState,
-                modifier = Modifier.weight(1f).padding(start = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                modifier = Modifier.weight(1f).padding(start = 2.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
                 contentPadding = PaddingValues(horizontal = 2.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -205,8 +195,8 @@ private fun TabGroupBarItem(tab: TabPreview, active: Boolean, groupColor: Int, o
         Modifier
             .size(34.dp)
             .clip(shape)
-            .background(if (active) tabGroupTint(groupColor, colors.isLight, strong = true) else colors.surfaceVariant)
-            .border(if (active) 2.5.dp else 0.dp, if (active) Color(groupColor) else Color.Transparent, shape)
+            .background(if (active) colors.onSurface.copy(alpha = 0.16f) else colors.onSurface.copy(alpha = 0.07f))
+            .then(if (active) Modifier.border(2.dp, Color(groupColor), shape) else Modifier)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
@@ -228,10 +218,10 @@ private fun TabGroupBarItem(tab: TabPreview, active: Boolean, groupColor: Int, o
                 .align(Alignment.TopEnd)
                 .size(16.dp)
                 .clip(CircleShape)
-                .background(colors.colorError)
+                .background(colors.onSurface.copy(alpha = 0.22f))
                 .clickable(onClickLabel = stringResource(R.string.close_tab), onClick = onClose)
         ) {
-            Icon(ClintIcons.Close, contentDescription = stringResource(R.string.close_tab), tint = Color.White, modifier = Modifier.size(10.dp))
+            Icon(ClintIcons.Close, contentDescription = stringResource(R.string.close_tab), tint = colors.onSurface, modifier = Modifier.size(10.dp))
         }
     }
     }
@@ -708,9 +698,11 @@ internal fun TabGroupCard(
     onUngroup: () -> Unit,
     onCloseGroup: () -> Unit,
     modifier: Modifier = Modifier,
-    compact: Boolean = false
+    compact: Boolean = false,
+    highlighted: Boolean = false
 ) {
     val colors = LocalClintColors.current
+    val dropScale by animateFloatAsState(if (highlighted) 1.04f else 1f, spring(dampingRatio = 0.6f), label = "groupDropScale")
     var menuOpen by remember { mutableStateOf(false) }
     val context = androidx.compose.ui.platform.LocalContext.current
     val dot = tabGroupTint(group.color, colors.isLight, strong = true)
@@ -718,8 +710,9 @@ internal fun TabGroupCard(
         modifier
             .fillMaxWidth()
             .then(if (compact) Modifier else Modifier.aspectRatio(0.76f))
+            .graphicsLayer { scaleX = dropScale; scaleY = dropScale }
             .clip(RoundedCornerShape(24.dp))
-            .background(TrayAccent)
+            .background(if (highlighted) androidx.compose.ui.graphics.lerp(TrayAccent, Color.White, 0.22f) else TrayAccent)
             .clickable(onClick = onOpen)
             .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 12.dp)
     ) {

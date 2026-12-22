@@ -150,7 +150,7 @@ internal fun TabMenuCard(
             .fillMaxWidth()
             .aspectRatio(0.76f)
             .graphicsLayer { scaleX = pressScale; scaleY = pressScale }
-            .border(borderWidth, accentColor, RoundedCornerShape(24.dp))
+            .then(if (borderWidth > 0.dp) Modifier.border(borderWidth, if (mergeHighlighted) TrayAccent else accentColor, RoundedCornerShape(24.dp)) else Modifier)
             .combinedClickable(
                 interactionSource = interactionSource,
                 indication = null,
@@ -340,9 +340,13 @@ internal fun TabMenuListRow(
     val profile = rememberTabProfile(preview)
     val interactionSource = remember { MutableInteractionSource() }
     val pressScale = rememberTabPressScale(interactionSource, mergeHighlighted)
-    val borderWidth = rememberTabBorderWidth(isActive, mergeHighlighted)
+    val borderWidth = rememberTabBorderWidth(false, mergeHighlighted)
     val accentColor = if (preview.isIncognito) IncognitoAccent else colors.primary
-    val rowBg = if (preview.isIncognito) IncognitoCardBackground else colors.cardBackground
+    val rowBg = when {
+        preview.isIncognito -> IncognitoCardBackground
+        isActive -> androidx.compose.ui.graphics.lerp(colors.cardBackground, colors.onSurface, 0.14f)
+        else -> colors.cardBackground
+    }
     val onRow = if (preview.isIncognito) IncognitoOnCard else colors.onSurface
     val onRowSecondary = if (preview.isIncognito) IncognitoOnCardSecondary else colors.secondaryText
     val context = LocalContext.current
@@ -372,7 +376,7 @@ internal fun TabMenuListRow(
             .graphicsLayer { scaleX = pressScale; scaleY = pressScale }
             .clip(shape)
             .background(rowBg)
-            .border(borderWidth, accentColor, shape)
+            .then(if (borderWidth > 0.dp) Modifier.border(borderWidth, if (mergeHighlighted) TrayAccent else accentColor, shape) else Modifier)
             .combinedClickable(
                 interactionSource = interactionSource,
                 indication = null,
@@ -529,13 +533,18 @@ internal fun SwipeToCloseContainer(
     var settleJob by remember { mutableStateOf<Job?>(null) }
     val flingThreshold = with(LocalDensity.current) { 900.dp.toPx() }
 
-    fun settleTo(target: Float, onSettled: (() -> Unit)? = null) {
+    fun settleTo(target: Float, velocity: Float = 0f, onSettled: (() -> Unit)? = null) {
         settleJob?.cancel()
         settleJob = scope.launch {
-            animate(offset, target, animationSpec = if (target == 0f) spring(dampingRatio = 0.7f) else tween(160)) { value, _ -> offset = value }
+            animate(
+                initialValue = offset,
+                targetValue = target,
+                initialVelocity = velocity,
+                animationSpec = if (target == 0f) spring(dampingRatio = 0.62f, stiffness = 420f) else spring(dampingRatio = 1f, stiffness = 520f)
+            ) { value, _ -> offset = value }
             if (onSettled != null) {
                 onSettled()
-                delay(600)
+                delay(450)
                 offset = 0f
             }
         }
@@ -550,8 +559,14 @@ internal fun SwipeToCloseContainer(
         modifier
             .onSizeChanged { width = it.width }
             .graphicsLayer {
+                val progress = if (width > 0) (abs(offset) / width).coerceIn(0f, 1f) else 0f
                 translationX = offset
-                alpha = if (width > 0) (1f - abs(offset) / width).coerceIn(0f, 1f) else 1f
+                rotationZ = if (width > 0) (offset / width) * 9f else 0f
+                transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 0.85f)
+                val scale = 1f - 0.08f * progress
+                scaleX = scale
+                scaleY = scale
+                alpha = (1f - progress * 1.1f).coerceIn(0f, 1f)
             }
             .draggable(
                 state = draggableState,
@@ -562,7 +577,7 @@ internal fun SwipeToCloseContainer(
                     val direction = if (offset != 0f) sign(offset) else sign(velocity)
                     val flung = abs(velocity) > flingThreshold && sign(velocity) == direction
                     if (width > 0 && direction != 0f && (abs(offset) > width * 0.4f || flung)) {
-                        settleTo(direction * width, onClose)
+                        settleTo(direction * width * 1.15f, velocity.coerceIn(-6000f, 6000f), onClose)
                     } else {
                         settleTo(0f)
                     }
