@@ -76,6 +76,8 @@ object ClintDownloadToast {
 
     private fun setResult(r: DownloadToastState) {
         result = r
+        graceUntil = 0L
+        graceJob?.cancel()
         resultUntil = SystemClock.elapsedRealtime() + RESULT_MS
         resultJob?.cancel()
         resultJob = scope.launch {
