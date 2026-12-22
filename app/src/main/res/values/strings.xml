@@ -3316,4 +3316,11 @@
     <string name="tab_group_release_hint">Release to remove from group</string>
     <string name="download_toast_subtitle">See notification for download status</string>
     <string name="download_toast_details">Details</string>
+    <plurals name="download_toast_active_many">
+        <item quantity="one">Downloading %d file</item>
+        <item quantity="other">Downloading %d files</item>
+    </plurals>
+    <string name="download_toast_complete">Download complete</string>
+    <string name="download_toast_failed">Download failed</string>
+    <string name="download_toast_remaining">%1$d still downloading</string>
 </resources>

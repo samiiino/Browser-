@@ -56,6 +56,7 @@ import com.jhaiian.clint.R
 import com.jhaiian.clint.ui.icons.ClintIcons
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.collectAsState
 import android.content.Context
 import android.os.Build
 import android.view.accessibility.AccessibilityManager
@@ -82,6 +83,14 @@ fun <T> T.showClintSnackbar(
     timeoutMs: Long? = null,
     onAction: (() -> Unit)? = null
 ) where T : SnackbarHostActivity, T : LifecycleOwner {
+    val startContext = this as? Context
+    if (startContext != null && actionLabel != null && actionLabel == startContext.getString(R.string.download_started_view_action)) {
+        val startPrefix = startContext.getString(R.string.toast_downloading, "")
+        if (startPrefix.isNotBlank() && message.startsWith(startPrefix)) {
+            com.jhaiian.clint.downloads.ClintDownloadToast.start(message.removePrefix(startPrefix))
+            return
+        }
+    }
     lifecycleScope.launch {
         snackbarHostState.currentSnackbarData?.dismiss()
         val timeout = timeoutMs?.let { ms ->
@@ -225,6 +234,9 @@ fun ClintSnackbarHost(hostState: SnackbarHostState, bottomOffsetPx: Int = 0) {
         .widthIn(max = 560.dp)
         .shadow(12.dp, toastShape)
     val lift = with(LocalDensity.current) { bottomOffsetPx.toDp() }
+    val liveToast by com.jhaiian.clint.downloads.ClintDownloadToast.state.collectAsState()
+    var lastLiveToast by remember { mutableStateOf<com.jhaiian.clint.downloads.DownloadToastState?>(null) }
+    SideEffect { if (liveToast != null) lastLiveToast = liveToast }
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -232,6 +244,14 @@ fun ClintSnackbarHost(hostState: SnackbarHostState, bottomOffsetPx: Int = 0) {
             .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = if (bottomOffsetPx > 0) lift + 12.dp else 16.dp),
         contentAlignment = Alignment.BottomCenter
     ) {
+        androidx.compose.animation.AnimatedVisibility(
+            visible = liveToast != null,
+            modifier = Modifier.align(Alignment.TopCenter).windowInsetsPadding(WindowInsets.statusBars),
+            enter = androidx.compose.animation.slideInVertically { -it } + androidx.compose.animation.fadeIn(),
+            exit = androidx.compose.animation.slideOutVertically { -it } + androidx.compose.animation.fadeOut()
+        ) {
+            (liveToast ?: lastLiveToast)?.let { LiveDownloadToast(it, toastModifier.fillMaxWidth(), toastShape) }
+        }
         val current = hostState.currentSnackbarData
         var lastTop by remember { mutableStateOf(false) }
         val atTop = if (current != null) current.visuals is ClintDownloadSnackbarVisuals else lastTop
@@ -317,6 +337,57 @@ fun ClintSnackbarHost(hostState: SnackbarHostState, bottomOffsetPx: Int = 0) {
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun LiveDownloadToast(state: com.jhaiian.clint.downloads.DownloadToastState, modifier: Modifier, shape: RoundedCornerShape) {
+    val colors = LocalClintColors.current
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val accent = Color(0xFF6C93FF)
+    val title: String
+    val subtitle: String
+    val icon: androidx.compose.ui.graphics.vector.ImageVector
+    when (state) {
+        is com.jhaiian.clint.downloads.DownloadToastState.Active -> {
+            title = when {
+                state.count > 1 -> androidx.compose.ui.res.pluralStringResource(R.plurals.download_toast_active_many, state.count, state.count)
+                !state.name.isNullOrBlank() -> androidx.compose.ui.res.stringResource(R.string.toast_downloading, state.name)
+                else -> androidx.compose.ui.res.stringResource(R.string.downloading)
+            }
+            subtitle = androidx.compose.ui.res.stringResource(R.string.download_toast_subtitle)
+            icon = ClintIcons.Download
+        }
+        is com.jhaiian.clint.downloads.DownloadToastState.Complete -> {
+            title = androidx.compose.ui.res.stringResource(R.string.download_toast_complete)
+            subtitle = if (state.remaining > 0) androidx.compose.ui.res.stringResource(R.string.download_toast_remaining, state.remaining) else state.name
+            icon = ClintIcons.CheckCircle
+        }
+        is com.jhaiian.clint.downloads.DownloadToastState.Failed -> {
+            title = androidx.compose.ui.res.stringResource(R.string.download_toast_failed)
+            subtitle = if (state.remaining > 0) androidx.compose.ui.res.stringResource(R.string.download_toast_remaining, state.remaining) else state.name
+            icon = ClintIcons.ErrorOutline
+        }
+    }
+    Row(
+        modifier = modifier
+            .background(colors.popupBackground, shape)
+            .padding(start = 18.dp, end = 8.dp, top = 14.dp, bottom = 14.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            icon,
+            contentDescription = null,
+            tint = if (state is com.jhaiian.clint.downloads.DownloadToastState.Active) colors.popupText.copy(alpha = 0.55f) else accent,
+            modifier = Modifier.size(26.dp)
+        )
+        Column(Modifier.weight(1f).padding(start = 16.dp, end = 8.dp)) {
+            Text(title, color = colors.popupText, fontSize = 16.sp, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(subtitle, color = colors.popupText.copy(alpha = 0.7f), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
+        }
+        TextButton(onClick = { com.jhaiian.clint.downloads.DownloadsActivity.open(context) }) {
+            Text(androidx.compose.ui.res.stringResource(R.string.download_toast_details), color = accent, fontWeight = FontWeight.Medium, fontSize = 15.sp)
         }
     }
 }

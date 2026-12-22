@@ -356,8 +356,12 @@ class GrabberActivity : ClintActivity(), SnackbarHostActivity, ConfirmDialogHost
             return
         }
         uiState.setSelected(links.map { it.url }, false)
+        if (!paused) {
+            com.jhaiian.clint.downloads.ClintDownloadToast.start(null)
+            return
+        }
         showClintSnackbar(
-            message = getString(if (paused) R.string.media_capture_batch_added else R.string.media_capture_batch_started, count),
+            message = getString(R.string.media_capture_batch_added, count),
             actionLabel = getString(R.string.download_started_view_action),
             onAction = { DownloadsActivity.open(this) }
         )

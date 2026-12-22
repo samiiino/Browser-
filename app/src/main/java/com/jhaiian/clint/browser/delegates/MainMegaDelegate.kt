@@ -140,6 +140,10 @@ private fun MainActivity.startMegaFolderDownload(submission: MegaFolderSubmissio
     )
     if (DownloadFileHelper.isCustomLocationAccessible(this, submission.locationMode, submission.customLocationUri)) {
         val count = submission.entries.size
+        if (!submission.startPaused) {
+            com.jhaiian.clint.downloads.ClintDownloadToast.start(null)
+            return
+        }
         showClintSnackbar(
             message = resources.getQuantityString(
                 if (submission.startPaused) R.plurals.mega_folder_added_paused else R.plurals.mega_folder_started, count, count
