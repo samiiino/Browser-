@@ -709,8 +709,9 @@ internal fun TabGroupCard(
     Column(
         modifier
             .fillMaxWidth()
+            .then(if (compact) Modifier else Modifier.aspectRatio(0.82f))
             .graphicsLayer { scaleX = dropScale; scaleY = dropScale }
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(18.dp))
             .background(if (highlighted) androidx.compose.ui.graphics.lerp(TrayAccent, Color.White, 0.22f) else TrayAccent)
             .clickable(onClick = onOpen)
             .padding(start = 4.dp, end = 0.dp, top = 0.dp, bottom = 4.dp)
