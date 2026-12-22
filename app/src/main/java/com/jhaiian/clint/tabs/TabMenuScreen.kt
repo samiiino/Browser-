@@ -94,7 +94,7 @@ import com.jhaiian.clint.profiles.ProfilesActivity
 
 private val GridEdgePadding = 7.dp
 private val CellPadding = 5.dp
-private val CellMinWidth = 160.dp
+private val CellMinWidth = 230.dp
 private val ListCellMinWidth = 340.dp
 private const val PREF_TAB_MENU_LIST_VIEW = "tab_menu_list_view"
 private const val PREF_TAB_MENU_BUTTONS_AT_BOTTOM = "tab_menu_buttons_at_bottom"
@@ -356,7 +356,7 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
     }
 
     BoxWithConstraints(Modifier.fillMaxSize().background(colors.surface).statusBarsPadding().navigationBarsPadding()) {
-        val columns = ((maxWidth - GridEdgePadding * 2) / if (listView) ListCellMinWidth else CellMinWidth).toInt().coerceAtLeast(1)
+        val columns = ((maxWidth - GridEdgePadding * 2) / if (listView) ListCellMinWidth else CellMinWidth).toInt().coerceAtLeast(if (listView) 1 else 2)
         val initialIndex = remember {
             val renderList = buildRenderList(tabs.filter { it.matchesTrayFilter(trayFilter) }, groups, columns, reversed = tabsAtBottom, cardGroups = groupsEnabled)
             val activeGroupId = tabs.firstOrNull { it.id == activeTabId }?.groupId
@@ -622,7 +622,7 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
                         items(
                             items = renderList,
                             key = { it.key },
-                            span = { item -> if (item.fullSpan) GridItemSpan(maxLineSpan) else GridItemSpan(1) },
+                            span = { item -> if (item.fullSpan || (listView && item is TabMenuItem.GroupCard)) GridItemSpan(maxLineSpan) else GridItemSpan(1) },
                             contentType = { it::class }
                         ) { item ->
                             AnimatedGridItem {

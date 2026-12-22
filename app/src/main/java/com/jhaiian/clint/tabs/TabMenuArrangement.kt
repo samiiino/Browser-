@@ -23,7 +23,6 @@ internal sealed class TabMenuItem {
 
     data class GroupCard(val group: TabGroup, val tabs: List<TabPreview>) : TabMenuItem() {
         override val key: String get() = "groupcard:" + group.id
-        override val fullSpan: Boolean get() = true
     }
 
     data class GroupFiller(val group: TabGroup, val slot: Int) : TabMenuItem() {

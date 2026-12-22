@@ -717,6 +717,7 @@ internal fun TabGroupCard(
     Column(
         modifier
             .fillMaxWidth()
+            .then(if (compact) Modifier else Modifier.aspectRatio(0.76f))
             .clip(RoundedCornerShape(24.dp))
             .background(colors.primary)
             .clickable(onClick = onOpen)
@@ -789,7 +790,7 @@ internal fun TabGroupCard(
             }
         } else {
             Column(
-                Modifier.fillMaxWidth().padding(end = 10.dp).aspectRatio(1.5f),
+                Modifier.fillMaxWidth().weight(1f).padding(end = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 for (rowIndex in 0..1) {
