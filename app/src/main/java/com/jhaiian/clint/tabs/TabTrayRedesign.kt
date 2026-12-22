@@ -90,12 +90,12 @@ internal fun TabTrayPill(
     ) {
         filters.forEach { filter ->
             val active = filter == selected
-            val tint = if (active) colors.onPrimary else colors.onSurface.copy(alpha = 0.85f)
+            val tint = if (active) TrayOnAccent else colors.onSurface.copy(alpha = 0.85f)
             Box(
                 Modifier
                     .size(width = 56.dp, height = 46.dp)
                     .clip(RoundedCornerShape(23.dp))
-                    .background(if (active) colors.primary else androidx.compose.ui.graphics.Color.Transparent)
+                    .background(if (active) TrayAccent else androidx.compose.ui.graphics.Color.Transparent)
                     .clickable { onSelect(filter) },
                 contentAlignment = Alignment.Center
             ) {
@@ -144,11 +144,11 @@ internal fun TabTrayBottomBar(
                 .size(width = 76.dp, height = 58.dp)
                 .shadow(8.dp, RoundedCornerShape(20.dp))
                 .clip(RoundedCornerShape(20.dp))
-                .background(colors.primary)
+                .background(TrayAccent)
                 .clickable(onClick = onNewTab),
             contentAlignment = Alignment.Center
         ) {
-            Icon(ClintIcons.Add, contentDescription = stringResource(R.string.new_tab), tint = colors.onPrimary, modifier = Modifier.size(32.dp))
+            Icon(ClintIcons.Add, contentDescription = stringResource(R.string.new_tab), tint = TrayOnAccent, modifier = Modifier.size(32.dp))
         }
         IconButton(onClick = onBackToTab) { TabCountBox(tabCount, tint) }
         IconButton(onClick = onCloseAll) {
@@ -253,12 +253,17 @@ internal fun TabGroupSheet(
                     .size(64.dp)
                     .shadow(8.dp, CircleShape)
                     .clip(CircleShape)
-                    .background(colors.primary)
+                    .background(TrayAccent)
                     .clickable(onClick = onNewTab),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(ClintIcons.Add, contentDescription = stringResource(R.string.tab_group_new_tab_in_group), tint = colors.onPrimary, modifier = Modifier.size(30.dp))
+                Icon(ClintIcons.Add, contentDescription = stringResource(R.string.tab_group_new_tab_in_group), tint = TrayOnAccent, modifier = Modifier.size(30.dp))
             }
         }
     }
 }
+
+
+/** Single fixed accent for the tab tray (selected pill segment, + buttons, group cards). */
+internal val TrayAccent = androidx.compose.ui.graphics.Color(0xFF3D6BE8)
+internal val TrayOnAccent = androidx.compose.ui.graphics.Color.White

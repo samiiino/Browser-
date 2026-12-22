@@ -719,7 +719,7 @@ internal fun TabGroupCard(
             .fillMaxWidth()
             .then(if (compact) Modifier else Modifier.aspectRatio(0.76f))
             .clip(RoundedCornerShape(24.dp))
-            .background(colors.primary)
+            .background(TrayAccent)
             .clickable(onClick = onOpen)
             .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 12.dp)
     ) {
@@ -729,11 +729,11 @@ internal fun TabGroupCard(
                     .size(22.dp)
                     .clip(CircleShape)
                     .background(dot)
-                    .border(1.5.dp, colors.onPrimary.copy(alpha = 0.35f), CircleShape)
+                    .border(1.5.dp, TrayOnAccent.copy(alpha = 0.35f), CircleShape)
             )
             Text(
                 group.name.ifBlank { pluralStringResource(R.plurals.tab_menu_tab_count, tabs.size, tabs.size) },
-                color = colors.onPrimary,
+                color = TrayOnAccent,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -742,7 +742,7 @@ internal fun TabGroupCard(
             )
             Box {
                 IconButton(onClick = { menuOpen = true }) {
-                    Icon(ClintIcons.MoreVert, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(22.dp))
+                    Icon(ClintIcons.MoreVert, contentDescription = null, tint = TrayOnAccent, modifier = Modifier.size(22.dp))
                 }
                 ClintDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     ListMenuItem(ClintIcons.Add, stringResource(R.string.tab_group_new_tab_in_group), checked = false) { menuOpen = false; onNewTab() }
@@ -768,7 +768,7 @@ internal fun TabGroupCard(
             Box(
                 modifier
                     .clip(RoundedCornerShape(12.dp))
-                    .background(colors.onPrimary.copy(alpha = 0.14f))
+                    .background(TrayOnAccent.copy(alpha = 0.14f))
             ) {
                 bitmap?.let {
                     Image(
