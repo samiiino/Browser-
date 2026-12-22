@@ -707,7 +707,8 @@ internal fun TabGroupCard(
     onSelectTabs: () -> Unit,
     onUngroup: () -> Unit,
     onCloseGroup: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    compact: Boolean = false
 ) {
     val colors = LocalClintColors.current
     var menuOpen by remember { mutableStateOf(false) }
@@ -752,39 +753,49 @@ internal fun TabGroupCard(
             }
         }
         val shown = tabs.take(4)
-        Column(
-            Modifier.fillMaxWidth().padding(end = 10.dp).aspectRatio(0.74f),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            for (rowIndex in 0..1) {
-                Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    for (colIndex in 0..1) {
-                        val tab = shown.getOrNull(rowIndex * 2 + colIndex)
-                        val bitmap by androidx.compose.runtime.produceState<android.graphics.Bitmap?>(
-                            tab?.let { TabThumbnailCache.peek(it.id) }, tab?.id
-                        ) {
-                            if (tab != null && value == null) {
-                                value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                                    TabThumbnailCache.get(context, tab.id)
-                                }
-                            }
-                        }
-                        Box(
-                            Modifier
-                                .weight(1f)
-                                .fillMaxHeight()
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(colors.onPrimary.copy(alpha = 0.14f))
-                        ) {
-                            bitmap?.let {
-                                Image(
-                                    it.asImageBitmap(),
-                                    contentDescription = null,
-                                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                                    alignment = Alignment.TopCenter,
-                                    modifier = Modifier.fillMaxSize()
-                                )
-                            }
+        @Composable
+        fun Thumb(tab: TabPreview?, modifier: Modifier) {
+            val bitmap by androidx.compose.runtime.produceState<android.graphics.Bitmap?>(
+                tab?.let { TabThumbnailCache.peek(it.id) }, tab?.id
+            ) {
+                if (tab != null && value == null) {
+                    value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                        TabThumbnailCache.get(context, tab.id)
+                    }
+                }
+            }
+            Box(
+                modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(colors.onPrimary.copy(alpha = 0.14f))
+            ) {
+                bitmap?.let {
+                    Image(
+                        it.asImageBitmap(),
+                        contentDescription = null,
+                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                        alignment = Alignment.TopCenter,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
+            }
+        }
+        if (compact) {
+            Row(
+                Modifier.fillMaxWidth().padding(end = 10.dp).height(104.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                for (i in 0..3) Thumb(shown.getOrNull(i), Modifier.weight(1f).fillMaxHeight())
+            }
+        } else {
+            Column(
+                Modifier.fillMaxWidth().padding(end = 10.dp).aspectRatio(1.5f),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                for (rowIndex in 0..1) {
+                    Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        for (colIndex in 0..1) {
+                            Thumb(shown.getOrNull(rowIndex * 2 + colIndex), Modifier.weight(1f).fillMaxHeight())
                         }
                     }
                 }

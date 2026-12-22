@@ -711,6 +711,7 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
                                                     activity.getString(R.string.tab_group_closed_message, group.name.ifBlank { activity.getString(R.string.tab_group_untitled) })
                                                 )
                                             },
+                                            compact = listView,
                                             modifier = Modifier.padding(CellPadding)
                                         )
                                     }

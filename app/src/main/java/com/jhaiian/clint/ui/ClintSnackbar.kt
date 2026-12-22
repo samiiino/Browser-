@@ -2,7 +2,6 @@ package com.jhaiian.clint.ui
 
 import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.border
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -196,7 +195,6 @@ fun ClintSnackbarHost(hostState: SnackbarHostState, bottomOffsetPx: Int = 0) {
     val toastModifier = Modifier
         .widthIn(max = 560.dp)
         .shadow(12.dp, toastShape)
-        .border(1.dp, colors.popupStroke, toastShape)
     val lift = with(LocalDensity.current) { bottomOffsetPx.toDp() }
     Box(
         modifier = Modifier
