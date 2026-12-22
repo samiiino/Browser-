@@ -148,9 +148,9 @@ internal fun TabMenuCard(
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .aspectRatio(0.76f)
+            .aspectRatio(0.82f)
             .graphicsLayer { scaleX = pressScale; scaleY = pressScale }
-            .then(if (borderWidth > 0.dp) Modifier.border(borderWidth, if (mergeHighlighted) TrayAccent else accentColor, RoundedCornerShape(24.dp)) else Modifier)
+            .then(if (borderWidth > 0.dp) Modifier.border(borderWidth, if (mergeHighlighted) TrayAccent else accentColor, RoundedCornerShape(20.dp)) else Modifier)
             .combinedClickable(
                 interactionSource = interactionSource,
                 indication = null,
@@ -159,11 +159,11 @@ internal fun TabMenuCard(
             )
             .then(longPressDragModifier ?: Modifier),
         colors = CardDefaults.cardColors(containerColor = cardBg),
-        shape = RoundedCornerShape(24.dp)
+        shape = RoundedCornerShape(20.dp)
     ) {
         Column(Modifier.fillMaxSize()) {
             Row(
-                Modifier.fillMaxWidth().padding(start = 8.dp, end = 4.dp, top = 8.dp, bottom = 6.dp),
+                Modifier.fillMaxWidth().padding(start = 6.dp, end = 2.dp, top = 5.dp, bottom = 3.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 AnimatedVisibility(
@@ -251,7 +251,7 @@ internal fun TabMenuCard(
                 Modifier
                     .fillMaxWidth()
                     .weight(1f)
-                    .padding(start = 6.dp, end = 6.dp, bottom = 6.dp)
+                    .padding(start = 4.dp, end = 4.dp, bottom = 4.dp)
                     .clip(RoundedCornerShape(16.dp))
                     .background(if (preview.isIncognito) Color(0xFF1C1C21) else colors.surfaceVariant)
             ) {

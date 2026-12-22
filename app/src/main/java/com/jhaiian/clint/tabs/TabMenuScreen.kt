@@ -92,8 +92,8 @@ import com.jhaiian.clint.profiles.ProfilePickerDialog
 import com.jhaiian.clint.profiles.ProfileRepository
 import com.jhaiian.clint.profiles.ProfilesActivity
 
-private val GridEdgePadding = 7.dp
-private val CellPadding = 5.dp
+private val GridEdgePadding = 3.dp
+private val CellPadding = 3.dp
 private val CellMinWidth = 230.dp
 private val ListCellMinWidth = 340.dp
 private const val PREF_TAB_MENU_LIST_VIEW = "tab_menu_list_view"
@@ -725,7 +725,7 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
                                             .background(tabGroupTint(item.group.color, colors.isLight))
                                             .padding(CellPadding)
                                     ) {
-                                        Spacer(if (listView) Modifier.fillMaxWidth().height(TabListRowHeight) else Modifier.fillMaxWidth().aspectRatio(0.76f))
+                                        Spacer(if (listView) Modifier.fillMaxWidth().height(TabListRowHeight) else Modifier.fillMaxWidth().aspectRatio(0.82f))
                                     }
                                     is TabMenuItem.RowGap -> Spacer(Modifier.fillMaxWidth())
                                     is TabMenuItem.GroupFooter -> Box(

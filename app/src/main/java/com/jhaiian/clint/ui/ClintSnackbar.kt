@@ -46,6 +46,16 @@ import com.jhaiian.clint.ui.theme.LocalClintColors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.abs
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.Color
+import com.jhaiian.clint.R
+import com.jhaiian.clint.ui.icons.ClintIcons
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.mutableStateOf
 import android.content.Context
 import android.os.Build
 import android.view.accessibility.AccessibilityManager
@@ -81,14 +91,33 @@ fun <T> T.showClintSnackbar(
                 snackbarHostState.currentSnackbarData?.dismiss()
             }
         }
-        val result = snackbarHostState.showSnackbar(
-            message = message,
-            actionLabel = actionLabel,
-            duration = if (timeoutMs != null) SnackbarDuration.Indefinite else SnackbarDuration.Long
-        )
+        val duration = if (timeoutMs != null) SnackbarDuration.Indefinite else SnackbarDuration.Long
+        val ctx = this@showClintSnackbar as? Context
+        val result = if (ctx != null && actionLabel != null && actionLabel == ctx.getString(R.string.download_started_view_action)) {
+            val prefix = ctx.getString(R.string.toast_downloading, "")
+            snackbarHostState.showSnackbar(
+                ClintDownloadSnackbarVisuals(
+                    message = message,
+                    subtitle = if (prefix.isNotBlank() && message.startsWith(prefix)) ctx.getString(R.string.download_toast_subtitle) else null,
+                    actionLabel = ctx.getString(R.string.download_toast_details),
+                    duration = duration
+                )
+            )
+        } else {
+            snackbarHostState.showSnackbar(message = message, actionLabel = actionLabel, duration = duration)
+        }
         timeout?.cancel()
         if (result == SnackbarResult.ActionPerformed) onAction?.invoke()
     }
+}
+
+class ClintDownloadSnackbarVisuals(
+    override val message: String,
+    val subtitle: String?,
+    override val actionLabel: String,
+    override val duration: SnackbarDuration
+) : SnackbarVisuals {
+    override val withDismissAction: Boolean = false
 }
 
 class ClintDestinationSnackbarVisuals(
@@ -203,10 +232,37 @@ fun ClintSnackbarHost(hostState: SnackbarHostState, bottomOffsetPx: Int = 0) {
             .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = if (bottomOffsetPx > 0) lift + 12.dp else 16.dp),
         contentAlignment = Alignment.BottomCenter
     ) {
-        SnackbarHost(hostState) { data ->
+        val current = hostState.currentSnackbarData
+        var lastTop by remember { mutableStateOf(false) }
+        val atTop = if (current != null) current.visuals is ClintDownloadSnackbarVisuals else lastTop
+        SideEffect { lastTop = atTop }
+        SnackbarHost(
+            hostState,
+            modifier = if (atTop) Modifier.align(Alignment.TopCenter).windowInsetsPadding(WindowInsets.statusBars)
+            else Modifier.align(Alignment.BottomCenter)
+        ) { data ->
             val visuals = data.visuals
             SwipeToDismissSnackbar(onDismiss = { data.dismiss() }) {
-                if (visuals is ClintDestinationSnackbarVisuals) {
+                if (visuals is ClintDownloadSnackbarVisuals) {
+                    Row(
+                        modifier = toastModifier
+                            .fillMaxWidth()
+                            .background(colors.popupBackground, toastShape)
+                            .padding(start = 18.dp, end = 8.dp, top = 14.dp, bottom = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(ClintIcons.Download, contentDescription = null, tint = colors.popupText.copy(alpha = 0.55f), modifier = Modifier.size(26.dp))
+                        Column(Modifier.weight(1f).padding(start = 16.dp, end = 8.dp)) {
+                            Text(visuals.message, color = colors.popupText, fontSize = 16.sp, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            if (visuals.subtitle != null) {
+                                Text(visuals.subtitle, color = colors.popupText.copy(alpha = 0.7f), fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
+                            }
+                        }
+                        TextButton(onClick = { data.performAction() }) {
+                            Text(visuals.actionLabel, color = Color(0xFF6C93FF), fontWeight = FontWeight.Medium, fontSize = 15.sp)
+                        }
+                    }
+                } else if (visuals is ClintDestinationSnackbarVisuals) {
                     Snackbar(
                         action = {
                             TextButton(onClick = { data.performAction() }) {

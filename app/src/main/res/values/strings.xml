@@ -3314,4 +3314,6 @@
     <string name="passwords_require_device_lock">Require device lock</string>
     <string name="tab_group_drag_out_hint">Drag outside to remove from group</string>
     <string name="tab_group_release_hint">Release to remove from group</string>
+    <string name="download_toast_subtitle">See notification for download status</string>
+    <string name="download_toast_details">Details</string>
 </resources>

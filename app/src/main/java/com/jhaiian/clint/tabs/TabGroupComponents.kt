@@ -709,17 +709,17 @@ internal fun TabGroupCard(
     Column(
         modifier
             .fillMaxWidth()
-            .then(if (compact) Modifier else Modifier.aspectRatio(0.76f))
+            .then(if (compact) Modifier else Modifier.aspectRatio(0.82f))
             .graphicsLayer { scaleX = dropScale; scaleY = dropScale }
-            .clip(RoundedCornerShape(24.dp))
+            .clip(RoundedCornerShape(20.dp))
             .background(if (highlighted) androidx.compose.ui.graphics.lerp(TrayAccent, Color.White, 0.22f) else TrayAccent)
             .clickable(onClick = onOpen)
-            .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 12.dp)
+            .padding(start = 10.dp, end = 2.dp, top = 0.dp, bottom = 8.dp)
     ) {
-        Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().height(38.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
                 Modifier
-                    .size(22.dp)
+                    .size(18.dp)
                     .clip(CircleShape)
                     .background(dot)
                     .border(1.5.dp, TrayOnAccent.copy(alpha = 0.35f), CircleShape)
@@ -727,15 +727,15 @@ internal fun TabGroupCard(
             Text(
                 group.name.ifBlank { pluralStringResource(R.plurals.tab_menu_tab_count, tabs.size, tabs.size) },
                 color = TrayOnAccent,
-                fontSize = 16.sp,
+                fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f).padding(start = 12.dp)
+                modifier = Modifier.weight(1f).padding(start = 9.dp)
             )
             Box {
-                IconButton(onClick = { menuOpen = true }) {
-                    Icon(ClintIcons.MoreVert, contentDescription = null, tint = TrayOnAccent, modifier = Modifier.size(22.dp))
+                IconButton(onClick = { menuOpen = true }, modifier = Modifier.size(36.dp)) {
+                    Icon(ClintIcons.MoreVert, contentDescription = null, tint = TrayOnAccent, modifier = Modifier.size(19.dp))
                 }
                 ClintDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     ListMenuItem(ClintIcons.Add, stringResource(R.string.tab_group_new_tab_in_group), checked = false) { menuOpen = false; onNewTab() }
@@ -776,18 +776,18 @@ internal fun TabGroupCard(
         }
         if (compact) {
             Row(
-                Modifier.fillMaxWidth().padding(end = 10.dp).height(104.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                Modifier.fillMaxWidth().padding(end = 8.dp).height(84.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 for (i in 0..3) Thumb(shown.getOrNull(i), Modifier.weight(1f).fillMaxHeight())
             }
         } else {
             Column(
-                Modifier.fillMaxWidth().weight(1f).padding(end = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+                Modifier.fillMaxWidth().weight(1f).padding(end = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 for (rowIndex in 0..1) {
-                    Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         for (colIndex in 0..1) {
                             Thumb(shown.getOrNull(rowIndex * 2 + colIndex), Modifier.weight(1f).fillMaxHeight())
                         }

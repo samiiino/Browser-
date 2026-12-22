@@ -64,14 +64,14 @@ import kotlinx.coroutines.withContext
 internal fun TabCountBox(count: Int, tint: androidx.compose.ui.graphics.Color, modifier: Modifier = Modifier) {
     Box(
         modifier
-            .size(width = 26.dp, height = 24.dp)
-            .border(1.8.dp, tint, RoundedCornerShape(8.dp)),
+            .size(width = 23.dp, height = 21.dp)
+            .border(1.6.dp, tint, RoundedCornerShape(7.dp)),
         contentAlignment = Alignment.Center
     ) {
         Text(
             if (count > 99) ":)" else count.toString(),
             color = tint,
-            fontSize = 12.sp,
+            fontSize = 11.sp,
             fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.Center,
             maxLines = 1
@@ -93,8 +93,8 @@ internal fun TabTrayPill(
         Modifier
             .clip(CircleShape)
             .background(colors.cardBackground)
-            .padding(5.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         filters.forEach { filter ->
@@ -102,16 +102,16 @@ internal fun TabTrayPill(
             val tint = if (active) TrayOnAccent else colors.onSurface.copy(alpha = 0.85f)
             Box(
                 Modifier
-                    .size(width = 56.dp, height = 46.dp)
-                    .clip(RoundedCornerShape(23.dp))
+                    .size(width = 48.dp, height = 36.dp)
+                    .clip(RoundedCornerShape(18.dp))
                     .background(if (active) TrayAccent else androidx.compose.ui.graphics.Color.Transparent)
                     .clickable { onSelect(filter) },
                 contentAlignment = Alignment.Center
             ) {
                 when (filter) {
                     TrayFilter.NORMAL -> TabCountBox(normalCount, tint)
-                    TrayFilter.INCOGNITO -> Icon(ClintIcons.VisibilityOff, contentDescription = stringResource(R.string.tray_filter_incognito), tint = tint, modifier = Modifier.size(24.dp))
-                    TrayFilter.GROUPS -> Icon(ClintIcons.GridView, contentDescription = stringResource(R.string.tray_filter_groups), tint = tint, modifier = Modifier.size(24.dp))
+                    TrayFilter.INCOGNITO -> Icon(ClintIcons.VisibilityOff, contentDescription = stringResource(R.string.tray_filter_incognito), tint = tint, modifier = Modifier.size(21.dp))
+                    TrayFilter.GROUPS -> Icon(ClintIcons.GridView, contentDescription = stringResource(R.string.tray_filter_groups), tint = tint, modifier = Modifier.size(21.dp))
                 }
             }
         }
@@ -133,35 +133,35 @@ internal fun TabTrayBottomBar(
     val colors = LocalClintColors.current
     val tint = colors.onSurface.copy(alpha = 0.9f)
     Row(
-        modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 10.dp),
+        modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(onClick = onToggleLayout) {
-            Icon(if (listView) ClintIcons.GridView else ClintIcons.ViewAgenda, contentDescription = null, tint = tint, modifier = Modifier.size(26.dp))
+            Icon(if (listView) ClintIcons.GridView else ClintIcons.ViewAgenda, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
         }
         IconButton(onClick = { onClean?.invoke() }, enabled = onClean != null) {
             Icon(
                 ClintIcons.CleaningServices,
                 contentDescription = null,
                 tint = if (onClean != null) tint else tint.copy(alpha = 0.35f),
-                modifier = Modifier.size(26.dp)
+                modifier = Modifier.size(22.dp)
             )
         }
         Box(
             Modifier
-                .size(width = 76.dp, height = 58.dp)
-                .shadow(8.dp, RoundedCornerShape(20.dp))
-                .clip(RoundedCornerShape(20.dp))
+                .size(width = 62.dp, height = 44.dp)
+                .shadow(6.dp, RoundedCornerShape(16.dp))
+                .clip(RoundedCornerShape(16.dp))
                 .background(TrayAccent)
                 .clickable(onClick = onNewTab),
             contentAlignment = Alignment.Center
         ) {
-            Icon(ClintIcons.Add, contentDescription = stringResource(R.string.new_tab), tint = TrayOnAccent, modifier = Modifier.size(32.dp))
+            Icon(ClintIcons.Add, contentDescription = stringResource(R.string.new_tab), tint = TrayOnAccent, modifier = Modifier.size(26.dp))
         }
         IconButton(onClick = onBackToTab) { TabCountBox(tabCount, tint) }
         IconButton(onClick = onCloseAll) {
-            Icon(ClintIcons.Delete, contentDescription = null, tint = tint, modifier = Modifier.size(26.dp))
+            Icon(ClintIcons.Delete, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
         }
     }
 }
@@ -207,7 +207,7 @@ internal fun TabGroupSheet(
         Box(
             Modifier
                 .fillMaxSize()
-                .padding(start = 12.dp, end = 12.dp, top = 44.dp, bottom = 16.dp)
+                .padding(start = 8.dp, end = 8.dp, top = 40.dp, bottom = 12.dp)
                 .onGloballyPositioned { sheetBounds = it.boundsInRoot() }
                 .graphicsLayer { alpha = sheetAlpha }
                 .clip(RoundedCornerShape(36.dp))
@@ -215,7 +215,7 @@ internal fun TabGroupSheet(
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
         ) {
             Column(Modifier.fillMaxSize()) {
-                Box(Modifier.fillMaxWidth().height(64.dp)) {
+                Box(Modifier.fillMaxWidth().height(52.dp)) {
                     IconButton(onClick = onDismiss, modifier = Modifier.align(Alignment.CenterStart).padding(start = 10.dp)) {
                         Icon(ClintIcons.ArrowBack, contentDescription = stringResource(R.string.back), tint = colors.onSurface)
                     }
@@ -245,13 +245,13 @@ internal fun TabGroupSheet(
                 LazyVerticalGrid(
                     columns = GridCells.Fixed(2),
                     modifier = Modifier.weight(1f).fillMaxWidth(),
-                    contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 96.dp)
+                    contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = 2.dp, bottom = 84.dp)
                 ) {
                     items(tabs, key = { it.id }) { preview ->
                         val thumbnail by produceState<Bitmap?>(TabThumbnailCache.peek(preview.id), preview.id) {
                             if (value == null) value = withContext(Dispatchers.IO) { TabThumbnailCache.get(context, preview.id) }
                         }
-                        Box(Modifier.padding(5.dp).alpha(if (dragId == preview.id) 0.25f else 1f)) {
+                        Box(Modifier.padding(3.dp).alpha(if (dragId == preview.id) 0.25f else 1f)) {
                             TabMenuCard(
                                 longPressDragModifier = Modifier
                                     .onGloballyPositioned { cardBounds[preview.id] = it.boundsInRoot() }
@@ -297,15 +297,15 @@ internal fun TabGroupSheet(
             Box(
                 Modifier
                     .align(Alignment.BottomCenter)
-                    .padding(bottom = 20.dp)
-                    .size(64.dp)
+                    .padding(bottom = 14.dp)
+                    .size(54.dp)
                     .shadow(8.dp, CircleShape)
                     .clip(CircleShape)
                     .background(TrayAccent)
                     .clickable(onClick = onNewTab),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(ClintIcons.Add, contentDescription = stringResource(R.string.tab_group_new_tab_in_group), tint = TrayOnAccent, modifier = Modifier.size(30.dp))
+                Icon(ClintIcons.Add, contentDescription = stringResource(R.string.tab_group_new_tab_in_group), tint = TrayOnAccent, modifier = Modifier.size(26.dp))
             }
         }
         val draggedId = dragId
