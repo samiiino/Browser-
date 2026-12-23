@@ -716,6 +716,7 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
                                             compact = listView,
                                             highlighted = dragState.draggingId != null &&
                                                 (dragState.hoverTarget as? DropTarget.IntoGroup)?.groupId == group.id,
+                                            active = activeTabId != null && groupTabIds.contains(activeTabId),
                                             modifier = Modifier.padding(CellPadding)
                                         )
                                     }

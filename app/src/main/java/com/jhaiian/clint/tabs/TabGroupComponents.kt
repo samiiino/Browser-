@@ -699,9 +699,12 @@ internal fun TabGroupCard(
     onCloseGroup: () -> Unit,
     modifier: Modifier = Modifier,
     compact: Boolean = false,
-    highlighted: Boolean = false
+    highlighted: Boolean = false,
+    active: Boolean = false
 ) {
     val colors = LocalClintColors.current
+    val cardBg by androidx.compose.animation.animateColorAsState(if (active) TrayAccent else colors.cardBackground, label = "groupCardBg")
+    val onCard = if (active) TrayOnAccent else colors.onSurface
     val dropScale by animateFloatAsState(if (highlighted) 1.04f else 1f, spring(dampingRatio = 0.6f), label = "groupDropScale")
     var menuOpen by remember { mutableStateOf(false) }
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -712,7 +715,7 @@ internal fun TabGroupCard(
             .then(if (compact) Modifier else Modifier.aspectRatio(0.82f))
             .graphicsLayer { scaleX = dropScale; scaleY = dropScale }
             .clip(RoundedCornerShape(18.dp))
-            .background(if (highlighted) androidx.compose.ui.graphics.lerp(TrayAccent, Color.White, 0.22f) else TrayAccent)
+            .background(if (highlighted) androidx.compose.ui.graphics.lerp(TrayAccent, Color.White, 0.22f) else cardBg)
             .clickable(onClick = onOpen)
             .padding(start = 4.dp, end = 0.dp, top = 0.dp, bottom = 4.dp)
     ) {
@@ -723,11 +726,11 @@ internal fun TabGroupCard(
                     .size(18.dp)
                     .clip(CircleShape)
                     .background(dot)
-                    .border(1.5.dp, TrayOnAccent.copy(alpha = 0.35f), CircleShape)
+                    .border(1.5.dp, onCard.copy(alpha = 0.35f), CircleShape)
             )
             Text(
                 group.name.ifBlank { pluralStringResource(R.plurals.tab_menu_tab_count, tabs.size, tabs.size) },
-                color = TrayOnAccent,
+                color = if (highlighted) TrayOnAccent else onCard,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -736,7 +739,7 @@ internal fun TabGroupCard(
             )
             Box {
                 IconButton(onClick = { menuOpen = true }, modifier = Modifier.size(36.dp)) {
-                    Icon(ClintIcons.MoreVert, contentDescription = null, tint = TrayOnAccent, modifier = Modifier.size(19.dp))
+                    Icon(ClintIcons.MoreVert, contentDescription = null, tint = if (highlighted) TrayOnAccent else onCard, modifier = Modifier.size(19.dp))
                 }
                 ClintDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     ListMenuItem(ClintIcons.Add, stringResource(R.string.tab_group_new_tab_in_group), checked = false) { menuOpen = false; onNewTab() }
@@ -762,7 +765,7 @@ internal fun TabGroupCard(
             Box(
                 modifier
                     .clip(RoundedCornerShape(12.dp))
-                    .background(TrayOnAccent.copy(alpha = 0.14f))
+                    .background(onCard.copy(alpha = 0.12f))
             ) {
                 bitmap?.let {
                     Image(
