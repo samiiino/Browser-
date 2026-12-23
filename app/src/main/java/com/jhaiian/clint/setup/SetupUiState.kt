@@ -9,7 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.jhaiian.clint.ui.listscreen.ConfirmDialogConfig
 
-enum class SetupStep { WELCOME, RESTORE, LOOK, LAYOUT, SEARCH, PRIVACY, SECURITY, NOTIFICATIONS, DEFAULT_BROWSER, DONE }
+enum class SetupStep { WELCOME, RESTORE, LOOK, LAYOUT, SEARCH, SHIELD, ACCESS, DONE }
 
 class SetupUiState(
     val steps: List<SetupStep>,
@@ -44,6 +44,9 @@ class SetupUiState(
     var webRtcProtection by mutableStateOf(true)
     var clearOnExit by mutableStateOf(false)
     var screenshotBlocking by mutableStateOf(false)
+    var adBlock by mutableStateOf(true)
+    var incognitoKeyboard by mutableStateOf(true)
+    var shieldDetailsOpen by mutableStateOf(false)
 
     var notificationsGranted by mutableStateOf(false)
     var notificationsAsked by mutableStateOf(false)
@@ -74,6 +77,8 @@ class SetupUiState(
         out.putBoolean(KEY_WEBRTC, webRtcProtection)
         out.putBoolean(KEY_CLEAR_ON_EXIT, clearOnExit)
         out.putBoolean(KEY_SCREENSHOTS, screenshotBlocking)
+        out.putBoolean(KEY_AD_BLOCK, adBlock)
+        out.putBoolean(KEY_INCOGNITO_KB, incognitoKeyboard)
         out.putBoolean(KEY_NOTIFICATIONS_ASKED, notificationsAsked)
         scrollStates.forEach { (key, state) -> out.putInt(SCROLL_PREFIX + key.name, state.value) }
     }
@@ -97,6 +102,8 @@ class SetupUiState(
         webRtcProtection = saved.getBoolean(KEY_WEBRTC, webRtcProtection)
         clearOnExit = saved.getBoolean(KEY_CLEAR_ON_EXIT, clearOnExit)
         screenshotBlocking = saved.getBoolean(KEY_SCREENSHOTS, screenshotBlocking)
+        adBlock = saved.getBoolean(KEY_AD_BLOCK, adBlock)
+        incognitoKeyboard = saved.getBoolean(KEY_INCOGNITO_KB, incognitoKeyboard)
         notificationsAsked = saved.getBoolean(KEY_NOTIFICATIONS_ASKED, notificationsAsked)
     }
 
@@ -118,6 +125,8 @@ class SetupUiState(
         private const val KEY_WEBRTC = "setup_webrtc"
         private const val KEY_CLEAR_ON_EXIT = "setup_clear_on_exit"
         private const val KEY_SCREENSHOTS = "setup_screenshots"
+        private const val KEY_AD_BLOCK = "setup_ad_block"
+        private const val KEY_INCOGNITO_KB = "setup_incognito_kb"
         private const val KEY_NOTIFICATIONS_ASKED = "setup_notifications_asked"
         const val SCROLL_PREFIX = "setup_scroll_"
 

@@ -58,6 +58,7 @@ class SetupActivity : ClintActivity(), OverlayHostActivity {
         const val TERMS_URL = "https://github.com/jhaiian/ClintBrowser/blob/main/TERMS_OF_SERVICE.md"
         const val PREF_NOTIFICATIONS_ASKED = "setup_notifications_asked"
         private const val PREF_BLOCK_THIRD_PARTY_COOKIES = "block_third_party_cookies"
+        private const val PREF_AD_BLOCK = "quiver_guard_enabled"
 
         fun notificationsAllowed(context: Context): Boolean =
             Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
@@ -72,9 +73,7 @@ class SetupActivity : ClintActivity(), OverlayHostActivity {
 
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
-        val steps = SetupStep.entries.filter {
-            it != SetupStep.NOTIFICATIONS || Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-        }
+        val steps = SetupStep.entries.toList()
         uiState = SetupUiState(steps, SetupUiState.initialScrollFrom(savedInstanceState, steps)).apply {
             theme = prefs[AppearancePrefs.THEME]
             accent = prefs[AppearancePrefs.ACCENT]
@@ -96,6 +95,8 @@ class SetupActivity : ClintActivity(), OverlayHostActivity {
             webRtcProtection = prefs.getBoolean(PrivacyPrefs.WEBRTC_PROTECTION, PrivacyPrefs.DEFAULT_WEBRTC_PROTECTION)
             clearOnExit = prefs.getBoolean(PrivacyPrefs.CLEAR_ON_EXIT, PrivacyPrefs.DEFAULT_CLEAR_ON_EXIT)
             screenshotBlocking = prefs.getBoolean(PrivacyPrefs.SCREENSHOT_BLOCKING, PrivacyPrefs.DEFAULT_SCREENSHOT_BLOCKING)
+            adBlock = prefs.getBoolean(PREF_AD_BLOCK, true)
+            incognitoKeyboard = prefs.getBoolean(PrivacyPrefs.INCOGNITO_KEYBOARD, PrivacyPrefs.DEFAULT_INCOGNITO_KEYBOARD)
             showAllAccents = accent !in SetupCuratedAccents && !isCustomAccent(accent)
             notificationsGranted = notificationsAllowed(this@SetupActivity)
             notificationsAsked = prefs.getBoolean(PREF_NOTIFICATIONS_ASKED, false)
@@ -215,7 +216,9 @@ class SetupActivity : ClintActivity(), OverlayHostActivity {
             .putBoolean(PrivacyPrefs.WEBRTC_PROTECTION, state.webRtcProtection)
             .putBoolean(PrivacyPrefs.CLEAR_ON_EXIT, state.clearOnExit)
             .putBoolean(PrivacyPrefs.SCREENSHOT_BLOCKING, state.screenshotBlocking)
-            .putBoolean(PREF_NOTIFICATIONS_ASKED, state.notificationsAsked || !state.steps.contains(SetupStep.NOTIFICATIONS))
+            .putBoolean(PREF_AD_BLOCK, state.adBlock)
+            .putBoolean(PrivacyPrefs.INCOGNITO_KEYBOARD, state.incognitoKeyboard)
+            .putBoolean(PREF_NOTIFICATIONS_ASKED, state.notificationsAsked || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU)
             .putBoolean("setup_complete", complete)
             .commit()
     }

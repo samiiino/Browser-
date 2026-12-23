@@ -36,11 +36,9 @@ import kotlinx.coroutines.launch
 @Composable
 internal fun SetupRestorePage(
     activity: SetupActivity,
-    metrics: PageMetrics,
-    scrollState: ScrollState,
-    onRestoreComplete: () -> Unit
+    onRestoreComplete: () -> Unit,
+    content: @Composable (startRestore: () -> Unit) -> Unit
 ) {
-    val haptics = rememberSetupHaptics()
     val scope = rememberCoroutineScope()
     val uiState = remember { BackupRestoreUiState() }
 
@@ -226,25 +224,5 @@ internal fun SetupRestorePage(
         )
     }
 
-    SetupPage(metrics, scrollState, hero = { SetupHeroCard(ClintIcons.Restore, it) }) {
-        PageHeader(stringResource(R.string.setup_restore_title), stringResource(R.string.setup_restore_subtitle), metrics)
-        Spacer(Modifier.height(24.dp))
-        SetupActionButton(
-            label = stringResource(R.string.setup_restore_button),
-            icon = ClintIcons.Restore,
-            minHeight = 52.dp,
-            onClick = {
-                haptics.click()
-                startRestoreFlow()
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .rise(2)
-        )
-        SetupCaptionText(
-            text = stringResource(R.string.setup_restore_card_desc),
-            metrics = metrics,
-            modifier = Modifier.rise(3)
-        )
-    }
+    content { startRestoreFlow() }
 }
