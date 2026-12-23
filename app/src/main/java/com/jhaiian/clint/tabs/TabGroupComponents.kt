@@ -272,16 +272,18 @@ private fun TabGroupBarItem(tab: TabPreview, active: Boolean, groupColor: Int, s
                     modifier = Modifier.size(20.dp)
                 )
             }
-            if (active && style.activeTitle) {
-                Text(
-                    tab.title.ifBlank { stringResource(R.string.tab_group_untitled) },
-                    color = colors.onSurface,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Medium,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.widthIn(max = 110.dp).padding(start = 7.dp)
-                )
+            if (active) {
+                if (style.activeTitle) {
+                    Text(
+                        tab.title.ifBlank { stringResource(R.string.tab_group_untitled) },
+                        color = colors.onSurface,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Medium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.widthIn(max = 110.dp).padding(start = 7.dp)
+                    )
+                }
                 if (onClose != null && style.showClose) {
                     Icon(
                         ClintIcons.Close,
