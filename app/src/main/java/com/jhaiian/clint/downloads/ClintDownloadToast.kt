@@ -26,6 +26,7 @@ sealed interface DownloadToastState {
 object ClintDownloadToast {
     private const val RESULT_MS = 2800L
     private const val GRACE_MS = 4000L
+    private const val AUTO_HIDE_MS = 6000L
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val _state = MutableStateFlow<DownloadToastState?>(null)
@@ -40,6 +41,16 @@ object ClintDownloadToast {
     private var resultUntil = 0L
     private var graceUntil = 0L
     private var graceName: String? = null
+    private var suppressed: DownloadToastState? = null
+    private var lastActive: DownloadToastState.Active? = null
+    private var autoHideJob: Job? = null
+
+    /** Hide the toast now. It comes back when something changes (a download finishes, or the count changes). */
+    fun dismiss() {
+        suppressed = _state.value ?: suppressed
+        autoHideJob?.cancel()
+        _state.value = null
+    }
 
     /** Call when the user starts a download. [filename] may be null for batches. */
     fun start(filename: String?) {
@@ -76,6 +87,7 @@ object ClintDownloadToast {
 
     private fun setResult(r: DownloadToastState) {
         result = r
+        suppressed = null
         graceUntil = 0L
         graceJob?.cancel()
         resultUntil = SystemClock.elapsedRealtime() + RESULT_MS
@@ -98,7 +110,15 @@ object ClintDownloadToast {
             now < graceUntil -> DownloadToastState.Active(1, graceName)
             else -> null
         }
-        _state.value = next
+        if (next is DownloadToastState.Active && next != lastActive) {
+            lastActive = next
+            autoHideJob?.cancel()
+            autoHideJob = scope.launch {
+                delay(AUTO_HIDE_MS)
+                dismiss()
+            }
+        }
+        _state.value = if (next != null && next == suppressed) null else next
         if (next == null) {
             tracker?.cancel()
             tracker = null
@@ -106,6 +126,9 @@ object ClintDownloadToast {
             graceJob?.cancel()
             seen.clear()
             result = null
+            suppressed = null
+            lastActive = null
+            autoHideJob?.cancel()
         } else if (next is DownloadToastState.Active && active == 0) {
             graceJob?.cancel()
             graceJob = scope.launch {

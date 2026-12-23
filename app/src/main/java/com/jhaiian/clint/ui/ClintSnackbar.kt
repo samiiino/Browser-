@@ -57,6 +57,8 @@ import com.jhaiian.clint.ui.icons.ClintIcons
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectDragGestures
 import android.content.Context
 import android.os.Build
 import android.view.accessibility.AccessibilityManager
@@ -237,6 +239,7 @@ fun ClintSnackbarHost(hostState: SnackbarHostState, bottomOffsetPx: Int = 0) {
     val liveToast by com.jhaiian.clint.downloads.ClintDownloadToast.state.collectAsState()
     var lastLiveToast by remember { mutableStateOf<com.jhaiian.clint.downloads.DownloadToastState?>(null) }
     SideEffect { if (liveToast != null) lastLiveToast = liveToast }
+    val onDownloadsPage = androidx.compose.ui.platform.LocalContext.current is com.jhaiian.clint.downloads.DownloadsActivity
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -245,7 +248,7 @@ fun ClintSnackbarHost(hostState: SnackbarHostState, bottomOffsetPx: Int = 0) {
         contentAlignment = Alignment.BottomCenter
     ) {
         androidx.compose.animation.AnimatedVisibility(
-            visible = liveToast != null,
+            visible = liveToast != null && !onDownloadsPage,
             modifier = Modifier.align(Alignment.TopCenter).windowInsetsPadding(WindowInsets.statusBars),
             enter = androidx.compose.animation.slideInVertically { -it } + androidx.compose.animation.fadeIn(),
             exit = androidx.compose.animation.slideOutVertically { -it } + androidx.compose.animation.fadeOut()
@@ -370,8 +373,29 @@ private fun LiveDownloadToast(state: com.jhaiian.clint.downloads.DownloadToastSt
             icon = ClintIcons.ErrorOutline
         }
     }
+    var drag by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
     Row(
         modifier = modifier
+            .graphicsLayer {
+                translationX = drag.x
+                translationY = drag.y.coerceAtMost(0f)
+                alpha = (1f - (kotlin.math.abs(drag.x) / 600f + kotlin.math.abs(drag.y) / 300f)).coerceIn(0.2f, 1f)
+            }
+            .pointerInput(Unit) {
+                detectDragGestures(
+                    onDragEnd = {
+                        if (kotlin.math.abs(drag.x) > 120.dp.toPx() || drag.y < -50.dp.toPx()) {
+                            com.jhaiian.clint.downloads.ClintDownloadToast.dismiss()
+                        }
+                        drag = androidx.compose.ui.geometry.Offset.Zero
+                    },
+                    onDragCancel = { drag = androidx.compose.ui.geometry.Offset.Zero },
+                    onDrag = { change, amount ->
+                        change.consume()
+                        drag += amount
+                    }
+                )
+            }
             .background(colors.popupBackground, shape)
             .padding(start = 18.dp, end = 8.dp, top = 14.dp, bottom = 14.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -386,7 +410,10 @@ private fun LiveDownloadToast(state: com.jhaiian.clint.downloads.DownloadToastSt
             Text(title, color = colors.popupText, fontSize = 16.sp, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(subtitle, color = colors.popupText.copy(alpha = 0.7f), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
         }
-        TextButton(onClick = { com.jhaiian.clint.downloads.DownloadsActivity.open(context) }) {
+        TextButton(onClick = {
+            com.jhaiian.clint.downloads.ClintDownloadToast.dismiss()
+            com.jhaiian.clint.downloads.DownloadsActivity.open(context)
+        }) {
             Text(androidx.compose.ui.res.stringResource(R.string.download_toast_details), color = accent, fontWeight = FontWeight.Medium, fontSize = 15.sp)
         }
     }
