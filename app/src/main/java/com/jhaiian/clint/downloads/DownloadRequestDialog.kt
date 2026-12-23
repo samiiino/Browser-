@@ -49,6 +49,9 @@ import com.jhaiian.clint.settings.common.dialogSectionBackground
 import com.jhaiian.clint.settings.common.SettingsSection
 import com.jhaiian.clint.settings.downloads.DownloadSettingsKeys
 import com.jhaiian.clint.ui.ClintDialog
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import com.jhaiian.clint.ui.ClintScheduleDateTimeRows
 import com.jhaiian.clint.ui.ClintOutlinedTextField
 import com.jhaiian.clint.ui.ClintSlider
@@ -275,38 +278,24 @@ fun DownloadRequestDialog(
         if (mode == DownloadSettingsKeys.MODE_CUSTOM && customUri == null) pickCustomFolder()
     }
 
-    ClintDialog(
+    DownloadSheetShell(
         title = stringResource(R.string.download_dialog_title),
         onDismiss = onDismiss,
-        compact = compact,
         footer = {
-            Row(
-                Modifier.fillMaxWidth().padding(
-                    start = if (showAddButton) (if (compact) 8.dp else 12.dp) else 0.dp,
-                    end = if (compact) 8.dp else 12.dp,
-                    bottom = if (compact) 0.dp else 4.dp
-                ),
-                horizontalArrangement = Arrangement.End
-            ) {
-                if (showAddButton) {
-                    val addEnabled = !(showSchedule && scheduleEnabled)
-                    TextButton(onClick = { submitRequest(startPaused = true) }, enabled = addEnabled, modifier = footerButtonModifier, contentPadding = footerButtonPadding) {
-                        Text(
-                            stringResource(R.string.action_add),
-                            color = if (addEnabled) colors.primary else colors.secondaryText,
-                            fontWeight = FontWeight.Medium,
-                            fontSize = footerTextSize
-                        )
-                    }
-                    Spacer(Modifier.weight(1f))
-                }
-                TextButton(onClick = onDismiss, modifier = footerButtonModifier, contentPadding = footerButtonPadding) {
-                    Text(stringResource(R.string.action_cancel), color = colors.primary, fontWeight = FontWeight.Medium, fontSize = footerTextSize)
-                }
-                TextButton(onClick = { submitRequest() }, modifier = footerButtonModifier, contentPadding = footerButtonPadding) {
-                    Text(stringResource(R.string.action_download), color = colors.primary, fontWeight = FontWeight.Medium, fontSize = footerTextSize)
-                }
+            if (showAddButton) {
+                val addEnabled = !(showSchedule && scheduleEnabled)
+                SheetSecondaryButton(
+                    stringResource(R.string.action_add),
+                    onClick = { submitRequest(startPaused = true) },
+                    enabled = addEnabled,
+                    modifier = Modifier.weight(0.8f)
+                )
             }
+            SheetPrimaryButton(
+                stringResource(R.string.action_download),
+                onClick = { submitRequest() },
+                modifier = Modifier.weight(1.4f)
+            )
         }
     ) {
         if (compact) {
@@ -339,40 +328,39 @@ fun DownloadRequestDialog(
                 scheduledMillis = scheduledMillis, onScheduledMillisChange = { scheduledMillis = it }
             )
         } else {
-            Column(Modifier.padding(horizontal = 14.dp, vertical = 2.dp)) {
+            Column(
+                Modifier.padding(horizontal = 16.dp).padding(bottom = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
                 if (batchCount > 0) {
-                    DialogSectionLabel(stringResource(R.string.download_dialog_section_files))
-                    SettingsSection(colors.dialogSectionBackground, bottomSpacing = 8.dp) {
-                        Column(Modifier.padding(12.dp)) {
-                            Text(
-                                stringResource(R.string.media_capture_selected_count, batchCount),
-                                color = colors.onSurface, fontSize = 14.sp, fontWeight = FontWeight.Medium
-                            )
-                            Text(fileSizeText, color = colors.secondaryText, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+                    SheetCard {
+                        Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                            SheetIconTile(ClintIcons.FolderZip)
+                            Column(Modifier.weight(1f).padding(start = 14.dp)) {
+                                Text(
+                                    stringResource(R.string.media_capture_selected_count, batchCount),
+                                    color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold
+                                )
+                                Text(fileSizeText, color = colors.secondaryText, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp))
+                            }
                         }
                     }
                 } else {
-                    DialogSectionLabel(stringResource(R.string.download_dialog_section_link))
-                    SettingsSection(colors.dialogSectionBackground, bottomSpacing = 8.dp) {
-                        Row(Modifier.fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                ClintIcons.Link,
-                                contentDescription = stringResource(R.string.download_dialog_link_clip_label),
-                                tint = colors.iconTint,
-                                modifier = Modifier.size(18.dp).clickable { onCopyLink() }.padding(2.dp)
-                            )
-                            Text(
-                                url, color = colors.onSurface, fontSize = 12.sp, fontFamily = FontFamily.Monospace,
-                                maxLines = 2, overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f).padding(start = 10.dp)
-                            )
-                        }
-                    }
-
-                    DialogSectionLabel(stringResource(R.string.download_dialog_section_file))
-                    SettingsSection(colors.dialogSectionBackground, bottomSpacing = 8.dp) {
-                        Column(Modifier.padding(12.dp)) {
-                            Row(Modifier.fillMaxWidth()) {
+                    SheetCard {
+                        Column(Modifier.padding(14.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                SheetIconTile(downloadKindIcon(extension))
+                                Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                                    Text(fileSizeText, color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                                    Text(
+                                        if (extension.isNotBlank()) extension.uppercase() else stringResource(R.string.download_dialog_section_file),
+                                        color = colors.secondaryText, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp)
+                                    )
+                                }
+                                if (canPlayWithLucky) DownloadLuckyButton(compact = false, onClick = { playWithLucky() })
+                                if (canPlay) DownloadPlayButton(compact = false, onClick = { playVideo() })
+                            }
+                            Row(Modifier.fillMaxWidth().padding(top = 12.dp)) {
                                 ClintOutlinedTextField(
                                     value = filename, onValueChange = { filename = it; nameEdited = true },
                                     modifier = Modifier.weight(1f).focusRequester(filenameFocusRequester),
@@ -380,22 +368,29 @@ fun DownloadRequestDialog(
                                 )
                                 ClintOutlinedTextField(
                                     value = extension, onValueChange = { extension = it; nameEdited = true },
-                                    modifier = Modifier.width(96.dp).padding(start = 8.dp),
+                                    modifier = Modifier.width(92.dp).padding(start = 8.dp),
                                     label = { Text(stringResource(R.string.download_dialog_extension_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) }, singleLine = true
                                 )
                             }
-                            Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Text(fileSizeText, color = colors.secondaryText, fontSize = 12.sp, modifier = Modifier.weight(1f))
-                                if (canPlayWithLucky) DownloadLuckyButton(compact = false, onClick = { playWithLucky() })
-                                if (canPlay) DownloadPlayButton(compact = false, onClick = { playVideo() })
-                            }
                         }
+                    }
+                    Row(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(colors.cardBackground)
+                            .clickable { onCopyLink() }.padding(horizontal = 14.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(ClintIcons.Link, contentDescription = stringResource(R.string.download_dialog_link_clip_label), tint = colors.iconTint, modifier = Modifier.size(18.dp))
+                        Text(
+                            url, color = colors.secondaryText, fontSize = 12.sp, fontFamily = FontFamily.Monospace,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f).padding(horizontal = 10.dp)
+                        )
+                        Icon(ClintIcons.ContentCopy, contentDescription = null, tint = colors.iconTint, modifier = Modifier.size(16.dp))
                     }
                 }
 
-                DialogSectionLabel(stringResource(R.string.download_dialog_section_location))
-                SettingsSection(colors.dialogSectionBackground, bottomSpacing = 8.dp) {
-                    Column(Modifier.padding(12.dp)) {
+                SheetCard {
+                    Column(Modifier.padding(horizontal = 14.dp, vertical = 6.dp)) {
                         var locationAnchorWidthPx by remember { mutableStateOf(0) }
                         val density = LocalDensity.current
                         Box(Modifier.onGloballyPositioned { coordinates -> locationAnchorWidthPx = coordinates.size.width }) {
@@ -403,14 +398,18 @@ fun DownloadRequestDialog(
                                 Modifier.fillMaxWidth().clickable { locationMenuOpen = true }.padding(vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Column(Modifier.weight(1f)) {
+                                SheetIconTile(
+                                    ClintIcons.Folder, size = 40.dp,
+                                    tint = colors.onSurface, background = colors.onSurface.copy(alpha = 0.10f)
+                                )
+                                Column(Modifier.weight(1f).padding(start = 12.dp)) {
                                     Text(stringResource(R.string.download_location_label), color = colors.secondaryText, fontSize = 11.sp)
                                     Text(
                                         if (locationMode == DownloadSettingsKeys.MODE_CUSTOM) stringResource(R.string.download_location_option_custom) else stringResource(R.string.download_location_option_default),
-                                        color = colors.onSurface, fontSize = 14.sp, modifier = Modifier.padding(top = 2.dp)
+                                        color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 1.dp)
                                     )
                                 }
-                                Icon(ClintIcons.ArrowDownward, contentDescription = null, tint = colors.iconTint)
+                                Icon(ClintIcons.ExpandMore, contentDescription = null, tint = colors.iconTint)
                             }
                             ClintDropdownMenu(
                                 expanded = locationMenuOpen,
@@ -431,15 +430,14 @@ fun DownloadRequestDialog(
                             )
                         }
                         if (showStorageInfo && storageInfoText.isNotEmpty()) {
-                            Text(storageInfoText, color = colors.secondaryText, fontSize = 11.sp, modifier = Modifier.padding(top = 4.dp))
+                            Text(storageInfoText, color = colors.secondaryText, fontSize = 11.sp, modifier = Modifier.padding(bottom = 6.dp))
                         }
+                        Box(Modifier.fillMaxWidth().height(1.dp).background(colors.divider))
                         Row(
-                            Modifier.fillMaxWidth().clickable {
-                                categorizeEnabled = !categorizeEnabled
-                            }.padding(top = 8.dp),
+                            Modifier.fillMaxWidth().clickable { categorizeEnabled = !categorizeEnabled }.padding(vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Column(Modifier.weight(1f)) {
+                            Column(Modifier.weight(1f).padding(end = 8.dp)) {
                                 Text(stringResource(R.string.download_categorize_title), color = colors.onSurface, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                                 Text(stringResource(R.string.download_categorize_summary), color = colors.secondaryText, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp))
                             }
@@ -448,16 +446,31 @@ fun DownloadRequestDialog(
                         destinationPreviewText?.let {
                             Text(
                                 it, color = colors.secondaryText, fontSize = 11.sp, fontFamily = FontFamily.Monospace,
-                                maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp)
+                                maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(bottom = 8.dp)
                             )
                         }
                     }
                 }
 
                 if (showOptions) {
-                    DialogSectionLabel(stringResource(R.string.download_dialog_section_options))
-                    SettingsSection(colors.dialogSectionBackground, bottomSpacing = 8.dp) {
-                        Column(Modifier.padding(12.dp)) {
+                    var advancedOpen by remember { mutableStateOf(false) }
+                    SheetCard {
+                        Row(
+                            Modifier.fillMaxWidth().clickable { advancedOpen = !advancedOpen }.padding(horizontal = 14.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            SheetIconTile(
+                                ClintIcons.Tune, size = 40.dp,
+                                tint = colors.onSurface, background = colors.onSurface.copy(alpha = 0.10f)
+                            )
+                            Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                                Text(stringResource(R.string.download_sheet_more_options), color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                                Text(stringResource(R.string.download_sheet_more_summary), color = colors.secondaryText, fontSize = 12.sp, modifier = Modifier.padding(top = 1.dp))
+                            }
+                            Icon(if (advancedOpen) ClintIcons.ExpandLess else ClintIcons.ExpandMore, contentDescription = null, tint = colors.iconTint)
+                        }
+                        androidx.compose.animation.AnimatedVisibility(visible = advancedOpen) {
+                            Column(Modifier.padding(start = 14.dp, end = 14.dp, bottom = 12.dp)) {
                             Row(
                                 Modifier.fillMaxWidth().clickable { retryEnabled = !retryEnabled }.padding(vertical = 6.dp),
                                 verticalAlignment = Alignment.CenterVertically
@@ -577,6 +590,7 @@ fun DownloadRequestDialog(
                                         onScheduledMillisChange = { scheduledMillis = it }
                                     )
                                 }
+                            }
                             }
                         }
                     }

@@ -425,13 +425,12 @@ private fun LibraryFilterRow(
 internal fun FilterChipPill(label: String, count: Int?, icon: ImageVector?, selected: Boolean, onClick: () -> Unit) {
     val colors = LocalClintColors.current
     val shape = RoundedCornerShape(50)
-    val content = if (selected) colors.onPrimary else colors.onSurface
+    val content = if (selected) DownloadOnAccent else colors.onSurface
     Row(
         Modifier
-            .height(36.dp)
+            .height(34.dp)
             .clip(shape)
-            .background(if (selected) colors.primary else colors.cardBackground)
-            .then(if (selected) Modifier else Modifier.border(1.dp, colors.divider, shape))
+            .background(if (selected) DownloadAccent else colors.cardBackground)
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically

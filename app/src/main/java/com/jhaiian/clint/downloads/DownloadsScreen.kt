@@ -40,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -234,7 +235,7 @@ fun DownloadsScreen(
                             icon = { Icon(ClintIcons.Add, contentDescription = null) },
                             text = { Text(stringResource(R.string.download_manual_fab_desc), fontWeight = FontWeight.Bold) },
                             shape = RoundedCornerShape(24.dp),
-                            containerColor = colors.primary, contentColor = colors.onPrimary
+                            containerColor = DownloadAccent, contentColor = DownloadOnAccent
                         )
                     }
                 }
@@ -457,12 +458,12 @@ private fun SectionSwitch(
     Row(
         Modifier
             .fillMaxWidth()
-            .padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 10.dp)
-            .height(50.dp)
-            .clip(RoundedCornerShape(29.dp))
+            .padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 8.dp)
+            .height(44.dp)
+            .clip(RoundedCornerShape(22.dp))
             .background(colors.cardBackground)
-            .padding(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+            .padding(3.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.dp)
     ) {
         SectionTab(
             label = stringResource(R.string.downloads_section_queue),
@@ -486,21 +487,21 @@ private fun SectionSwitch(
 @Composable
 private fun SectionTab(label: String, count: Int, live: Boolean, selected: Boolean, onClick: () -> Unit, modifier: Modifier) {
     val colors = LocalClintColors.current
-    val content = if (selected) colors.onPrimary else colors.onSurface
+    val content = if (selected) DownloadOnAccent else colors.onSurface.copy(alpha = 0.75f)
     Row(
         modifier
             .fillMaxSize()
-            .clip(RoundedCornerShape(25.dp))
-            .background(if (selected) colors.primary else colors.cardBackground)
+            .clip(RoundedCornerShape(19.dp))
+            .background(if (selected) DownloadAccent else Color.Transparent)
             .clickable(onClick = onClick),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (live) {
-            Box(Modifier.size(7.dp).clip(RoundedCornerShape(50)).background(if (selected) colors.onPrimary else colors.primary))
+            Box(Modifier.size(7.dp).clip(RoundedCornerShape(50)).background(if (selected) DownloadOnAccent else DownloadAccent))
             Spacer(Modifier.width(7.dp))
         }
-        Text(label, color = content, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+        Text(label, color = content, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
         Spacer(Modifier.width(7.dp))
         Text(count.toString(), color = content.copy(alpha = 0.7f), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
     }

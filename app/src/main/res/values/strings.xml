@@ -3323,4 +3323,6 @@
     <string name="download_toast_complete">Download complete</string>
     <string name="download_toast_failed">Download failed</string>
     <string name="download_toast_remaining">%1$d still downloading</string>
+    <string name="download_sheet_more_options">More options</string>
+    <string name="download_sheet_more_summary">Retry, connections, speed limit, schedule</string>
 </resources>

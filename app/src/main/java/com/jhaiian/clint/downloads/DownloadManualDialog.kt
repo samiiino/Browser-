@@ -472,48 +472,25 @@ fun DownloadManualDialog(
         onSubmit(submission, onDismiss) {}
     }
 
-    ClintDialog(
+    DownloadSheetShell(
         title = stringResource(R.string.download_dialog_title),
         onDismiss = onDismiss,
-        compact = compact,
         footer = {
-            Row(
-                Modifier.fillMaxWidth().padding(
-                    start = if (compact) 8.dp else 12.dp,
-                    end = if (compact) 8.dp else 12.dp,
-                    bottom = if (compact) 0.dp else 4.dp
-                ),
-                horizontalArrangement = Arrangement.End
-            ) {
-                val addEnabled = isFetched && !isFetching && url.isNotBlank() && !scheduleEnabled
-                TextButton(onClick = { submitManual(startPaused = true) }, enabled = addEnabled, modifier = footerButtonModifier, contentPadding = footerButtonPadding) {
-                    Text(
-                        stringResource(R.string.action_add),
-                        color = if (addEnabled) colors.primary else colors.secondaryText,
-                        fontWeight = FontWeight.Medium,
-                        fontSize = footerTextSize
-                    )
-                }
-                Spacer(Modifier.weight(1f))
-                TextButton(onClick = onDismiss, modifier = footerButtonModifier, contentPadding = footerButtonPadding) {
-                    Text(stringResource(R.string.action_cancel), color = colors.primary, fontWeight = FontWeight.Medium, fontSize = footerTextSize)
-                }
-                TextButton(
-                    modifier = footerButtonModifier,
-                    contentPadding = footerButtonPadding,
-                    onClick = {
-                        if (!isFetched) doFetch() else submitManual(startPaused = false)
-                    },
-                    enabled = url.isNotBlank() && !isFetching
-                ) {
-                    Text(
-                        if (isFetching) stringResource(R.string.download_manual_fetching)
-                        else if (isFetched) stringResource(R.string.action_download)
-                        else stringResource(R.string.download_manual_fetch),
-                        color = colors.primary, fontWeight = FontWeight.Medium, fontSize = footerTextSize
-                    )
-                }
-            }
+            val addEnabled = isFetched && !isFetching && url.isNotBlank() && !scheduleEnabled
+            SheetSecondaryButton(
+                stringResource(R.string.action_add),
+                onClick = { submitManual(startPaused = true) },
+                enabled = addEnabled,
+                modifier = Modifier.weight(0.8f)
+            )
+            SheetPrimaryButton(
+                if (isFetching) stringResource(R.string.download_manual_fetching)
+                else if (isFetched) stringResource(R.string.action_download)
+                else stringResource(R.string.download_manual_fetch),
+                onClick = { if (!isFetched) doFetch() else submitManual(startPaused = false) },
+                enabled = url.isNotBlank() && !isFetching,
+                modifier = Modifier.weight(1.4f)
+            )
         }
     ) {
         if (compact) {

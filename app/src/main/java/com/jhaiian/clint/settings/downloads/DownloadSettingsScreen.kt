@@ -29,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.foundation.background
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
@@ -133,6 +134,11 @@ fun DownloadSettingsScreen(
             }
         }
     ) {
+        DownloadSettingsHero(
+            location = if (state.locationMode == DownloadSettingsKeys.MODE_CUSTOM) stringResource(R.string.download_location_option_custom) else DEFAULT_DOWNLOAD_PATH,
+            storage = storageInfoText
+        )
+
         SettingsGroup(DownloadSettings.APPEARANCE_SECTION) {
             SettingsRow(DownloadSettings.APPEARANCE, onClick = onCustomizeClick)
         }
@@ -557,4 +563,37 @@ private fun formatMinutesOfDay(context: Context, minutes: Int): String {
         set(Calendar.MINUTE, minutes % 60)
     }
     return DateFormat.getTimeFormat(context).format(cal.time)
+}
+
+
+@Composable
+private fun DownloadSettingsHero(location: String, storage: String) {
+    val white = androidx.compose.ui.graphics.Color.White
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(26.dp))
+            .background(com.jhaiian.clint.downloads.DownloadAccent)
+            .padding(18.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        androidx.compose.foundation.layout.Box(
+            Modifier
+                .size(52.dp)
+                .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+                .background(white.copy(alpha = 0.2f)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(ClintIcons.Download, contentDescription = null, tint = white, modifier = Modifier.size(28.dp))
+        }
+        Column(Modifier.weight(1f).padding(start = 14.dp)) {
+            Text(stringResource(R.string.downloads_title), color = white, fontSize = 18.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+            Text(
+                location, color = white.copy(alpha = 0.9f), fontSize = 13.sp, fontFamily = FontFamily.Monospace,
+                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 3.dp)
+            )
+            Text(storage, color = white.copy(alpha = 0.75f), fontSize = 12.sp, maxLines = 2, modifier = Modifier.padding(top = 2.dp))
+        }
+    }
 }

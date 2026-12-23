@@ -421,41 +421,41 @@ private fun PulseCard(
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 4.dp)
-            .clip(RoundedCornerShape(30.dp))
-            .background(colors.cardBackground)
-            .padding(18.dp),
+            .clip(RoundedCornerShape(26.dp))
+            .background(DownloadAccent)
+            .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(8.dp).clip(CircleShape).background(if (transferring) colors.primary else colors.secondaryText))
+            Box(Modifier.size(8.dp).clip(CircleShape).background(if (transferring) Color.White else Color.White.copy(alpha = 0.5f)))
             Spacer(Modifier.width(8.dp))
             Text(
                 stringResource(if (transferring) R.string.downloads_pulse_live else R.string.downloads_pulse_idle),
-                color = colors.secondaryText, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp,
+                color = Color.White.copy(alpha = 0.8f), fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp,
                 modifier = Modifier.weight(1f)
             )
             if (freeBytes >= 0L) {
                 Text(
                     stringResource(R.string.downloads_pulse_free_space, formatFileSize(freeBytes)),
-                    color = colors.onSurface, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(colors.primary.copy(alpha = 0.10f)).padding(horizontal = 10.dp, vertical = 4.dp)
+                    color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(Color.White.copy(alpha = 0.18f)).padding(horizontal = 10.dp, vertical = 4.dp)
                 )
             }
         }
         Row(verticalAlignment = Alignment.Bottom) {
-            Text(speedNumber, color = colors.onSurface, fontSize = 44.sp, lineHeight = 46.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-1.2).sp)
+            Text(speedNumber, color = Color.White, fontSize = 44.sp, lineHeight = 46.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-1.2).sp)
             Spacer(Modifier.width(6.dp))
-            Text(speedUnit, color = colors.secondaryText, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 6.dp))
+            Text(speedUnit, color = Color.White.copy(alpha = 0.8f), fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 6.dp))
             Spacer(Modifier.weight(1f))
             if (peak > 0L) {
                 Text(
                     stringResource(R.string.downloads_pulse_peak, formatFileSize(peak)),
-                    color = colors.secondaryText, fontSize = 12.sp, modifier = Modifier.padding(bottom = 8.dp)
+                    color = Color.White.copy(alpha = 0.8f), fontSize = 12.sp, modifier = Modifier.padding(bottom = 8.dp)
                 )
             }
         }
         if (LocalDownloadAppearance.current.showTotalGraph) {
-            SpeedGraph(samples = history, color = colors.primary, modifier = Modifier.fillMaxWidth().height(56.dp))
+            SpeedGraph(samples = history, color = Color.White, modifier = Modifier.fillMaxWidth().height(56.dp))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             PulseStat(
@@ -477,7 +477,7 @@ private fun PulseCard(
         if (workingCount + queuedCount > 0 || pausedCount > 0) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (workingCount + queuedCount > 0) {
-                    PillButton(
+                    PulseButton(
                         label = stringResource(R.string.downloads_pause_all),
                         icon = ClintIcons.Pause,
                         filled = true,
@@ -486,7 +486,7 @@ private fun PulseCard(
                     )
                 }
                 if (pausedCount > 0) {
-                    PillButton(
+                    PulseButton(
                         label = stringResource(R.string.downloads_resume_all),
                         icon = ClintIcons.PlayArrow,
                         filled = workingCount + queuedCount == 0,
@@ -503,8 +503,29 @@ private fun PulseCard(
 private fun PulseStat(value: String, label: String, modifier: Modifier) {
     val colors = LocalClintColors.current
     Column(modifier) {
-        Text(value, color = colors.onSurface, fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold)
-        Text(label, color = colors.secondaryText, fontSize = 11.sp, lineHeight = 14.sp)
+        Text(value, color = Color.White, fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold)
+        Text(label, color = Color.White.copy(alpha = 0.75f), fontSize = 11.sp, lineHeight = 14.sp)
+    }
+}
+
+@Composable
+private fun PulseButton(label: String, icon: ImageVector?, filled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val content = if (filled) DownloadAccent else Color.White
+    Row(
+        modifier
+            .height(44.dp)
+            .clip(RoundedCornerShape(22.dp))
+            .background(if (filled) Color.White else Color.White.copy(alpha = 0.2f))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (icon != null) {
+            Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+        }
+        Text(label, color = content, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1)
     }
 }
 
@@ -520,12 +541,12 @@ internal fun PillButton(
     val colors = LocalClintColors.current
     val background = when {
         danger -> colors.colorErrorContainer
-        filled -> colors.primary
-        else -> colors.primary.copy(alpha = 0.12f)
+        filled -> DownloadAccent
+        else -> colors.onSurface.copy(alpha = 0.10f)
     }
     val content = when {
         danger -> colors.colorOnErrorContainer
-        filled -> colors.onPrimary
+        filled -> DownloadOnAccent
         else -> colors.onSurface
     }
     Row(
@@ -572,14 +593,14 @@ internal fun DownloadCard(
     val ring = appearance.progressStyle == DownloadProgressStyle.RING
     val info = downloadStatusInfo(item, onPause, onResume, onRetry, etaSeconds)
     val parts = downloadPartFractions(item)
-    val shape = RoundedCornerShape(26.dp)
-    val accent = if (info.isError) colors.colorError else if (info.muted) colors.secondaryText else colors.primary
+    val shape = RoundedCornerShape(22.dp)
+    val accent = if (info.isError) colors.colorError else if (info.muted) colors.secondaryText else DownloadAccent
 
     SwipeActionsBox(
         enabled = !isInSelectionMode,
         shape = shape,
         startAction = info.action?.let { action ->
-            SwipeAction(info.actionLabel, info.actionIcon ?: ClintIcons.PlayArrow, colors.primary, colors.onPrimary, action)
+            SwipeAction(info.actionLabel, info.actionIcon ?: ClintIcons.PlayArrow, DownloadAccent, DownloadOnAccent, action)
         },
         endAction = SwipeAction(stringResource(R.string.action_delete), ClintIcons.Delete, colors.colorErrorContainer, colors.colorOnErrorContainer, onRemove),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = density.outer)
@@ -588,8 +609,7 @@ internal fun DownloadCard(
             Modifier
                 .fillMaxWidth()
                 .clip(shape)
-                .background(if (isSelected) colors.primary.copy(alpha = 0.16f) else colors.cardBackground)
-                .then(if (isSelected) Modifier.border(1.5.dp, colors.primary, shape) else Modifier)
+                .background(if (isSelected) DownloadAccent.copy(alpha = 0.22f) else colors.cardBackground)
                 .combinedClickable(onClick = onClick, onLongClick = onLongClick)
                 .padding(density.cardPadding),
             verticalArrangement = Arrangement.spacedBy(density.gap)
@@ -814,8 +834,8 @@ private fun ExpandedDetails(
 
 @Composable
 private fun DownloadProgressBar(progress: DownloadRowProgress, color: Color) {
-    val track = LocalClintColors.current.primary.copy(alpha = 0.14f)
-    val modifier = Modifier.fillMaxWidth().height(6.dp).clip(CircleShape)
+    val track = LocalClintColors.current.onSurface.copy(alpha = 0.12f)
+    val modifier = Modifier.fillMaxWidth().height(8.dp).clip(CircleShape)
     when (progress) {
         is DownloadRowProgress.Determinate -> LinearProgressIndicator(progress = { progress.fraction.coerceIn(0f, 1f) }, modifier = modifier, color = color, trackColor = track)
         is DownloadRowProgress.Indeterminate -> LinearProgressIndicator(modifier = modifier, color = color, trackColor = track)
