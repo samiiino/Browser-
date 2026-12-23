@@ -62,6 +62,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.layout.LocalPinnableContainer
@@ -358,7 +359,7 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
     BoxWithConstraints(
         Modifier
             .fillMaxSize()
-            .pointerInput(Unit) { androidx.compose.foundation.gestures.detectTapGestures { } }
+            .pointerInput(Unit) { detectTapGestures { } }
             .background(colors.surface)
             .statusBarsPadding()
             .navigationBarsPadding()
