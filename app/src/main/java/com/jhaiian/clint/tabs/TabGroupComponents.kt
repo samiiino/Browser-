@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
@@ -126,61 +127,66 @@ internal fun TabGroupBar(
     val groupName = tabGroupDisplayName(state.group)
     val openDescription = stringResource(R.string.tab_group_bar_open_desc, groupName)
     val groupColor = Color(state.group.color)
-    Box(modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 3.dp)) {
+    Row(
+        modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 3.dp)
+            .height(42.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         Row(
             Modifier
-                .fillMaxWidth()
-                .height(44.dp)
-                .clip(RoundedCornerShape(22.dp))
-                .background(androidx.compose.ui.graphics.lerp(colors.surface, colors.onSurface, if (colors.isLight) 0.07f else 0.10f))
-                .padding(horizontal = 4.dp),
+                .height(34.dp)
+                .clip(CircleShape)
+                .clickable(onClick = onOpenGroup)
+                .semantics { contentDescription = openDescription }
+                .padding(horizontal = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(
-                Modifier
-                    .height(36.dp)
-                    .clip(RoundedCornerShape(18.dp))
-                    .clickable(onClick = onOpenGroup)
-                    .semantics { contentDescription = openDescription }
-                    .padding(start = 8.dp, end = 10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(ClintIcons.ExpandLess, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(22.dp))
-                Text(
-                    state.tabs.size.toString(),
-                    color = colors.onSurface.copy(alpha = 0.75f),
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    modifier = Modifier.padding(start = 3.dp)
+            Box(Modifier.size(10.dp).clip(CircleShape).background(groupColor))
+            Text(
+                groupName,
+                color = colors.onSurface,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.widthIn(max = 96.dp).padding(start = 8.dp)
+            )
+            Text(
+                state.tabs.size.toString(),
+                color = colors.secondaryText,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.padding(start = 6.dp)
+            )
+            Icon(ClintIcons.ExpandLess, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(18.dp))
+        }
+        Box(Modifier.padding(horizontal = 6.dp).width(1.dp).height(18.dp).background(colors.divider))
+        LazyRow(
+            state = listState,
+            modifier = Modifier.weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            items(state.tabs, key = { it.id }) { tab ->
+                TabGroupBarItem(
+                    tab = tab,
+                    active = tab.id == state.activeTabId,
+                    groupColor = state.group.color,
+                    onClick = { onSelectTab(tab.id) },
+                    onClose = onCloseTab?.let { close -> { close(tab.id) } }
                 )
             }
-            LazyRow(
-                state = listState,
-                modifier = Modifier.weight(1f).padding(start = 2.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                contentPadding = PaddingValues(horizontal = 2.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                items(state.tabs, key = { it.id }) { tab ->
-                    TabGroupBarItem(
-                        tab = tab,
-                        active = tab.id == state.activeTabId,
-                        groupColor = state.group.color,
-                        onClick = { onSelectTab(tab.id) },
-                        onClose = onCloseTab?.let { close -> { close(tab.id) } }
-                    )
-                }
-            }
-            Box(
-                Modifier
-                    .size(36.dp)
-                    .clip(CircleShape)
-                    .clickable(onClickLabel = stringResource(R.string.tab_group_new_tab_in_group), onClick = onNewTab),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(ClintIcons.Add, contentDescription = stringResource(R.string.tab_group_new_tab_in_group), tint = colors.onSurface.copy(alpha = 0.85f), modifier = Modifier.size(22.dp))
-            }
+        }
+        Box(
+            Modifier
+                .size(34.dp)
+                .clip(CircleShape)
+                .clickable(onClickLabel = stringResource(R.string.tab_group_new_tab_in_group), onClick = onNewTab),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(ClintIcons.Add, contentDescription = stringResource(R.string.tab_group_new_tab_in_group), tint = colors.onSurface, modifier = Modifier.size(22.dp))
         }
     }
 }
@@ -189,41 +195,55 @@ internal fun TabGroupBar(
 private fun TabGroupBarItem(tab: TabPreview, active: Boolean, groupColor: Int, onClick: () -> Unit, onClose: (() -> Unit)? = null) {
     val colors = LocalClintColors.current
     val favicon = rememberTabFavicon(tab)
-    val shape = CircleShape
-    Box(Modifier.size(width = 42.dp, height = 40.dp), contentAlignment = Alignment.CenterStart) {
-    Box(
+    val accent = Color(groupColor)
+    val line by androidx.compose.animation.animateColorAsState(if (active) accent else Color.Transparent, label = "groupTabLine")
+    Column(
         Modifier
-            .size(34.dp)
-            .clip(shape)
-            .background(if (active) colors.onSurface.copy(alpha = 0.16f) else colors.onSurface.copy(alpha = 0.07f))
-            .then(if (active) Modifier.border(2.dp, Color(groupColor), shape) else Modifier)
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center
+            .animateContentSize(androidx.compose.animation.core.spring(dampingRatio = 0.85f, stiffness = 380f))
+            .height(38.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
     ) {
-        if (favicon != null && !tab.isIncognito) {
-            Image(favicon.asImageBitmap(), contentDescription = tab.title, modifier = Modifier.size(20.dp))
-        } else {
-            Icon(
-                if (tab.isIncognito) ClintIcons.VisibilityOff else ClintIcons.Public,
-                contentDescription = tab.title,
-                tint = colors.secondaryText,
-                modifier = Modifier.size(22.dp)
-            )
+        Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+            if (favicon != null && !tab.isIncognito) {
+                Image(favicon.asImageBitmap(), contentDescription = tab.title, modifier = Modifier.size(20.dp))
+            } else {
+                Icon(
+                    if (tab.isIncognito) ClintIcons.VisibilityOff else ClintIcons.Public,
+                    contentDescription = tab.title,
+                    tint = if (active) colors.onSurface else colors.secondaryText,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+            if (active) {
+                Text(
+                    tab.title.ifBlank { stringResource(R.string.tab_group_untitled) },
+                    color = colors.onSurface,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.widthIn(max = 110.dp).padding(start = 7.dp)
+                )
+                if (onClose != null) {
+                    Icon(
+                        ClintIcons.Close,
+                        contentDescription = stringResource(R.string.close_tab),
+                        tint = colors.secondaryText,
+                        modifier = Modifier
+                            .padding(start = 4.dp)
+                            .size(18.dp)
+                            .clip(CircleShape)
+                            .clickable(onClickLabel = stringResource(R.string.close_tab), onClick = onClose)
+                            .padding(2.dp)
+                    )
+                }
+            }
         }
-    }
-    if (onClose != null) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .size(16.dp)
-                .clip(CircleShape)
-                .background(colors.onSurface.copy(alpha = 0.22f))
-                .clickable(onClickLabel = stringResource(R.string.close_tab), onClick = onClose)
-        ) {
-            Icon(ClintIcons.Close, contentDescription = stringResource(R.string.close_tab), tint = colors.onSurface, modifier = Modifier.size(10.dp))
-        }
-    }
+        Box(Modifier.fillMaxWidth().height(2.5.dp).clip(CircleShape).background(line))
     }
 }
 
