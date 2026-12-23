@@ -4,8 +4,12 @@ import com.jhaiian.clint.ui.icons.ClintIcons
 import com.jhaiian.clint.ui.ClintDropdownTextItem
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import com.jhaiian.clint.settings.common.SettingsGroup
+import com.jhaiian.clint.settings.common.SettingsGroupSpec
+import com.jhaiian.clint.settings.common.SettingsSection
+import com.jhaiian.clint.settings.common.SettingsSectionLabel
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -143,7 +147,7 @@ fun DownloadSettingsScreen(
             SettingsRow(DownloadSettings.APPEARANCE, onClick = onCustomizeClick)
         }
 
-        SettingsGroup(DownloadSettings.LOCATION) {
+        DownloadGroup(DownloadSettings.LOCATION, defaultOpen = true) {
             val savedLocationsTitle = stringResource(DownloadSettings.SAVED_LOCATIONS.title)
             Column(Modifier.settingsSearchHighlight(savedLocationsTitle, colors.primary).padding(16.dp)) {
                 DownloadLocationDropdown(mode = state.locationMode, colors = colors, onModeSelected = { if (state.selectLocationMode(it)) onPickFolder() })
@@ -183,7 +187,7 @@ fun DownloadSettingsScreen(
             )
         }
 
-        SettingsGroup(DownloadSettings.GENERAL) {
+        DownloadGroup(DownloadSettings.GENERAL, defaultOpen = true) {
             SettingsRow(
                 DownloadSettings.DUPLICATE_HANDLING,
                 onClick = { state.openDialog = DownloadSettingsDialog.DUPLICATE_HANDLING },
@@ -222,7 +226,7 @@ fun DownloadSettingsScreen(
             )
         }
 
-        SettingsGroup(DownloadSettings.DIALOG_UI_SECTION) {
+        DownloadGroup(DownloadSettings.DIALOG_UI_SECTION) {
             SettingsRow(
                 DownloadSettings.DIALOG_UI,
                 onClick = { state.openDialog = DownloadSettingsDialog.DIALOG_UI },
@@ -230,7 +234,7 @@ fun DownloadSettingsScreen(
             )
         }
 
-        SettingsGroup(DownloadSettings.HISTORY) {
+        DownloadGroup(DownloadSettings.HISTORY) {
             SettingsRow(
                 DownloadSettings.HISTORY_NORMAL,
                 onClick = { state.historyNormal = !state.historyNormal },
@@ -244,7 +248,7 @@ fun DownloadSettingsScreen(
             )
         }
 
-        SettingsGroup(DownloadSettings.NETWORK) {
+        DownloadGroup(DownloadSettings.NETWORK) {
             SettingsRow(
                 DownloadSettings.UNMETERED_ONLY,
                 onClick = { state.unmeteredOnly = !state.unmeteredOnly },
@@ -252,7 +256,7 @@ fun DownloadSettingsScreen(
             )
         }
 
-        SettingsGroup(DownloadSettings.SCHEDULING) {
+        DownloadGroup(DownloadSettings.SCHEDULING) {
             SettingsRow(
                 DownloadSettings.SCHEDULE_ENABLED,
                 onClick = { state.scheduleEnabled = !state.scheduleEnabled },
@@ -275,7 +279,7 @@ fun DownloadSettingsScreen(
             )
         }
 
-        SettingsGroup(DownloadSettings.CONCURRENT_SECTION) {
+        DownloadGroup(DownloadSettings.CONCURRENT_SECTION) {
             SliderSettingsCard(
                 DownloadSettings.CONCURRENT,
                 value = state.concurrentDownloads,
@@ -290,7 +294,7 @@ fun DownloadSettingsScreen(
             )
         }
 
-        SettingsGroup(DownloadSettings.SPLIT_PARTS_SECTION) {
+        DownloadGroup(DownloadSettings.SPLIT_PARTS_SECTION) {
             SliderSettingsCard(
                 DownloadSettings.SPLIT_PARTS,
                 autoHint = true,
@@ -302,7 +306,7 @@ fun DownloadSettingsScreen(
             )
         }
 
-        SettingsGroup(DownloadSettings.MULTITHREADING_SECTION) {
+        DownloadGroup(DownloadSettings.MULTITHREADING_SECTION) {
             SliderSettingsCard(
                 DownloadSettings.MULTITHREADING,
                 autoHint = true,
@@ -314,7 +318,7 @@ fun DownloadSettingsScreen(
             )
         }
 
-        SettingsGroup(DownloadSettings.STREAM_SEGMENTS) {
+        DownloadGroup(DownloadSettings.STREAM_SEGMENTS) {
             SliderSettingsCard(
                 DownloadSettings.CONCURRENT_SEGMENTS,
                 autoHint = true,
@@ -326,7 +330,7 @@ fun DownloadSettingsScreen(
             )
         }
 
-        SettingsGroup(DownloadSettings.SPEED_LIMIT_SECTION) {
+        DownloadGroup(DownloadSettings.SPEED_LIMIT_SECTION) {
             val unitLabel = stringResource(if (state.speedLimitUnit == SPEED_LIMIT_UNIT_MB) R.string.speed_limit_unit_mb else R.string.speed_limit_unit_kb)
             SettingsRow(
                 DownloadSettings.SPEED_LIMIT,
@@ -350,7 +354,7 @@ fun DownloadSettingsScreen(
             )
         }
 
-        SettingsGroup(DownloadSettings.RETRY) {
+        DownloadGroup(DownloadSettings.RETRY) {
             SettingsRow(
                 DownloadSettings.RETRY_ENABLED,
                 onClick = { state.retryEnabled = !state.retryEnabled },
@@ -383,7 +387,7 @@ fun DownloadSettingsScreen(
             )
         }
 
-        SettingsGroup(DownloadSettings.MEASUREMENT) {
+        DownloadGroup(DownloadSettings.MEASUREMENT) {
             SettingsRow(
                 DownloadSettings.MEASUREMENT_SYSTEM,
                 onClick = { state.openDialog = DownloadSettingsDialog.MEASUREMENT_SYSTEM },
@@ -391,7 +395,7 @@ fun DownloadSettingsScreen(
             )
         }
 
-        SettingsGroup(DownloadSettings.PERMISSIONS) {
+        DownloadGroup(DownloadSettings.PERMISSIONS) {
             SettingsRow(
                 DownloadSettings.IGNORE_BATTERY_OPT,
                 onClick = { if (!state.ignoringBatteryOptimizations) onIgnoreBatteryOptClick() },
@@ -409,7 +413,7 @@ fun DownloadSettingsScreen(
             }
         }
 
-        SettingsGroup(DownloadSettings.MANAGER_SECTION) {
+        DownloadGroup(DownloadSettings.MANAGER_SECTION) {
             SettingsRow(
                 DownloadSettings.MANAGER,
                 onClick = { state.openDialog = DownloadSettingsDialog.DOWNLOAD_MANAGER },
@@ -596,4 +600,29 @@ private fun DownloadSettingsHero(location: String, storage: String) {
             Text(storage, color = white.copy(alpha = 0.75f), fontSize = 12.sp, maxLines = 2, modifier = Modifier.padding(top = 2.dp))
         }
     }
+}
+
+
+/** A settings group that only composes its rows while open, so the long download settings page stays light. */
+@Composable
+private fun DownloadGroup(group: SettingsGroupSpec, defaultOpen: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
+    val colors = LocalClintColors.current
+    var expanded by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(defaultOpen) }
+    val label = group.label
+    if (label == null) {
+        SettingsSection(colors.cardBackground, bottomSpacing = 12.dp, content = content)
+        return
+    }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
+            .clickable { expanded = !expanded }
+            .padding(end = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        androidx.compose.foundation.layout.Box(Modifier.weight(1f)) { SettingsSectionLabel(stringResource(label)) }
+        Icon(if (expanded) ClintIcons.ExpandLess else ClintIcons.ExpandMore, contentDescription = null, tint = colors.iconTint)
+    }
+    if (expanded) SettingsSection(colors.cardBackground, bottomSpacing = 12.dp, content = content)
 }

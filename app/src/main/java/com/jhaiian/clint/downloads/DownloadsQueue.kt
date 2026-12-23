@@ -8,6 +8,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -291,20 +292,12 @@ internal fun DownloadsQueueContent(
     }
 
     val cardAction: @Composable (DownloadItem) -> Unit = { item ->
-        DownloadCard(
+        SimpleDownloadCard(
             item = item,
-            tick = tick,
-            expanded = item.id in state.expandedIds,
             isSelected = item.id in state.selectedKeys,
-            isInSelectionMode = state.isInSelectionMode,
-            history = perItemHistory[item.id].orEmpty(),
             onClick = { onItemClick(item) },
             onLongClick = { onItemLongClick(item) },
-            onToggleExpand = { state.toggleExpanded(item.id) },
-            onPause = onPause, onResume = onResume, onRetry = onRetry,
-            onMore = { onShowSheet(item) },
-            onChangeSettings = { onChangeSettings(item) },
-            onRemove = { onRemove(item) }
+            onPause = onPause, onResume = onResume, onRetry = onRetry
         )
     }
 
@@ -317,7 +310,7 @@ internal fun DownloadsQueueContent(
         ) {
             if (showPulse) {
                 item(key = "pulse", span = { GridItemSpan(maxLineSpan) }) {
-                    PulseCard(allItems = allItems, tick = tick, history = totalHistory, onPauseAll = onPauseAll, onResumeAll = onResumeAll)
+                    SimplePulse(allItems = allItems, onPauseAll = onPauseAll, onResumeAll = onResumeAll)
                 }
             }
             if (items.isEmpty()) {
@@ -565,6 +558,85 @@ internal fun PillButton(
             Spacer(Modifier.width(8.dp))
         }
         Text(label, color = content, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+    }
+}
+
+@Composable
+private fun SimplePulse(allItems: List<DownloadItem>, onPauseAll: () -> Unit, onResumeAll: () -> Unit) {
+    val colors = LocalClintColors.current
+    val working = allItems.count { it.status in DownloadStatus.ACTIVELY_WORKING }
+    val queued = allItems.count { it.status == DownloadStatus.QUEUED }
+    val paused = allItems.count { it.status == DownloadStatus.PAUSED }
+    val speed = allItems.sumOf { if (it.status == DownloadStatus.DOWNLOADING) it.speedBytesPerSec else 0L }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 4.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .background(DownloadAccent)
+            .padding(horizontal = 18.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                if (speed > 0L) formatFileSize(speed) + "/s" else stringResource(R.string.downloads_pulse_idle),
+                color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1
+            )
+            Text(
+                pluralStringResource(R.plurals.downloads_pulse_active, working, working) + " · " +
+                    pluralStringResource(R.plurals.downloads_pulse_queued, queued, queued),
+                color = Color.White.copy(alpha = 0.8f), fontSize = 12.sp, maxLines = 1
+            )
+        }
+        if (working + queued > 0) {
+            PulseButton(stringResource(R.string.downloads_pause_all), ClintIcons.Pause, true, onPauseAll)
+        } else if (paused > 0) {
+            PulseButton(stringResource(R.string.downloads_resume_all), ClintIcons.PlayArrow, true, onResumeAll)
+        }
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+internal fun SimpleDownloadCard(
+    item: DownloadItem,
+    isSelected: Boolean,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+    onPause: (Int) -> Unit,
+    onResume: (Int) -> Unit,
+    onRetry: (Int) -> Unit
+) {
+    val colors = LocalClintColors.current
+    val info = downloadStatusInfo(item, onPause, onResume, onRetry, DownloadEta.secondsLeft(item))
+    val accent = if (info.isError) colors.colorError else if (info.muted) colors.secondaryText else DownloadAccent
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 4.dp)
+            .clip(RoundedCornerShape(18.dp))
+            .background(if (isSelected) DownloadAccent.copy(alpha = 0.22f) else colors.cardBackground)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+            .padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(item.filename, color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(
+                (info.percent?.let { "$it% · " } ?: "") + info.headline,
+                color = if (info.isError) colors.colorError else colors.secondaryText,
+                fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp, bottom = 8.dp)
+            )
+            DownloadProgressBar(info.progress, accent)
+        }
+        if (info.action != null && info.actionIcon != null) {
+            Box(
+                Modifier.padding(start = 12.dp).size(40.dp).clip(CircleShape).background(accent.copy(alpha = 0.16f)).clickable(onClick = info.action),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(info.actionIcon, contentDescription = info.actionLabel, tint = accent, modifier = Modifier.size(20.dp))
+            }
+        }
     }
 }
 

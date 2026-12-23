@@ -6,7 +6,9 @@ import android.content.SharedPreferences
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.gestures.stopScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -132,17 +134,13 @@ internal fun DownloadsLibraryContent(
             return@Column
         }
         AdaptiveWidthContainer(maxContentWidth) {
-            LibraryMorphList(
+            SimpleLibraryList(
                 state = state,
-                morph = morph,
-                prefs = prefs,
-                grouped = grouped,
+                items = visible,
                 gridState = gridState,
                 onItemClick = onItemClick,
                 onItemLongClick = onItemLongClick,
-                onShowSheet = onShowSheet,
-                onShare = onShare,
-                onRemove = onRemove
+                onShowSheet = onShowSheet
             )
         }
     }
@@ -159,6 +157,61 @@ internal fun DownloadsLibraryContent(
                 }
             }
         )
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun SimpleLibraryList(
+    state: DownloadsUiState,
+    items: List<DownloadItem>,
+    gridState: LazyGridState,
+    onItemClick: (DownloadItem) -> Unit,
+    onItemLongClick: (DownloadItem) -> Unit,
+    onShowSheet: (DownloadItem) -> Unit
+) {
+    val colors = LocalClintColors.current
+    val totalBytes = remember(items) { items.sumOf { it.bytesDownloaded } }
+    LazyVerticalGrid(
+        columns = GridCells.Adaptive(minSize = 340.dp),
+        state = gridState,
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(bottom = 112.dp)
+    ) {
+        item(key = "summary", span = { GridItemSpan(maxLineSpan) }) {
+            LibrarySummaryRow(items.size, totalBytes, 20.dp)
+        }
+        items(items, key = { it.id }) { item ->
+            val selected = item.id in state.selectedKeys
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 3.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(if (selected) DownloadAccent.copy(alpha = 0.22f) else colors.cardBackground)
+                    .combinedClickable(onClick = { onItemClick(item) }, onLongClick = { onItemLongClick(item) })
+                    .padding(start = 12.dp, top = 10.dp, bottom = 10.dp, end = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                SheetIconTile(
+                    downloadKindIcon(item.filename.substringAfterLast('.', "")),
+                    size = 40.dp, tint = colors.onSurface, background = colors.onSurface.copy(alpha = 0.10f)
+                )
+                Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                    Text(item.filename, color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        libraryMetaParts(item, null).joinToString(" · "),
+                        color = colors.secondaryText, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(top = 2.dp)
+                    )
+                }
+                if (!state.isInSelectionMode) {
+                    IconButton(onClick = { onShowSheet(item) }) {
+                        Icon(ClintIcons.MoreVert, contentDescription = stringResource(R.string.download_more_desc), tint = colors.iconTint)
+                    }
+                }
+            }
+        }
     }
 }
 

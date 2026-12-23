@@ -124,7 +124,7 @@ fun DownloadsScreen(
                 DownloadTapAction.SHARE -> itemActions.onShare(item)
             }
             item.status == DownloadStatus.QUEUED -> state.sheetItemId = item.id
-            else -> state.toggleExpanded(item.id)
+            else -> state.sheetItemId = item.id
         }
     }
     val onItemLongClick: (DownloadItem) -> Unit = { item ->
