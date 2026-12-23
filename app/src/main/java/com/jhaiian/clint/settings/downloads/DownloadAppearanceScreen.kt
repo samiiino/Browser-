@@ -48,7 +48,7 @@ import androidx.preference.PreferenceManager
 import com.jhaiian.clint.R
 import com.jhaiian.clint.downloads.DownloadAppearance
 import com.jhaiian.clint.downloads.DownloadAppearanceKeys
-import com.jhaiian.clint.downloads.DownloadCard
+import com.jhaiian.clint.downloads.SimpleDownloadCard
 import com.jhaiian.clint.downloads.DownloadDensity
 import com.jhaiian.clint.downloads.DownloadItem
 import com.jhaiian.clint.downloads.DownloadNotificationHelper
@@ -70,8 +70,6 @@ import com.jhaiian.clint.ui.theme.LocalClintColors
 import com.jhaiian.clint.util.formatFileSize
 import com.jhaiian.clint.util.get
 
-private const val DIALOG_PROGRESS = "progress"
-private const val DIALOG_DENSITY = "density"
 private const val DIALOG_SORT = "sort"
 private const val DIALOG_TAP = "tap"
 private const val DIALOG_SHEET = "sheet"
@@ -180,23 +178,14 @@ private fun DownloadPreviewCard(appearance: DownloadAppearance) {
                     if (showNotification) {
                         NotificationPreview(appearance)
                     } else {
-                        DownloadCard(
+                        SimpleDownloadCard(
                             item = previewItem(),
-                            tick = 0L,
-                            expanded = false,
                             isSelected = false,
-                            isInSelectionMode = true,
-                            history = emptyList(),
                             onClick = {},
                             onLongClick = {},
-                            onToggleExpand = {},
                             onPause = {},
                             onResume = {},
-                            onRetry = {},
-                            onMore = {},
-                            onChangeSettings = {},
-                            onRemove = {},
-                            etaSeconds = (PREVIEW_TOTAL_BYTES - PREVIEW_DONE_BYTES) / PREVIEW_SPEED_BYTES
+                            onRetry = {}
                         )
                     }
                 }
@@ -235,15 +224,6 @@ fun DownloadAppearancePane(activity: SettingsActivity) {
 
     fun flip(key: String, current: Boolean) = save { putBoolean(key, !current) }
 
-    val progressOptions = listOf(
-        DownloadProgressStyle.RING.name to stringResource(R.string.download_appearance_progress_ring),
-        DownloadProgressStyle.BAR.name to stringResource(R.string.download_appearance_progress_bar)
-    )
-    val densityOptions = listOf(
-        DownloadDensity.COMPACT.name to stringResource(R.string.download_appearance_density_compact),
-        DownloadDensity.COMFORTABLE.name to stringResource(R.string.download_appearance_density_comfortable),
-        DownloadDensity.SPACIOUS.name to stringResource(R.string.download_appearance_density_spacious)
-    )
     val sortOptions = listOf(
         DownloadSortKey.DATE.name to stringResource(R.string.downloads_sort_by_date),
         DownloadSortKey.NAME.name to stringResource(R.string.downloads_sort_by_name),
@@ -262,16 +242,6 @@ fun DownloadAppearancePane(activity: SettingsActivity) {
         header = { DownloadPreviewCard(appearance) },
         overlay = {
             when (dialog) {
-                DIALOG_PROGRESS -> HomepageChoiceDialog(
-                    title = stringResource(R.string.download_appearance_progress_title), options = progressOptions, current = appearance.progressStyle.name,
-                    onConfirm = { picked -> save { putString(DownloadAppearanceKeys.PROGRESS_STYLE, picked) } },
-                    onDismiss = { dialog = null }
-                )
-                DIALOG_DENSITY -> HomepageChoiceDialog(
-                    title = stringResource(R.string.download_appearance_density_title), options = densityOptions, current = appearance.density.name,
-                    onConfirm = { picked -> save { putString(DownloadAppearanceKeys.DENSITY, picked) } },
-                    onDismiss = { dialog = null }
-                )
                 DIALOG_SORT -> HomepageChoiceDialog(
                     title = stringResource(R.string.download_appearance_sort_title), options = sortOptions, current = appearance.sortKey.name,
                     onConfirm = { picked ->
@@ -304,69 +274,7 @@ fun DownloadAppearancePane(activity: SettingsActivity) {
             }
         }
     ) {
-        SettingsGroup(DownloadAppearanceSettings.LAYOUT) {
-            SettingsRow(
-                DownloadAppearanceSettings.PROGRESS,
-                onClick = { dialog = DIALOG_PROGRESS },
-                summary = label(progressOptions, appearance.progressStyle.name)
-            )
-            RowDivider(colors.divider)
-            SettingsRow(
-                DownloadAppearanceSettings.DENSITY,
-                onClick = { dialog = DIALOG_DENSITY },
-                summary = label(densityOptions, appearance.density.name)
-            )
-            RowDivider(colors.divider)
-            SettingsRow(
-                DownloadAppearanceSettings.THUMBNAIL,
-                onClick = { flip(DownloadAppearanceKeys.SHOW_THUMBNAIL, appearance.showThumbnail) },
-                trailing = { ClintSwitch(checked = appearance.showThumbnail) }
-            )
-            RowDivider(colors.divider)
-            SettingsRow(
-                DownloadAppearanceSettings.SPEED,
-                onClick = { flip(DownloadAppearanceKeys.SHOW_SPEED, appearance.showSpeed) },
-                trailing = { ClintSwitch(checked = appearance.showSpeed) }
-            )
-            RowDivider(colors.divider)
-            SettingsRow(
-                DownloadAppearanceSettings.ETA,
-                onClick = { flip(DownloadAppearanceKeys.SHOW_ETA, appearance.showEta) },
-                trailing = { ClintSwitch(checked = appearance.showEta) }
-            )
-            RowDivider(colors.divider)
-            SettingsRow(
-                DownloadAppearanceSettings.SOURCE,
-                onClick = { flip(DownloadAppearanceKeys.SHOW_SOURCE, appearance.showSource) },
-                trailing = { ClintSwitch(checked = appearance.showSource) }
-            )
-            RowDivider(colors.divider)
-            SettingsRow(
-                DownloadAppearanceSettings.PARTS,
-                onClick = { flip(DownloadAppearanceKeys.SHOW_PARTS, appearance.showParts) },
-                trailing = { ClintSwitch(checked = appearance.showParts) }
-            )
-            RowDivider(colors.divider)
-            SettingsRow(
-                DownloadAppearanceSettings.LIVE_STATS,
-                onClick = { flip(DownloadAppearanceKeys.SHOW_LIVE_STATS, appearance.showLiveStats) },
-                trailing = { ClintSwitch(checked = appearance.showLiveStats) }
-            )
-            RowDivider(colors.divider)
-            SettingsRow(
-                DownloadAppearanceSettings.ITEM_GRAPH,
-                onClick = { flip(DownloadAppearanceKeys.SHOW_ITEM_GRAPH, appearance.showItemGraph) },
-                trailing = { ClintSwitch(checked = appearance.showItemGraph) }
-            )
-            RowDivider(colors.divider)
-            SettingsRow(
-                DownloadAppearanceSettings.TOTAL_GRAPH,
-                onClick = { flip(DownloadAppearanceKeys.SHOW_TOTAL_GRAPH, appearance.showTotalGraph) },
-                trailing = { ClintSwitch(checked = appearance.showTotalGraph) }
-            )
-        }
-
-        SettingsGroup(DownloadAppearanceSettings.LIBRARY) {
+        DownloadGroup(DownloadAppearanceSettings.LIBRARY, defaultOpen = true) {
             SettingsRow(
                 DownloadAppearanceSettings.SORT,
                 onClick = { dialog = DIALOG_SORT },
@@ -386,7 +294,7 @@ fun DownloadAppearancePane(activity: SettingsActivity) {
             )
         }
 
-        SettingsGroup(DownloadAppearanceSettings.NOTIFICATIONS) {
+        DownloadGroup(DownloadAppearanceSettings.NOTIFICATIONS, defaultOpen = true) {
             SettingsRow(
                 DownloadAppearanceSettings.PUSH_NOTIFICATIONS,
                 onClick = { flip(DownloadSettingsKeys.PUSH_NOTIFICATIONS.key, pushEnabled) },

@@ -47,15 +47,11 @@ object DownloadAppearanceSettings {
         R.string.download_appearance_notif_live_blocked_title, ClintIcons.Notifications, R.string.download_appearance_notif_live_blocked_summary
     )
 
-    val LAYOUT = SettingsGroupSpec(
-        R.string.download_appearance_section_layout,
-        PROGRESS, DENSITY, THUMBNAIL, SPEED, ETA, SOURCE, PARTS, LIVE_STATS, ITEM_GRAPH, TOTAL_GRAPH
-    )
     val LIBRARY = SettingsGroupSpec(R.string.download_appearance_section_library, SORT, TAP, SHEET)
     val NOTIFICATIONS = SettingsGroupSpec(
         R.string.download_section_notifications,
         PUSH_NOTIFICATIONS, NOTIF_ACTIONS, NOTIF_SPEED, NOTIF_PROGRESS, NOTIF_QUIET, NOTIF_LIVE
     )
 
-    val groups = listOf(LAYOUT, LIBRARY, NOTIFICATIONS)
+    val groups = listOf(LIBRARY, NOTIFICATIONS)
 }

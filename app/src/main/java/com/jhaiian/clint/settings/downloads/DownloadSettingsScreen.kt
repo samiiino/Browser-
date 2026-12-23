@@ -605,7 +605,7 @@ private fun DownloadSettingsHero(location: String, storage: String) {
 
 /** A settings group that only composes its rows while open, so the long download settings page stays light. */
 @Composable
-private fun DownloadGroup(group: SettingsGroupSpec, defaultOpen: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
+internal fun DownloadGroup(group: SettingsGroupSpec, defaultOpen: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     val colors = LocalClintColors.current
     var expanded by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(defaultOpen) }
     val label = group.label
