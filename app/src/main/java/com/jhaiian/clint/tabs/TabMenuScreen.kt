@@ -355,7 +355,14 @@ fun TabMenuScreen(activity: MainActivity, onDismiss: () -> Unit) {
         )
     }
 
-    BoxWithConstraints(Modifier.fillMaxSize().background(colors.surface).statusBarsPadding().navigationBarsPadding()) {
+    BoxWithConstraints(
+        Modifier
+            .fillMaxSize()
+            .pointerInput(Unit) { androidx.compose.foundation.gestures.detectTapGestures { } }
+            .background(colors.surface)
+            .statusBarsPadding()
+            .navigationBarsPadding()
+    ) {
         val columns = ((maxWidth - GridEdgePadding * 2) / if (listView) ListCellMinWidth else CellMinWidth).toInt().coerceAtLeast(if (listView) 1 else 2)
         val initialIndex = remember {
             val renderList = buildRenderList(tabs.filter { it.matchesTrayFilter(trayFilter) }, groups, columns, reversed = tabsAtBottom, cardGroups = groupsEnabled)
