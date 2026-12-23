@@ -48,7 +48,8 @@ enum class SettingsDestination(
     HOMEPAGE(R.string.homepage_title, null, ClintIcons.Home, parent = BROWSER),
     SUGGESTIONS(R.string.pref_category_suggestions, null, ClintIcons.ViewAgenda, parent = BROWSER),
     VIDEO_PLAYER(R.string.video_player_title, null, ClintIcons.SmartDisplay, parent = BROWSER),
-    DOWNLOAD_APPEARANCE(R.string.download_appearance_title, null, ClintIcons.Palette, parent = DOWNLOADS);
+    DOWNLOAD_APPEARANCE(R.string.download_appearance_title, null, ClintIcons.Palette, parent = DOWNLOADS),
+    TAB_GROUP_BAR_STYLE(R.string.gbar_title, null, ClintIcons.Layers, parent = LOOK_AND_FEEL);
 
     val root: SettingsDestination get() = parent?.root ?: this
 }

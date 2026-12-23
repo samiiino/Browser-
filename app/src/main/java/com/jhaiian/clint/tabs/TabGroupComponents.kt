@@ -89,6 +89,52 @@ object TabGroupPrefs {
     fun isEnabled(prefs: SharedPreferences): Boolean = prefs.getBoolean(PREF_TAB_GROUPS_ENABLED, true)
 }
 
+data class TabGroupBarStyle(
+    val showName: Boolean = true,
+    val showCount: Boolean = true,
+    val activeTitle: Boolean = true,
+    val showClose: Boolean = true,
+    val indicator: String = INDICATOR_LINE,
+    val compact: Boolean = false
+) {
+    companion object {
+        const val KEY_SHOW_NAME = "gbar_show_name"
+        const val KEY_SHOW_COUNT = "gbar_show_count"
+        const val KEY_ACTIVE_TITLE = "gbar_active_title"
+        const val KEY_SHOW_CLOSE = "gbar_show_close"
+        const val KEY_INDICATOR = "gbar_indicator"
+        const val KEY_COMPACT = "gbar_compact"
+        const val INDICATOR_LINE = "line"
+        const val INDICATOR_PILL = "pill"
+        const val INDICATOR_DOT = "dot"
+        const val INDICATOR_NONE = "none"
+
+        fun read(prefs: SharedPreferences) = TabGroupBarStyle(
+            showName = prefs.getBoolean(KEY_SHOW_NAME, true),
+            showCount = prefs.getBoolean(KEY_SHOW_COUNT, true),
+            activeTitle = prefs.getBoolean(KEY_ACTIVE_TITLE, true),
+            showClose = prefs.getBoolean(KEY_SHOW_CLOSE, true),
+            indicator = prefs.getString(KEY_INDICATOR, INDICATOR_LINE) ?: INDICATOR_LINE,
+            compact = prefs.getBoolean(KEY_COMPACT, false)
+        )
+    }
+}
+
+@Composable
+internal fun rememberTabGroupBarStyle(): TabGroupBarStyle {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val prefs = remember { androidx.preference.PreferenceManager.getDefaultSharedPreferences(context) }
+    var style by remember { mutableStateOf(TabGroupBarStyle.read(prefs)) }
+    DisposableEffect(prefs) {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key != null && key.startsWith("gbar_")) style = TabGroupBarStyle.read(prefs)
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+    return style
+}
+
 data class TabGroupBarState(
     val group: TabGroup,
     val tabs: List<TabPreview>,
@@ -116,7 +162,8 @@ internal fun TabGroupBar(
     onNewTab: () -> Unit,
     onOpenGroup: () -> Unit,
     modifier: Modifier = Modifier,
-    onCloseTab: ((String) -> Unit)? = null
+    onCloseTab: ((String) -> Unit)? = null,
+    style: TabGroupBarStyle = rememberTabGroupBarStyle()
 ) {
     val colors = LocalClintColors.current
     val listState = rememberLazyListState()
@@ -131,12 +178,12 @@ internal fun TabGroupBar(
         modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 3.dp)
-            .height(42.dp),
+            .height(if (style.compact) 34.dp else 42.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Row(
             Modifier
-                .height(34.dp)
+                .height(if (style.compact) 30.dp else 34.dp)
                 .clip(CircleShape)
                 .clickable(onClick = onOpenGroup)
                 .semantics { contentDescription = openDescription }
@@ -144,22 +191,26 @@ internal fun TabGroupBar(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(Modifier.size(10.dp).clip(CircleShape).background(groupColor))
-            Text(
-                groupName,
-                color = colors.onSurface,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.widthIn(max = 96.dp).padding(start = 8.dp)
-            )
-            Text(
-                state.tabs.size.toString(),
-                color = colors.secondaryText,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
-                modifier = Modifier.padding(start = 6.dp)
-            )
+            if (style.showName) {
+                Text(
+                    groupName,
+                    color = colors.onSurface,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.widthIn(max = 96.dp).padding(start = 8.dp)
+                )
+            }
+            if (style.showCount) {
+                Text(
+                    state.tabs.size.toString(),
+                    color = colors.secondaryText,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.padding(start = 6.dp)
+                )
+            }
             Icon(ClintIcons.ExpandLess, contentDescription = null, tint = colors.secondaryText, modifier = Modifier.size(18.dp))
         }
         Box(Modifier.padding(horizontal = 6.dp).width(1.dp).height(18.dp).background(colors.divider))
@@ -174,6 +225,7 @@ internal fun TabGroupBar(
                     tab = tab,
                     active = tab.id == state.activeTabId,
                     groupColor = state.group.color,
+                    style = style,
                     onClick = { onSelectTab(tab.id) },
                     onClose = onCloseTab?.let { close -> { close(tab.id) } }
                 )
@@ -192,16 +244,18 @@ internal fun TabGroupBar(
 }
 
 @Composable
-private fun TabGroupBarItem(tab: TabPreview, active: Boolean, groupColor: Int, onClick: () -> Unit, onClose: (() -> Unit)? = null) {
+private fun TabGroupBarItem(tab: TabPreview, active: Boolean, groupColor: Int, style: TabGroupBarStyle, onClick: () -> Unit, onClose: (() -> Unit)? = null) {
     val colors = LocalClintColors.current
     val favicon = rememberTabFavicon(tab)
     val accent = Color(groupColor)
     val line by androidx.compose.animation.animateColorAsState(if (active) accent else Color.Transparent, label = "groupTabLine")
+    val pillBg by androidx.compose.animation.animateColorAsState(if (active && style.indicator == TabGroupBarStyle.INDICATOR_PILL) accent.copy(alpha = 0.22f) else Color.Transparent, label = "groupTabPill")
     Column(
         Modifier
             .animateContentSize(androidx.compose.animation.core.spring(dampingRatio = 0.85f, stiffness = 380f))
-            .height(38.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .height(if (style.compact) 30.dp else 38.dp)
+            .clip(RoundedCornerShape(if (style.indicator == TabGroupBarStyle.INDICATOR_PILL) 19.dp else 12.dp))
+            .background(pillBg)
             .clickable(onClick = onClick)
             .padding(horizontal = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -218,7 +272,7 @@ private fun TabGroupBarItem(tab: TabPreview, active: Boolean, groupColor: Int, o
                     modifier = Modifier.size(20.dp)
                 )
             }
-            if (active) {
+            if (active && style.activeTitle) {
                 Text(
                     tab.title.ifBlank { stringResource(R.string.tab_group_untitled) },
                     color = colors.onSurface,
@@ -228,7 +282,7 @@ private fun TabGroupBarItem(tab: TabPreview, active: Boolean, groupColor: Int, o
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.widthIn(max = 110.dp).padding(start = 7.dp)
                 )
-                if (onClose != null) {
+                if (onClose != null && style.showClose) {
                     Icon(
                         ClintIcons.Close,
                         contentDescription = stringResource(R.string.close_tab),
@@ -243,7 +297,11 @@ private fun TabGroupBarItem(tab: TabPreview, active: Boolean, groupColor: Int, o
                 }
             }
         }
-        Box(Modifier.fillMaxWidth().height(2.5.dp).clip(CircleShape).background(line))
+        when (style.indicator) {
+            TabGroupBarStyle.INDICATOR_LINE -> Box(Modifier.fillMaxWidth().height(2.5.dp).clip(CircleShape).background(line))
+            TabGroupBarStyle.INDICATOR_DOT -> Box(Modifier.padding(top = 1.dp).size(5.dp).clip(CircleShape).background(line))
+            else -> Unit
+        }
     }
 }
 

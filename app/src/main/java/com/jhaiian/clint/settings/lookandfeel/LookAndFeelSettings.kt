@@ -62,6 +62,7 @@ object LookAndFeelSettings {
     val TAB_STRIP_POSITION = SettingSpec(R.string.pref_tab_strip_position_title, ClintIcons.VerticalAlignTop, keywords = TAB_BAR_POSITIONS)
     val TAB_GROUPS = SettingSpec(R.string.pref_tab_groups_title, ClintIcons.Workspaces, R.string.pref_tab_groups_summary)
     val TAB_GROUP_BAR_POSITION = SettingSpec(R.string.pref_tab_group_bar_position_title, ClintIcons.Layers, keywords = TAB_BAR_POSITIONS)
+    val TAB_GROUP_BAR_STYLE = SettingSpec(R.string.gbar_title, ClintIcons.Palette, R.string.gbar_summary)
     val MENU_STYLE = SettingSpec(
         R.string.pref_menu_style_title, ClintIcons.MoreVert,
         keywords = listOf(R.string.menu_style_bottom_sheet, R.string.menu_style_popup)
@@ -99,7 +100,7 @@ object LookAndFeelSettings {
         R.string.pref_category_address_bar,
         ADDRESS_BAR_POSITION, SCROLL_HIDE_MODE, SHOW_HOME_BUTTON, HOME_BUTTON_RIGHT, STRIP_URL_SCHEME, TOOLBAR_CUSTOMIZATION
     )
-    val TABS = SettingsGroupSpec(R.string.pref_category_tabs, TAB_STRIP, TAB_STRIP_POSITION, TAB_GROUPS, TAB_GROUP_BAR_POSITION)
+    val TABS = SettingsGroupSpec(R.string.pref_category_tabs, TAB_STRIP, TAB_STRIP_POSITION, TAB_GROUPS, TAB_GROUP_BAR_POSITION, TAB_GROUP_BAR_STYLE)
     val MENU = SettingsGroupSpec(R.string.menu, MENU_STYLE, MENU_REMEMBER_SCROLL, MENU_CUSTOMIZATION)
     val FULLSCREEN = SettingsGroupSpec(R.string.pref_category_fullscreen, HIDE_STATUS_BAR, HIDE_SYSTEM_NAVIGATION)
     val NAVIGATION = SettingsGroupSpec(

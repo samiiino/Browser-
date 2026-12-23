@@ -31,7 +31,7 @@ import com.jhaiian.clint.util.PREF_STRIP_URL_SCHEME
 import com.jhaiian.clint.browser.toolbar.ToolbarPrefs
 
 @Composable
-fun LookAndFeelPane(activity: SettingsActivity) {
+fun LookAndFeelPane(activity: SettingsActivity, onGroupBarStyleClick: () -> Unit = {}) {
     val prefs = remember { PreferenceManager.getDefaultSharedPreferences(activity) }
     fun LookAndFeelUiState.reload() {
         theme = prefs[AppearancePrefs.THEME]
@@ -212,6 +212,7 @@ fun LookAndFeelPane(activity: SettingsActivity) {
 
     LookAndFeelScreen(
         state = uiState,
+        onTabGroupBarStyleClicked = onGroupBarStyleClick,
         onThemeSelected = { newTheme -> uiState.openDialog = null; activity.captureAndRecreate(newTheme) },
         onAccentSelected = { newAccent -> uiState.openDialog = null; activity.captureAndApplyAccentColor(newAccent) },
         onCustomThemesClicked = {

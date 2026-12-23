@@ -3416,4 +3416,32 @@
     <string name="fx_sum_ads">Ad blocker</string>
     <string name="fx_on">On</string>
     <string name="fx_off">Off</string>
+
+    <!-- Group bar style -->
+    <string name="gbar_title">Group Bar Style</string>
+    <string name="gbar_summary">Customize the tab group bar above the address bar</string>
+    <string name="gbar_preview_title">Live Preview</string>
+    <string name="gbar_preview_hint">Tap a tab to see how it looks when selected</string>
+    <string name="gbar_section_content">CONTENT</string>
+    <string name="gbar_section_look">LOOK</string>
+    <string name="gbar_name_title">Group name</string>
+    <string name="gbar_name_summary">Show the group name next to its color dot</string>
+    <string name="gbar_count_title">Tab count</string>
+    <string name="gbar_count_summary">Show how many tabs are in the group</string>
+    <string name="gbar_active_title_title">Active tab title</string>
+    <string name="gbar_active_title_summary">Expand the selected tab to show its title</string>
+    <string name="gbar_close_title">Close button</string>
+    <string name="gbar_close_summary">Show a close button on the selected tab</string>
+    <string name="gbar_indicator_title">Selected tab indicator</string>
+    <string name="gbar_indicator_line">Underline</string>
+    <string name="gbar_indicator_pill">Pill</string>
+    <string name="gbar_indicator_dot">Dot</string>
+    <string name="gbar_indicator_none">None</string>
+    <string name="gbar_compact_title">Compact height</string>
+    <string name="gbar_compact_summary">Make the bar slimmer to save screen space</string>
+    <string name="gbar_preview_address">Search or type URL</string>
+    <string name="gbar_sample_group">Research</string>
+    <string name="gbar_sample_tab_1">Reading list</string>
+    <string name="gbar_sample_tab_2">Inbox</string>
+    <string name="gbar_sample_tab_3">Notes</string>
 </resources>

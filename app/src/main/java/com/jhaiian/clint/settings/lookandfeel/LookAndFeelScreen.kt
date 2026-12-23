@@ -41,6 +41,7 @@ fun LookAndFeelScreen(
     onTabStripPositionSelected: (String) -> Unit,
     onTabGroupsRowClicked: () -> Unit,
     onTabGroupBarPositionSelected: (String) -> Unit,
+    onTabGroupBarStyleClicked: () -> Unit = {},
     onMenuRememberScrollRowClicked: () -> Unit,
     onCustomizeMenuRowClicked: () -> Unit,
     onCustomizeToolbarRowClicked: () -> Unit,
@@ -204,6 +205,12 @@ fun LookAndFeelScreen(
                 LookAndFeelSettings.TAB_GROUP_BAR_POSITION,
                 onClick = { if (state.tabGroupsEnabled) state.openDialog = LookAndFeelDialog.TAB_GROUP_BAR_POSITION },
                 summary = stringResource(tabBarPositionSummaryRes(state.tabGroupBarPosition)),
+                enabled = state.tabGroupsEnabled
+            )
+            RowDivider(colors.divider)
+            SettingsRow(
+                LookAndFeelSettings.TAB_GROUP_BAR_STYLE,
+                onClick = { if (state.tabGroupsEnabled) onTabGroupBarStyleClicked() },
                 enabled = state.tabGroupsEnabled
             )
         }

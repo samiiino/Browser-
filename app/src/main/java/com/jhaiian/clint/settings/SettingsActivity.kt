@@ -53,6 +53,7 @@ import com.jhaiian.clint.BuildConfig
 import com.jhaiian.clint.R
 import com.jhaiian.clint.base.ClintActivity
 import com.jhaiian.clint.settings.backuprestore.BackupRestorePane
+import com.jhaiian.clint.settings.lookandfeel.TabGroupBarStylePane
 import com.jhaiian.clint.settings.common.LocalSettingsScrollKey
 import com.jhaiian.clint.settings.common.LocalSettingsScrollStates
 import com.jhaiian.clint.settings.common.LocalSettingsSearchTarget
@@ -356,7 +357,8 @@ private fun SettingsDetailPane(
                 LocalSettingsScrollKey provides destination.name
             ) {
                 when (destination) {
-                    SettingsDestination.LOOK_AND_FEEL -> LookAndFeelPane(activity)
+                    SettingsDestination.LOOK_AND_FEEL -> LookAndFeelPane(activity, onGroupBarStyleClick = { onNavigate(SettingsDestination.TAB_GROUP_BAR_STYLE) })
+                    SettingsDestination.TAB_GROUP_BAR_STYLE -> TabGroupBarStylePane(activity)
                     SettingsDestination.ACCESSIBILITY -> AccessibilityPane(activity)
                     SettingsDestination.BROWSER -> BrowserSettingsPane(
                         activity,

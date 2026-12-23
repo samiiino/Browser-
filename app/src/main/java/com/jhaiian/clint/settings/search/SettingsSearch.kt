@@ -57,6 +57,7 @@ import com.jhaiian.clint.settings.downloads.DownloadAppearanceSettings
 import com.jhaiian.clint.settings.downloads.DownloadSettings
 import com.jhaiian.clint.settings.find.FindSettings
 import com.jhaiian.clint.settings.lookandfeel.LookAndFeelSettings
+import com.jhaiian.clint.settings.lookandfeel.TabGroupBarStyleSettings
 import com.jhaiian.clint.settings.misc.MiscSettings
 import com.jhaiian.clint.settings.parental.ParentalSettings
 import com.jhaiian.clint.settings.privacy.PrivacySettings
@@ -109,6 +110,7 @@ internal fun buildSettingsSearchEntries(context: Context): List<SettingsSearchEn
     SettingsDestination.entries.filter { it.parent == null }.forEach { category(it) }
 
     page(context, SettingsDestination.LOOK_AND_FEEL, LookAndFeelSettings.groups)
+    page(context, SettingsDestination.TAB_GROUP_BAR_STYLE, TabGroupBarStyleSettings.groups)
 
     page(context, SettingsDestination.BROWSER, BrowserSettings.groups)
 
