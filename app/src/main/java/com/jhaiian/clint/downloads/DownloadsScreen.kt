@@ -83,8 +83,9 @@ fun DownloadsScreen(
     onSubmitManualDownload: (ManualDownloadSubmission, onDismiss: () -> Unit, onRename: () -> Unit) -> Unit
 ) {
     val colors = LocalClintColors.current
-    val totalHistory by DownloadSpeedHistory.total.collectAsState()
-    val perItemHistory by DownloadSpeedHistory.perItem.collectAsState()
+    val onQueue = state.section == DownloadsSection.QUEUE
+    val totalHistory = if (onQueue) DownloadSpeedHistory.total.collectAsState().value else emptyList()
+    val perItemHistory = if (onQueue) DownloadSpeedHistory.perItem.collectAsState().value else emptyMap()
 
     val unfinished = remember(allItems) { allItems.filter { it.status != DownloadStatus.COMPLETE } }
     val finished = remember(allItems, state.sortKey, state.sortOrder) {

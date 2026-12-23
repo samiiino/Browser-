@@ -66,7 +66,7 @@ object ClintDownloadManager {
     private val publishLock = Any()
     private val pendingProgress = HashMap<Int, DownloadItem>()
     private val progressFlushScheduled = AtomicBoolean(false)
-    private const val PROGRESS_FLUSH_MS = 250L
+    private const val PROGRESS_FLUSH_MS = 500L
     private const val CONCURRENT_LIMIT_DEBOUNCE_MS = 400L
     private const val SUPERSEDE_WAIT_ATTEMPTS = 50
 

@@ -210,10 +210,13 @@ open class DownloadsActivity :ClintActivity(), OverlayHostActivity, SnackbarHost
                 }
 
                 var tick by remember { mutableStateOf(0L) }
-                LaunchedEffect(Unit) {
-                    while (true) {
-                        delay(1000)
-                        tick++
+                val hasPending = remember(allItems) { allItems.any { it.status in DownloadStatus.NOT_FINISHED } }
+                LaunchedEffect(hasPending) {
+                    if (hasPending) {
+                        while (true) {
+                            delay(1000)
+                            tick++
+                        }
                     }
                 }
 

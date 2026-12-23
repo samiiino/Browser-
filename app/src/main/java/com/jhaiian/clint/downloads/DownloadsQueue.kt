@@ -274,10 +274,11 @@ internal fun DownloadsQueueContent(
     onChangeSettings: (DownloadItem) -> Unit,
     onRemove: (DownloadItem) -> Unit
 ) {
-    val working = items.filter { it.status in DownloadStatus.ACTIVELY_WORKING }
-    val queued = ClintDownloadManager.queuedInOrder(items)
-    val paused = items.filter { it.status == DownloadStatus.PAUSED }
-    val failed = items.filter { it.status == DownloadStatus.FAILED }
+    val working = remember(items) { items.filter { it.status in DownloadStatus.ACTIVELY_WORKING } }
+    val queued = remember(items) { ClintDownloadManager.queuedInOrder(items) }
+    val queuedPositions = remember(queued) { queued.withIndex().associate { it.value.id to it.index + 1 } }
+    val paused = remember(items) { items.filter { it.status == DownloadStatus.PAUSED } }
+    val failed = remember(items) { items.filter { it.status == DownloadStatus.FAILED } }
 
     if (items.isEmpty() && !showPulse) {
         DownloadsEmptyState(
@@ -339,7 +340,7 @@ internal fun DownloadsQueueContent(
                 items(queued, key = { it.id }) { item ->
                     UpNextRow(
                         item = item,
-                        position = queued.indexOf(item) + 1,
+                        position = queuedPositions[item.id] ?: 1,
                         isFirst = queued.firstOrNull()?.id == item.id,
                         isLast = queued.lastOrNull()?.id == item.id,
                         isSelected = item.id in state.selectedKeys,
