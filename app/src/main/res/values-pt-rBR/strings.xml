@@ -386,7 +386,7 @@
     <string name="about_license_text">O código-fonte deste projeto é licenciado sob a GNU General Public License v3.0 (GPLv3).\n\nOs nomes \"Samvex\" e \"Samvex Browser\", o logotipo, as capturas de tela e todos os elementos de marca relacionados são marcas registradas ou propriedade do autor e não são licenciados sob a GPL. O uso desses elementos exige permissão expressa do autor.</string>
     <string name="about_license_link_label">Ver a licença GPL v3.0 ↗</string>
     <string name="about_opensource_text">O código-fonte completo está disponível publicamente no GitHub. Contribuições, relatos de bugs e pedidos de recursos são bem-vindos.</string>
-    <string name="about_github_url">github.com/jhaiian/SamvexBrowser ↗</string>
+    <string name="about_github_url">github.com/samiiino/Browser- ↗</string>
     <string name="about_section_keep_android_open">KEEP ANDROID OPEN</string>
     <string name="about_keep_android_open_text">O Google está implementando uma verificação de identidade obrigatória para desenvolvedores que ameaça o sideload e os ecossistemas de apps independentes no Android, incluindo apps como este. Saiba mais e faça sua voz ser ouvida.</string>
     <string name="about_keep_android_open_url">keepandroidopen.org ↗</string>
@@ -749,7 +749,7 @@
     <string name="about_library_colorpicker_label">ColorPicker Compose</string>
     <string name="about_library_colorpicker_license">Apache License 2.0 ↗</string>
     <string name="about_library_colorpicker_usage">Fornece a roda de cores HSV e o controle de brilho do seletor de cores personalizado.</string>
-    <string name="about_linktree_url">jhaiian ↗</string>
+    <string name="about_linktree_url">samiiino ↗</string>
     <string name="open_in_app_dialog_title">Abrir no app?</string>
     <string name="open_in_app_dialog_message">%1$s quer abrir %2$s.</string>
     <string name="open_in_app_dialog_stay_here">Ficar aqui</string>

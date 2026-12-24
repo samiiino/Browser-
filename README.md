@@ -29,7 +29,7 @@ Samvex Browser's goal is to create an Android browser that does more while being
 
 Looking for a Firefox-based version with extension support? Check out [Samvex Gecko](https://github.com/jhaiian/ClintGecko), the official fork of Samvex Browser built on GeckoView.
 
-Built and maintained by **[@jhaiian](https://github.com/jhaiian)** — a solo developer from the Philippines 🇵🇭
+Built and maintained by **[@samiiino](https://github.com/samiiino)**
 
 ---
 

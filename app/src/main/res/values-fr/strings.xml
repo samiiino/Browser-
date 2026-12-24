@@ -386,7 +386,7 @@
     <string name="about_license_text">Le code source de ce projet est publié sous licence publique générale GNU v3.0 (GPLv3).\n\nLes noms «\u00A0Samvex\u00A0» et «\u00A0Samvex Browser\u00A0», le logo, les captures d\'écran et tous les éléments de marque associés sont des marques ou des biens propres à l\'auteur et ne sont pas couverts par la licence GPL. L\'utilisation de ces éléments nécessite l\'autorisation expresse de l\'auteur.</string>
     <string name="about_license_link_label">Voir la licence GPL v3.0 ↗</string>
     <string name="about_opensource_text">Le code source complet est disponible publiquement sur GitHub. Les contributions, les rapports de bugs et les demandes de fonctionnalités sont les bienvenus.</string>
-    <string name="about_github_url">github.com/jhaiian/SamvexBrowser \u2197</string>
+    <string name="about_github_url">github.com/samiiino/Browser- \u2197</string>
     <string name="about_section_keep_android_open">GARDONS ANDROID OUVERT</string>
     <string name="about_keep_android_open_text">Google déploie une obligation de vérification de l\'identité des développeurs qui menace le sideloading et les écosystèmes d\'applications indépendants sur Android, y compris des applications comme celle-ci. En savoir plus et faire entendre votre voix.</string>
     <string name="about_keep_android_open_url">keepandroidopen.org \u2197</string>
@@ -749,7 +749,7 @@
     <string name="about_library_colorpicker_label">ColorPicker Compose</string>
     <string name="about_library_colorpicker_license">Apache License 2.0 \u2197</string>
     <string name="about_library_colorpicker_usage">Alimente la roue chromatique TSV et le curseur de luminosité du sélecteur de couleurs personnalisé.</string>
-    <string name="about_linktree_url">jhaiian \u2197</string>
+    <string name="about_linktree_url">samiiino \u2197</string>
     <string name="open_in_app_dialog_title">Ouvrir dans l\'application\u00A0?</string>
     <string name="open_in_app_dialog_message">%1$s souhaite ouvrir %2$s.</string>
     <string name="open_in_app_dialog_stay_here">Rester ici</string>

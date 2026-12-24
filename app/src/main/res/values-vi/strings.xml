@@ -381,7 +381,7 @@
     <string name="about_license_text">Mã nguồn của dự án này được cấp phép theo Giấy phép Công cộng GNU phiên bản 3.0 (GPLv3).\n\nTên \"Samvex\" và \"Samvex Browser\", logo, ảnh chụp màn hình và mọi tài sản thương hiệu liên quan là nhãn hiệu hoặc tài sản độc quyền của tác giả và không được cấp phép theo GPL. Việc sử dụng các tài sản này cần có sự cho phép rõ ràng từ tác giả.</string>
     <string name="about_license_link_label">Xem giấy phép GPL v3.0 ↗</string>
     <string name="about_opensource_text">Toàn bộ mã nguồn được công khai trên GitHub. Chúng tôi hoan nghênh đóng góp, báo cáo lỗi và đề xuất tính năng.</string>
-    <string name="about_github_url">github.com/jhaiian/SamvexBrowser \u2197</string>
+    <string name="about_github_url">github.com/samiiino/Browser- \u2197</string>
     <string name="about_section_keep_android_open">HÃY GIỮ ANDROID MỞ</string>
     <string name="about_keep_android_open_text">Google đang triển khai yêu cầu xác minh danh tính nhà phát triển bắt buộc, đe dọa việc cài ứng dụng ngoài kho (sideloading) và các hệ sinh thái ứng dụng độc lập trên Android, bao gồm cả những ứng dụng như thế này. Tìm hiểu thêm và lên tiếng cùng chúng tôi.</string>
     <string name="about_keep_android_open_url">keepandroidopen.org \u2197</string>
@@ -744,7 +744,7 @@
     <string name="about_library_colorpicker_label">ColorPicker Compose</string>
     <string name="about_library_colorpicker_license">Apache License 2.0 \u2197</string>
     <string name="about_library_colorpicker_usage">Vận hành bánh xe màu HSV và thanh trượt độ sáng trong bộ chọn màu tùy chỉnh.</string>
-    <string name="about_linktree_url">jhaiian \u2197</string>
+    <string name="about_linktree_url">samiiino \u2197</string>
     <string name="open_in_app_dialog_title">Mở trong ứng dụng?</string>
     <string name="open_in_app_dialog_message">%1$s muốn mở %2$s.</string>
     <string name="open_in_app_dialog_stay_here">Ở lại đây</string>

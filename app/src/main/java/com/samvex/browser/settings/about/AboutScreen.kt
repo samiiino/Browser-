@@ -28,7 +28,7 @@ import com.samvex.browser.settings.common.SettingsScreenScaffold
 import com.samvex.browser.ui.theme.SamvexColors
 import com.samvex.browser.ui.theme.LocalSamvexColors
 
-private const val AUTHOR_URL = "https://linktr.ee/jhaiian"
+private const val AUTHOR_URL = "https://github.com/samiiino"
 private const val GITHUB_URL = "https://github.com/samiiino/Browser-"
 private const val KEEP_ANDROID_OPEN_URL = "https://keepandroidopen.org"
 private const val DISCORD_URL = "https://discord.gg/4kUe4yPQ32"
