@@ -19,7 +19,7 @@ val buildAbis = onlyAbi?.let { listOf(it) } ?: allAbis
 val skipMinify = providers.gradleProperty("skipMinify").isPresent
 
 android {
-    namespace = "com.jhaiian.clint"
+    namespace = "com.samvex.browser"
     compileSdk {
         version = release(37) {
             minorApiLevel = 2
@@ -27,7 +27,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.jhaiian.clint"
+        applicationId = "com.samvex.browser"
         minSdk = 26
         targetSdk = 37
         versionCode = 51

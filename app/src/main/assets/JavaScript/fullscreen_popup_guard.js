@@ -1,6 +1,6 @@
 (function() {
-    if (window.__clintFsPopupGuardInstalled) return;
-    window.__clintFsPopupGuardInstalled = true;
+    if (window.__samvexFsPopupGuardInstalled) return;
+    window.__samvexFsPopupGuardInstalled = true;
 
     function isFullscreen() {
         return !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);

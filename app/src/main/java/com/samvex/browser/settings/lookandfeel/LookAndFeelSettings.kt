@@ -1,0 +1,112 @@
+package com.samvex.browser.settings.lookandfeel
+
+import com.samvex.browser.ui.icons.SamvexIcons
+
+import androidx.compose.material.icons.Icons
+import com.samvex.browser.R
+import com.samvex.browser.appicon.AppIcon
+import com.samvex.browser.settings.common.SettingSpec
+import com.samvex.browser.settings.common.SettingsGroupSpec
+import com.samvex.browser.ui.theme.ACCENT_OPTIONS
+
+object LookAndFeelSettings {
+    private val TAB_BAR_POSITIONS = listOf(R.string.tab_bar_position_follow, R.string.address_bar_position_top, R.string.address_bar_position_bottom)
+
+    val APP_LANGUAGE = SettingSpec(R.string.pref_language_title, SamvexIcons.Translate, keywords = listOf(R.string.language_system))
+    val THEME = SettingSpec(
+        R.string.pref_app_theme_title, SamvexIcons.Palette, R.string.pref_app_theme_summary,
+        listOf(R.string.theme_system, R.string.theme_light, R.string.theme_dark)
+    )
+    val ACCENT = SettingSpec(R.string.pref_accent_color_title, SamvexIcons.Brush, keywords = ACCENT_OPTIONS.map { it.titleRes })
+    val CUSTOM_THEMES = SettingSpec(R.string.custom_themes_title, SamvexIcons.ColorLens, R.string.custom_themes_row_summary)
+    val SURFACE_INTENSITY = SettingSpec(
+        R.string.pref_surface_intensity_title, SamvexIcons.Contrast,
+        keywords = listOf(
+            R.string.surface_intensity_pure, R.string.surface_intensity_soft, R.string.surface_intensity_strong,
+            R.string.surface_intensity_no_tint, R.string.surface_intensity_amoled_no_tint
+        )
+    )
+    val WEB_FOLLOW_APP_THEME = SettingSpec(R.string.pref_web_follow_app_theme_title, SamvexIcons.Web, R.string.pref_web_follow_app_theme_summary)
+    val APP_ICON = SettingSpec(
+        R.string.pref_app_icon_title, SamvexIcons.Apps, R.string.pref_app_icon_summary,
+        AppIcon.entries.map { it.titleRes }
+    )
+    val ADDRESS_BAR_POSITION = SettingSpec(
+        R.string.pref_address_bar_position_title, SamvexIcons.WebAsset,
+        keywords = listOf(R.string.address_bar_position_top, R.string.address_bar_position_bottom, R.string.address_bar_position_split)
+    )
+    val SCROLL_HIDE_MODE = SettingSpec(
+        R.string.pref_nested_scroll_title, SamvexIcons.SwapVert,
+        keywords = listOf(R.string.nested_scroll_off, R.string.nested_scroll_search_bar, R.string.nested_scroll_nav_bar, R.string.nested_scroll_both)
+    )
+    val SHOW_HOME_BUTTON = SettingSpec(
+        R.string.pref_show_home_button_title, SamvexIcons.Home, R.string.pref_show_home_button_summary,
+        keywords = listOf(R.string.home, R.string.new_tab, R.string.new_tab_in_group, R.string.leading_action_new_tab_grouped, R.string.refresh)
+    )
+    val HOME_BUTTON_RIGHT = SettingSpec(R.string.pref_home_button_right_title, SamvexIcons.PanTool, R.string.pref_home_button_right_summary)
+    val STRIP_URL_SCHEME = SettingSpec(
+        R.string.pref_strip_url_scheme_title, SamvexIcons.Link, R.string.pref_strip_url_scheme_summary,
+        keywords = listOf(R.string.url_display_domain, R.string.url_display_simple, R.string.url_display_full)
+    )
+    val TOOLBAR_CUSTOMIZATION = SettingSpec(
+        R.string.toolbar_customization_title, SamvexIcons.Reorder, R.string.toolbar_customization_settings_summary,
+        listOf(
+            R.string.toolbar_customization_top_section, R.string.toolbar_customization_bottom_section,
+            R.string.toolbar_customization_tab_counter, R.string.profiles_toolbar_button, R.string.toolbar_customization_add_action,
+            R.string.toolbar_customization_compact, R.string.toolbar_customization_labels, R.string.toolbar_customization_bottom_position,
+            R.string.homepage_search_shape_title, R.string.homepage_shape_pill, R.string.homepage_shape_rounded, R.string.homepage_shape_square,
+            R.string.toolbar_customization_progress_title, R.string.toolbar_customization_progress_classic, R.string.toolbar_customization_progress_squiggle
+        )
+    )
+    val TAB_STRIP = SettingSpec(R.string.pref_tab_strip_title, SamvexIcons.Tab, R.string.pref_tab_strip_summary)
+    val TAB_STRIP_POSITION = SettingSpec(R.string.pref_tab_strip_position_title, SamvexIcons.VerticalAlignTop, keywords = TAB_BAR_POSITIONS)
+    val TAB_GROUPS = SettingSpec(R.string.pref_tab_groups_title, SamvexIcons.Workspaces, R.string.pref_tab_groups_summary)
+    val TAB_GROUP_BAR_POSITION = SettingSpec(R.string.pref_tab_group_bar_position_title, SamvexIcons.Layers, keywords = TAB_BAR_POSITIONS)
+    val TAB_GROUP_BAR_STYLE = SettingSpec(R.string.gbar_title, SamvexIcons.Palette, R.string.gbar_summary)
+    val MENU_STYLE = SettingSpec(
+        R.string.pref_menu_style_title, SamvexIcons.MoreVert,
+        keywords = listOf(R.string.menu_style_bottom_sheet, R.string.menu_style_popup)
+    )
+    val MENU_REMEMBER_SCROLL = SettingSpec(R.string.pref_menu_remember_scroll_title, SamvexIcons.SwapVert, R.string.pref_menu_remember_scroll_summary)
+    val MENU_CUSTOMIZATION = SettingSpec(
+        R.string.menu_customization_title, SamvexIcons.Reorder, R.string.menu_customization_settings_summary,
+        listOf(
+            R.string.menu_customization_grid_columns, R.string.menu_customization_density,
+            R.string.menu_customization_show_header, R.string.menu_customization_grid_labels, R.string.menu_customization_show_nav_bar,
+            R.string.menu_customization_nav_bar, R.string.menu_section_grid, R.string.menu_section_toggles,
+            R.string.menu_section_hidden
+        )
+    )
+    val HIDE_STATUS_BAR = SettingSpec(R.string.hide_status_bar, SamvexIcons.Fullscreen, R.string.hide_status_bar_summary)
+    val HIDE_SYSTEM_NAVIGATION = SettingSpec(R.string.hide_system_navigation, SamvexIcons.Fullscreen, R.string.hide_system_navigation_summary)
+    val EXIT_CONFIRMATION = SettingSpec(
+        R.string.exit_confirmation_title, SamvexIcons.Close,
+        keywords = listOf(R.string.exit_confirmation_off, R.string.exit_confirmation_toast, R.string.exit_confirmation_dialog)
+    )
+    val BACK_CLOSE_TAB = SettingSpec(
+        R.string.back_close_tab_title, SamvexIcons.Tab,
+        keywords = listOf(R.string.back_close_tab_opener, R.string.back_close_tab_any, R.string.back_close_tab_never)
+    )
+    val BACK_RETURN_HOME = SettingSpec(R.string.back_return_home_title, SamvexIcons.Home, R.string.back_return_home_summary)
+    val POPUP_ALERT_STYLE = SettingSpec(
+        R.string.pref_popup_alert_style_title, SamvexIcons.Layers,
+        keywords = listOf(R.string.popup_alert_style_dialog, R.string.popup_alert_style_snackbar)
+    )
+    val POPUP_QUIVER_GUARD_FIRST = SettingSpec(R.string.pref_popup_quiver_guard_first_title, SamvexIcons.Shield, R.string.pref_popup_quiver_guard_first_summary)
+
+    val LANGUAGE = SettingsGroupSpec(R.string.pref_category_language, APP_LANGUAGE)
+    val APPEARANCE = SettingsGroupSpec(R.string.pref_category_appearance, THEME, ACCENT, CUSTOM_THEMES, SURFACE_INTENSITY, WEB_FOLLOW_APP_THEME, APP_ICON)
+    val ADDRESS_BAR = SettingsGroupSpec(
+        R.string.pref_category_address_bar,
+        ADDRESS_BAR_POSITION, SCROLL_HIDE_MODE, SHOW_HOME_BUTTON, HOME_BUTTON_RIGHT, STRIP_URL_SCHEME, TOOLBAR_CUSTOMIZATION
+    )
+    val TABS = SettingsGroupSpec(R.string.pref_category_tabs, TAB_STRIP, TAB_STRIP_POSITION, TAB_GROUPS, TAB_GROUP_BAR_POSITION, TAB_GROUP_BAR_STYLE)
+    val MENU = SettingsGroupSpec(R.string.menu, MENU_STYLE, MENU_REMEMBER_SCROLL, MENU_CUSTOMIZATION)
+    val FULLSCREEN = SettingsGroupSpec(R.string.pref_category_fullscreen, HIDE_STATUS_BAR, HIDE_SYSTEM_NAVIGATION)
+    val NAVIGATION = SettingsGroupSpec(
+        R.string.pref_category_navigation,
+        EXIT_CONFIRMATION, BACK_CLOSE_TAB, BACK_RETURN_HOME, POPUP_ALERT_STYLE, POPUP_QUIVER_GUARD_FIRST
+    )
+
+    val groups = listOf(LANGUAGE, APPEARANCE, ADDRESS_BAR, TABS, MENU, FULLSCREEN, NAVIGATION)
+}

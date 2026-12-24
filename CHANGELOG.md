@@ -1,12 +1,12 @@
 # Changelog
 
-All notable changes to Clint Browser are documented here.
+All notable changes to Samvex Browser are documented here.
 
 ---
 
 # v1.3.0
 
-Clint can now find every file on a web page for you. The new Grabber lets you scan a page, pick what you want, and download it all at once. Downloads are also faster and steadier.
+Samvex can now find every file on a web page for you. The new Grabber lets you scan a page, pick what you want, and download it all at once. Downloads are also faster and steadier.
 
 ---
 
@@ -19,7 +19,7 @@ Ever been on a page full of pictures, PDFs, or videos and wished you could grab 
 - **Scan depth** goes from 1 to 3. Depth 1 reads just the page. Deeper scans also follow links to other pages on the same website, up to 50 pages.
 - Choose what to look for with the file type chips: **Videos**, **Subtitles**, **Audio**, **Images**, **Documents**, **Compressed**, and **Programs** are on by default, and **Torrents**, **Other files**, **All files**, and **Custom** are one tap away. With **Custom**, you type your own file extensions, like `pdf, mp4, zip`.
 - Files are grouped by type, and you can collapse each group. You can turn grouping off, search by name or address, and sort by page order, name, or size.
-- Clint checks file sizes in the background, so you can set a **Minimum size** and see about how much you're about to download. Files with an unknown size always stay visible.
+- Samvex checks file sizes in the background, so you can set a **Minimum size** and see about how much you're about to download. Files with an unknown size always stay visible.
 - Files you already downloaded are marked, and **Hide downloaded files** keeps them out of your way.
 - Show the results as a list or a grid, in the same sizes as your Downloads library, and turn on **Show full file names** when names get cut off.
 - Tap a file to **Preview** it, select it, copy or share its link, or open it in a new tab. You can preview images (including SVG), videos, audio, and subtitles. In the image viewer, pinch to zoom and swipe to move between pictures.
@@ -32,9 +32,9 @@ Ever been on a page full of pictures, PDFs, or videos and wished you could grab 
 
 ## Improvements
 
-- Downloads are faster. They start with more connections, add more only while the speed really goes up, and stop as soon as it doesn't. Clint also writes to the file in the background, so saving doesn't slow the download down.
-- Downloads are steadier. Clint now double checks a server that sends the whole file but can still send parts, so more downloads can be paused and resumed. Stalled connections wait a little longer before Clint reconnects, and downloads that can't be resumed retry at the interval you set instead of waiting longer each time.
-- New download button on the Downloads screen. Copy a link, tap it, and Clint starts downloading from your clipboard. If there's no link in your clipboard, it tells you.
+- Downloads are faster. They start with more connections, add more only while the speed really goes up, and stop as soon as it doesn't. Samvex also writes to the file in the background, so saving doesn't slow the download down.
+- Downloads are steadier. Samvex now double checks a server that sends the whole file but can still send parts, so more downloads can be paused and resumed. Stalled connections wait a little longer before Samvex reconnects, and downloads that can't be resumed retry at the interval you set instead of waiting longer each time.
+- New download button on the Downloads screen. Copy a link, tap it, and Samvex starts downloading from your clipboard. If there's no link in your clipboard, it tells you.
 (Thanks to @anonymous-shanks for suggesting this [#32](https://github.com/jhaiian/ClintGecko/issues/32))
 - The **Find on this page** suggestion now lives with the other options in Settings › Browser › Suggestions.
 
@@ -48,26 +48,26 @@ A quick follow-up to v1.2.8. Custom Tabs can do a lot more now, and downloads re
 
 ## Improvements
 
-- Custom Tabs, the pages other apps open inside Clint, now handle downloads, file uploads, and fullscreen video. They also have a **Desktop site** option, and Clint remembers your choice for each site. Before, these were missing or did nothing.
+- Custom Tabs, the pages other apps open inside Samvex, now handle downloads, file uploads, and fullscreen video. They also have a **Desktop site** option, and Samvex remembers your choice for each site. Before, these were missing or did nothing.
 - Media Capture now has a **Play** action at the top of a detected video's menu. It replaces **Stream** and **Preview**, which did almost the same thing.
 - The Play with Lucky button is gone from the video player's overlay. You can still use it from Media Capture, the download dialog, your finished downloads, and the video link menu.
 - Flick down on the browser menu, the link and image long-press menus, and Recently closed to close them with a quick flick.
 - Settings now remembers where you were scrolled, both in the main list and inside each page.
-(Thanks to @kochurmatha-cpu for suggesting this [#141](https://github.com/jhaiian/ClintBrowser/issues/141))
+(Thanks to @kochurmatha-cpu for suggesting this [#141](https://github.com/samiiino/Browser-/issues/141))
 - New **Remember menu scroll position** in Settings › Look and feel. Turn it on to reopen the browser menu where you left off instead of at the top.
 - Adding a page to your homepage favorites now fills in the page's icon, so the preview in the dialog matches what you'll get.
-- Downloads now tell Android how much they've transferred, so Android is less likely to move them to a slower background job when you leave Clint.
-(Thanks to @DarkHorse313 for reporting this [#136](https://github.com/jhaiian/ClintBrowser/issues/136))
+- Downloads now tell Android how much they've transferred, so Android is less likely to move them to a slower background job when you leave Samvex.
+(Thanks to @DarkHorse313 for reporting this [#136](https://github.com/samiiino/Browser-/issues/136))
 (Thanks to @poookiekun for reporting this [#121](https://github.com/jhaiian/ClintGecko/issues/121))
 - Tabs that open in the background are now paused as soon as they start loading, which saves battery and memory.
-- Added **Buy Me a Coffee** to the Support Clint page.
+- Added **Buy Me a Coffee** to the Support Samvex page.
 - New **Christmas** and **Doomsday** options for the **App Icon** in Settings › Look and feel, each with its own icon color. Your launcher may take a few seconds to show the new icon.
 
 ---
 
 ## Bug Fixes
 
-- Fixed downloads from servers that can resume but don't say so being treated as unable to resume. Clint now asks for the file in a way those servers answer, so they can be paused and resumed.
+- Fixed downloads from servers that can resume but don't say so being treated as unable to resume. Samvex now asks for the file in a way those servers answer, so they can be paused and resumed.
 - Fixed downloads that can't be resumed waiting up to an hour after the connection went quiet. They now reconnect after two minutes, the speed drops to zero while nothing arrives, and a stalled download shows a clear message if it still can't continue.
 (Thanks to @sankhababu21 for reporting this [#109](https://github.com/jhaiian/ClintGecko/issues/109))
 
@@ -75,7 +75,7 @@ A quick follow-up to v1.2.8. Custom Tabs can do a lot more now, and downloads re
 
 # v1.2.8
 
-This update took a lot longer than usual, and here's why: I rewrote the whole codebase to make it more organized and easier to read. Settings, downloads, tabs, themes, and more now each live in one place instead of being spread around, and I removed code that nothing used anymore. It shouldn't look any different, but it makes Clint much quicker and safer for me to fix and add things to from now on. There's plenty of new stuff on top of that, so read on!
+This update took a lot longer than usual, and here's why: I rewrote the whole codebase to make it more organized and easier to read. Settings, downloads, tabs, themes, and more now each live in one place instead of being spread around, and I removed code that nothing used anymore. It shouldn't look any different, but it makes Samvex much quicker and safer for me to fix and add things to from now on. There's plenty of new stuff on top of that, so read on!
 
 ---
 
@@ -91,9 +91,9 @@ So yeah, one quick favor, guys: go wish her a happy birthday on Instagram!
 
 ### Home Screen Widgets
 
-Clint now has widgets! Long press your home screen, pick **Clint**, and add the ones you like. They use your Clint theme and accent color, and they switch between light and dark with your phone.
+Samvex now has widgets! Long press your home screen, pick **Samvex**, and add the ones you like. They use your Samvex theme and accent color, and they switch between light and dark with your phone.
 
-- **Search bar** lets you search or type an address without opening Clint first. There's a wider **Search bar with actions** too, with voice search and new Incognito tab buttons.
+- **Search bar** lets you search or type an address without opening Samvex first. There's a wider **Search bar with actions** too, with voice search and new Incognito tab buttons.
 - **Bookmarks** shows your bookmarks, your homepage favorites, or one bookmark folder, as a list or a grid. Every widget you add gets its own source and layout.
 - **Downloads** shows your active downloads with their progress and speed. You can pause or resume a download, or open its folder, right from the widget.
 - **Quick actions** opens a new tab, a new Incognito tab, Downloads, Bookmarks, or History with one tap.
@@ -111,17 +111,17 @@ Shortcuts are a lot more like real apps now.
 - **Open other sites separately** keeps a frameless shortcut on its own website. Links to other sites open in a separate view you can close.
 - The icon editor lets you pick your own image, the shape (Auto, Circle, or Square), a background color, the padding, or a letter icon. You'll find it in **Create a Shortcut** and in the Shortcut Manager.
 - A **Profile badge** adds a dot in the profile's color, so shortcuts for the same site in different profiles are easy to tell apart.
-- Share a link or some text to **Clint Shortcuts** from any app and pick a shortcut to send it to. If the site has a share page, Clint uses it. You can also set your own **Share address** for a shortcut.
-- Your most used shortcuts show up when you long press the Clint icon, along with **New tab** and **New incognito tab**.
+- Share a link or some text to **Samvex Shortcuts** from any app and pick a shortcut to send it to. If the site has a share page, Samvex uses it. You can also set your own **Share address** for a shortcut.
+- Your most used shortcuts show up when you long press the Samvex icon, along with **New tab** and **New incognito tab**.
 (Thanks to @DR-D-RGB for suggesting the New tab and New incognito tab options [#115](https://github.com/jhaiian/ClintGecko/issues/115))
 
 #### Custom Settings
 
-Every shortcut now has its own **Custom settings**. They only apply while that shortcut is open, and everything else follows your Clint settings.
+Every shortcut now has its own **Custom settings**. They only apply while that shortcut is open, and everything else follows your Samvex settings.
 
 - **Display:** site version (mobile or desktop), user agent, website theme, screen orientation, text size, full screen, keep screen on, and splash screen.
 - **Behavior:** always open the start page, open matching links from other apps in the shortcut, turn off pull to refresh, background playback, and separate notifications under the shortcut's name.
-(Thanks to @llN0VAll for suggesting the start page option [#140](https://github.com/jhaiian/ClintBrowser/issues/140))
+(Thanks to @llN0VAll for suggesting the start page option [#140](https://github.com/samiiino/Browser-/issues/140))
 - **Privacy and blocking:** require unlock, block screenshots, allow blocked sites, turn off Quiver Guard, and skip Data Saver.
 
 #### Shortcut Manager
@@ -138,9 +138,9 @@ Every shortcut now has its own **Custom settings**. They only apply while that s
 New **Play with Lucky** button to send a video to [Lucky](https://github.com/jhaiian/Lucky), the video player from the same developer.
 
 - You'll find it in Media Capture and its video preview, the download dialog, your finished video downloads, and when you long press a video link.
-- Clint sends the link, the page title, your user agent, the referer, cookies, the request headers, and where you are in the video, so Lucky plays it the same way the page did.
-- If Lucky isn't installed, the button tells you what Lucky offers and links to the download. If your version of Lucky is too old to open the video, Clint asks you to update it.
-- If Media Capture hasn't found a stream for the video yet, Clint tells you to let it play for a moment and try again.
+- Samvex sends the link, the page title, your user agent, the referer, cookies, the request headers, and where you are in the video, so Lucky plays it the same way the page did.
+- If Lucky isn't installed, the button tells you what Lucky offers and links to the download. If your version of Lucky is too old to open the video, Samvex asks you to update it.
+- If Media Capture hasn't found a stream for the video yet, Samvex tells you to let it play for a moment and try again.
 
 ---
 
@@ -168,9 +168,9 @@ The Block List Project stopped updating its lists, so Website Blocker now uses t
 - **Abuse**, **Crypto**, **Drugs**, **Fraud**, **Phishing**, **Ransomware**, **Redirect**, **Torrent**, and **Tracking** are no longer offered, since they have no HaGeZi equivalent.
 - Your categories were turned off and the old lists were removed. Turn on the ones you want and tap **Apply** to download the new lists. Until then, nothing from the old lists is blocked.
 - Websites you added yourself are kept, and they start blocking again when you tap **Apply**.
-- You'll see a message explaining all of this the first time you open Clint after updating.
+- You'll see a message explaining all of this the first time you open Samvex after updating.
 
-(Thanks to @slavaolesik for reporting this [#108](https://github.com/jhaiian/ClintGecko/issues/108) [#139](https://github.com/jhaiian/ClintBrowser/issues/139))
+(Thanks to @slavaolesik for reporting this [#108](https://github.com/jhaiian/ClintGecko/issues/108) [#139](https://github.com/samiiino/Browser-/issues/139))
 
 ---
 
@@ -205,10 +205,10 @@ Quiver Guard has its own look now, instead of sharing the Website Blocker's layo
 - **Clear data on exit** now also clears your recently closed tabs.
 - **Delete browsing data** now closes the tabs it deletes without adding them to Recently closed or offering Undo.
 - Exporting your bookmarks as a SQLite file now only includes the bookmarks of the profile you're using.
-- Clint no longer saves favicons from Incognito pages on your device.
+- Samvex no longer saves favicons from Incognito pages on your device.
 - The updater now rejects failed downloads and files that aren't a valid APK, including a copy it saved earlier.
 - Deleting a userscript now also deletes the values it saved.
-- New **Exit Clint** in the browser menu. It pauses your downloads, stops background playback, closes all of Clint, and clears your data first if **Clear data on exit** is on.
+- New **Exit Samvex** in the browser menu. It pauses your downloads, stops background playback, closes all of Samvex, and clears your data first if **Clear data on exit** is on.
 (Thanks to @rdx011 for suggesting this [#98](https://github.com/jhaiian/ClintGecko/issues/98))
 - New **Keep image colors** option in Settings › Accessibility. It keeps images and videos in their original colors while a website color mode is on. It's off by default.
 (Thanks to @RENBOWS for suggesting this [#103](https://github.com/jhaiian/ClintGecko/issues/103))
@@ -221,7 +221,7 @@ Quiver Guard has its own look now, instead of sharing the Website Blocker's layo
 
 - Updated Privacy Policy and Terms of Service.
 
-I added the widgets, the new shortcut features, Play with Lucky, the app icon, and the HaGeZi lists to the Privacy Policy. The big ones are what widgets show on your home screen, where anyone who sees your screen can read it, that text you share to a shortcut goes to that shortcut's website, and that Play with Lucky passes the video's link, cookies, and headers to the Lucky app, so I explained why you should only send videos you're okay sharing with it. I also noted that live updates are now off by default, that Exit Clint works with Clear data on exit, and what that setting deletes. The Terms of Service now has sections for Lucky and for shortcuts and widgets. As always, nothing leaves your device except what each feature needs to work.
+I added the widgets, the new shortcut features, Play with Lucky, the app icon, and the HaGeZi lists to the Privacy Policy. The big ones are what widgets show on your home screen, where anyone who sees your screen can read it, that text you share to a shortcut goes to that shortcut's website, and that Play with Lucky passes the video's link, cookies, and headers to the Lucky app, so I explained why you should only send videos you're okay sharing with it. I also noted that live updates are now off by default, that Exit Samvex works with Clear data on exit, and what that setting deletes. The Terms of Service now has sections for Lucky and for shortcuts and widgets. As always, nothing leaves your device except what each feature needs to work.
 - Rewrote the whole codebase so it's more organized and easier to read. That's the main reason this update took so long. It also fixed a few bugs along the way, and it makes future updates quicker and safer to make.
 
 ---
@@ -241,9 +241,9 @@ I added the widgets, the new shortcut features, Play with Lucky, the app icon, a
 ## Bug Fixes
 
 - Fixed Live updates on Android 16 phones that only have part of the Live Updates support. They work there now. v1.2.7-r2 only hid the setting on those phones.
-- Fixed Cloudflare and other bot checks flagging Clint as tampered with. Clint's own scripts no longer run inside captcha and challenge frames. Your userscripts still follow their own match rules.
+- Fixed Cloudflare and other bot checks flagging Samvex as tampered with. Samvex's own scripts no longer run inside captcha and challenge frames. Your userscripts still follow their own match rules.
 (Thanks to @rdx011 for reporting this [#101](https://github.com/jhaiian/ClintGecko/issues/101))
-- Fixed websites being able to use Clint's userscript bridge directly. Pages could make requests with your cookies, read the values your scripts saved, start downloads, and post notifications. Now every userscript gets its own secret key, saved values stay with their script, and requests only go to the page's own site and the hosts a script lists with `@connect`. Clipboard reads need the site's clipboard permission, and notification prompts use the page's real address.
+- Fixed websites being able to use Samvex's userscript bridge directly. Pages could make requests with your cookies, read the values your scripts saved, start downloads, and post notifications. Now every userscript gets its own secret key, saved values stay with their script, and requests only go to the page's own site and the hosts a script lists with `@connect`. Clipboard reads need the site's clipboard permission, and notification prompts use the page's real address.
 - Fixed Quiver Guard replacing a working filter list with a web page, like a Wi-Fi login page or an error page, when a download or update got one by mistake. Those files are now rejected.
 - Fixed a crash that could happen when Website Blocker's lists were rebuilt while a page was loading.
 - Fixed Website Blocker asking to rebuild at the wrong times. It now asks after you remove or re-download a list or change your own websites, and not when nothing changed. A list that failed to download can be turned off, and the screen refreshes when you come back to it.
@@ -262,10 +262,10 @@ I added the widgets, the new shortcut features, Play with Lucky, the app icon, a
 - Fixed opening a shortcut for the tab you're already looking at switching to that tab again.
 - Fixed the list card in the browser menu looking washed out in dark themes.
 - Fixed the toolbars and address bar looking flat with Material You's soft tint and the pure background.
-- Fixed Clint crashing when you installed a large userscript. Big scripts now install, and if one can't be installed you get an error instead of a crash.
-(Thanks to @sf467 for reporting this [#134](https://github.com/jhaiian/ClintBrowser/issues/134))
+- Fixed Samvex crashing when you installed a large userscript. Big scripts now install, and if one can't be installed you get an error instead of a crash.
+(Thanks to @sf467 for reporting this [#134](https://github.com/samiiino/Browser-/issues/134))
 - Fixed the page jittering when you held a scroll while the toolbar was hiding.
-(Thanks to @kochurmatha-cpu for reporting this [#142](https://github.com/jhaiian/ClintBrowser/issues/142))
+(Thanks to @kochurmatha-cpu for reporting this [#142](https://github.com/samiiino/Browser-/issues/142))
 
 ---
 
@@ -288,7 +288,7 @@ This is a small emergency update for v1.2.7. It fixes a problem you reported rig
 
 ## Bug Fixes
 
-- Fixed Clint crashing when a download started on some Android 16 phones. Those phones only have part of the Live Updates support, so Clint now checks for it first and uses a normal download notification when it's missing. The **Live updates** setting is hidden on those phones too.
+- Fixed Samvex crashing when a download started on some Android 16 phones. Those phones only have part of the Live Updates support, so Samvex now checks for it first and uses a normal download notification when it's missing. The **Live updates** setting is hidden on those phones too.
 (Thanks to @cabinz3q for reporting this [#91](https://github.com/jhaiian/ClintGecko/issues/91))
 
 ---
@@ -302,11 +302,11 @@ Today, November 24, 2026, marks the anniversary of the premiere of Hawkeye, my f
 - **[Kate](https://github.com/jhaiian/Kate)** – An open-source local music player with synced lyrics and customizable themes.
 - **[Lucky](https://github.com/jhaiian/Lucky)** – An Android video player built with Rust, featuring motion interpolation.
 
-I engineered both of them, and both support Clint themes!
+I engineered both of them, and both support Samvex themes!
 
 Lucky is still in early development, but frick it, I'm releasing it today as well.
 
-As for Clint, read the full changelog below!
+As for Samvex, read the full changelog below!
 
 ---
 
@@ -314,15 +314,15 @@ As for Clint, read the full changelog below!
 
 ### Video Player
 
-Clint now has its own video player! It works with videos on almost any website.
+Samvex now has its own video player! It works with videos on almost any website.
 
-- Tap a website's fullscreen button and the video opens in Clint's player instead. If you'd rather use the site's own player, turn off **Use for website fullscreen**.
-- A small floating bar shows up over videos with **Pop-up player**, **Fullscreen**, and a close button. You can use it to open any video in Clint's player, even when the site's fullscreen button doesn't work.
+- Tap a website's fullscreen button and the video opens in Samvex's player instead. If you'd rather use the site's own player, turn off **Use for website fullscreen**.
+- A small floating bar shows up over videos with **Pop-up player**, **Fullscreen**, and a close button. You can use it to open any video in Samvex's player, even when the site's fullscreen button doesn't work.
 - The player has a seek bar, play and pause, skip back and forward, playback speed from 0.25x to 3x, screen fit (Fit, Stretch, Zoom, Original, 16:9, and 4:3), lock controls, rotate screen, pop-up player, and play in background. Live streams show a **LIVE** badge.
 - Swipe the left side to change the brightness, the right side to change the volume, or across the screen to seek.
 - Double-tap the left or right side to skip back or forward, and press and hold to play at 2x until you let go.
 - If Media Capture found other qualities or audio tracks for the video, you can switch between them right from the player. Subtitles that come with the video can be turned on and off too.
-- Clint remembers the screen fit you picked.
+- Samvex remembers the screen fit you picked.
 - The screen stays on while a video is playing.
 - **Auto picture-in-picture** keeps a fullscreen video playing in a small window when you leave the app. The window has skip back, play and pause, and skip forward buttons, and the video fills the whole window.
 - Switching to another tab closes the player.
@@ -341,7 +341,7 @@ Everything is in the new **Video player** page in Settings › Browser.
 - **Hide controls after** 2, 4, 6, or 10 seconds.
 - **Theme-colored icons** tints the player icons with your accent color instead of white.
 
-(Thanks to @Woallin, @xmiseggs, @meishah, and @gigisforza70 for suggesting this [#14](https://github.com/jhaiian/ClintGecko/issues/14) [#38](https://github.com/jhaiian/ClintGecko/issues/38) [#85](https://github.com/jhaiian/ClintGecko/issues/85) [#72](https://github.com/jhaiian/ClintBrowser/issues/72))
+(Thanks to @Woallin, @xmiseggs, @meishah, and @gigisforza70 for suggesting this [#14](https://github.com/jhaiian/ClintGecko/issues/14) [#38](https://github.com/jhaiian/ClintGecko/issues/38) [#85](https://github.com/jhaiian/ClintGecko/issues/85) [#72](https://github.com/samiiino/Browser-/issues/72))
 
 ---
 
@@ -379,7 +379,7 @@ The browser menu got a full redesign.
 - A live preview of your menu at the top. Tap the arrows to see it fullscreen.
 - Your old order and hidden items carry over.
 
-(Thanks to @Subbarao6338 and @super585 for suggesting this [#69](https://github.com/jhaiian/ClintGecko/issues/69) [#81](https://github.com/jhaiian/ClintBrowser/issues/81))
+(Thanks to @Subbarao6338 and @super585 for suggesting this [#69](https://github.com/jhaiian/ClintGecko/issues/69) [#81](https://github.com/samiiino/Browser-/issues/81))
 
 ---
 
@@ -399,7 +399,7 @@ New **Customize Toolbar** page in Settings › Look and feel.
 (Thanks to @RENBOWS for suggesting this [#77](https://github.com/jhaiian/ClintGecko/issues/77))
 - **Search bar shape** moved here. It's used by the address bar, the search screen, and the homepage.
 
-Compact bars, button labels, and the bottom row need a restart. Clint asks first, and if you pick **Later** it restarts when you leave the page.
+Compact bars, button labels, and the bottom row need a restart. Samvex asks first, and if you pick **Later** it restarts when you leave the page.
 
 ---
 
@@ -481,9 +481,9 @@ Suggestions now have their own page in Settings › Browser › Suggestions.
 
 ### Find in Page
 
-Clint now has Find in page!
+Samvex now has Find in page!
 
-- Open it from the menu, the text selection menu, or the bottom bar if you add it there. When you type in the address bar, Clint also offers to find that text on the current page.
+- Open it from the menu, the text selection menu, or the bottom bar if you add it there. When you type in the address bar, Samvex also offers to find that text on the current page.
 - Every match is highlighted, and small markers on the right edge show where the matches are on the page.
 - Search options for **Match case**, **Whole word**, **Links only**, and **Regex**.
 - **Results** shows every match in a list with the text around it. Tap one to jump to it.
@@ -498,9 +498,9 @@ New **Find in page** page in Settings › Browser.
 - **Match markers on the edge**, **Remember search options**, and **Suggest in the address bar**.
 - **Save recent searches** and **Clear recent searches**. Nothing is saved in private tabs.
 
-(Thanks to @NielSync and @rayfonz for suggesting this [#90](https://github.com/jhaiian/ClintBrowser/issues/90) [#113](https://github.com/jhaiian/ClintBrowser/issues/113))
+(Thanks to @NielSync and @rayfonz for suggesting this [#90](https://github.com/samiiino/Browser-/issues/90) [#113](https://github.com/samiiino/Browser-/issues/113))
 
-(Thanks to @NielSync for the PR that started this [#103](https://github.com/jhaiian/ClintBrowser/pull/103))
+(Thanks to @NielSync for the PR that started this [#103](https://github.com/samiiino/Browser-/pull/103))
 
 ---
 
@@ -537,17 +537,17 @@ New **Close Tabs with Back** setting in Settings › Look and feel.
 - **Any tab** closes the current tab and switches to the last tab you used. Pinned tabs stay open.
 - **Never** only goes back to the previous page.
 
-(Thanks to @Zarif321 and @Iconicspectre99 for suggesting this [#122](https://github.com/jhaiian/ClintBrowser/issues/122) [#114](https://github.com/jhaiian/ClintBrowser/issues/114))
+(Thanks to @Zarif321 and @Iconicspectre99 for suggesting this [#122](https://github.com/samiiino/Browser-/issues/122) [#114](https://github.com/samiiino/Browser-/issues/114))
 
 ---
 
 ### Custom Tabs
 
-Clint now supports Custom Tabs, so apps that open links in an in-app browser can use Clint for it.
+Samvex now supports Custom Tabs, so apps that open links in an in-app browser can use Samvex for it.
 
-- Clint shows up as a Custom Tabs browser for apps that look for one.
-- Links open in a simple Clint window with a close button, the page title, and the site address.
-- The ⋮ menu has **Share**, **Copy link**, and **Open in Clint**.
+- Samvex shows up as a Custom Tabs browser for apps that look for one.
+- Links open in a simple Samvex window with a close button, the page title, and the site address.
+- The ⋮ menu has **Share**, **Copy link**, and **Open in Samvex**.
 
 ---
 
@@ -573,11 +573,11 @@ New **Customize downloads** page in Settings › Downloads, with a live preview 
 - **Details menu actions** lets you choose which actions show up in a download's details.
 - Notification options for **Action buttons**, **Speed and time left**, **Progress bar**, and **Quiet completion**.
 
-(Thanks to @iHarryPotter178 for suggesting this [#88](https://github.com/jhaiian/ClintBrowser/issues/88))
+(Thanks to @iHarryPotter178 for suggesting this [#88](https://github.com/samiiino/Browser-/issues/88))
 
 #### Live Updates
 
-On Android 16 and newer, active downloads now show as a live update on the status bar, the lock screen, or the island on supported phones. It shows the percentage in the status bar and has Pause and Cancel buttons. It's on by default, and you can turn it off with **Live updates** in Customize downloads. If Android is blocking it for Clint, a shortcut takes you to the right system setting.
+On Android 16 and newer, active downloads now show as a live update on the status bar, the lock screen, or the island on supported phones. It shows the percentage in the status bar and has Pause and Cancel buttons. It's on by default, and you can turn it off with **Live updates** in Customize downloads. If Android is blocking it for Samvex, a shortcut takes you to the right system setting.
 
 #### Saved Locations
 
@@ -587,27 +587,27 @@ You can now save several download folders in Settings › Downloads › **Saved 
 
 The **Download manager** setting has a new **Custom app** option, so you can send downloads to any download manager you have installed, like AB Download Manager.
 
-Third-party download managers now get the site's cookies, User-Agent, and referrer, so downloads that need your login keep working. Cookies can give full access to your account on that site, so Clint warns you about this at the top of the dialog. Only pick a download manager you trust.
+Third-party download managers now get the site's cookies, User-Agent, and referrer, so downloads that need your login keep working. Cookies can give full access to your account on that site, so Samvex warns you about this at the top of the dialog. Only pick a download manager you trust.
 
 (Thanks to @TivyxLab and @pal246 for suggesting this [#18](https://github.com/jhaiian/ClintGecko/issues/18) [#80](https://github.com/jhaiian/ClintGecko/issues/80))
 
 #### Links From Other Apps
 
-When another app sends a link to Clint's download manager, only the download dialog shows up now, right on top of that app. Before, the whole Downloads screen opened. Clint also uses the cookies, User-Agent, referrer, and file name the other app sends with the link.
+When another app sends a link to Samvex's download manager, only the download dialog shows up now, right on top of that app. Before, the whole Downloads screen opened. Samvex also uses the cookies, User-Agent, referrer, and file name the other app sends with the link.
 
 (Thanks to @Subbarao6338 for reporting this [#67](https://github.com/jhaiian/ClintGecko/issues/67))
 
 #### Play Before You Download
 
-Video downloads now have a **Play** button in the download dialog. It opens the video in Clint's player with the same User-Agent, referrer, and cookies as the download, so you can check it before saving.
+Video downloads now have a **Play** button in the download dialog. It opens the video in Samvex's player with the same User-Agent, referrer, and cookies as the download, so you can check it before saving.
 
 #### More Reliable Downloads
 
 - Downloads that can't be resumed now wait up to an hour for a stalled connection to come back. Before, they failed after 60 seconds and started over from zero.
-- On Android 8 to 13, Clint keeps Wi-Fi awake while downloading so it doesn't go into power saving with the screen off.
+- On Android 8 to 13, Samvex keeps Wi-Fi awake while downloading so it doesn't go into power saving with the screen off.
 - If Android stops a download job, downloads that can't be resumed move to the foreground service instead of being stopped.
 - **Pause all**, bulk pause, and the notification's Pause button no longer pause a download that can't be resumed once it has started, since that would throw away its progress.
-- If a server starts refusing extra connections with a 403 error, Clint now uses fewer connections instead of failing, just like it already did for 429 errors. It also remembers the lower number for that server.
+- If a server starts refusing extra connections with a 403 error, Samvex now uses fewer connections instead of failing, just like it already did for 429 errors. It also remembers the lower number for that server.
 - A connection that gets no data for 15 seconds now reconnects on its own.
 - Pausing now stops a download right away.
 - Changing the number of concurrent downloads now applies right away.
@@ -624,7 +624,7 @@ Media Capture got a redesign.
 - New **Select multiple** mode with **Select all** and **Deselect all**. The header shows how many you picked and their total size. Download them all at once from one dialog, or add them to Downloads paused.
 (Thanks to @anonymous-shanks for suggesting this [#39](https://github.com/jhaiian/ClintGecko/issues/39))
 - New **Hide small media** setting in the Media Capture settings. It hides anything smaller than the size you pick, in KB or MB, with a few presets. Subtitles and media with an unknown size always stay visible. A banner shows when the filter is on, with a **Show all** button and a "Showing X of Y" count.
-(Thanks to @anurag565 for suggesting this [#104](https://github.com/jhaiian/ClintBrowser/issues/104))
+(Thanks to @anurag565 for suggesting this [#104](https://github.com/samiiino/Browser-/issues/104))
 - The sheet no longer goes under the navigation bar or the keyboard.
 
 ---
@@ -665,7 +665,7 @@ New **Accessibility** page in Settings.
 - Turn it off to pick your own **Font size** for websites, anywhere from 50% to 200%.
 - **Zoom on all websites** lets you pinch to zoom even on sites that try to block it.
 
-(Thanks to @fajarrasyid, @xmiseggs, and @lu8cho for suggesting this [#24](https://github.com/jhaiian/ClintGecko/issues/24) [#35](https://github.com/jhaiian/ClintGecko/issues/35) [#110](https://github.com/jhaiian/ClintBrowser/issues/110))
+(Thanks to @fajarrasyid, @xmiseggs, and @lu8cho for suggesting this [#24](https://github.com/jhaiian/ClintGecko/issues/24) [#35](https://github.com/jhaiian/ClintGecko/issues/35) [#110](https://github.com/samiiino/Browser-/issues/110))
 
 #### Website Colors
 
@@ -685,26 +685,26 @@ It applies to all your open tabs right away, no reload needed.
 
 ### Website Theme
 
-Websites no longer have to follow Clint's theme.
+Websites no longer have to follow Samvex's theme.
 
 - New **Websites follow app theme** switch in Settings › Look and feel. It's on by default, so nothing changes unless you turn it off. When it's off, websites aren't darkened or forced light by the app theme anymore, and sites with their own dark mode use it based on your phone's setting.
 - New **Website Theme** toggle in the browser menu. It switches the page you're on between following the app theme and its own appearance.
 - Long press the toggle to open the **Website Theme** page. **Save State** remembers your choice for each site and applies it on future visits. **Do Not Save State** (default) only keeps it for the current session. Saved sites show up in the list there.
 
-(Thanks to @jesusmabas for suggesting this [#78](https://github.com/jhaiian/ClintBrowser/issues/78))
+(Thanks to @jesusmabas for suggesting this [#78](https://github.com/samiiino/Browser-/issues/78))
 
 ---
 
 ### Network Recovery
 
-After you turn a VPN on or off, or switch networks, pages in Clint could stay offline until you closed the app completely. Not anymore.
+After you turn a VPN on or off, or switch networks, pages in Samvex could stay offline until you closed the app completely. Not anymore.
 
-- New **Recover after network changes** setting in Settings › Misc › Network. It's on by default. When your network changes, Clint reconnects your pages and quietly restarts the browser engine. Your tabs are restored.
-- If the switch happens while Clint is in the background, the restart waits until you come back.
+- New **Recover after network changes** setting in Settings › Misc › Network. It's on by default. When your network changes, Samvex reconnects your pages and quietly restarts the browser engine. Your tabs are restored.
+- If the switch happens while Samvex is in the background, the restart waits until you come back.
 - It's skipped while Incognito tabs, downloads, or background playback are active, so you don't lose anything.
 - New **Restart browser engine** option there too, if a page ever stays offline.
 
-(Thanks to @Linyesantan for the PR that started this [#115](https://github.com/jhaiian/ClintBrowser/pull/115))
+(Thanks to @Linyesantan for the PR that started this [#115](https://github.com/samiiino/Browser-/pull/115))
 
 ---
 
@@ -712,7 +712,7 @@ After you turn a VPN on or off, or switch networks, pages in Clint could stay of
 
 The first-time setup has been redesigned from scratch, with an animated picture for every step and a step counter at the top.
 
-- The welcome screen shows what Clint can do, like the download manager, Media Capture, and built-in ad blocking, before you agree to the terms.
+- The welcome screen shows what Samvex can do, like the download manager, Media Capture, and built-in ad blocking, before you agree to the terms.
 - **Look** has your theme, accent color, and the pure background option. Only a few accent colors show at first. Tap **Show all colors** to see the rest.
 - **Layout** has the address bar position, menu style, and **Hide toolbars while scrolling**.
 - **Search** lets you pick your search engine, now with each engine's icon and a preview.
@@ -724,7 +724,7 @@ The first-time setup has been redesigned from scratch, with an animated picture 
 
 ### New Languages
 
-Clint is now available in:
+Samvex is now available in:
 
 - **Simplified Chinese** (简体中文)
 - **Vietnamese** (Tiếng Việt)
@@ -732,7 +732,7 @@ Clint is now available in:
 - **German** (Deutsch)
 - **Arabic** (العربية)
 
-(Thanks to @Linyesantan for the Simplified Chinese translation [#116](https://github.com/jhaiian/ClintBrowser/pull/116))
+(Thanks to @Linyesantan for the Simplified Chinese translation [#116](https://github.com/samiiino/Browser-/pull/116))
 
 ---
 
@@ -741,20 +741,20 @@ Clint is now available in:
 - New **Strip HTTP/HTTPS/WWW from URLs** setting in Settings › Look and feel. It hides `http://`, `https://`, and `www.` in the address bar and the tab tray. It's on by default.
 - The toolbars now follow your finger when they hide on scroll and settle when you let go. Before, they snapped after you scrolled a certain distance, which made them jump back and forth on slow scrolls.
 - Long pressing an image now finds it even when it's under another layer. It also works with background images, `<picture>` images, lazy loaded images, SVGs, and canvases, and picks the largest version of the image.
-(Thanks to @HatoGreyrat for suggesting this [#74](https://github.com/jhaiian/ClintBrowser/issues/74))
+(Thanks to @HatoGreyrat for suggesting this [#74](https://github.com/samiiino/Browser-/issues/74))
 - Long pressing a linked image now shows the image actions too, like **Download image**, **Preview image**, **Open image in new tab**, **Copy image**, and **Share image**.
 - Opening a MEGA link now shows a floating **Download from MEGA** button instead of opening the download dialog right away.
-(Thanks to @Zarif321 for suggesting this [#109](https://github.com/jhaiian/ClintBrowser/issues/109))
+(Thanks to @Zarif321 for suggesting this [#109](https://github.com/samiiino/Browser-/issues/109))
 - History now keeps everything until you clear it. Before, only your last 50 sites were kept.
-(Thanks to @Iconicspectre99 for reporting this [#114](https://github.com/jhaiian/ClintBrowser/issues/114))
+(Thanks to @Iconicspectre99 for reporting this [#114](https://github.com/samiiino/Browser-/issues/114))
 - You can now swipe snackbars away instead of waiting for them to disappear.
-(Thanks to @anonymous-shanks and @NielSync for suggesting this [#78](https://github.com/jhaiian/ClintGecko/issues/78) [#90](https://github.com/jhaiian/ClintBrowser/issues/90), and to @NielSync for the PR that started this [#101](https://github.com/jhaiian/ClintBrowser/pull/101))
+(Thanks to @anonymous-shanks and @NielSync for suggesting this [#78](https://github.com/jhaiian/ClintGecko/issues/78) [#90](https://github.com/samiiino/Browser-/issues/90), and to @NielSync for the PR that started this [#101](https://github.com/samiiino/Browser-/pull/101))
 - The notification icon is bigger now, so it's the same size as other apps.
 (Thanks to @RENBOWS for suggesting this [#76](https://github.com/jhaiian/ClintGecko/issues/76))
 - Every finished download now shows up in your gallery and other apps right away, including images saved from blob and data links and Media Capture streams.
-(Thanks to @Linyesantan for the fix [#117](https://github.com/jhaiian/ClintBrowser/pull/117))
+(Thanks to @Linyesantan for the fix [#117](https://github.com/samiiino/Browser-/pull/117))
 - New **Bookmarks** entry in Settings › Browser.
-- About now has a **More apps by the developer** section with Kate, Lucky, and Clint Gecko.
+- About now has a **More apps by the developer** section with Kate, Lucky, and Samvex Gecko.
 
 ---
 
@@ -781,8 +781,8 @@ I added profiles, parental controls, the video player, Custom Tabs, Website Them
 ## Bug Fixes
 
 - Fixed links opened in a new tab from an Incognito tab opening in a normal tab. They now stay in Incognito, and so do images opened in a new tab.
-(Thanks to @NielSync for reporting and fixing this [#90](https://github.com/jhaiian/ClintBrowser/issues/90) [#100](https://github.com/jhaiian/ClintBrowser/pull/100))
-- Fixed resuming a download after its link expired marking it as complete. Some servers send a playlist or a page instead of the file, and Clint deleted the part you already had and saved that instead. Now it keeps your progress and tells you the link expired.
+(Thanks to @NielSync for reporting and fixing this [#90](https://github.com/samiiino/Browser-/issues/90) [#100](https://github.com/samiiino/Browser-/pull/100))
+- Fixed resuming a download after its link expired marking it as complete. Some servers send a playlist or a page instead of the file, and Samvex deleted the part you already had and saved that instead. Now it keeps your progress and tells you the link expired.
 (Thanks to @DarkHorse313 for reporting this [#86](https://github.com/jhaiian/ClintGecko/issues/86))
 - Fixed downloads doing nothing on sites that remove the file link right after you tap Download, like the **Download** button for raw files on GitHub.
 (Thanks to @cabinz3q for reporting this [#48](https://github.com/jhaiian/ClintGecko/issues/48))
@@ -797,7 +797,7 @@ I added profiles, parental controls, the video player, Custom Tabs, Website Them
 
 Thank you to **Stefan Zipperer** for donating $5.28 through PayPal!
 
-Every bit of support helps me keep working on Clint. Thank you so much!
+Every bit of support helps me keep working on Samvex. Thank you so much!
 
 ---
 
@@ -809,11 +809,11 @@ Every bit of support helps me keep working on Clint. Thank you so much!
 
 You can now download straight from MEGA links!
 
-- Open a MEGA file or folder link and Clint offers to download it for you.
+- Open a MEGA file or folder link and Samvex offers to download it for you.
 - Folder links open a picker where you can select all, keep the folder structure, skip files you already added, and download on Wi‑Fi only.
 - MEGA downloads can be paused, resumed, and split into multiple parts like any other download.
 - Files are decrypted on your device while they download. The key in the link never leaves your phone.
-- Clint gets a fresh download link from MEGA every time a download starts or retries, so old links don't break your downloads.
+- Samvex gets a fresh download link from MEGA every time a download starts or retries, so old links don't break your downloads.
 - Quota limits and broken links now show a clear message instead of a vague error.
 - Don't want it? Turn off **Detect MEGA links** in Settings › Downloads.
 
@@ -891,7 +891,7 @@ YouTube protects its videos in a way Media Capture can't save.
 
 - New **Incognito search engine** and **Incognito search suggestions** settings. Incognito can now use a different search engine and suggestions provider than normal browsing, and each one can have its own custom entry. Both start as **Same as normal**, so nothing changes until you pick something. Searches, suggestions, the search hint, and the search engine homepage all follow the mode of the tab you're in.
 - A silent notification now shows while Incognito tabs are open. Tap it to close all of them at once. It works right from the notification, so you stay in whatever app you're using.
-- New **Remember browsing mode** option. If you were last using Incognito, Clint opens in a fresh Incognito tab on the homepage. Your Incognito tabs are still never saved. It's off by default.
+- New **Remember browsing mode** option. If you were last using Incognito, Samvex opens in a fresh Incognito tab on the homepage. Your Incognito tabs are still never saved. It's off by default.
 
 (Thanks to @anonymous-shanks for suggesting the notification and Remember browsing mode [#32](https://github.com/jhaiian/ClintGecko/issues/32))
 
@@ -947,7 +947,7 @@ Thank you to **Sharashka USA** for donating $5 through Ko-fi!
 
 Thank you to **Gianluca Acuña** for becoming a $1 member on Patreon!
 
-Every bit of support helps me keep working on Clint. Thank you all so much!
+Every bit of support helps me keep working on Samvex. Thank you all so much!
 
 ---
 
@@ -963,7 +963,7 @@ Most of this update is under the hood. The download engine got a full review and
 
 The **Split download parts**, **Max simultaneous parts**, and **Concurrent segments** sliders now have an **Auto** option. Slide all the way to the right to use it.
 
-With Auto, Clint picks the number of connections and adjusts it while downloading. It only adds a connection if that actually makes the download faster. It uses fewer connections on mobile data, in battery saver, or when your phone is running hot. It also remembers what worked best for each server, so the next download from that server starts at the right number.
+With Auto, Samvex picks the number of connections and adjusts it while downloading. It only adds a connection if that actually makes the download faster. It uses fewer connections on mobile data, in battery saver, or when your phone is running hot. It also remembers what worked best for each server, so the next download from that server starts at the right number.
 
 Auto is the new default. If you already changed these sliders, your settings stay the same.
 
@@ -972,7 +972,7 @@ Auto is the new default. If you already changed these sliders, your settings sta
 - Retries now wait longer each time instead of retrying every 5 seconds forever. The default is 10 retries, and you can still set 0 for unlimited.
 - A failed attempt keeps the progress it already made instead of starting over.
 - If copying a finished download to your chosen folder fails, only the copy is retried. Before, the file was deleted and downloaded again, forever.
-- Downloads can continue in the background even when Android won't let Clint start a foreground service.
+- Downloads can continue in the background even when Android won't let Samvex start a foreground service.
 - Downloads paused because of no network, Wi-Fi only, or a schedule now resume correctly after a restart.
 - Unfinished files now end in `.part` and get their real name once they're done.
 - Leftover temporary files are cleaned up.
@@ -996,7 +996,7 @@ Auto is the new default. If you already changed these sliders, your settings sta
 
 ### Background Playback
 
-Background Playback is now also supported in Clint Browser. I thought this was never possible, but I saw 1DM do it, so I retraced my steps and I found how to do it. It works the same way as Background Playback on Clint Gecko, but the difference is the media information is not as detailed.
+Background Playback is now also supported in Samvex Browser. I thought this was never possible, but I saw 1DM do it, so I retraced my steps and I found how to do it. It works the same way as Background Playback on Samvex Gecko, but the difference is the media information is not as detailed.
 
 ---
 
@@ -1008,13 +1008,13 @@ I rewrote some parts of Quiver Guard to increase its adblock compatibility. Now 
 
 ### Page Translation
 
-You can now translate pages right inside Clint! It uses Firefox's own translation engine, so everything happens **on your device**. The page text never leaves your phone. The only thing downloaded is the language files, and they come from Mozilla.
+You can now translate pages right inside Samvex! It uses Firefox's own translation engine, so everything happens **on your device**. The page text never leaves your phone. The only thing downloaded is the language files, and they come from Mozilla.
 
 - A translate bar slides in under the address bar. Pick the source and target languages, then tap **Translate**. Tap **Show original** to switch back.
-- The bar shows up when Clint detects a page in another language, from the new **Translate page** item in the menu, or from the translate button in the address bar.
+- The bar shows up when Samvex detects a page in another language, from the new **Translate page** item in the menu, or from the translate button in the address bar.
 - The bar's menu has **Always translate**, **Never translate** for a language, and **Never translate this site**.
 - The bar hides by itself after a few seconds. You can also swipe it up or close it.
-- Clint remembers the last language you translated to.
+- Samvex remembers the last language you translated to.
 - New **Translations** page in Settings › Browser › Tools. From there you can turn the offer and the address bar button on or off, set Offer / Always / Never for each language, manage sites that are never translated, and download or delete language files.
 
 ---
@@ -1035,7 +1035,7 @@ Tap the lock icon in the address bar to see information about the site you're on
 All the settings screens have been redesigned.
 
 - A **Search settings** bar at the top of the main settings screen.
-- **Support Clint** now has its own card at the top.
+- **Support Samvex** now has its own card at the top.
 - Categories are grouped into **General**, **Protection**, **Downloads & data**, and **Advanced**, with **About** at the end.
 - The Browser, Look and feel, and Downloads screens have been reorganized so related settings sit together. The big "Layout" card in Look and feel has been split up, and **Language** is now at the top.
 - Updated descriptions on the main settings screen so they match what each screen actually has now.
@@ -1056,7 +1056,7 @@ A new **Delete browsing data** screen, similar to Chrome's. Open it from History
 
 ### New Languages
 
-Clint is now available in:
+Samvex is now available in:
 
 - **Hindi** (हिन्दी)
 - **Indonesian** (Bahasa Indonesia)
@@ -1133,7 +1133,7 @@ Translation downloads its language files from Mozilla, so I've added it to the P
 
 You can finally organize your tabs into groups!
 
-- Select some tabs and tap **Group**, then give the group a name and a color. If all the tabs come from the same site, Clint suggests a name for you.
+- Select some tabs and tap **Group**, then give the group a name and a color. If all the tabs come from the same site, Samvex suggests a name for you.
 - Each group sits inside a container tinted with its color. Tap the header to collapse or expand it. A collapsed group shows a small stack of its favicons.
 - Drop a tab onto another tab to create a group with both of them, or drop it onto a grouped tab to add it to that group.
 - Drag a group by its header to move it around. While you drag it, every group collapses so it moves as a single block.
@@ -1204,7 +1204,7 @@ The Favorites section on the homepage is now yours to manage, like Firefox's sho
 
 ### Sharper Icons
 
-Say goodbye to blurry little favicons! Icons across the app are now much sharper. That includes your tabs, the tab strip, the group bar, history, bookmarks, suggestions, and homepage tiles. Clint now looks for the best icon the site offers, including SVG icons. If a site doesn't have a good one, Clint uses a high-resolution icon service instead. That only sends the site's address, it's never used in Incognito, and turning off favicons in Data Saver blocks it completely.
+Say goodbye to blurry little favicons! Icons across the app are now much sharper. That includes your tabs, the tab strip, the group bar, history, bookmarks, suggestions, and homepage tiles. Samvex now looks for the best icon the site offers, including SVG icons. If a site doesn't have a good one, Samvex uses a high-resolution icon service instead. That only sends the site's address, it's never used in Incognito, and turning off favicons in Data Saver blocks it completely.
 
 "Add to home screen" shortcuts also use these sharper icons now.
 
@@ -1230,7 +1230,7 @@ It looks inside video and audio players, links, embedded players, page settings,
 
 ## Improvements
 
-- Downloads from links like `video.php` now get their real file extension instead of being saved as `.php`. Clint checks the server's response and the first bytes of the file to work out what it really is.
+- Downloads from links like `video.php` now get their real file extension instead of being saved as `.php`. Samvex checks the server's response and the first bytes of the file to work out what it really is.
 
 (Thanks to @34NANAKO34 for reporting this [#5](https://github.com/jhaiian/ClintGecko/issues/5))
 
@@ -1240,7 +1240,7 @@ It looks inside video and audio players, links, embedded players, page settings,
 
 - Updated Privacy Policy.
 
-Since Clint now uses Google's icon service as a fallback for sharper icons, I've added it to the Privacy Policy. I also updated it to cover tab groups, homepage favorites, how downloads detect their file type, and how Media Capture scans the page. As always, everything stays on your device except what's needed to fetch an icon.
+Since Samvex now uses Google's icon service as a fallback for sharper icons, I've added it to the Privacy Policy. I also updated it to cover tab groups, homepage favorites, how downloads detect their file type, and how Media Capture scans the page. As always, everything stays on your device except what's needed to fetch an icon.
 
 ---
 
@@ -1267,13 +1267,13 @@ Before anything else, I want to answer one question:
 
 **Why am I doing this?**
 
-Let's be real. The previous download UI was heavily inspired by 1DM. Don't get me wrong, I love 1DM, but I don't want Clint to be known as a copy of another app. Even though Clint uses a different download engine, most people don't know that, and I don't want its identity to be defined by its similarities to another app.
+Let's be real. The previous download UI was heavily inspired by 1DM. Don't get me wrong, I love 1DM, but I don't want Samvex to be known as a copy of another app. Even though Samvex uses a different download engine, most people don't know that, and I don't want its identity to be defined by its similarities to another app.
 
-Clint is growing, and we now have two versions. I want to give the project its own identity, its own design language, and a UI that people can recognize as Clint.
+Samvex is growing, and we now have two versions. I want to give the project its own identity, its own design language, and a UI that people can recognize as Samvex.
 
-I want people to use Clint because of what Clint offers, not because it reminds them of another app.
+I want people to use Samvex because of what Samvex offers, not because it reminds them of another app.
 
-I want Clint to be Clint. This rework is another step toward making that happen.
+I want Samvex to be Samvex. This rework is another step toward making that happen.
 
 But don't worry, I'm not Supercell. I'm not going to give you a depressing new UI and call it a day. All of my friends like the new UI, so that's a good sign, but I can't speak for everyone. Your feedback is always welcome, and I'm open to suggestions on how to make it even better.
 
@@ -1323,7 +1323,7 @@ The long dropdown menu has been replaced with a bottom sheet. It shows a large p
 
 ### Download Log
 
-A new **Download Log** setting (Download Settings › General), off by default. When turned on, Clint keeps a detailed log for each download plus a global log covering all downloads, to help diagnose problems. Logs include download settings, server responses, parts and segments with their download URLs, retries, errors, progress, and a summary when a download finishes. Cookies are never recorded.
+A new **Download Log** setting (Download Settings › General), off by default. When turned on, Samvex keeps a detailed log for each download plus a global log covering all downloads, to help diagnose problems. Logs include download settings, server responses, parts and segments with their download URLs, retries, errors, progress, and a summary when a download finishes. Cookies are never recorded.
 
 Open the global log from the Downloads menu, or a single download's log from its details sheet. You can filter to warnings and errors, share the log, or clear it. When the setting is off, nothing is logged, so there is no extra performance or storage cost.
 
@@ -1349,7 +1349,7 @@ A new **Total Speed Limit** setting (Download Settings › Speed Limit) caps the
 ### More Reliable Downloads
 
 - A single failing part no longer fails the whole download. Failed parts are retried with gradually longer waits, and a download only gives up after a long period with no progress.
-- Safer resuming. Clint now checks that the file on the server hasn't changed before resuming. If it has, the download restarts cleanly instead of producing a corrupted file.
+- Safer resuming. Samvex now checks that the file on the server hasn't changed before resuming. If it has, the download restarts cleanly instead of producing a corrupted file.
 - Size verification. Every finished download is checked against its expected size. If a server cuts the connection early, the download retries instead of being marked complete.
 - Downloads continue after the app is closed or killed. Interrupted downloads are queued again and resume automatically instead of being marked as failed.
 - No more limit on the number of parts that can be resumed.
@@ -1368,7 +1368,7 @@ A new **Total Speed Limit** setting (Download Settings › Speed Limit) caps the
 
 - Fixed system navigation covering the pages.
 
-(Thanks to @deniganda for reporting this [#87](https://github.com/jhaiian/ClintBrowser/issues/87)
+(Thanks to @deniganda for reporting this [#87](https://github.com/samiiino/Browser-/issues/87)
 
 ---
 
@@ -1388,7 +1388,7 @@ Added support for combining muted video streams with separate audio tracks in Me
 
 If the video has no audio or playback is glitchy, try switching to the software codec. I've received a lot of reports about these issues, and in most cases, I've had to tell users to switch to the software codec because their device's hardware may not properly support the specific codec.
 
-Thank you to @reviewlord for suggesting this [#71](https://github.com/jhaiian/ClintBrowser/issues/71)
+Thank you to @reviewlord for suggesting this [#71](https://github.com/samiiino/Browser-/issues/71)
 
 ---
 
@@ -1429,7 +1429,7 @@ Thank you to @reviewlord for suggesting this [#71](https://github.com/jhaiian/Cl
   - Cookies and site data
   - Cache
 
-(Thanks to @super585 for suggesting this [#81](https://github.com/jhaiian/ClintBrowser/issues/81))
+(Thanks to @super585 for suggesting this [#81](https://github.com/samiiino/Browser-/issues/81))
 
 ---
 
@@ -1462,21 +1462,21 @@ Thank you to @reviewlord for suggesting this [#71](https://github.com/jhaiian/Cl
 
 ## Announcement
 
-[**Clint Gecko**](https://github.com/jhaiian/ClintGecko) is now available! Clint Gecko is a Firefox version of Clint Browser. It's meant to have extension support and background playback, and ADM and Media Capture are also there. Like every Clint experience is there, and more things will be added there, the features that wouldn't be possible with WebView limitations.
+[**Samvex Gecko**](https://github.com/jhaiian/ClintGecko) is now available! Samvex Gecko is a Firefox version of Samvex Browser. It's meant to have extension support and background playback, and ADM and Media Capture are also there. Like every Samvex experience is there, and more things will be added there, the features that wouldn't be possible with WebView limitations.
 
-Don't worry. Clint Browser (this application) will still get updates, it's just not as frequent as before because I'm managing two things now. Like every feature Clint Gecko gets that can be implemented on WebView, I will be adding it here. Don't worry, I will not abandon this.
+Don't worry. Samvex Browser (this application) will still get updates, it's just not as frequent as before because I'm managing two things now. Like every feature Samvex Gecko gets that can be implemented on WebView, I will be adding it here. Don't worry, I will not abandon this.
 
 ---
 
 ## What's New
 
-> There's nothing much new here because I spent my time migrating Clint Browser to Clint Gecko to create a separate app.
+> There's nothing much new here because I spent my time migrating Samvex Browser to Samvex Gecko to create a separate app.
 
 ### New Icon
 
-Since Clint has two variants now, I want to make changes on the icon so the two will look different. Clint Browser now will have a lightning symbol, symbolizing it's lite compared to the Gecko version.
+Since Samvex has two variants now, I want to make changes on the icon so the two will look different. Samvex Browser now will have a lightning symbol, symbolizing it's lite compared to the Gecko version.
 
-Also, the name of the application launcher was changed from **Clint** to **Clint Browser**.
+Also, the name of the application launcher was changed from **Samvex** to **Samvex Browser**.
 
 ---
 
@@ -1493,11 +1493,11 @@ Also, the name of the application launcher was changed from **Clint** to **Clint
 
 ## Announcement
 
-Before I discuss the changelog, I have an announcement. This is important for the future of Clint Browser. I'm planning to switch Clint to use GeckoView.
+Before I discuss the changelog, I have an announcement. This is important for the future of Samvex Browser. I'm planning to switch Samvex to use GeckoView.
 
 For more details and to vote on the poll:
 
-[ClintBrowser Discussion #67](https://github.com/jhaiian/ClintBrowser/discussions/67)
+[SamvexBrowser Discussion #67](https://github.com/samiiino/Browser-/discussions/67)
 
 ---
 
@@ -1530,7 +1530,7 @@ Now you can stay signed in to **multiple accounts on the same website at the sam
 - Downloads, saving images, and media/stream capture now use the cookies of the profile you're in. That means downloads from sites you're logged in to still work.
 - **Backup & Restore** now includes your profiles and each profile's cookies.
 
-> *Profiles need a newer version of Android System WebView. If your WebView is too old, Clint will show an "Update WebView" message and the menu item will be hidden. Update it in Google Play or wherever you get WebView from.*
+> *Profiles need a newer version of Android System WebView. If your WebView is too old, Samvex will show an "Update WebView" message and the menu item will be hidden. Update it in Google Play or wherever you get WebView from.*
 
 (Thanks to u/Interesting-Stick641 on Reddit for suggesting this)
 
@@ -1538,7 +1538,7 @@ Now you can stay signed in to **multiple accounts on the same website at the sam
 
 ### Media Capture
 
-- Subtitles from HLS streams are now detected, previewed, and downloaded. Clint reads the playlist, fetches the subtitle segments, and merges them into one subtitle file.
+- Subtitles from HLS streams are now detected, previewed, and downloaded. Samvex reads the playlist, fetches the subtitle segments, and merges them into one subtitle file.
 - Subtitle preview now shows the cue count and duration for HLS subtitle playlists too.
 - **Convert TS to MP4 or AAC** — audio-only streams can now be converted to a standard AAC file instead of being left as raw TS.
 - Added a minimum size for a normal video to be shown.
@@ -1590,7 +1590,7 @@ The **Create a Shortcut** dialog also has the **Frameless** switch and a **Profi
 
 I'm going even further, guys. Two more options:
 
-- **Block Scripts** — Stops pages from downloading JavaScript files. This covers normal scripts, web workers, and common analytics/ads scripts like gtag, Tag Manager and AdSense. On top of that, Clint also stops pages from adding new scripts while they load.
+- **Block Scripts** — Stops pages from downloading JavaScript files. This covers normal scripts, web workers, and common analytics/ads scripts like gtag, Tag Manager and AdSense. On top of that, Samvex also stops pages from adding new scripts while they load.
 - **Block CSS** — Stops pages from downloading stylesheets. Pages will look plain and unstyled.
 
 Both only work while Data Saver is on, like the other options.
@@ -1607,7 +1607,7 @@ Both only work while Data Saver is on, like the other options.
 
 (Thank you to u/ManFromUrth on Reddit for suggesting the Home button)
 
-- Added **Popup alert style**. You can now choose how Clint asks before a page opens a new window:
+- Added **Popup alert style**. You can now choose how Samvex asks before a page opens a new window:
   - **Dialog** — Shows a prompt with the destination URL and Yes and No buttons. This is the default and works like before.
   - **Snackbar** — Shows a compact bar at the bottom with the destination URL and a single **Open** button. It's less in your way, and you can just ignore it if you don't want the new window.
 
@@ -1658,7 +1658,7 @@ Some menu items now do something extra when you **long-press** them:
 
 I'm removing the tab switcher because it's difficult to maintain, has frustrating glitches, and is falling behind.
 
-I know Clint is supposed to be customizable, and I hate taking that away, but the Tab Grid gives me much more room for future tab features. Honestly, how am I supposed to implement things like drag and drop in a bottom sheet?
+I know Samvex is supposed to be customizable, and I hate taking that away, but the Tab Grid gives me much more room for future tab features. Honestly, how am I supposed to implement things like drag and drop in a bottom sheet?
 
 I hate removing features, but this has to be done for my own sake. I hope you guys understand.
 
@@ -1666,9 +1666,9 @@ I hate removing features, but this has to be done for my own sake. I hope you gu
 
 ## Other Changes
 
-- Renamed the **F-Droid** build to **FOSS**. Releases now build **GitHub and FOSS APKs together**, and the FOSS ones are named `ClintBrowser-foss-<version>-<arch>.apk`.
+- Renamed the **F-Droid** build to **FOSS**. Releases now build **GitHub and FOSS APKs together**, and the FOSS ones are named `SamvexBrowser-foss-<version>-<arch>.apk`.
 - Removed the dependency info block from the APK and bundle.
-- I was actually planning to release Clint to IzzyOnDroid, but due to the announcement, it will get delayed.
+- I was actually planning to release Samvex to IzzyOnDroid, but due to the announcement, it will get delayed.
 - The FOSS version will include no in-app update and no manage external access.
 - Closing a tab now fully releases its WebView, and popup helpers get cleaned up properly. (This is needed so profiles can be deleted without being stuck as "in use".)
 
@@ -1727,9 +1727,9 @@ Expanded with all of these options:
 
 ---
 
-### Clint Homepage
+### Samvex Homepage
 
-- Added **Center Content** — Vertically center the Clint homepage content on the screen.
+- Added **Center Content** — Vertically center the Samvex homepage content on the screen.
 
 (Thank you to @reviewlord for suggesting this #64)
 
@@ -1773,7 +1773,7 @@ Thank you for our first donation!
 
 ---
 
-> *As you can see, I did a lot of work, but there's a consequence to this. I missed my two assessments because I fell asleep while waiting for this app to compile, because jeez, this takes a long time. And yeah, I was supposed to make the assessment, but when I woke up it was already too late, the classroom was closed, and it was past the due date. I just lost 75 points of assessment for this update. And I still have a reporting presentation, so I might make that, and yeah, there might be no update for Clint for a few days.*
+> *As you can see, I did a lot of work, but there's a consequence to this. I missed my two assessments because I fell asleep while waiting for this app to compile, because jeez, this takes a long time. And yeah, I was supposed to make the assessment, but when I woke up it was already too late, the classroom was closed, and it was past the due date. I just lost 75 points of assessment for this update. And I still have a reporting presentation, so I might make that, and yeah, there might be no update for Samvex for a few days.*
 
 ---
 
@@ -1783,14 +1783,14 @@ Thank you for our first donation!
 
 ## What's New
 
-### Clint Homepage
+### Samvex Homepage
 
 Now you can select which homepage you will use:
 
-- **Clint Homepage (default)**
+- **Samvex Homepage (default)**
 - **Search Engine Homepage**
 
-Clint Homepage has 3 designs:
+Samvex Homepage has 3 designs:
 
 - **Plain Color** — A solid background with no gradient effects.
 - **Gradient** — A soft color fade across the top of the page.
@@ -1916,9 +1916,9 @@ It works like the other site settings. If you check that, it will remember that 
 
 ### Media Capture
 
-You can now download media directly from webpages using Clint's new Media Capture feature.
+You can now download media directly from webpages using Samvex's new Media Capture feature.
 
-It works with normal video and audio files and also supports streaming media such as HLS/M3U8 streams. When Clint detects downloadable media on a webpage, you can easily download it, convert it to MP4, preview video, image, subtitles, and all of that.
+It works with normal video and audio files and also supports streaming media such as HLS/M3U8 streams. When Samvex detects downloadable media on a webpage, you can easily download it, convert it to MP4, preview video, image, subtitles, and all of that.
 
 You guys already know how this works, so I'm not going to explain it further.
 
@@ -2012,14 +2012,14 @@ If you guys are looking for an adblocker, it's **Quiver Guard**.
 
 ### Browser
 
-- Added a new setting under **Browser Settings**: **Custom Select Menus**. Use Clint's custom picker for `<select>` dropdowns instead of the WebView default. This feature has actually been in Clint for a while, but there was previously no way to turn it off. You can now disable it from Browser Settings. More options for overriding the ugly default WebView UI will be added in the future.
+- Added a new setting under **Browser Settings**: **Custom Select Menus**. Use Samvex's custom picker for `<select>` dropdowns instead of the WebView default. This feature has actually been in Samvex for a while, but there was previously no way to turn it off. You can now disable it from Browser Settings. More options for overriding the ugly default WebView UI will be added in the future.
 - The popup dialog will no longer trigger while in full screen viewing.
 
 ---
 
 ### Tab Grid
 
-- Tab Grid is now the default instead of the tab sheet. I swear, guys, I did this before I released, but I made some coding mistakes and didn't realize until I cleared Clint's data to test everything again.
+- Tab Grid is now the default instead of the tab sheet. I swear, guys, I did this before I released, but I made some coding mistakes and didn't realize until I cleared Samvex's data to test everything again.
 - Tab Grid will now open at the current tab position instead of opening at the top.
 
 It's bad because, for new users, I don't update the Tab Sheet anymore. I might update it in the future, but I don't know, there's just a lot to do right now.
@@ -2132,7 +2132,7 @@ If you guys are looking for an adblocker, it's **Quiver Guard**.
 
 ### Tab Grid
 
-- Tab Grid is now the default instead of the tab sheet. I swear, guys, I did this before I released, but I made some coding mistakes and didn't realize until I cleared Clint's data to test everything again.
+- Tab Grid is now the default instead of the tab sheet. I swear, guys, I did this before I released, but I made some coding mistakes and didn't realize until I cleared Samvex's data to test everything again.
 
 It's bad because, for new users, I don't update the Tab Sheet anymore. I might update it in the future, but I don't know, there's just a lot to do right now.
 
@@ -2301,7 +2301,7 @@ Anything that doesn't match the categories above.
 Fixed the following bugs:
 
 - Way off estimated size. It doesn't mean it's accurate now — it's still an estimate, guys. (Thank you to @iHarryPotter178 for reporting this #54)
-- Fixed downloads going way beyond 100%. This was probably the worst bug I encountered in Clint. It's honestly pretty hilarious. I'm really sorry to y'all. The issue happened when a segment didn't match what the manifest expected. For example, the manifest might say a segment is supposed to be 1,500 bytes, but Clint only downloads 150 bytes. Basically, Clint would go, "Huh, it doesn't match again. Let me download it again and check it again," and keep doing that over and over. It was pretty silly. Clint will now check the segment's actual Content-Length instead of relying only on the manifest. This check is required to make sure Clint doesn't remux a corrupted video. However, if the manifest reports incorrect information, it could trigger this bug. Hopefully, this is fixed now.
+- Fixed downloads going way beyond 100%. This was probably the worst bug I encountered in Samvex. It's honestly pretty hilarious. I'm really sorry to y'all. The issue happened when a segment didn't match what the manifest expected. For example, the manifest might say a segment is supposed to be 1,500 bytes, but Samvex only downloads 150 bytes. Basically, Samvex would go, "Huh, it doesn't match again. Let me download it again and check it again," and keep doing that over and over. It was pretty silly. Samvex will now check the segment's actual Content-Length instead of relying only on the manifest. This check is required to make sure Samvex doesn't remux a corrupted video. However, if the manifest reports incorrect information, it could trigger this bug. Hopefully, this is fixed now.
 - Fixed not being able to update the download link.
 - Fixed no duplicate handling.
 - Fixed some missing stats on stream downloads.
@@ -2358,9 +2358,9 @@ This thing is still in beta, so don't expect it to be perfect. and report any is
 
 ### Media Capture (Beta)
 
-You can now download media directly from webpages using Clint's new Media Capture feature.
+You can now download media directly from webpages using Samvex's new Media Capture feature.
 
-It works with normal video and audio files and also supports streaming media such as HLS/M3U8 streams. When Clint detects downloadable media on a webpage, you can easily download it.
+It works with normal video and audio files and also supports streaming media such as HLS/M3U8 streams. When Samvex detects downloadable media on a webpage, you can easily download it.
 
 You guys already know how this works, so I'm not going to explain it further.
 
@@ -2415,9 +2415,9 @@ Added a new setting under **Browser Settings**:
 
 **Custom Select Menus**
 
-Use Clint's custom picker for `<select>` dropdowns instead of the WebView default.
+Use Samvex's custom picker for `<select>` dropdowns instead of the WebView default.
 
-This feature has actually been in Clint for a while, but there was previously no way to turn it off. You can now disable it from Browser Settings.
+This feature has actually been in Samvex for a while, but there was previously no way to turn it off. You can now disable it from Browser Settings.
 
 More options for overriding the ugly default WebView UI will be added in the future.
 
@@ -2437,7 +2437,7 @@ More options for overriding the ugly default WebView UI will be added in the fut
 
 ---
 
-> *And yeah, I'm still working on improving Clint's download manager and making it better. So feel free to report any bugs you find, and we'll work on fixing them!*
+> *And yeah, I'm still working on improving Samvex's download manager and making it better. So feel free to report any bugs you find, and we'll work on fixing them!*
 
 ---
 
@@ -2448,7 +2448,7 @@ More options for overriding the ugly default WebView UI will be added in the fut
 
 ## What's New
 
-If you guys didn't know, **Clint** is an acronym. It's not just "Clint." It stands for **Customizable Layered Internet Navigation Tool**.
+If you guys didn't know, **Samvex** is an acronym. It's not just "Samvex." It stands for **Customizable Layered Internet Navigation Tool**.
 
 See that word *Customizable*? Yeah. The app only had 40+ possible theme combinations before. I actually forgot the exact number, but guys, that ain't enough.
 
@@ -2456,7 +2456,7 @@ So I decided to:
 
 ### Revamp the Theme System
 
-Before, Clint only had 8 accent colors. Now Clint has this many accent colors:
+Before, Samvex only had 8 accent colors. Now Samvex has this many accent colors:
 
 **Dynamic:**
 - 🔄 Material You
@@ -2540,7 +2540,7 @@ I also expanded the Surface Intensity / Color Intensity options from 3 to 5.
 
 In exchange, I removed the Legacy theme. **RIP Legacy.**
 
-BTW, those were the start of Clint.
+BTW, those were the start of Samvex.
 
 But I also added Strong Tint to Material You, which previously was only available with Soft Tint and AMOLED.
 
@@ -2568,13 +2568,13 @@ Let's do the math, okay?
 
 **2 × 50 × 5 = 500 possible theme combinations**
 
-So yeah, Clint now has **500 possible theme combinations**.
+So yeah, Samvex now has **500 possible theme combinations**.
 
 ---
 
 > BTW guys, nobody asked for this. Not my friends, not even an issue request. I just felt like it had to be done.
 >
-> Clint is supposed to be *Customizable*, after all.
+> Samvex is supposed to be *Customizable*, after all.
 >
 > And BTW, if you want me to add more colors, just let me know.
 
@@ -2669,7 +2669,7 @@ Example: `https://duckduckgo.com/ac/?q={query}&type=list`
 
 Frameless mode shortcuts have been reworked.
 
-Now, shortcuts will no longer be visible in the tab menu. If you click on a shortcut, it will open. If you go back home and click Clint again, it will return to browsing, and vice versa.
+Now, shortcuts will no longer be visible in the tab menu. If you click on a shortcut, it will open. If you go back home and click Samvex again, it will return to browsing, and vice versa.
 
 The shortcut tab will also have session persistence. Instead of coming back every time you restart the app, you will resume your session.
 
@@ -2681,7 +2681,7 @@ The shortcut tab will also have session persistence. Instead of coming back ever
 
 Added the ability to switch your download manager between:
 
-- Clint
+- Samvex
 - 1DM
 - 1DM+
 - 1DM Lite
@@ -2708,7 +2708,7 @@ Added the ability to switch your download manager between:
 
 # v1.1.3
 
-*Because Clint Barton is back in Avengers Secret Wars, the goat himself, here's the update for Clint Browser.*
+*Because Samvex Barton is back in Avengers Secret Wars, the goat himself, here's the update for Samvex Browser.*
 
 ---
 
@@ -2889,9 +2889,9 @@ You don't have to back up everything. A selection dialog lets you choose which c
 
 ### Secure Backup & Restore
 
-Because backups can contain sensitive information, especially browser cookies, Clint requires device authentication whenever you perform a backup or restore.
+Because backups can contain sensitive information, especially browser cookies, Samvex requires device authentication whenever you perform a backup or restore.
 
-Before starting a backup or restore, Clint will ask you to verify your identity using your device's available security method, such as:
+Before starting a backup or restore, Samvex will ask you to verify your identity using your device's available security method, such as:
 
 - PIN
 - Password
@@ -2905,7 +2905,7 @@ This helps prevent someone else with access to your unlocked device from perform
 
 You can also choose to encrypt your backup with a password.
 
-When encryption is enabled, your password is not used directly as the encryption key. Instead, Clint derives a strong 256-bit encryption key using Argon2id, a password-hashing algorithm designed to make password-guessing attacks more expensive.
+When encryption is enabled, your password is not used directly as the encryption key. Instead, Samvex derives a strong 256-bit encryption key using Argon2id, a password-hashing algorithm designed to make password-guessing attacks more expensive.
 
 The encryption process works like this:
 
@@ -2938,7 +2938,7 @@ This means that even if someone obtains your encrypted backup file, they still n
 
 However, encryption cannot make a weak password strong. Avoid passwords such as "password123" or other easily guessed passwords. A long, unique passphrase provides much better protection.
 
-> **Important:** If you forget the password used to encrypt a backup, the encrypted data cannot be recovered by Clint. Keep your backup password somewhere safe.
+> **Important:** If you forget the password used to encrypt a backup, the encrypted data cannot be recovered by Samvex. Keep your backup password somewhere safe.
 
 ### Portable Backup
 
@@ -2952,7 +2952,7 @@ Encrypted backups remain protected even when the backup file is copied to anothe
 
 ### Custom Download Location Check
 
-Clint now checks whether the configured custom download location still exists and whether the app still has the required SAF permission to access it.
+Samvex now checks whether the configured custom download location still exists and whether the app still has the required SAF permission to access it.
 
 This helps prevent download failures when the selected folder has been deleted, moved, or when access to it has been revoked.
 
@@ -2996,7 +2996,7 @@ This helps prevent download failures when the selected folder has been deleted, 
 
 - Added multi-selection, removal, search, and fast scroller to Manual Filter in Quiver Guard.
 - Redesigned the Menu, LinkLongPressSheet, and ImageLongPressSheet.
-- Added language support. You can help translate Clint Browser into your language by downloading the `strings.xml` file and editing the translations yourself.
+- Added language support. You can help translate Samvex Browser into your language by downloading the `strings.xml` file and editing the translations yourself.
 - Added Filipino translation. Thanks to my friend **Reneil** for helping me out!
 - Replaced download notification toasts with snackbars, including a View button.
 
@@ -3013,7 +3013,7 @@ This helps prevent download failures when the selected folder has been deleted, 
 
 # v1.0.8
 
-> This update focuses on Clint Browser's transition from XML-based Views to Jetpack Compose.
+> This update focuses on Samvex Browser's transition from XML-based Views to Jetpack Compose.
 
 ---
 
@@ -3033,8 +3033,8 @@ This helps prevent download failures when the selected folder has been deleted, 
 
 - **Updated adblock-rust** — Updated adblock-rust from 0.13.0 to 0.13.2.
 - **Updated uBlock Origin Resources** — Updated the bundled uBlock Origin resources to version 1.73.0.
-- **Updated Android Gradle Plugin** — Bumped `com.android.application` from 9.3.0 to 9.3.1 in [#19](https://github.com/jhaiian/ClintBrowser/pull/19) by [@dependabot[bot]](https://github.com/dependabot[bot]).
-- **Updated Gradle Wrapper** — Bumped Gradle from 9.6.1 to 9.7.0 in [#20](https://github.com/jhaiian/ClintBrowser/pull/20) by [@dependabot[bot]](https://github.com/dependabot[bot]).
+- **Updated Android Gradle Plugin** — Bumped `com.android.application` from 9.3.0 to 9.3.1 in [#19](https://github.com/samiiino/Browser-/pull/19) by [@dependabot[bot]](https://github.com/dependabot[bot]).
+- **Updated Gradle Wrapper** — Bumped Gradle from 9.6.1 to 9.7.0 in [#20](https://github.com/samiiino/Browser-/pull/20) by [@dependabot[bot]](https://github.com/dependabot[bot]).
 
 ---
 
@@ -3044,7 +3044,7 @@ This update took a long time to complete because I essentially had to rewrite th
 
 Looking back, migrating to Jetpack Compose from the beginning would have saved me a lot of time. Definitely a rookie mistake.
 
-That said, the transition is finally complete, and development feels much easier now that Clint Browser is fully using Jetpack Compose.
+That said, the transition is finally complete, and development feels much easier now that Samvex Browser is fully using Jetpack Compose.
 
 This release is mainly focused on the transition to Compose rather than being a complete visual redesign of every screen.
 
@@ -3052,7 +3052,7 @@ This release is mainly focused on the transition to Compose rather than being a 
 
 ## What's Next
 
-I still have a lot of updates and ideas planned for Clint Browser, including some bigger features that will probably take quite a while to develop.
+I still have a lot of updates and ideas planned for Samvex Browser, including some bigger features that will probably take quite a while to develop.
 
 For now, though, I want to focus on improving what's already there before adding more new features. I'll be spending the next few updates cleaning up the existing UI, making everything look more polished, and improving the overall user experience.
 
@@ -3154,15 +3154,15 @@ With All File Access granted (on Android 11+), the app writes directly to your c
 
 ## Dependency Updates
 
-- Bump `androidx.lifecycle:lifecycle-runtime-ktx` from 2.8.7 to 2.11.0 by [@dependabot[bot]](https://github.com/dependabot[bot]) in [#14](https://github.com/jhaiian/ClintBrowser/pull/14)
-- Bump `androidx.documentfile:documentfile` from 1.0.1 to 1.1.0 by [@dependabot[bot]](https://github.com/dependabot[bot]) in [#13](https://github.com/jhaiian/ClintBrowser/pull/13)
-- Bump `androidx.activity:activity-ktx` from 1.10.1 to 1.13.0 by [@dependabot[bot]](https://github.com/dependabot[bot]) in [#12](https://github.com/jhaiian/ClintBrowser/pull/12)
-- Bump `com.android.application` from 9.2.0 to 9.3.0 by [@dependabot[bot]](https://github.com/dependabot[bot]) in [#11](https://github.com/jhaiian/ClintBrowser/pull/11)
-- Bump `org.jetbrains.kotlinx:kotlinx-coroutines-android` from 1.9.0 to 1.11.0 by [@dependabot[bot]](https://github.com/dependabot[bot]) in [#10](https://github.com/jhaiian/ClintBrowser/pull/10)
+- Bump `androidx.lifecycle:lifecycle-runtime-ktx` from 2.8.7 to 2.11.0 by [@dependabot[bot]](https://github.com/dependabot[bot]) in [#14](https://github.com/samiiino/Browser-/pull/14)
+- Bump `androidx.documentfile:documentfile` from 1.0.1 to 1.1.0 by [@dependabot[bot]](https://github.com/dependabot[bot]) in [#13](https://github.com/samiiino/Browser-/pull/13)
+- Bump `androidx.activity:activity-ktx` from 1.10.1 to 1.13.0 by [@dependabot[bot]](https://github.com/dependabot[bot]) in [#12](https://github.com/samiiino/Browser-/pull/12)
+- Bump `com.android.application` from 9.2.0 to 9.3.0 by [@dependabot[bot]](https://github.com/dependabot[bot]) in [#11](https://github.com/samiiino/Browser-/pull/11)
+- Bump `org.jetbrains.kotlinx:kotlinx-coroutines-android` from 1.9.0 to 1.11.0 by [@dependabot[bot]](https://github.com/dependabot[bot]) in [#10](https://github.com/samiiino/Browser-/pull/10)
 
 ## New Contributors
 
-- [@dependabot[bot]](https://github.com/dependabot[bot]) made their first contribution in [#14](https://github.com/jhaiian/ClintBrowser/pull/14)
+- [@dependabot[bot]](https://github.com/dependabot[bot]) made their first contribution in [#14](https://github.com/samiiino/Browser-/pull/14)
 
 ---
 
@@ -3221,7 +3221,7 @@ And just like all the other activities that use RecyclerView, you can:
 
 ## Acknowledgments
 
-Thankfully, this feature was requested by [**@manhd89**](https://github.com/manhd89) ([#5](https://github.com/jhaiian/ClintBrowser/issues/5)).
+Thankfully, this feature was requested by [**@manhd89**](https://github.com/manhd89) ([#5](https://github.com/samiiino/Browser-/issues/5)).
 
 And thanks to my friend **Von** for helping me extract the uBlock JS into Rust: [**@vonjooo**](https://github.com/vonjoo).
 
@@ -3229,7 +3229,7 @@ And thanks to my friend **Von** for helping me extract the uBlock JS into Rust: 
 
 ## Bug Fixes
 
-- Fixed navigation not working with gesture controls on some devices. Thank you for reporting this bug, [**@brnwlshubh**](https://github.com/brnwlshubh) ([#6](https://github.com/jhaiian/ClintBrowser/issues/6)).
+- Fixed navigation not working with gesture controls on some devices. Thank you for reporting this bug, [**@brnwlshubh**](https://github.com/brnwlshubh) ([#6](https://github.com/samiiino/Browser-/issues/6)).
 - Fixed the hold listener showing images even when you hold-click on a hyperlink or link.
 - *I think that's all, or I might have forgotten something. This version has been in development for months, so I'm sorry.*
 
@@ -4080,7 +4080,7 @@ Just like the image feature, in the preview WebView the **Preview page** option 
 
 ### Theme
 
-- **Default** – Deep purple signature Clint style
+- **Default** – Deep purple signature Samvex style
 - **Dark** – Dark background with white accents
 - **Light** – Clean white background with dark accents
 
@@ -4187,16 +4187,16 @@ The old “Hide Bar on Scroll” setting has been reworked into **Nested Scroll*
 
 ## 🔗 Repository Update
 
-- Renamed repository to `ClintBrowser`
-- Previous URL: `https://github.com/jhaiian/Clint-Browser`
-- New URL: `https://github.com/jhaiian/ClintBrowser`
+- Renamed repository to `SamvexBrowser`
+- Previous URL: `https://github.com/samiiino/Browser-`
+- New URL: `https://github.com/samiiino/Browser-`
 - All GitHub links updated; the old link still redirects for backward compatibility
 
 ---
 
 ## ⚙️ Improvements
 
-- Improved desktop mode JavaScript (thanks @Vonjoo [#3](https://github.com/jhaiian/ClintBrowser/pull/3))
+- Improved desktop mode JavaScript (thanks @Vonjoo [#3](https://github.com/samiiino/Browser-/pull/3))
 - Improved desktop mode HTTPS request headers
 - Improved overall update and download stability
 - Reworked search engine dialog in General Settings using Material Cards (matches setup screen)
@@ -4235,7 +4235,7 @@ The old “Hide Bar on Scroll” setting has been reworked into **Nested Scroll*
 - Fixed incorrect download file extensions
 - Fixed About page crashing on lower Android versions
 - Fixed issue where some icons did not properly follow the selected theme
-- Fixed memory leak in DNS-over-HTTPS (DoH) causing app crashes (thanks @Snashy [#4](https://github.com/jhaiian/ClintBrowser/issues/4))
+- Fixed memory leak in DNS-over-HTTPS (DoH) causing app crashes (thanks @Snashy [#4](https://github.com/samiiino/Browser-/issues/4))
 
 ---
 
@@ -4247,7 +4247,7 @@ The old “Hide Bar on Scroll” setting has been reworked into **Nested Scroll*
 - Renamed and updated strings for clarity
 - Removed unused strings
 - Removed unused drawable resources
-- For more details, see [Contributing.md](https://github.com/jhaiian/ClintBrowser/blob/main/Contributing.md)
+- For more details, see [Contributing.md](https://github.com/samiiino/Browser-/blob/main/Contributing.md)
 
 ---
 
@@ -4274,7 +4274,7 @@ The old “Hide Bar on Scroll” setting has been reworked into **Nested Scroll*
 - 🔧 Fixed app restarting even though the "Hide Status Bar" changes were canceled by the user.
 
 ## 🚀 Improvements
-- 💻 Improved desktop mode JavaScript (thanks @Vonjoo [#3](https://github.com/jhaiian/Clint-Browser/pull/3))  
+- 💻 Improved desktop mode JavaScript (thanks @Vonjoo [#3](https://github.com/samiiino/Browser-/pull/3))  
 - 📡 Improved desktop mode HTTPS request headers — no longer incorrectly identifies the device as mobile  
 - ❌ Added a cancel button to the Hide Status Bar dialog  
 
@@ -4283,7 +4283,7 @@ The old “Hide Bar on Scroll” setting has been reworked into **Nested Scroll*
 
 ## 🗂️ Project Structure
 - 🧹 Reorganized all Kotlin files  
-- 📖 For more details, see [Contributing.md](https://raw.githubusercontent.com/jhaiian/Clint-Browser/refs/heads/main/Contributing.md) on GitHub  
+- 📖 For more details, see [Contributing.md](https://raw.githubusercontent.com/samiiino/Browser-/refs/heads/main/Contributing.md) on GitHub  
 
 ## ⚙️ CI/CD
 - 🏷️ Fixed release changelog extraction not including the version heading
@@ -4296,7 +4296,7 @@ I added an App Theme setting in the **Look and Feel** fragment. From there, you 
 
 ## 🎨 Themes
 
-- 🟣 **Default** – Deep purple, signature Clint style  
+- 🟣 **Default** – Deep purple, signature Samvex style  
 - 🌙 **Dark** – Dark background with white accents  
 - ⚪ **Light** – Clean white background with dark accents  
 
@@ -4437,8 +4437,8 @@ This change was made because `MainActivity.kt` had grown to 1092 lines, making i
 ---
 
 ## 🙏 Credits
-- **Vonjooo** — improvements to `release.yml` ([#1](https://github.com/jhaiian/Clint-Browser/pull/1))  
-- **snashyturner** — reported APK install issue in Downloads ([#2](https://github.com/jhaiian/Clint-Browser/issues/2))
+- **Vonjooo** — improvements to `release.yml` ([#1](https://github.com/samiiino/Browser-/pull/1))  
+- **snashyturner** — reported APK install issue in Downloads ([#2](https://github.com/samiiino/Browser-/issues/2))
 
 ---
 
@@ -4544,12 +4544,12 @@ This change was made because `MainActivity.kt` had grown to 1092 lines, making i
 - Author hypertext label updated to `jhaiian`
 - PayPal donate link replaced with a dedicated Contact section using the email address
 - New Contributors section added — links to `Contributors.md` on GitHub
-- Email intent subject line changed from `"Clint Browser Support"` to `"Clint Browser"`
+- Email intent subject line changed from `"Samvex Browser Support"` to `"Samvex Browser"`
 
 ### Credits
 
-- **Vonjooo** — improvements to `release.yml` ([#1](https://github.com/jhaiian/Clint-Browser/pull/1))
-- **snashyturner** — reported unable to install APK from Downloads ([#2](https://github.com/jhaiian/Clint-Browser/issues/2))
+- **Vonjooo** — improvements to `release.yml` ([#1](https://github.com/samiiino/Browser-/pull/1))
+- **snashyturner** — reported unable to install APK from Downloads ([#2](https://github.com/samiiino/Browser-/issues/2))
 
 ---
 

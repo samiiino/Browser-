@@ -136,7 +136,7 @@ jobs:
             fi
           }
 
-          rename_flavor github "ClintBrowser-${VERSION}"
+          rename_flavor github "SamvexBrowser-${VERSION}"
 
           echo "apk_dir=$OUT_DIR" >> "$GITHUB_OUTPUT"
 
@@ -169,14 +169,14 @@ jobs:
           if match:
               heading = match.group(1).strip()
               heading = re.sub(
-                  r"^(#{1,6} )(?!Clint Browser\b)(.*)$",
-                  r"\1Clint Browser \2",
+                  r"^(#{1,6} )(?!Samvex Browser\b)(.*)$",
+                  r"\1Samvex Browser \2",
                   heading,
               )
               body = match.group(2).strip()
               changelog_text = f"{heading}\n\n{body}" if body else heading
           else:
-              changelog_text = f"## Clint Browser {tag}"
+              changelog_text = f"## Samvex Browser {tag}"
 
           with open(manifest, "r", encoding="utf-8") as fh:
               data = json.load(fh)
@@ -188,10 +188,10 @@ jobs:
           archs = ["arm64-v8a", "armeabi-v7a", "x86", "x86_64", "universal"]
           if is_split:
               for arch in archs:
-                  apk_name = f"ClintBrowser-{version}-{arch}.apk"
+                  apk_name = f"SamvexBrowser-{version}-{arch}.apk"
                   data["downloads"][arch] = f"{base_url}/{apk_name}"
           else:
-              url = f"{base_url}/ClintBrowser-{version}.apk"
+              url = f"{base_url}/SamvexBrowser-{version}.apk"
               for arch in archs:
                   data["downloads"][arch] = url
 
@@ -245,7 +245,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.info.outputs.tag }}
-          name: "ClintBrowser ${{ steps.info.outputs.version }} (${{ steps.info.outputs.release_label }})"
+          name: "SamvexBrowser ${{ steps.info.outputs.version }} (${{ steps.info.outputs.release_label }})"
           prerelease: ${{ steps.info.outputs.is_prerelease }}
           body_path: release_notes.md
           files: ${{ steps.apks.outputs.apk_dir }}/*.apk

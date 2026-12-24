@@ -1,4 +1,4 @@
--keep class com.jhaiian.clint.** { *; }
+-keep class com.samvex.browser.** { *; }
 -keepattributes SourceFile,LineNumberTable
 -keep class android.webkit.** { *; }
 -dontwarn okhttp3.**
@@ -10,3 +10,6 @@
 -keep class com.google.flatbuffers.** { *; }
 -dontwarn com.google.flatbuffers.**
 -dontwarn pl.droidsonroids.gif.**
+
+# Native bridge classes keep their original package (prebuilt libs export JNI symbols for it)
+-keep class com.jhaiian.clint.** { *; }

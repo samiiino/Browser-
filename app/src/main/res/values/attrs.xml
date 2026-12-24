@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <attr name="clintSecondaryTextColor" format="color" />
-    <attr name="clintAddressBarColor" format="color" />
-    <attr name="clintPopupBackground" format="color" />
-    <attr name="clintPopupTextColor" format="color" />
-    <attr name="clintPopupStrokeColor" format="color" />
-    <attr name="clintPopupCheckColor" format="color" />
-    <attr name="clintPopupDividerColor" format="color" />
-    <attr name="clintDividerColor" format="color" />
-    <attr name="clintSurfaceVariant" format="color" />
-    <attr name="clintButtonBackground" format="color" />
-    <attr name="clintButtonTextColor" format="color" />
-    <attr name="clintButtonIconTint" format="color" />
-    <attr name="clintIconTint" format="color" />
-    <attr name="clintCardBackground" format="color" />
+    <attr name="samvexSecondaryTextColor" format="color" />
+    <attr name="samvexAddressBarColor" format="color" />
+    <attr name="samvexPopupBackground" format="color" />
+    <attr name="samvexPopupTextColor" format="color" />
+    <attr name="samvexPopupStrokeColor" format="color" />
+    <attr name="samvexPopupCheckColor" format="color" />
+    <attr name="samvexPopupDividerColor" format="color" />
+    <attr name="samvexDividerColor" format="color" />
+    <attr name="samvexSurfaceVariant" format="color" />
+    <attr name="samvexButtonBackground" format="color" />
+    <attr name="samvexButtonTextColor" format="color" />
+    <attr name="samvexButtonIconTint" format="color" />
+    <attr name="samvexIconTint" format="color" />
+    <attr name="samvexCardBackground" format="color" />
 </resources>

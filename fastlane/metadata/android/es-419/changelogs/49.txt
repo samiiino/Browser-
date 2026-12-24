@@ -2,6 +2,6 @@
 • Accesos directos con ajustes propios, editor de iconos y carpetas
 • Elige el icono de la app
 • Bloqueador de sitios web renovado, ahora con listas de HaGeZi
-• Salir de Clint desde el menú
+• Salir de Samvex desde el menú
 • Reproducir con Lucky
 • Quiver Guard renovado

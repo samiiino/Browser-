@@ -1,4 +1,4 @@
-name: Build Clint Browser
+name: Build Samvex Browser
 
 on:
   workflow_dispatch:
@@ -67,7 +67,7 @@ jobs:
         if: steps.mode.outputs.split == 'false'
         uses: actions/upload-artifact@v7
         with:
-          name: Clint-Universal
+          name: Samvex-Universal
           path: app/build/outputs/apk/github/release/app-github-release.apk
           if-no-files-found: error
 
@@ -75,7 +75,7 @@ jobs:
         if: steps.mode.outputs.split == 'true'
         uses: actions/upload-artifact@v7
         with:
-          name: Clint-Universal
+          name: Samvex-Universal
           path: app/build/outputs/apk/github/release/app-github-universal-release.apk
           if-no-files-found: error
 
@@ -83,7 +83,7 @@ jobs:
         if: steps.mode.outputs.split == 'true'
         uses: actions/upload-artifact@v7
         with:
-          name: Clint-arm64-v8a
+          name: Samvex-arm64-v8a
           path: app/build/outputs/apk/github/release/app-github-arm64-v8a-release.apk
           if-no-files-found: warn
 
@@ -91,7 +91,7 @@ jobs:
         if: steps.mode.outputs.split == 'true'
         uses: actions/upload-artifact@v7
         with:
-          name: Clint-armeabi-v7a
+          name: Samvex-armeabi-v7a
           path: app/build/outputs/apk/github/release/app-github-armeabi-v7a-release.apk
           if-no-files-found: warn
 
@@ -99,7 +99,7 @@ jobs:
         if: steps.mode.outputs.split == 'true'
         uses: actions/upload-artifact@v7
         with:
-          name: Clint-x86
+          name: Samvex-x86
           path: app/build/outputs/apk/github/release/app-github-x86-release.apk
           if-no-files-found: warn
 
@@ -107,7 +107,7 @@ jobs:
         if: steps.mode.outputs.split == 'true'
         uses: actions/upload-artifact@v7
         with:
-          name: Clint-x86_64
+          name: Samvex-x86_64
           path: app/build/outputs/apk/github/release/app-github-x86_64-release.apk
           if-no-files-found: warn
           

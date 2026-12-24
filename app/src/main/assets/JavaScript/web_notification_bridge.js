@@ -1,25 +1,25 @@
 (function() {
-    if (window.__clintNotifInstalled) return;
-    window.__clintNotifInstalled = true;
+    if (window.__samvexNotifInstalled) return;
+    window.__samvexNotifInstalled = true;
     var _seq = 0;
     var _pending = {};
-    function ClintNotification(title, options) {
-        if (!(this instanceof ClintNotification)) return;
+    function SamvexNotification(title, options) {
+        if (!(this instanceof SamvexNotification)) return;
         options = options || {};
-        ClintNotificationBridge.postNotification(
+        SamvexNotificationBridge.postNotification(
             String(title || ''),
             String(options.body || ''),
             String(options.tag || '')
         );
     }
-    ClintNotification.prototype.close = function() {};
-    Object.defineProperty(ClintNotification, 'permission', {
+    SamvexNotification.prototype.close = function() {};
+    Object.defineProperty(SamvexNotification, 'permission', {
         get: function() {
-            return ClintNotificationBridge.getPermissionState(String(window.location.hostname || ''));
+            return SamvexNotificationBridge.getPermissionState(String(window.location.hostname || ''));
         },
         configurable: true
     });
-    ClintNotification.requestPermission = function(callback) {
+    SamvexNotification.requestPermission = function(callback) {
         var id = String(++_seq);
         return new Promise(function(resolve) {
             _pending[id] = function(result) {
@@ -27,12 +27,12 @@
                 if (typeof callback === 'function') callback(result);
                 resolve(result);
             };
-            ClintNotificationBridge.requestPermission(id);
+            SamvexNotificationBridge.requestPermission(id);
         });
     };
-    window._ClintResolvePermission = function(id, result) {
+    window._SamvexResolvePermission = function(id, result) {
         var cb = _pending[String(id)];
         if (cb) cb(result);
     };
-    window.Notification = ClintNotification;
+    window.Notification = SamvexNotification;
 })();

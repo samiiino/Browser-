@@ -1,4 +1,4 @@
-Clint Browser est un navigateur Android open source doté d'une interface Material 3 moderne et de très nombreuses fonctionnalités. Il n'a pas de backend, ne collecte aucune donnée et ne contient ni publicités ni abonnement obligatoire. Entièrement gratuit.
+Samvex Browser est un navigateur Android open source doté d'une interface Material 3 moderne et de très nombreuses fonctionnalités. Il n'a pas de backend, ne collecte aucune donnée et ne contient ni publicités ni abonnement obligatoire. Entièrement gratuit.
 
 <b>CAPTURE DE MÉDIAS</b>
 • Détecte les flux vidéo, audio et de sous-titres sur les pages que vous visitez
@@ -48,7 +48,7 @@ Clint Browser est un navigateur Android open source doté d'une interface Materi
 <b>PERSONNALISATION</b>
 • 50 couleurs d'accent, thèmes clair et sombre et 5 intensités de surface
 • 500 combinaisons de thèmes possibles
-• Choisissez entre la page d'accueil de Clint Browser et celle de votre moteur de recherche
+• Choisissez entre la page d'accueil de Samvex Browser et celle de votre moteur de recherche
 • Arrière-plans de page d'accueil en couleur unie, en dégradé ou avec image personnalisée
 
 <b>PROFILS</b>

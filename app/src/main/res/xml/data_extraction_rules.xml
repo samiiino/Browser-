@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
     <cloud-backup>
-        <exclude domain="sharedpref" path="clint_vault_keys.xml" />
-        <exclude domain="database" path="clint_passwords.db" />
-        <exclude domain="database" path="clint_passwords.db-journal" />
+        <exclude domain="sharedpref" path="samvex_vault_keys.xml" />
+        <exclude domain="database" path="samvex_passwords.db" />
+        <exclude domain="database" path="samvex_passwords.db-journal" />
     </cloud-backup>
     <device-transfer>
-        <exclude domain="sharedpref" path="clint_vault_keys.xml" />
-        <exclude domain="database" path="clint_passwords.db" />
-        <exclude domain="database" path="clint_passwords.db-journal" />
+        <exclude domain="sharedpref" path="samvex_vault_keys.xml" />
+        <exclude domain="database" path="samvex_passwords.db" />
+        <exclude domain="database" path="samvex_passwords.db-journal" />
     </device-transfer>
 </data-extraction-rules>

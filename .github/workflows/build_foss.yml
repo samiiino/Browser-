@@ -56,6 +56,6 @@ jobs:
       - name: Upload FOSS APK
         uses: actions/upload-artifact@v7
         with:
-          name: Clint-FOSS
+          name: Samvex-FOSS
           path: app/build/outputs/apk/foss/release/*.apk
           if-no-files-found: error

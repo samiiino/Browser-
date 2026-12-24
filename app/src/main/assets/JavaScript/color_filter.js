@@ -1,9 +1,9 @@
 (function (cfg) {
     if (window !== window.top) return;
-    var api = window.__clintCfx;
+    var api = window.__samvexCfx;
     if (!api) {
         if (!cfg || !cfg.m) return;
-        var OVERLAY_ID = "__clint_cfx";
+        var OVERLAY_ID = "__samvex_cfx";
         var FILTERS = { grayscale: "grayscale(1)", sepia: "sepia(1)", black_white: "grayscale(1) contrast(1000%)" };
         var LAYERS = {
             grayscale: [["color", "rgb(128,128,128)"]],
@@ -272,10 +272,10 @@
             }
         };
         try {
-            Object.defineProperty(window, "__clintCfx", { value: api, configurable: true });
+            Object.defineProperty(window, "__samvexCfx", { value: api, configurable: true });
         } catch (e) {
             return;
         }
     }
     api.set(cfg);
-})(__CLINT_CFX__);
+})(__SAMVEX_CFX__);

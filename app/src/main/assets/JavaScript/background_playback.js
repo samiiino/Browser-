@@ -1,14 +1,14 @@
 (function () {
     'use strict';
 
-    if (window.__clintBackgroundPlayback) return;
+    if (window.__samvexBackgroundPlayback) return;
 
-    var bridge = window.ClintBackgroundPlaybackBridge;
+    var bridge = window.SamvexBackgroundPlaybackBridge;
     var isTop = window === window.top;
     var frameId = Math.random().toString(36).slice(2) + Date.now().toString(36);
-    var COMMAND_KEY = '__clintBackgroundPlaybackCommand';
+    var COMMAND_KEY = '__samvexBackgroundPlaybackCommand';
     var MAX_DATA_ARTWORK = 1000000;
-    var backgroundPlayback = __CLINT_BACKGROUND_PLAYBACK__;
+    var backgroundPlayback = __SAMVEX_BACKGROUND_PLAYBACK__;
     var lastMedia = null;
     var reported = null;
     var handlers = {};
@@ -351,7 +351,7 @@
         if (event.persisted) refresh();
     });
 
-    Object.defineProperty(window, '__clintBackgroundPlayback', {
+    Object.defineProperty(window, '__samvexBackgroundPlayback', {
         value: Object.freeze({ run: run }),
         configurable: false,
         enumerable: false,

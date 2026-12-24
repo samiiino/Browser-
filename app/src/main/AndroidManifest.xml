@@ -61,7 +61,7 @@
     </queries>
 
     <application
-        android:name=".app.ClintApplication"
+        android:name=".app.SamvexApplication"
         android:allowBackup="true"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -328,7 +328,7 @@
             android:taskAffinity=""
             android:excludeFromRecents="true"
             android:configChanges="uiMode|screenSize|smallestScreenSize|screenLayout|orientation"
-            android:theme="@style/Theme.Clint.Translucent">
+            android:theme="@style/Theme.Samvex.Translucent">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -394,7 +394,7 @@
             android:taskAffinity=""
             android:excludeFromRecents="true"
             android:configChanges="uiMode|screenSize|smallestScreenSize|screenLayout|orientation"
-            android:theme="@style/Theme.Clint.Translucent">
+            android:theme="@style/Theme.Samvex.Translucent">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
@@ -463,7 +463,7 @@
             android:exported="false"
             android:excludeFromRecents="true"
             android:configChanges="uiMode|screenSize|smallestScreenSize|screenLayout|orientation"
-            android:theme="@style/Theme.Clint.Translucent" />
+            android:theme="@style/Theme.Samvex.Translucent" />
 
         <activity
             android:name=".mediacapture.VideoPreviewActivity"
@@ -498,13 +498,13 @@
             android:excludeFromRecents="true"
             android:configChanges="uiMode|screenSize|smallestScreenSize|screenLayout|orientation"
             android:windowSoftInputMode="stateHidden|adjustResize"
-            android:theme="@style/Theme.Clint.Translucent" />
+            android:theme="@style/Theme.Samvex.Translucent" />
 
         <activity-alias
-            android:name=".downloads.ClintDownloaderAlias"
+            android:name=".downloads.SamvexDownloaderAlias"
             android:targetActivity=".downloads.DownloadReceiverActivity"
             android:exported="true"
-            android:label="@string/clint_downloader_label"
+            android:label="@string/samvex_downloader_label"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round">
             <intent-filter>
@@ -535,7 +535,7 @@
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
         <service
-            android:name=".autofill.ClintAutofillService"
+            android:name=".autofill.SamvexAutofillService"
             android:exported="true"
             android:label="@string/autofill_service_label"
             android:permission="android.permission.BIND_AUTOFILL_SERVICE">
@@ -676,7 +676,7 @@
             android:parentActivityName=".settings.SettingsActivity" />
 
         <activity
-            android:name=".settings.supportclint.SupportClintActivity"
+            android:name=".settings.supportsamvex.SupportSamvexActivity"
             android:exported="false"
             android:configChanges="uiMode|screenSize|smallestScreenSize|screenLayout|orientation"
             android:parentActivityName=".settings.SettingsActivity" />
@@ -703,8 +703,8 @@
             android:name=".downloads.DownloadActionReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="com.jhaiian.clint.DOWNLOAD_PAUSE" />
-                <action android:name="com.jhaiian.clint.DOWNLOAD_RESUME" />
+                <action android:name="com.samvex.browser.DOWNLOAD_PAUSE" />
+                <action android:name="com.samvex.browser.DOWNLOAD_RESUME" />
             </intent-filter>
         </receiver>
 
@@ -724,7 +724,7 @@
             android:windowSoftInputMode="stateHidden" />
 
         <service
-            android:name=".customtab.ClintCustomTabsService"
+            android:name=".customtab.SamvexCustomTabsService"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.support.customtabs.action.CustomTabsService" />

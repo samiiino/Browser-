@@ -1,4 +1,4 @@
-Clint Browser là trình duyệt Android mã nguồn mở với giao diện Material 3 hiện đại và vô vàn tính năng. Không có backend, không thu thập dữ liệu, không quảng cáo và không tường phí. Hoàn toàn miễn phí.
+Samvex Browser là trình duyệt Android mã nguồn mở với giao diện Material 3 hiện đại và vô vàn tính năng. Không có backend, không thu thập dữ liệu, không quảng cáo và không tường phí. Hoàn toàn miễn phí.
 
 <b>MEDIA CAPTURE (THU THẬP PHƯƠNG TIỆN)</b>
 • Phát hiện luồng video, âm thanh và phụ đề trên các trang bạn truy cập
@@ -48,7 +48,7 @@ Clint Browser là trình duyệt Android mã nguồn mở với giao diện Mate
 <b>TÙY BIẾN</b>
 • 50 màu nhấn, chủ đề Sáng và Tối và 5 mức độ đậm của bề mặt
 • 500 tổ hợp chủ đề
-• Chọn giữa trang chủ Clint Browser và trang chủ của công cụ tìm kiếm
+• Chọn giữa trang chủ Samvex Browser và trang chủ của công cụ tìm kiếm
 • Nền trang chủ dạng màu trơn, chuyển sắc hoặc ảnh tùy chỉnh
 
 <b>HỒ SƠ</b>

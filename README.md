@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/icon.png" width="120" alt="Clint Browser logo" />
+<img src="docs/icon.png" width="120" alt="Samvex Browser logo" />
 
-# Clint Browser
+# Samvex Browser
 
 **Customizable Layered Internet Navigation Tool**
 
@@ -10,24 +10,24 @@ Lightweight browser with ADM, ad blocking, media capture, and multi-profile supp
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blueviolet.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B-blueviolet.svg)](https://developer.android.com)
-[![Stable](https://img.shields.io/badge/Stable-1.3.0-blueviolet.svg)](https://github.com/jhaiian/ClintBrowser/releases/tag/v1.3.0)
-[![Beta](https://img.shields.io/badge/Beta-1.3.0-blueviolet.svg)](https://github.com/jhaiian/ClintBrowser/releases/tag/v1.3.0)
-[![Downloads](https://img.shields.io/github/downloads/jhaiian/ClintBrowser/total?color=blueviolet)](https://github.com/jhaiian/ClintBrowser/releases)
-[![Open Source](https://img.shields.io/badge/Open%20Source-Yes-blueviolet.svg)](https://github.com/jhaiian/ClintBrowser)
+[![Stable](https://img.shields.io/badge/Stable-1.3.0-blueviolet.svg)](https://github.com/samiiino/Browser-/releases/tag/v1.3.0)
+[![Beta](https://img.shields.io/badge/Beta-1.3.0-blueviolet.svg)](https://github.com/samiiino/Browser-/releases/tag/v1.3.0)
+[![Downloads](https://img.shields.io/github/downloads/samiiino/Browser-/total?color=blueviolet)](https://github.com/samiiino/Browser-/releases)
+[![Open Source](https://img.shields.io/badge/Open%20Source-Yes-blueviolet.svg)](https://github.com/samiiino/Browser-)
 
 </div>
 
 ---
 
-## What is Clint Browser?
+## What is Samvex Browser?
 
 An open source Android browser with no dedicated backend and tons of features that typical browsers have, while offering a modern UI built around Material 3.
 
 We respect your privacy, so the app doesn't collect any kind of data. We don't even count how many active users there are. We collect zero data whatsoever.
 
-Clint Browser's goal is to create an Android browser that does more while being pleasant to look at and highly customizable, with no ads and no paywalls. Clint Browser is completely free to use.
+Samvex Browser's goal is to create an Android browser that does more while being pleasant to look at and highly customizable, with no ads and no paywalls. Samvex Browser is completely free to use.
 
-Looking for a Firefox-based version with extension support? Check out [Clint Gecko](https://github.com/jhaiian/ClintGecko), the official fork of Clint Browser built on GeckoView.
+Looking for a Firefox-based version with extension support? Check out [Samvex Gecko](https://github.com/jhaiian/ClintGecko), the official fork of Samvex Browser built on GeckoView.
 
 Built and maintained by **[@jhaiian](https://github.com/jhaiian)** — a solo developer from the Philippines 🇵🇭
 
@@ -86,7 +86,7 @@ Built and maintained by **[@jhaiian](https://github.com/jhaiian)** — a solo de
 
 ### 🎨 UI & Customization
 
-Clint Browser is built with **Material 3** and **Jetpack Compose**, with a highly customizable interface.
+Samvex Browser is built with **Material 3** and **Jetpack Compose**, with a highly customizable interface.
 
 - 50 accent colors
 - Light and Dark themes
@@ -127,7 +127,7 @@ Clint Browser is built with **Material 3** and **Jetpack Compose**, with a highl
 ### 📱 Home Screen Widgets
 
 - Search bar, bookmarks, downloads, quick actions, recent pages, and shortcuts
-- Match your Clint theme and accent color, and switch between light and dark with your phone
+- Match your Samvex theme and accent color, and switch between light and dark with your phone
 
 ### 🌐 Browser
 
@@ -146,13 +146,13 @@ Clint Browser is built with **Material 3** and **Jetpack Compose**, with a highl
 
 ## Donations
 
-### Help Keep Clint Free Forever 💜
+### Help Keep Samvex Free Forever 💜
 
-Clint is an independent, open-source project built by one developer who believes everyone deserves a customizable browsing experience without ads, paywalls, or locked features.
+Samvex is an independent, open-source project built by one developer who believes everyone deserves a customizable browsing experience without ads, paywalls, or locked features.
 
-Your donations help support continued development, maintenance, and future improvements. Every contribution, no matter how small, means a lot and helps keep Clint moving forward.
+Your donations help support continued development, maintenance, and future improvements. Every contribution, no matter how small, means a lot and helps keep Samvex moving forward.
 
-Clint will always remain free. Thank you for being part of this journey. 💜
+Samvex will always remain free. Thank you for being part of this journey. 💜
 
 [![Patreon](https://img.shields.io/badge/Support%20me-Patreon-orange?style=for-the-badge&logo=patreon)](https://patreon.com/Jhaiian)
 [![Ko-fi](https://img.shields.io/badge/Buy%20me%20a%20coffee-Ko--fi-red?style=for-the-badge&logo=ko-fi)](https://ko-fi.com/jhaiian)
@@ -171,10 +171,10 @@ Clint will always remain free. Thank you for being part of this journey. 💜
 
 ## Installation
 
-Download the latest APK from GitHub, or get Clint Browser from Orion Store or Obtainium to receive updates automatically.
+Download the latest APK from GitHub, or get Samvex Browser from Orion Store or Obtainium to receive updates automatically.
 
-<a href="https://github.com/jhaiian/ClintBrowser/releases/latest"><img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" alt="Get it on GitHub" height="80" /></a>
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/jhaiian/ClintBrowser"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="80" /></a>
+<a href="https://github.com/samiiino/Browser-/releases/latest"><img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" alt="Get it on GitHub" height="80" /></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/samiiino/Browser-"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="80" /></a>
 <a href="https://rookieenough.github.io/Orion-Data/app/?id=clintbrowser"><img src="https://raw.githubusercontent.com/RookieEnough/Orion-Store/refs/heads/main/assets/orion-badge.png" alt="Get it on Orion Store" height="58" /></a>
 
 ---
@@ -183,17 +183,17 @@ Download the latest APK from GitHub, or get Clint Browser from Orion Store or Ob
 
 Contributions, bug reports, and feature requests are welcome.
 
-1. [Open an issue](https://github.com/jhaiian/ClintBrowser/issues) to report a bug or suggest a feature.
+1. [Open an issue](https://github.com/samiiino/Browser-/issues) to report a bug or suggest a feature.
 2. Fork the repo and create a branch for your change.
 3. Submit a pull request with a clear description.
 
-To report a crash, use the built‑in **Debug & Crash Reports** screen. It generates a pre‑filled GitHub issue template with your device info and crash log. For more details, see [Contributing.md](https://github.com/jhaiian/ClintBrowser/blob/main/Contributing.md).
+To report a crash, use the built‑in **Debug & Crash Reports** screen. It generates a pre‑filled GitHub issue template with your device info and crash log. For more details, see [Contributing.md](https://github.com/samiiino/Browser-/blob/main/Contributing.md).
 
 ---
 
 ## Community
 
-Join the official Clint Browser community on Discord and Reddit to share feedback, report bugs, and connect with other users.
+Join the official Samvex Browser community on Discord and Reddit to share feedback, report bugs, and connect with other users.
 
 - **Discord** – [discord.gg/4kUe4yPQ32](https://discord.gg/4kUe4yPQ32)
 - **Reddit** – [reddit.com/r/ClintBrowser](https://reddit.com/r/ClintBrowser)
@@ -202,11 +202,11 @@ Join the official Clint Browser community on Discord and Reddit to share feedbac
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=jhaiian%2Fclintbrowser&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=samiiino%2Fbrowser-&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=jhaiian/clintbrowser&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=jhaiian/clintbrowser&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=jhaiian/clintbrowser&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=samiiino/browser-&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=samiiino/browser-&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=samiiino/browser-&type=date&legend=top-left" />
  </picture>
 </a>
 
@@ -214,11 +214,11 @@ Join the official Clint Browser community on Discord and Reddit to share feedbac
 
 ## License
 
-The source code of this project is licensed under the [GNU General Public License v3.0 (GPLv3)](https://github.com/jhaiian/ClintBrowser/blob/main/LICENSE).  
+The source code of this project is licensed under the [GNU General Public License v3.0 (GPLv3)](https://github.com/samiiino/Browser-/blob/main/LICENSE).  
 
-The names "Clint" and "Clint Browser," the logo, screenshots, and all related branding assets are **trademarks** or **proprietary assets** of the author and are **not licensed under the GPL**. Use of these assets requires explicit permission from the author.
+The names "Samvex" and "Samvex Browser," the logo, screenshots, and all related branding assets are **trademarks** or **proprietary assets** of the author and are **not licensed under the GPL**. Use of these assets requires explicit permission from the author.
 
-All libraries used in this app have their own licenses. Please comply with their respective license terms. See [Attribution.md](https://github.com/jhaiian/ClintBrowser/blob/main/Attribution.md) for details.
+All libraries used in this app have their own licenses. Please comply with their respective license terms. See [Attribution.md](https://github.com/samiiino/Browser-/blob/main/Attribution.md) for details.
 
 ---
 

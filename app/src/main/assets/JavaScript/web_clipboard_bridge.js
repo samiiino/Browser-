@@ -1,9 +1,9 @@
 (function() {
-    if (window.__clintClipboardInstalled) return;
-    window.__clintClipboardInstalled = true;
+    if (window.__samvexClipboardInstalled) return;
+    window.__samvexClipboardInstalled = true;
     var _seq = 0;
-    var _pending = window._ClintClipboardPending || {};
-    window._ClintClipboardPending = _pending;
+    var _pending = window._SamvexClipboardPending || {};
+    window._SamvexClipboardPending = _pending;
 
     function requestRead() {
         var id = 'c' + String(++_seq);
@@ -16,12 +16,12 @@
                     reject(new DOMException('Clipboard read permission denied', 'NotAllowedError'));
                 }
             };
-            ClintClipboardBridge.readText(id);
+            SamvexClipboardBridge.readText(id);
         });
     }
 
-    var prevResolve = window._ClintResolvePermission;
-    window._ClintResolvePermission = function(id, result, text) {
+    var prevResolve = window._SamvexResolvePermission;
+    window._SamvexResolvePermission = function(id, result, text) {
         var cb = _pending[String(id)];
         if (cb) { cb(result, text); return; }
         if (typeof prevResolve === 'function') prevResolve(id, result);
@@ -31,7 +31,7 @@
         readText: requestRead,
         writeText: function(text) {
             return new Promise(function(resolve) {
-                ClintClipboardBridge.writeClipboardText(String(text || ''));
+                SamvexClipboardBridge.writeClipboardText(String(text || ''));
                 resolve();
             });
         }

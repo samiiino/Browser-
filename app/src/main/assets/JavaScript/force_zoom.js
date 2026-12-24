@@ -1,7 +1,7 @@
 (function () {
-    if (window !== window.top || window.__clintForceZoom) return;
+    if (window !== window.top || window.__samvexForceZoom) return;
     try {
-        Object.defineProperty(window, "__clintForceZoom", { value: true });
+        Object.defineProperty(window, "__samvexForceZoom", { value: true });
     } catch (e) {
         return;
     }

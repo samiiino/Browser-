@@ -1,6 +1,6 @@
 (function() {
-    if (window.__clintCanvasTouchTracked) return;
-    window.__clintCanvasTouchTracked = true;
+    if (window.__samvexCanvasTouchTracked) return;
+    window.__samvexCanvasTouchTracked = true;
 
     function isTouchOverCanvas(x, y) {
         var canvases = document.querySelectorAll('canvas');

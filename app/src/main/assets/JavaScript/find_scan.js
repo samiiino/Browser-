@@ -1,4 +1,4 @@
-window.__clintFind = window.__clintFind || (function () {
+window.__samvexFind = window.__samvexFind || (function () {
   var ranges = [];
 
   function compile(q, regex, matchCase, wholeWord) {

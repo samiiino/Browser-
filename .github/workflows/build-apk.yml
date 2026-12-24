@@ -11,7 +11,7 @@ name: Build APK
 
 on:
   push:
-    branches: [ main, master, clint-plus ]
+    branches: [ main, master, samvex-plus ]
   workflow_dispatch:
     inputs:
       abi:
@@ -95,13 +95,13 @@ jobs:
             PASS="$(openssl rand -hex 16)"
             keytool -genkeypair -v \
               -keystore app/release_keystore.jks -storetype PKCS12 \
-              -alias clint -keyalg RSA -keysize 4096 -validity 36500 \
+              -alias samvex -keyalg RSA -keysize 4096 -validity 36500 \
               -storepass "$PASS" -keypass "$PASS" \
-              -dname "CN=Clint Browser Build, O=Clint, C=US"
+              -dname "CN=Samvex Browser Build, O=Samvex, C=US"
             {
               echo "signingConfig.storeFile=app/release_keystore.jks"
               echo "signingConfig.storePassword=$PASS"
-              echo "signingConfig.keyAlias=clint"
+              echo "signingConfig.keyAlias=samvex"
               echo "signingConfig.keyPassword=$PASS"
             } > local.properties
             echo "No signing secrets found: generated a one-off key for this build."
@@ -122,6 +122,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v7
         with:
-          name: Clint-${{ env.FLAVOR }}-${{ env.ABI }}
+          name: Samvex-${{ env.FLAVOR }}-${{ env.ABI }}
           path: app/build/outputs/apk/${{ env.FLAVOR }}/release/*.apk
           if-no-files-found: error
