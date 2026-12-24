@@ -62,7 +62,6 @@ import com.samvex.browser.settings.common.SettingsSearchTarget
 import com.samvex.browser.settings.main.MainSettingsScreen
 import com.samvex.browser.settings.search.SettingsSearchResults
 import com.samvex.browser.settings.search.SettingsSearchToolbar
-import com.samvex.browser.settings.supportsamvex.SupportSamvexActivity
 import com.samvex.browser.ui.DocumentViewer
 import com.samvex.browser.ui.OverlayHostActivity
 import com.samvex.browser.ui.theme.SamvexComposeTheme
@@ -215,8 +214,6 @@ private fun SettingsNavHost(activity: SettingsActivity, initialDestination: Sett
     val navigate: (SettingsDestination, String?) -> Unit = { destination, targetTitle ->
         searchTarget = targetTitle?.let { SettingsSearchTarget(it) }
         when {
-            destination == SettingsDestination.SUPPORT_SAMVEX ->
-                activity.startActivity(Intent(activity, SupportSamvexActivity::class.java))
             destination == SettingsDestination.UPDATES && BuildConfig.IS_FOSS ->
                 DocumentViewer.show(
                     activity,
@@ -384,7 +381,6 @@ private fun SettingsDetailPane(
                     SettingsDestination.VIDEO_PLAYER -> VideoPlayerSettingsPane(activity)
                     SettingsDestination.DEBUG -> DebugPane(activity)
                     SettingsDestination.ABOUT -> AboutPane(activity)
-                    SettingsDestination.SUPPORT_SAMVEX -> Unit
                 }
             }
         }

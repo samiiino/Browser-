@@ -41,7 +41,6 @@ enum class SettingsDestination(
     ),
     MISC(R.string.pref_misc_title, R.string.pref_misc_summary, SamvexIcons.Tune, SettingsListGroup.ADVANCED),
     DEBUG(R.string.debug_title, R.string.debug_summary, SamvexIcons.BugReport, SettingsListGroup.ADVANCED),
-    SUPPORT_SAMVEX(R.string.support_samvex_title, R.string.support_samvex_summary, SamvexIcons.VolunteerActivism),
     ABOUT(R.string.about, R.string.about_summary, SamvexIcons.Info, SettingsListGroup.FOOTER, summaryShowsVersion = true),
     TRANSLATIONS(R.string.translation_settings_title, null, SamvexIcons.Translate, parent = BROWSER),
     FIND_IN_PAGE(R.string.find_settings_title, null, SamvexIcons.FindInPage, parent = BROWSER),

@@ -410,11 +410,6 @@
     <string name="about_section_keep_android_open">أبقوا أندرويد مفتوحًا</string>
     <string name="about_keep_android_open_text">تطرح Google شرطًا إلزاميًا للتحقق من هوية المطورين يهدد التثبيت الجانبي (sideloading) وأنظمة التطبيقات المستقلة على أندرويد، بما فيها تطبيقات مثل هذا التطبيق. اعرف المزيد وشاركنا صوتك.</string>
     <string name="about_keep_android_open_url">keepandroidopen.org \u2197</string>
-    <string name="support_samvex_title">ادعم Samvex Browser</string>
-    <string name="support_samvex_summary">ساعد في إبقاء Samvex Browser مجانيًا إلى الأبد. فكّر في التبرع لمطوّر Samvex Browser.</string>
-    <string name="support_samvex_view_supporters_title">عرض الداعمين الحاليين</string>
-    <string name="support_samvex_view_supporters_summary">تعرّف على كل من ساهم في دعم تطوير Samvex Browser</string>
-    <string name="support_samvex_markdown">## ساعد في إبقاء Samvex مجانيًا إلى الأبد 💜\n\nSamvex مشروع مستقل مفتوح المصدر يبنيه مطوّر واحد يؤمن بأن الجميع يستحقون تجربة تصفح قابلة للتخصيص، بلا إعلانات ولا جدران دفع ولا ميزات مقفلة.\n\nتدعم تبرعاتك استمرار التطوير والصيانة والتحسينات المستقبلية. كل مساهمة، مهما كانت صغيرة، لها قيمة كبيرة وتساعد Samvex على المضي قدمًا.\n\nسيبقى Samvex مجانيًا دائمًا. شكرًا لك على كونك جزءًا من هذه الرحلة. 💜\n\n[![Patreon](https://img.shields.io/badge/Support%20me-Patreon-orange?style=for-the-badge&amp;logo=patreon)](https://patreon.com/Jhaiian)\n[![Ko-fi](https://img.shields.io/badge/Buy%20me%20a%20coffee-Ko--fi-red?style=for-the-badge&amp;logo=ko-fi)](https://ko-fi.com/jhaiian)\n[![Buy Me a Coffee](https://img.shields.io/badge/Support%20me-Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&amp;logo=buymeacoffee&amp;logoColor=black)](https://buymeacoffee.com/jhaiian)\n[![PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&amp;logo=paypal)](https://paypal.me/jhaiian)\n[![InstaPay QR](https://img.shields.io/badge/InstaPay%20QR-Philippines%20only-7C3AED?style=for-the-badge)](https://github.com/jhaiian/jhaiian/blob/main/docs/Insta%20Pay.jpg)</string>
     <string name="default_browser_title">المتصفح الافتراضي</string>
     <string name="default_browser_none">بدون</string>
     <string name="look_and_feel">المظهر والأسلوب</string>
@@ -1105,7 +1100,6 @@
     <string name="document_viewer_privacy_policy_title">سياسة الخصوصية</string>
     <string name="document_viewer_terms_title">شروط الخدمة</string>
     <string name="document_viewer_changelog_title">سجل التغييرات</string>
-    <string name="document_viewer_supporters_title">الداعمون الحاليون</string>
     <string name="setup_theme_title">اختر سمتك</string>
     <string name="setup_theme_subtitle">اختر مظهرًا يناسبك. يمكنك دائمًا تغييره لاحقًا من الإعدادات.</string>
     <string name="pref_accent_color_title">لون التمييز</string>

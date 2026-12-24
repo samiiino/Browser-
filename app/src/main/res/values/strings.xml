@@ -391,11 +391,6 @@
     <string name="about_section_keep_android_open">KEEP ANDROID OPEN</string>
     <string name="about_keep_android_open_text">Google is rolling out a mandatory developer identity verification requirement that threatens sideloading and independent app ecosystems on Android, including apps like this one. Learn more and add your voice.</string>
     <string name="about_keep_android_open_url">keepandroidopen.org \u2197</string>
-    <string name="support_samvex_title">Support Samvex Browser</string>
-    <string name="support_samvex_summary">Help keep Samvex Browser free forever. Consider making a donation to the Samvex Browser developer.</string>
-    <string name="support_samvex_view_supporters_title">View Current Supporters</string>
-    <string name="support_samvex_view_supporters_summary">See everyone who has helped support Samvex Browser\u2019s development</string>
-    <string name="support_samvex_markdown">## Help Keep Samvex Free Forever 💜\n\nSamvex is an independent, open-source project built by one developer who believes everyone deserves a customizable browsing experience without ads, paywalls, or locked features.\n\nYour donations help support continued development, maintenance, and future improvements. Every contribution, no matter how small, means a lot and helps keep Samvex moving forward.\n\nSamvex will always remain free. Thank you for being part of this journey. 💜\n\n[![Patreon](https://img.shields.io/badge/Support%20me-Patreon-orange?style=for-the-badge&amp;logo=patreon)](https://patreon.com/Jhaiian)\n[![Ko-fi](https://img.shields.io/badge/Buy%20me%20a%20coffee-Ko--fi-red?style=for-the-badge&amp;logo=ko-fi)](https://ko-fi.com/jhaiian)\n[![Buy Me a Coffee](https://img.shields.io/badge/Support%20me-Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&amp;logo=buymeacoffee&amp;logoColor=black)](https://buymeacoffee.com/jhaiian)\n[![PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&amp;logo=paypal)](https://paypal.me/jhaiian)\n[![InstaPay QR](https://img.shields.io/badge/InstaPay%20QR-Philippines%20only-7C3AED?style=for-the-badge)](https://github.com/jhaiian/jhaiian/blob/main/docs/Insta%20Pay.jpg)</string>
     <string name="default_browser_title">Default Browser</string>
     <string name="default_browser_none">None</string>
     <string name="look_and_feel">Look &amp; Feel</string>
@@ -1120,7 +1115,6 @@
     <string name="document_viewer_privacy_policy_title">Privacy Policy</string>
     <string name="document_viewer_terms_title">Terms of Service</string>
     <string name="document_viewer_changelog_title">Changelog</string>
-    <string name="document_viewer_supporters_title">Current Supporters</string>
     <string name="setup_theme_title">Choose Your Theme</string>
     <string name="setup_theme_subtitle">Pick a look that suits you. You can always change this later in Settings.</string>
 

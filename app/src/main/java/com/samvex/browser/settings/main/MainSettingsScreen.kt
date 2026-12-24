@@ -44,7 +44,6 @@ fun MainSettingsScreen(
 ) {
     SettingsScreenScaffold {
         SettingsSearchPill(onClick = onSearchClick)
-        SupportSamvexCard(onClick = { onDestinationClick(SettingsDestination.SUPPORT_SAMVEX) })
         SettingsListGroup.entries.forEach { group ->
             group.label?.let { SettingsSectionLabel(stringResource(it)) }
             MainSettingsGroup(
@@ -79,55 +78,6 @@ private fun MainSettingsGroup(
                 onClick = { onDestinationClick(destination) }
             )
         }
-    }
-}
-
-@Composable
-private fun SupportSamvexCard(onClick: () -> Unit) {
-    val colors = LocalSamvexColors.current
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = 20.dp)
-            .clip(RoundedCornerShape(28.dp))
-            .background(lerp(colors.cardBackground, colors.primary, 0.16f))
-            .settingsSearchHighlight(stringResource(SettingsDestination.SUPPORT_SAMVEX.title), colors.primary)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 16.dp)
-    ) {
-        Box(
-            Modifier.size(48.dp).clip(CircleShape).background(colors.primary),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                SettingsDestination.SUPPORT_SAMVEX.icon,
-                contentDescription = null,
-                tint = colors.onPrimary,
-                modifier = Modifier.size(24.dp)
-            )
-        }
-        Column(Modifier.weight(1f).padding(start = 16.dp, end = 8.dp)) {
-            Text(
-                stringResource(SettingsDestination.SUPPORT_SAMVEX.title),
-                color = colors.onSurface,
-                fontSize = 17.sp,
-                fontWeight = FontWeight.SemiBold
-            )
-            Text(
-                stringResource(R.string.support_samvex_summary),
-                color = colors.secondaryText,
-                fontSize = 13.sp,
-                lineHeight = 18.sp,
-                modifier = Modifier.padding(top = 2.dp)
-            )
-        }
-        Icon(
-            SamvexIcons.KeyboardArrowRight,
-            contentDescription = null,
-            tint = colors.primary,
-            modifier = Modifier.size(24.dp)
-        )
     }
 }
 

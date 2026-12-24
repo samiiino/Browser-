@@ -385,11 +385,6 @@
     <string name="about_section_keep_android_open">捍卫 Android 开放生态</string>
     <string name="about_keep_android_open_text">Google 正在推行强制性开发者身份验证政策，这严重威胁到了 Android 上的侧载自由以及包括此类应用在内的独立应用生态。了解更多详情并发出您的呼吁。</string>
     <string name="about_keep_android_open_url">keepandroidopen.org \u2197</string>
-    <string name="support_samvex_title">支持 Samvex 浏览器</string>
-    <string name="support_samvex_summary">帮助 Samvex 浏览器永久保持免费。欢迎向 Samvex 浏览器开发者提供赞助。</string>
-    <string name="support_samvex_view_supporters_title">查看赞助者名单</string>
-    <string name="support_samvex_view_supporters_summary">查看所有支持 Samvex 浏览器开发的赞助者</string>
-    <string name="support_samvex_markdown">## 帮助 Samvex 永久保持免费 💜\n\nSamvex 是一项独立的开源项目，由独立开发者倾力打造。我们坚信每个人都应享有零广告、零付费墙、无功能锁定的高自定义浏览体验。\n\n您的赞助将直接用于支持项目的持续开发、日常维护以及未来功能演进。无论金额大小，每一份支持都弥足珍贵，推助 Samvex 走得更远。\n\nSamvex 将始终保持免费。感谢您伴随我们一同前行。💜\n\n[![Patreon](https://img.shields.io/badge/Support%20me-Patreon-orange?style=for-the-badge&amp;logo=patreon)](https://patreon.com/Jhaiian)\n[![Ko-fi](https://img.shields.io/badge/Buy%20me%20a%20coffee-Ko--fi-red?style=for-the-badge&amp;logo=ko-fi)](https://ko-fi.com/jhaiian)\n[![Buy Me a Coffee](https://img.shields.io/badge/Support%20me-Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&amp;logo=buymeacoffee&amp;logoColor=black)](https://buymeacoffee.com/jhaiian)\n[![PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&amp;logo=paypal)](https://paypal.me/jhaiian)\n[![InstaPay QR](https://img.shields.io/badge/InstaPay%20QR-Philippines%20only-7C3AED?style=for-the-badge)](https://github.com/jhaiian/jhaiian/blob/main/docs/Insta%20Pay.jpg)</string>
     <string name="default_browser_title">默认浏览器</string>
     <string name="default_browser_none">无</string>
     <string name="look_and_feel">外观与主题</string>
@@ -1080,7 +1075,6 @@
     <string name="document_viewer_privacy_policy_title">隐私政策</string>
     <string name="document_viewer_terms_title">服务条款</string>
     <string name="document_viewer_changelog_title">更新日志</string>
-    <string name="document_viewer_supporters_title">支持者名单</string>
     <string name="setup_theme_title">选择你的主题风格</string>
     <string name="setup_theme_subtitle">挑一个最符合心意的主题，稍后可在「设置」中随时更改。</string>
     <string name="pref_accent_color_title">强调色</string>

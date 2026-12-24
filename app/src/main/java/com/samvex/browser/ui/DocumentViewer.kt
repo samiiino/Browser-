@@ -24,8 +24,6 @@ object DocumentViewer {
         "https://raw.githubusercontent.com/samiiino/Browser-/main/CHANGELOG.md"
     const val ATTRIBUTION_URL =
         "https://raw.githubusercontent.com/samiiino/Browser-/main/Attribution.md"
-    const val SUPPORTERS_URL =
-        "https://raw.githubusercontent.com/samiiino/Browser-/main/Supporters.md"
 
     private fun Context.findActivity(): Activity? {
         var ctx = this

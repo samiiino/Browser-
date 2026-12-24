@@ -390,11 +390,6 @@
     <string name="about_section_keep_android_open">KEEP ANDROID OPEN</string>
     <string name="about_keep_android_open_text">O Google está implementando uma verificação de identidade obrigatória para desenvolvedores que ameaça o sideload e os ecossistemas de apps independentes no Android, incluindo apps como este. Saiba mais e faça sua voz ser ouvida.</string>
     <string name="about_keep_android_open_url">keepandroidopen.org ↗</string>
-    <string name="support_samvex_title">Apoie o Samvex Browser</string>
-    <string name="support_samvex_summary">Ajude a manter o Samvex Browser gratuito para sempre. Considere fazer uma doação ao desenvolvedor do Samvex Browser.</string>
-    <string name="support_samvex_view_supporters_title">Ver apoiadores atuais</string>
-    <string name="support_samvex_view_supporters_summary">Veja todas as pessoas que ajudaram a apoiar o desenvolvimento do Samvex Browser</string>
-    <string name="support_samvex_markdown">## Ajude a manter o Samvex gratuito para sempre 💜\n\nO Samvex é um projeto independente e de código aberto, criado por um único desenvolvedor que acredita que todo mundo merece uma experiência de navegação personalizável, sem anúncios, paywalls ou recursos bloqueados.\n\nSuas doações ajudam a manter o desenvolvimento, a manutenção e as melhorias futuras. Toda contribuição, por menor que seja, faz muita diferença e ajuda o Samvex a seguir em frente.\n\nO Samvex sempre será gratuito. Obrigado por fazer parte desta jornada. 💜\n\n[![Patreon](https://img.shields.io/badge/Support%20me-Patreon-orange?style=for-the-badge&amp;logo=patreon)](https://patreon.com/Jhaiian)\n[![Ko-fi](https://img.shields.io/badge/Buy%20me%20a%20coffee-Ko--fi-red?style=for-the-badge&amp;logo=ko-fi)](https://ko-fi.com/jhaiian)\n[![Buy Me a Coffee](https://img.shields.io/badge/Support%20me-Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&amp;logo=buymeacoffee&amp;logoColor=black)](https://buymeacoffee.com/jhaiian)\n[![PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&amp;logo=paypal)](https://paypal.me/jhaiian)\n[![InstaPay QR](https://img.shields.io/badge/InstaPay%20QR-Philippines%20only-7C3AED?style=for-the-badge)](https://github.com/jhaiian/jhaiian/blob/main/docs/Insta%20Pay.jpg)</string>
     <string name="default_browser_title">Navegador padrão</string>
     <string name="default_browser_none">Nenhum</string>
     <string name="look_and_feel">Aparência e estilo</string>
@@ -1095,7 +1090,6 @@
     <string name="document_viewer_privacy_policy_title">Política de Privacidade</string>
     <string name="document_viewer_terms_title">Termos de Serviço</string>
     <string name="document_viewer_changelog_title">Novidades</string>
-    <string name="document_viewer_supporters_title">Apoiadores atuais</string>
     <string name="setup_theme_title">Escolha seu tema</string>
     <string name="setup_theme_subtitle">Escolha o visual que mais combina com você. Dá para mudar depois nas Configurações.</string>
 
